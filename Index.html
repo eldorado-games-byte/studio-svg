@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#07090c" />
+  <title>Spin Win — Studio SVG v15 (Szablony + Dwie Rubryki LED #30/Zaawansowane + Tekstury Stali + Refleksy)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Orbitron:wght@600;700;800&family=Oswald:wght@600;700&family=Rajdhani:wght@600;700&family=Russo+One&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    /* SZTYWNA BLOKADA EKRANU iOS — ZERO PŁYWANIA I AUTO-ZOOMU */
+    html, body {
+      position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+      overflow: hidden; overscroll-behavior: none;
+      background: #07090c; color: #e6ecf5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none; user-select: none;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    #app-shell {
+      display: flex; flex-direction: column;
+      width: 100%; height: 100%; max-width: 860px; margin: 0 auto;
+      overflow: hidden; padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    /* 1. CZYSTY PODGLĄD KRAWĘDŹ-DO-KRAWĘDZI NA GÓRZE (24vh) */
+    #top-stage {
+      flex: 0 0 auto; width: 100%;
+      height: 24vh; min-height: 156px; max-height: 236px;
+      position: relative; border-bottom: 1px solid #1b2535;
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px 10px 8px; overflow: hidden; touch-action: none;
+      transition: height 0.18s ease, background 0.2s ease;
+    }
+    #top-stage.h-mini  { height: 18vh; min-height: 118px; max-height: 148px; padding-top: 24px; }
+    #top-stage.h-large { height: 34vh; min-height: 228px; max-height: 330px; }
+
+    .bg-stage-dark  { background: radial-gradient(120% 95% at 50% 0%, #111927 0%, #05070a 86%); }
+    .bg-stage-photo { background: #f4f6f9; border-bottom-color: #cbd5e1 !important; }
+    .bg-stage-mesh  {
+      background-color: #09101d;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(16,185,120,0.40) 0%, transparent 48%),
+        radial-gradient(circle at 80% 25%, rgba(212,180,131,0.36) 0%, transparent 48%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 15px);
+    }
+
+    .corner-pill {
+      background: rgba(11, 15, 22, 0.84);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0; font-size: 11px !important; font-weight: 600;
+      padding: 4px 8.5px; border-radius: 999px; line-height: 1.2;
+      display: inline-flex; align-items: center; gap: 3.5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.38); cursor: pointer;
+    }
+    .corner-pill:active { transform: scale(0.95); }
+
+    /* 2. JEDNOWIERSZOWY PASEK 5 ZAKŁADEK */
+    #tab-bar {
+      flex: 0 0 43px; height: 43px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: #0a0e15; border-bottom: 1px solid #1b2535; touch-action: none;
+    }
+    .tab-btn {
+      font-size: 11px !important; font-weight: 600; color: #8b9bb4;
+      border-bottom: 2px solid transparent;
+      display: flex; align-items: center; justify-content: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px;
+      cursor: pointer; background: transparent;
+    }
+    .tab-btn.active {
+      color: #4eeac1; background: rgba(16, 185, 120, 0.11); border-bottom-color: #10b978;
+    }
+
+    /* 3. PRZESTRZEŃ ROBOCZA NA DOLE (~76vh) */
+    #workspace {
+      flex: 1 1 auto; min-height: 0; width: 100%;
+      overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      padding: 10px 11px calc(62px + env(safe-area-inset-bottom, 16px));
+    }
+
+    .acc-card {
+      background: #101621; border: 1px solid #1c2638; border-radius: 15px;
+      margin-bottom: 9px; overflow: hidden;
+    }
+    .acc-head {
+      width: 100%; padding: 11px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #121926; text-align: left; cursor: pointer;
+    }
+    .acc-body { padding: 10px 11px 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    .slider-card { background: #0d131c; border: 1px solid #1b2636; border-radius: 13px; padding: 8.5px 10px; }
+    .slider-card.hi { border-color: rgba(28, 184, 146, 0.44); }
+    .subcard { background: #0b1018; border: 1px solid #1b2636; border-radius: 12px; }
+
+    /* BLOKADA AUTO-ZOOMU iOS NA ELEMENTACH FORMULARZA (16PX!) */
+    input, select, textarea, button {
+      font-size: 16px !important;
+      touch-action: manipulation;
+    }
+    input[type="text"], textarea {
+      -webkit-user-select: text !important; user-select: text !important;
+    }
+    input[type="color"] {
+      -webkit-appearance: none; appearance: none;
+      border: none; padding: 0; background: transparent; cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1.5px solid rgba(255,255,255,0.45); border-radius: 7px;
+    }
+
+    /* TOUCH-LOCKED FADER TRACK */
+    .fader-track {
+      position: relative; height: 34px; width: 100%;
+      touch-action: none !important; display: flex; align-items: center; cursor: pointer;
+    }
+    .fader-rail {
+      position: relative; width: 100%; height: 7px;
+      background: #182232; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.07); overflow: hidden; pointer-events: none;
+    }
+    .fader-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #0e9f74 0%, #2dd4aa 60%, #d4b483 100%);
+    }
+    .fader-thumb {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(180deg, #fff9ec 0%, #d4b483 62%, #9d7e4e 100%);
+      border: 2px solid #07090c; box-shadow: 0 2px 7px rgba(0,0,0,0.92); pointer-events: none;
+    }
+    .step-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #151e2e; border: 1px solid #243247;
+      color: #dbe4f0; font-size: 16px !important; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
+    }
+    .step-btn:active { background: #21304a; color: #fff; transform: scale(0.95); }
+
+    .pill-btn {
+      padding: 8px 9px; border-radius: 11px; font-size: 11.5px !important; font-weight: 600;
+      border: 1px solid #1b2636; background: #0b1018; color: #cbd5e1;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      cursor: pointer; text-align: center; line-height: 1.25;
+    }
+    .pill-btn.on {
+      background: rgba(16, 185, 120, 0.20);
+      border-color: rgba(52, 211, 153, 0.88);
+      color: #ecfdf5;
+      box-shadow: 0 0 12px rgba(16, 185, 120, 0.15);
+    }
+    .pill-btn.gold-on {
+      background: rgba(212, 180, 131, 0.22);
+      border-color: rgba(212, 180, 131, 0.88);
+      color: #fef3c7;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ukryty Canvas do generowania 9 proceduralnych tekstur stali, karbonu i siatki Hex -->
+  <canvas id="tex-cv" width="256" height="128" class="hidden"></canvas>
+  <input id="tex-file-in" type="file" accept="image/*,.svg" class="hidden" />
+  <input id="svg-file-in" type="file" accept=".svg,image/svg+xml" class="hidden" />
+  <input id="json-file-in" type="file" accept=".json,application/json" class="hidden" />
+
+  <!-- Powiadomienia Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#121c2c] border border-[#d4b483]/80 text-white px-3.5 py-2 rounded-2xl shadow-2xl text-xs font-semibold flex items-center gap-2 max-w-[92vw]">
+    <span class="text-emerald-400">✓</span>
+    <span id="toast-msg" class="truncate">Gotowe!</span>
+  </div>
+
+  <div id="app-shell">
+    <!-- 1. CZYSTY PODGLĄD KRAWĘDŹ-DO-KRAWĘDZI NA GÓRZE -->
+    <section id="top-stage" class="bg-stage-dark">
+      <div class="absolute top-1.5 left-2 z-20 flex items-center gap-1">
+        <button type="button" id="pill-cam" class="corner-pill">👁 1:1</button>
+        <button type="button" id="pill-bg" class="corner-pill">Tło: Czarne</button>
+        <button type="button" id="pill-size" class="corner-pill" title="Wysokość podglądu">↕</button>
+      </div>
+      <div class="absolute top-1.5 right-2 z-20 flex items-center gap-1">
+        <button type="button" id="pill-save" class="corner-pill text-[#f3dfc0]">💾 Zapisz</button>
+        <button type="button" id="pill-dl" class="corner-pill !bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] !text-[#07090c] !border-0 font-bold">⬇ .SVG</button>
+      </div>
+      <div id="stage-svg-box" class="w-full h-full flex items-center justify-center overflow-hidden"></div>
+    </section>
+
+    <!-- 2. PASEK 5 ZAKŁADEK -->
+    <nav id="tab-bar">
+      <button type="button" data-tab="1" class="tab-btn active">✨ Szablony</button>
+      <button type="button" data-tab="2" class="tab-btn">💡 LED (2 Tryby)</button>
+      <button type="button" data-tab="3" class="tab-btn">🔩 Stal i Tekstury</button>
+      <button type="button" data-tab="4" class="tab-btn">📐 Ramka i Kształt</button>
+      <button type="button" data-tab="5" class="tab-btn">🔤 Napisy i .SVG</button>
+    </nav>
+
+    <!-- 3. PRZESTRZEŃ ROBOCZA AKORDEONÓW -->
+    <main id="workspace">
+      <div id="panel-host"></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const APP_T0 = performance.now();
+      const STORAGE_KEY = 'sw_v15_user_templates';
+
+      /* =========================================================================
+         1. BEZPIECZNY STORAGE (iOS WebView Safe) + BLOKADA ZOOMU DOTYKU
+         ========================================================================= */
+      const MEM_STORE = {};
+      function safeGet(k) {
+        try { const s = window.localStorage; if (s) return s.getItem(k); } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(MEM_STORE, k) ? MEM_STORE[k] : null;
+      }
+      function safeSet(k, v) {
+        MEM_STORE[k] = v;
+        try { const s = window.localStorage; if (s) s.setItem(k, v); } catch (e) {}
+      }
+
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
+        document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+      });
+      document.addEventListener('touchmove', e => {
+        if (e.touches && e.touches.length > 1) { e.preventDefault(); return; }
+        if (!e.target.closest('#workspace')) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 40));
+
+      /* =========================================================================
+         2. POMOCNIKI MATEMATYCZNE I KOLORY (HEX <-> RGB <-> HSL)
+         ========================================================================= */
+      const num = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, num(v, a)));
+      const f2 = v => Number(num(v, 0).toFixed(2));
+      const clone = o => JSON.parse(JSON.stringify(o));
+      const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function hexToRgb(h) {
+        const s = String(h || '#000000').replace('#', '').trim();
+        const full = s.length === 3 ? s[0]+s[0]+s[1]+s[1]+s[2]+s[2] : s.padEnd(6, '0').slice(0, 6);
+        const n = parseInt(full, 16) || 0;
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+      function rgbToHex(r, g, b) {
+        const c = v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0');
+        return '#' + c(r) + c(g) + c(b);
+      }
+      function mix(h1, h2, t) {
+        const a = hexToRgb(h1), b = hexToRgb(h2), k = clamp(t, 0, 1);
+        return rgbToHex(a.r + (b.r - a.r) * k, a.g + (b.g - a.g) * k, a.b + (b.b - a.b) * k);
+      }
+      function hexToHsl(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rf = r / 255, gf = g / 255, bf = b / 255;
+        const mx = Math.max(rf, gf, bf), mn = Math.min(rf, gf, bf), d = mx - mn;
+        let h = 0, s = 0, l = (mx + mn) / 2;
+        if (d > 0) {
+          s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+          if (mx === rf) h = ((gf - bf) / d + (gf < bf ? 6 : 0));
+          else if (mx === gf) h = ((bf - rf) / d + 2);
+          else h = ((rf - gf) / d + 4);
+          h *= 60;
+        }
+        return { h: Math.round(h) % 360, s: Math.round(s * 100), l: clamp(Math.round(l * 100), 15, 85) };
+      }
+      function hslToHex(hDeg, sPct, lPct) {
+        const h = ((num(hDeg, 0) % 360) + 360) % 360;
+        const s = clamp(sPct, 0, 100) / 100;
+        const l = clamp(lPct, 10, 90) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r1 = 0, g1 = 0, b1 = 0;
+        if (h < 60) { r1 = c; g1 = x; }
+        else if (h < 120) { r1 = x; g1 = c; }
+        else if (h < 180) { g1 = c; b1 = x; }
+        else if (h < 240) { g1 = x; b1 = c; }
+        else if (h < 300) { r1 = x; b1 = c; }
+        else { r1 = c; b1 = x; }
+        return rgbToHex((r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255);
+      }
+
+      /* =========================================================================
+         3. DANE KATALOGOWE: 9 TEKSTUR, MASKI PVD, REFLEKSY, RAMKI, 14 SZABLONÓW
+         ========================================================================= */
+      const TEXTURES_9 = [
+        { id: 'steel30',  name: '1. Stal Szczotkowana #30', sub: 'Oryginalny poziomy szlif CNC' },
+        { id: 'satin',    name: '2. Drobna Satyna Tytan',   sub: 'Gładki mikro-szlif iPhone' },
+        { id: 'heavyCnc', name: '3. Gruby Szlif CNC',       sub: 'Wyraźne głębokie rysy metalu' },
+        { id: 'graphite', name: '4. Ciemny Grafit Anoda',   sub: 'Głęboki ciemny antracyt' },
+        { id: 'vertBrush',name: '5. Szlif Pionowy',         sub: 'Pionowe szczotkowanie 90°' },
+        { id: 'carbon',   name: '6. Karbon Pleciony CNC',   sub: 'Włókno węglowe skośne 3D' },
+        { id: 'hexMesh',  name: '7. Plaster Miodu (Hex)',   sub: 'Siatka heksagonalna arcade' },
+        { id: 'sandAlu',  name: '8. Piaskowane Aluminium',  sub: 'Drobnoziarnisty mat bead-blast' },
+        { id: 'smokedGl', name: '9. Gładkie Szkło',         sub: 'Czysta tafla bez rys' }
+      ];
+
+      const PVD_MASKS_10 = [
+        { id: 'none',     name: 'Brak (Czysta Stal)', hex: '#2b2e2d', op: 0 },
+        { id: 'bottle',   name: 'Butelkowa Zieleń',   hex: '#0c3828', op: 48 },
+        { id: 'forest',   name: 'Głęboki Las',        hex: '#072419', op: 60 },
+        { id: 'turq30',   name: 'Turkus #30',         hex: '#0b3d42', op: 38 },
+        { id: 'emerald',  name: 'Szmaragd PVD',       hex: '#0e4f36', op: 42 },
+        { id: 'sapphire', name: 'Szafir iOS',         hex: '#102e5a', op: 44 },
+        { id: 'amber',    name: 'Złoty Bursztyn',     hex: '#573c12', op: 38 },
+        { id: 'champagne',name: 'Szampański Tytan',   hex: '#4f4432', op: 34 },
+        { id: 'ruby',     name: 'Rubin PVD',          hex: '#4a1022', op: 42 },
+        { id: 'autoLed',  name: 'Auto: Pod Kolor LED',hex: '#1cb892', op: 36, auto: true }
+      ];
+
+      const LED_SWATCHES_12 = [
+        { name: 'Turkus #30',       hex: '#1cb892' },
+        { name: 'Butelkowa Zieleń', hex: '#0f8a5f' },
+        { name: 'Czysty Szmaragd',  hex: '#16c777' },
+        { name: 'Mięta Cyjan',      hex: '#1ad1d1' },
+        { name: 'Złoty',            hex: '#eab308' },
+        { name: 'Bursztyn',         hex: '#f08c18' },
+        { name: 'Szafir',           hex: '#247bf0' },
+        { name: 'Błękit',           hex: '#38bdf8' },
+        { name: 'Rubin',            hex: '#e02850' },
+        { name: 'Magenta',          hex: '#ec4899' },
+        { name: 'Fiolet',           hex: '#9333ea' },
+        { name: 'Lód Biały',        hex: '#dff6ff' }
+      ];
+
+      const PULSE_PRESETS_6 = [
+        { id: 'calm30', name: 'Spokojny Oddech #30 (3.2s)', mode: 'sine',   hz: 0.31, minGlow: 45 },
+        { id: 'deep',   name: 'Głęboka Fala (4.6s)',        mode: 'sine',   hz: 0.22, minGlow: 50 },
+        { id: 'lively', name: 'Żywy Puls (1.9s)',           mode: 'sine',   hz: 0.53, minGlow: 32 },
+        { id: 'even',   name: 'Równe Miganie',              mode: 'even',   hz: 0.85, minGlow: 20 },
+        { id: 'double', name: 'Podwójny Błysk',             mode: 'double', hz: 0.42, minGlow: 28 },
+        { id: 'static', name: 'Stałe Światło (Stop)',       mode: 'static', hz: 0.31, minGlow: 100 }
+      ];
+
+      const REFLEX_PRESETS_6 = [
+        { id: 'orig30', name: '#30 Naturalny Skos', slots: [
+          { on: true,  shape: 'band',   op: 17, ang: 132, x: -6,  y: -4,  w: 38, sh: 22 },
+          { on: false, shape: 'cut',    op: 22, ang: 124, x: 10,  y: 0,   w: 28, sh: 85 },
+          { on: false, shape: 'soft',   op: 12, ang: 45,  x: -25, y: -18, w: 48, sh: 15 }
+        ]},
+        { id: 'glassCut', name: 'Ostre Cięcie Szyby', slots: [
+          { on: true,  shape: 'cut',    op: 26, ang: 124, x: -8,  y: 0,   w: 34, sh: 90 },
+          { on: true,  shape: 'soft',   op: 11, ang: 124, x: 24,  y: 10,  w: 45, sh: 15 },
+          { on: false, shape: 'double', op: 16, ang: 128, x: 0,   y: 0,   w: 30, sh: 75 }
+        ]},
+        { id: 'double', name: 'Podwójna Szyba', slots: [
+          { on: true,  shape: 'double', op: 24, ang: 128, x: -4,  y: 0,   w: 32, sh: 78 },
+          { on: true,  shape: 'soft',   op: 10, ang: 35,  x: -28, y: -18, w: 48, sh: 12 },
+          { on: false, shape: 'arc',    op: 16, ang: 0,   x: 0,   y: -18, w: 38, sh: 55 }
+        ]},
+        { id: 'arc3d', name: 'Wygięty Łuk 3D', slots: [
+          { on: true,  shape: 'arc',    op: 25, ang: 10,  x: 0,   y: -12, w: 40, sh: 68 },
+          { on: true,  shape: 'band',   op: 10, ang: 138, x: 14,  y: 12,  w: 34, sh: 20 },
+          { on: false, shape: 'soft',   op: 12, ang: 0,   x: 0,   y: 0,   w: 40, sh: 20 }
+        ]},
+        { id: 'cross', name: 'Krzyżowy Połysk', slots: [
+          { on: true,  shape: 'band',   op: 18, ang: 128, x: -10, y: 0,   w: 30, sh: 35 },
+          { on: true,  shape: 'band',   op: 13, ang: 52,  x: 12,  y: 0,   w: 26, sh: 32 },
+          { on: false, shape: 'cut',    op: 14, ang: 0,   x: 0,   y: 0,   w: 25, sh: 70 }
+        ]},
+        { id: 'matte', name: 'Czysty Mat 0%', slots: [
+          { on: false, shape: 'band', op: 0, ang: 132, x: 0, y: 0, w: 38, sh: 22 },
+          { on: false, shape: 'cut',  op: 0, ang: 124, x: 0, y: 0, w: 28, sh: 85 },
+          { on: false, shape: 'soft', op: 0, ang: 45,  x: 0, y: 0, w: 48, sh: 15 }
+        ]}
+      ];
+
+      const FRAME_METALS_7 = [
+        { id: 'champ30', name: 'Szampański Tytan #30', cHi: '#e4ddce', cMid: '#bfb5a2', cLo: '#4f4a40' },
+        { id: 'silver',  name: 'Srebrna Stal CNC',     cHi: '#ffffff', cMid: '#c4cdd8', cLo: '#3e4552' },
+        { id: 'gold',    name: 'Złoto El Dorado',      cHi: '#fff3c4', cMid: '#d4a644', cLo: '#4a3307' },
+        { id: 'gun',     name: 'Ciemny Gunmetal',      cHi: '#939ba8', cMid: '#4f5561', cLo: '#16191f' },
+        { id: 'bottleM', name: 'Butelkowy Tytan',      cHi: '#9ec4b5', cMid: '#46695b', cLo: '#12241d' },
+        { id: 'copper',  name: 'Miedź / Brąz',         cHi: '#fbdcc9', cMid: '#bf7c5e', cLo: '#3b1e11' },
+        { id: 'blackAn', name: 'Czarny Anodowany',     cHi: '#6b7280', cMid: '#262a30', cLo: '#090b0e' }
+      ];
+
+      const BEVELS_6 = [
+        { id: 'cnc30',  name: 'Szampański CNC #30' },
+        { id: 'ipTit',  name: 'iPhone Tytan (Kontur)' },
+        { id: 'ipChr',  name: 'iPhone Stal (Chrom)' },
+        { id: 'roller', name: 'Półokrągły Wałek 3D' },
+        { id: 'vcut',   name: 'Ostry Diament (V-Cut)' },
+        { id: 'ugroove',name: 'Wklęsły Rowek (U-Groove)' }
+      ];
+
+      const SHAPES_7 = [
+        { id: 'spinwin', name: 'Spin Win (560×257)',     w: 560, h: 257, r: 42,  chamfer: false },
+        { id: 'rect169', name: 'Prostokąt 16:9 (560×315)',w: 560, h: 315, r: 38, chamfer: false },
+        { id: 'rect32',  name: 'Prostokąt 3:2 (540×360)', w: 540, h: 360, r: 38, chamfer: false },
+        { id: 'banner',  name: 'Szeroki Baner (600×210)', w: 600, h: 210, r: 34, chamfer: false },
+        { id: 'sqRound', name: 'Kwadrat 1:1 (360×360)',   w: 360, h: 360, r: 48, chamfer: false },
+        { id: 'sqCnc',   name: 'Kwadrat CNC Ostry',       w: 360, h: 360, r: 28, chamfer: true  },
+        { id: 'pill',    name: 'Kapsuła / Pigułka',       w: 540, h: 224, r: 112,chamfer: false }
+      ];
+
+      const FONTS_10 = [
+        { id: 'inter',      name: 'Inter / iOS',    fam: "'Inter', sans-serif",         gp: 'Inter:wght@400..800' },
+        { id: 'montserrat', name: 'Montserrat',     fam: "'Montserrat', sans-serif",    gp: 'Montserrat:wght@600..800' },
+        { id: 'orbitron',   name: 'Orbitron',       fam: "'Orbitron', sans-serif",      gp: 'Orbitron:wght@600..800' },
+        { id: 'rajdhani',   name: 'Rajdhani',       fam: "'Rajdhani', sans-serif",      gp: 'Rajdhani:wght@600;700' },
+        { id: 'chakra',     name: 'Chakra Petch',   fam: "'Chakra Petch', sans-serif",  gp: 'Chakra+Petch:wght@600;700' },
+        { id: 'exo2',       name: 'Exo 2',          fam: "'Exo 2', sans-serif",         gp: 'Exo+2:wght@600..800' },
+        { id: 'oswald',     name: 'Oswald',         fam: "'Oswald', sans-serif",        gp: 'Oswald:wght@600;700' },
+        { id: 'russo',      name: 'Russo One',      fam: "'Russo One', sans-serif",     gp: 'Russo+One' },
+        { id: 'cinzel',     name: 'Cinzel',         fam: "'Cinzel', serif",             gp: 'Cinzel:wght@600..800' },
+        { id: 'jbmono',     name: 'JetBrains Mono', fam: "'JetBrains Mono', monospace", gp: 'JetBrains+Mono:wght@500..700' }
+      ];
+
+      const TEXT_STYLES_8 = [
+        { id: 'none',    name: 'Bez Napisów (Czysty #30)', on: false, st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
+        { id: 'ios',     name: 'Klasyczny Kafelek iOS',    on: true,  st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
+        { id: 'engrave', name: 'Grawer Wklęsły CNC 3D',    on: true,  st: 'engrave', al: 'left',   bdg: false, f1: 'montserrat', c1: '#141718' },
+        { id: 'chrome',  name: 'Wypukły Chrom',            on: true,  st: 'chrome',  al: 'left',   bdg: false, f1: 'exo2',       c1: '#ffffff' },
+        { id: 'gold',    name: 'Złoto El Dorado',          on: true,  st: 'gold',    al: 'left',   bdg: false, f1: 'cinzel',     c1: '#fff3c4' },
+        { id: 'neon',    name: 'Neon Sync LED',            on: true,  st: 'neon',    al: 'left',   bdg: false, f1: 'orbitron',   c1: '#e2fff7' },
+        { id: 'badge',   name: 'Z Plakietką 100%',         on: true,  st: 'solid',   al: 'left',   bdg: true,  f1: 'inter',      c1: '#f8fafc' },
+        { id: 'counter', name: 'Duży Licznik',             on: true,  st: 'chrome',  al: 'center', bdg: false, f1: 'jbmono',     c1: '#ffffff' }
+      ];
+
+      // 14 GOTOWYCH SZABLONÓW FABRYCZNYCH (OTWIERANE W ZAKŁADCE 1)
+      const FACTORY_TEMPLATES_14 = [
+        { id: 'f01', name: '#30 Oryginał Foto',       sub: 'Turkus-Szmaragd • Ścianki 45°', dot: '#1cb892',
+          apply: s => {
+            setLedHex(s, '#1cb892'); Object.assign(s.led, { power: 108, wallBounce: 112, hotSize: 22, hotPower: 92, hotTint: 'mint30', halo: 88, diffuser: 'akryl30', darkEnds: 64, flashlightMode: 'none', frameBurn: 0 });
+            setPulsePreset(s, 'calm30'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'steel30', dark: 56, texOp: 76, pvdId: 'none', pvdOp: 0 });
+            applyFramePreset(s, 'champ30', 'cnc30'); applyReflexPreset(s, 'orig30');
+          }},
+        { id: 'f02', name: 'Butelkowa Zieleń Classic', sub: 'Głęboka butelka PVD + Tytan #30', dot: '#0f8a5f',
+          apply: s => {
+            setLedHex(s, '#0f8a5f'); Object.assign(s.led, { power: 112, wallBounce: 118, hotSize: 20, hotPower: 85, hotTint: 'mint30', halo: 82, diffuser: 'akryl30', darkEnds: 68, flashlightMode: 'none', frameBurn: 0 });
+            setPulsePreset(s, 'calm30'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'steel30', dark: 58, texOp: 82, pvdId: 'bottle', pvdHex: '#0c3828', pvdOp: 52, pvdAuto: false });
+            applyFramePreset(s, 'champ30', 'cnc30'); applyReflexPreset(s, 'glassCut');
+          }},
+        { id: 'f03', name: 'Butelkowa Zieleń + Złoto', sub: 'Ciemna butelka + Ramka 24K Gold', dot: '#eab308',
+          apply: s => {
+            setLedHex(s, '#15a36e'); Object.assign(s.led, { power: 115, wallBounce: 120, hotSize: 24, hotPower: 95, hotTint: 'gold', halo: 90, diffuser: 'akryl30', darkEnds: 66, flashlightMode: 'mist', flashlightPower: 28 });
+            setPulsePreset(s, 'deep'); setSingleTopSide(s, 45, 14);
+            Object.assign(s.steel, { texId: 'steel30', dark: 62, texOp: 80, pvdId: 'forest', pvdHex: '#072419', pvdOp: 62, pvdAuto: false });
+            applyFramePreset(s, 'gold', 'vcut'); applyReflexPreset(s, 'double');
+          }},
+        { id: 'f04', name: 'Nocny Las (Butelka Mat)', sub: 'Równy szmaragd 0% hotspotu • Mat', dot: '#0b6e4b',
+          apply: s => {
+            setLedHex(s, '#129968'); Object.assign(s.led, { power: 100, wallBounce: 95, hotSize: 0, hotPower: 0, hotTint: 'led', halo: 55, diffuser: 'oled', darkEnds: 45, flashlightMode: 'none', frameBurn: 0 });
+            setPulsePreset(s, 'deep'); setSingleTopSide(s, 46, 13);
+            Object.assign(s.steel, { texId: 'sandAlu', dark: 68, texOp: 75, pvdId: 'forest', pvdHex: '#072419', pvdOp: 58, pvdAuto: false });
+            applyFramePreset(s, 'bottleM', 'ipTit'); applyReflexPreset(s, 'matte');
+          }},
+        { id: 'f05', name: 'Miętowy Turkus Lód',      sub: 'Jasny cyjan #30 + Chrom iPhone', dot: '#1ad1d1',
+          apply: s => {
+            setLedHex(s, '#1ad1d1'); Object.assign(s.led, { power: 118, wallBounce: 125, hotSize: 24, hotPower: 96, hotTint: 'xenon', halo: 96, diffuser: 'akryl30', darkEnds: 60, flashlightMode: 'mist', flashlightPower: 25 });
+            setPulsePreset(s, 'calm30'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'satin', dark: 46, texOp: 72, pvdId: 'turq30', pvdHex: '#0b3d42', pvdOp: 32, pvdAuto: false });
+            applyFramePreset(s, 'silver', 'ipChr'); applyReflexPreset(s, 'arc3d');
+          }},
+        { id: 'f06', name: 'Równy OLED Szmaragd',     sub: '100% równe światło bez hotspotu', dot: '#16c777',
+          apply: s => {
+            setLedHex(s, '#16c777'); Object.assign(s.led, { power: 110, wallBounce: 105, hotSize: 0, hotPower: 0, hotTint: 'led', halo: 75, diffuser: 'oled', darkEnds: 18, flashlightMode: 'curtain', flashlightPower: 24 });
+            setPulsePreset(s, 'even'); setSingleTopSide(s, 48, 12);
+            Object.assign(s.steel, { texId: 'steel30', dark: 54, texOp: 78, pvdId: 'none', pvdOp: 0 });
+            applyFramePreset(s, 'champ30', 'ipTit'); applyReflexPreset(s, 'orig30');
+          }},
+        { id: 'f07', name: 'Bursztyn Ogień #30',      sub: 'Ciepły bursztyn + Brąz Tytan', dot: '#f08c18',
+          apply: s => {
+            setLedHex(s, '#f08c18'); Object.assign(s.led, { power: 116, wallBounce: 118, hotSize: 23, hotPower: 94, hotTint: 'gold', halo: 92, diffuser: 'akryl30', darkEnds: 68, flashlightMode: 'none', frameBurn: 20 });
+            setPulsePreset(s, 'calm30'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'heavyCnc', dark: 56, texOp: 84, pvdId: 'amber', pvdHex: '#573c12', pvdOp: 30, pvdAuto: false });
+            applyFramePreset(s, 'copper', 'cnc30'); applyReflexPreset(s, 'orig30');
+          }},
+        { id: 'f08', name: 'Złoty Pierścień 360°',    sub: 'Pełny obwód LED 360° + Grafit', dot: '#facc15',
+          apply: s => {
+            setLedHex(s, '#eab308'); Object.assign(s.led, { power: 115, wallBounce: 110, hotSize: 20, hotPower: 85, hotTint: 'gold', halo: 80, frameBurnZone: '360', frameBurn: 65 });
+            setPulsePreset(s, 'calm30'); s.ring360 = true; s.ringH = 10.5;
+            Object.assign(s.steel, { texId: 'graphite', dark: 66, texOp: 82, pvdId: 'none', pvdOp: 0 });
+            applyFramePreset(s, 'gold', 'cnc30'); applyReflexPreset(s, 'glassCut');
+          }},
+        { id: 'f09', name: 'Szafir iOS Tytan',        sub: 'Elektryczny szafir + Kontur iPhone', dot: '#247bf0',
+          apply: s => {
+            setLedHex(s, '#247bf0'); Object.assign(s.led, { power: 118, wallBounce: 120, hotSize: 22, hotPower: 92, hotTint: 'xenon', halo: 90, diffuser: 'akryl30', darkEnds: 65, flashlightMode: 'cone', flashlightPower: 34 });
+            setPulsePreset(s, 'lively'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'satin', dark: 54, texOp: 76, pvdId: 'sapphire', pvdHex: '#102e5a', pvdOp: 42, pvdAuto: false });
+            applyFramePreset(s, 'silver', 'ipTit'); applyReflexPreset(s, 'double');
+          }},
+        { id: 'f10', name: 'Karmazynowy Rubin',       sub: 'Głęboki rubin + Gunmetal V-Cut', dot: '#e02850',
+          apply: s => {
+            setLedHex(s, '#e02850'); Object.assign(s.led, { power: 116, wallBounce: 115, hotSize: 21, hotPower: 90, hotTint: 'xenon', halo: 86, diffuser: 'ribs', darkEnds: 70, flashlightMode: 'none' });
+            setPulsePreset(s, 'double'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'heavyCnc', dark: 62, texOp: 85, pvdId: 'ruby', pvdHex: '#4a1022', pvdOp: 38, pvdAuto: false });
+            applyFramePreset(s, 'gun', 'vcut'); applyReflexPreset(s, 'double');
+          }},
+        { id: 'f11', name: '2 Boki Pionowe (L + P)',  sub: 'Paski na lewej i prawej krawędzi', dot: '#1cb892',
+          apply: s => {
+            setLedHex(s, '#1cb892'); Object.assign(s.led, { power: 112, wallBounce: 115, hotSize: 22, hotPower: 90, hotTint: 'mint30', halo: 84, diffuser: 'akryl30' });
+            setPulsePreset(s, 'calm30'); s.ring360 = false;
+            s.sides.top.on = false; s.sides.bottom.on = false;
+            s.sides.left.on = true; s.sides.left.wPct = 62; s.sides.left.hPx = 12.5;
+            s.sides.right.on = true; s.sides.right.wPct = 62; s.sides.right.hPx = 12.5;
+            s.activeSide = 'left';
+            Object.assign(s.steel, { texId: 'steel30', dark: 56, texOp: 80, pvdId: 'bottle', pvdHex: '#0c3828', pvdOp: 34 });
+            applyFramePreset(s, 'champ30', 'cnc30'); applyReflexPreset(s, 'orig30');
+          }},
+        { id: 'f12', name: '4 Boki Arena (Niezależne)',sub: 'Góra/Dół 44% + Boki krótkie 30%', dot: '#2dd4aa',
+          apply: s => {
+            setLedHex(s, '#18c29c'); Object.assign(s.led, { power: 110, wallBounce: 110, hotSize: 20, hotPower: 88, hotTint: 'mint30', halo: 78 });
+            setPulsePreset(s, 'calm30'); s.ring360 = false;
+            s.sides.top.on = true; s.sides.top.wPct = 44; s.sides.top.hPx = 13;
+            s.sides.bottom.on = true; s.sides.bottom.wPct = 44; s.sides.bottom.hPx = 13;
+            s.sides.left.on = true; s.sides.left.wPct = 30; s.sides.left.hPx = 10;
+            s.sides.right.on = true; s.sides.right.wPct = 30; s.sides.right.hPx = 10;
+            Object.assign(s.steel, { texId: 'steel30', dark: 56, texOp: 78, pvdId: 'none', pvdOp: 0 });
+            applyFramePreset(s, 'champ30', 'cnc30'); applyReflexPreset(s, 'cross');
+          }},
+        { id: 'f13', name: 'Surowa Jasna Stal CNC',   sub: 'Jasny szlif metalu + Lód LED', dot: '#e2f2ff',
+          apply: s => {
+            setLedHex(s, '#c7ebff'); Object.assign(s.led, { power: 112, wallBounce: 110, hotSize: 24, hotPower: 95, hotTint: 'xenon', halo: 82, darkEnds: 50 });
+            setPulsePreset(s, 'calm30'); setSingleTopSide(s, 44, 13.5);
+            Object.assign(s.steel, { texId: 'heavyCnc', dark: 24, texOp: 90, pvdId: 'none', pvdOp: 0 });
+            applyFramePreset(s, 'silver', 'cnc30'); applyReflexPreset(s, 'glassCut');
+          }},
+        { id: 'f14', name: 'Karbon CNC Stealth',      sub: 'Pleciony karbon + Cichy Standby', dot: '#10b978',
+          apply: s => {
+            setLedHex(s, '#10b978'); Object.assign(s.led, { power: 78, wallBounce: 85, hotSize: 18, hotPower: 75, hotTint: 'mint30', halo: 45, darkEnds: 72 });
+            s.pulse = { id: 'custom', mode: 'sine', hz: 0.28, minGlow: 24 }; setSingleTopSide(s, 42, 12);
+            Object.assign(s.steel, { texId: 'carbon', dark: 64, texOp: 92, pvdId: 'none', pvdOp: 0 });
+            applyFramePreset(s, 'blackAn', 'vcut'); applyReflexPreset(s, 'orig30');
+          }}
+      ];
+
+      /* =========================================================================
+         4. GENERATOR 9 PROCEDURALNYCH TEKSTUR STALI / KARBONU / HEX (<canvas>)
+         ========================================================================= */
+      const texCache = {};
+      function getProceduralTextureUri(texId, darkPct) {
+        const key = texId + '|' + Math.round(darkPct);
+        if (texCache[key]) return texCache[key];
+        try {
+          const cv = document.getElementById('tex-cv');
+          const ctx = cv.getContext('2d');
+          const W = 256, H = 128;
+          const dk = clamp(darkPct, 0, 95) / 100;
+
+          const baseTop = mix('#6a6e6c', '#0e1012', dk * 0.88);
+          const baseBot = mix('#4e5252', '#07090a', dk * 0.90);
+          const bg = ctx.createLinearGradient(0, 0, W * 0.3, H);
+          bg.addColorStop(0, baseTop);
+          bg.addColorStop(1, baseBot);
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          let seed = 150030;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+          if (texId === 'smokedGl') {
+            // Czyste gładkie przydymione szkło
+          } else if (texId === 'carbon') {
+            const cell = 16;
+            for (let y = 0; y < H; y += cell / 2) {
+              for (let x = 0; x < W; x += cell) {
+                const odd = ((y / (cell / 2)) % 2) === 1;
+                const ox = odd ? x + cell / 2 : x;
+                const g = ctx.createLinearGradient(ox, y, ox + cell, y + cell / 2);
+                g.addColorStop(0, 'rgba(255,255,255,0.10)');
+                g.addColorStop(0.5, 'rgba(0,0,0,0.18)');
+                g.addColorStop(1, 'rgba(0,0,0,0.42)');
+                ctx.fillStyle = g;
+                ctx.fillRect(ox % W, y, cell - 1, cell / 2 - 1);
+              }
+            }
+          } else if (texId === 'hexMesh') {
+            ctx.strokeStyle = 'rgba(255,255,255,0.11)';
+            ctx.lineWidth = 1.1;
+            const r = 10, dx = r * 1.5, dy = r * Math.sqrt(3);
+            for (let y = -r; y < H + r; y += dy) {
+              for (let x = -r, col = 0; x < W + r; x += dx, col++) {
+                const cy = y + (col % 2 ? dy * 0.5 : 0);
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                  const a = (i * Math.PI) / 3;
+                  const px = x + r * 0.85 * Math.cos(a), py = cy + r * 0.85 * Math.sin(a);
+                  if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(0,0,0,0.22)';
+                ctx.fill();
+                ctx.stroke();
+              }
+            }
+          } else if (texId === 'sandAlu') {
+            for (let i = 0; i < 6500; i++) {
+              const x = Math.floor(rnd() * W), y = Math.floor(rnd() * H);
+              ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.075)';
+              ctx.fillRect(x, y, 1.4, 1.4);
+            }
+          } else if (texId === 'vertBrush') {
+            for (let x = 0; x < W; x++) {
+              const d = (rnd() - 0.5) * 0.06;
+              ctx.fillStyle = d > 0 ? 'rgba(255,255,255,' + d.toFixed(3) + ')' : 'rgba(0,0,0,' + (-d * 1.25).toFixed(3) + ')';
+              ctx.fillRect(x, 0, 1, H);
+            }
+            for (let i = 0; i < 1100; i++) {
+              const x = Math.floor(rnd() * W), len = 18 + rnd() * 90, y = -20 + rnd() * H;
+              ctx.fillStyle = rnd() > 0.48 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.045)';
+              ctx.fillRect(x, y, 0.9, len);
+            }
+          } else {
+            // Szlify poziome: steel30, satin, heavyCnc, graphite
+            const amp = texId === 'satin' ? 0.55 : (texId === 'heavyCnc' ? 1.55 : (texId === 'graphite' ? 0.85 : 1.0));
+            if (texId === 'graphite') {
+              ctx.fillStyle = 'rgba(6,9,13,0.38)';
+              ctx.fillRect(0, 0, W, H);
+            }
+            for (let y = 0; y < H; y++) {
+              const d = (rnd() - 0.5) * 0.055 * amp;
+              if (Math.abs(d) > 0.003) {
+                ctx.fillStyle = d > 0 ? 'rgba(255,255,255,' + d.toFixed(3) + ')' : 'rgba(0,0,0,' + (-d * 1.25).toFixed(3) + ')';
+                ctx.fillRect(0, y, W, 1);
+              }
+            }
+            const cnt = Math.round(1450 * amp);
+            for (let i = 0; i < cnt; i++) {
+              const y = Math.floor(rnd() * H), len = 22 + rnd() * 145, x = -30 + rnd() * (W + 30);
+              const a = (0.013 + rnd() * 0.032) * amp;
+              ctx.fillStyle = rnd() > 0.48 ? 'rgba(255,255,255,' + a.toFixed(3) + ')' : 'rgba(0,0,0,' + (a * 1.3).toFixed(3) + ')';
+              ctx.fillRect(x, y, len, texId === 'heavyCnc' ? 1.15 : 0.85);
+            }
+          }
+
+          const uri = cv.toDataURL('image/png');
+          texCache[key] = uri;
+          return uri;
+        } catch (e) { return ''; }
+      }
+
+      /* =========================================================================
+         5. STAN APLIKACJI I POMOCNIKI PRESETÓW
+         ========================================================================= */
+      function setLedHex(s, hex) {
+        s.led.hex = hex;
+        const hsl = hexToHsl(hex);
+        s.led.h = hsl.h; s.led.s = hsl.s; s.led.l = hsl.l;
+      }
+      function setPulsePreset(s, pid) {
+        const p = PULSE_PRESETS_6.find(x => x.id === pid) || PULSE_PRESETS_6[0];
+        s.pulse = { id: p.id, mode: p.mode, hz: p.hz, minGlow: p.minGlow };
+      }
+      function setSingleTopSide(s, wPct, hPx) {
+        s.ring360 = false;
+        s.sides.top.on = true; s.sides.top.wPct = wPct; s.sides.top.hPx = hPx; s.sides.top.count = 1; s.sides.top.offsetPct = 0; s.sides.top.gapAdj = 0;
+        s.sides.bottom.on = false; s.sides.left.on = false; s.sides.right.on = false;
+        s.activeSide = 'top';
+      }
+      function applyFramePreset(s, matId, bevId) {
+        const m = FRAME_METALS_7.find(x => x.id === matId) || FRAME_METALS_7[0];
+        s.frame.matId = m.id; s.frame.bevelId = bevId;
+        s.frame.cHi = m.cHi; s.frame.cMid = m.cMid; s.frame.cLo = m.cLo;
+        s.frame.autoSync = false;
+      }
+      function applyReflexPreset(s, rid) {
+        const r = REFLEX_PRESETS_6.find(x => x.id === rid) || REFLEX_PRESETS_6[0];
+        s.reflex.presetId = r.id;
+        s.reflex.slots = clone(r.slots);
+      }
+
+      function createDefaultState() {
+        const hsl = hexToHsl('#1cb892');
+        const s = {
+          factoryId: 'f01',
+          applySampleTextOnTemplate: false,
+          shape: { id: 'spinwin', w: 560, h: 257, r: 42, chamfer45: false },
+          ring360: false,
+          ringH: 11,
+          sideSync: 'single', // 'single' | 'pairs' | 'all'
+          activeSide: 'top',
+          sides: {
+            top:    { on: true,  wPct: 44, hPx: 13.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1 },
+            bottom: { on: false, wPct: 44, hPx: 13.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1 },
+            left:   { on: false, wPct: 58, hPx: 12.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1 },
+            right:  { on: false, wPct: 58, hPx: 12.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1 }
+          },
+          led: {
+            hex: '#1cb892', h: hsl.h, s: hsl.s, l: hsl.l,
+            power: 108,
+            wallBounce: 112,
+            hotSize: 22,
+            hotPower: 92,
+            hotTint: 'mint30', // 'mint30' | 'led' | 'gold' | 'xenon'
+            halo: 88,
+            haloBlur: 18,
+            diffuser: 'akryl30', // 'akryl30' | 'oled' | 'laser' | 'ring' | 'ribs'
+            ribsOp: 90,
+            darkEnds: 64,
+            flashlightMode: 'none', // 'none' | 'mist' | 'curtain' | 'cone' | 'spot'
+            flashlightPower: 32,
+            flashlightDepth: 48,
+            flashlightSpread: 18,
+            frameBurnZone: 'led', // 'led' | 'half' | '360'
+            frameBurn: 0
+          },
+          pulse: { id: 'calm30', mode: 'sine', hz: 0.31, minGlow: 45 },
+          steel: {
+            texId: 'steel30',
+            customUri: '',
+            customName: '',
+            texOp: 76,
+            texScale: 100,
+            texRot: 0,
+            dark: 56,
+            alpha: 100,
+            vignette: 38,
+            pvdId: 'none',
+            pvdHex: '#0c3828',
+            pvdOp: 0,
+            pvdBlend: 'pvd', // 'pvd' | 'glass'
+            pvdAuto: false
+          },
+          reflex: {
+            presetId: 'orig30',
+            activeSlot: 0,
+            slots: clone(REFLEX_PRESETS_6[0].slots)
+          },
+          frame: {
+            w: 12.5,
+            bevelId: 'cnc30',
+            contrast: 100,
+            lightAng: 135,
+            matId: 'champ30',
+            cHi: '#e4ddce',
+            cMid: '#bfb5a2',
+            cLo: '#4f4a40',
+            autoSync: false,
+            gap: 5.5,
+            collarW: 3.6,
+            gapMode: 'black', // 'black' | 'graphite' | 'bottle' | 'autoLed' | 'custom'
+            gapHex: '#07090b'
+          },
+          typo: {
+            presetId: 'none',
+            on: false,
+            style: 'solid',
+            l1: 'Spin Win',
+            l2: 'SN: SPW-01',
+            badge: '',
+            fontId: 'inter',
+            align: 'left',
+            s1: 27,
+            s2: 14.5,
+            ox: 0,
+            oy: 4,
+            color: '#f8fafc'
+          }
+        };
+        return s;
+      }
+
+      let st = createDefaultState();
+      let userTemplates = [];
+
+      const ui = {
+        cam: '1to1',       // '1to1' | '2col' | 'macro'
+        bg: 'dark',        // 'dark' | 'mesh' | 'photo'
+        stageH: 'std',     // 'std' | 'large' | 'mini'
+        tab: 1,
+        openSec: {
+          1: ['t1_s1'],
+          2: ['t2_s1'],    // Sekcja 1 (#30) otwarta, Sekcja 2 (Zaawansowane) zwinięta!
+          3: ['t3_s1'],
+          4: ['t4_s1', 't4_s2'],
+          5: ['t5_s1', 't5_s2']
+        },
+        tightExport: false,
+        exportWithText: true,
+        saveName: 'Mój Szablon Butelkowy #1'
+      };
+
+      /* =========================================================================
+         6. SILNIK GEOMETRII WEKTOROWEJ CAD I FOTOREALISTYCZNEGO KOMPILATORA SVG
+         ========================================================================= */
+      const CX = 340, CY = 260;
+
+      function roundPolyQ(pts, rad) {
+        const n = pts.length, out = [];
+        for (let i = 0; i < n; i++) {
+          const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+          const v1x = p0.x - p1.x, v1y = p0.y - p1.y, v2x = p2.x - p1.x, v2y = p2.y - p1.y;
+          const l1 = Math.hypot(v1x, v1y) || 1, l2 = Math.hypot(v2x, v2y) || 1;
+          const r = clamp(rad, 0.4, Math.min(l1, l2) * 0.44);
+          out.push((i === 0 ? 'M ' : 'L ') + f2(p1.x + (v1x / l1) * r) + ' ' + f2(p1.y + (v1y / l1) * r) + ' Q ' + f2(p1.x) + ' ' + f2(p1.y) + ' ' + f2(p1.x + (v2x / l2) * r) + ' ' + f2(p1.y + (v2y / l2) * r));
+        }
+        return out.join(' ') + ' Z';
+      }
+
+      function insetOctPts(w, h, cut, ins) {
+        const x0 = CX - w * 0.5, x1 = CX + w * 0.5, y0 = CY - h * 0.5, y1 = CY + h * 0.5;
+        const c = clamp(cut, 8, Math.min(w, h) * 0.42);
+        const base = [
+          { x: x0 + c, y: y0 }, { x: x1 - c, y: y0 },
+          { x: x1, y: y0 + c }, { x: x1, y: y1 - c },
+          { x: x1 - c, y: y1 }, { x: x0 + c, y: y1 },
+          { x: x0, y: y1 - c }, { x: x0, y: y0 + c }
+        ];
+        if (ins <= 0.01) return base;
+        const n = 8, lines = [];
+        for (let i = 0; i < n; i++) {
+          const a = base[i], b = base[(i + 1) % n];
+          const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+          lines.push({ px: a.x + (-dy / l) * ins, py: a.y + (dx / l) * ins, dx: dx / l, dy: dy / l });
+        }
+        return lines.map((L2, i) => {
+          const L1 = lines[(i - 1 + n) % n], det = L1.dx * L2.dy - L1.dy * L2.dx;
+          if (Math.abs(det) < 1e-4) return { x: L2.px, y: L2.py };
+          const t = ((L2.px - L1.px) * L2.dy - (L2.py - L1.py) * L2.dx) / det;
+          return { x: L1.px + L1.dx * t, y: L1.py + L1.dy * t };
+        });
+      }
+
+      function boxOutlinePath(w, h, r, ins, chamfer45) {
+        const wi = Math.max(20, w - 2 * ins), hi = Math.max(20, h - 2 * ins);
+        if (chamfer45) {
+          const cut = clamp(r * 0.78, 10, Math.min(w, h) * 0.36);
+          return roundPolyQ(insetOctPts(w, h, cut, ins), Math.max(2.2, 5.5 - ins * 0.2));
+        }
+        const x0 = CX - wi * 0.5, x1 = CX + wi * 0.5, y0 = CY - hi * 0.5, y1 = CY + hi * 0.5;
+        const rc = clamp(r - ins, 1.5, Math.min(wi, hi) * 0.499);
+        return 'M ' + f2(x0 + rc) + ' ' + f2(y0) + ' H ' + f2(x1 - rc) +
+          ' A ' + f2(rc) + ' ' + f2(rc) + ' 0 0 1 ' + f2(x1) + ' ' + f2(y0 + rc) +
+          ' V ' + f2(y1 - rc) + ' A ' + f2(rc) + ' ' + f2(rc) + ' 0 0 1 ' + f2(x1 - rc) + ' ' + f2(y1) +
+          ' H ' + f2(x0 + rc) + ' A ' + f2(rc) + ' ' + f2(rc) + ' 0 0 1 ' + f2(x0) + ' ' + f2(y1 - rc) +
+          ' V ' + f2(y0 + rc) + ' A ' + f2(rc) + ' ' + f2(rc) + ' 0 0 1 ' + f2(x0 + rc) + ' ' + f2(y0) + ' Z';
+      }
+
+      function compileSvg(design, opts = {}) {
+        const uid = opts.uid || 'sw';
+        const id = k => uid + '-' + k;
+        const SH = design.shape, L = design.led, P = design.pulse, S = design.steel, RF = design.reflex, F = design.frame, T = design.typo;
+
+        const W = clamp(SH.w, 220, 640), H = clamp(SH.h, 160, 480), R = clamp(SH.r, 8, 180);
+        const isChamfer = Boolean(SH.chamfer45);
+        const fW = clamp(F.w, 4, 26), gap = clamp(F.gap, 2, 20), colW = clamp(F.collarW, 0, 8);
+
+        // Barwa diody i podpowierzchniowego hotspotu
+        const rawLed = opts.hexOv || L.hex || '#1cb892';
+        const pwrK = clamp((opts.powerOv !== undefined ? opts.powerOv : L.power) / 100, 0, 1.9);
+        const darkEndK = clamp(L.darkEnds, 0, 100) / 100;
+
+        const cHousingDark = mix(rawLed, '#020b09', 0.86);
+        const cTipEnd      = mix(rawLed, '#03130f', darkEndK * 0.92);
+        const cBodyMid     = mix(rawLed, '#06382c', 0.22);
+        const cBodyPeak    = mix(rawLed, '#9effe6', 0.28);
+
+        let cHotCenter = '#dffef6', cHotMid = mix(rawLed, '#a8ffea', 0.56);
+        if (L.hotTint === 'led') { cHotCenter = mix(rawLed, '#ffffff', 0.12); cHotMid = rawLed; }
+        else if (L.hotTint === 'gold') { cHotCenter = '#fff6cc'; cHotMid = mix(rawLed, '#fde047', 0.55); }
+        else if (L.hotTint === 'xenon') { cHotCenter = '#ffffff'; cHotMid = mix(rawLed, '#ffffff', 0.68); }
+
+        // Kolorystyka ramki zewnętrznej (z opcjonalnym Auto-Sync Ramka = Stal)
+        const ctrK = clamp(F.contrast / 100, 0.2, 1.8);
+        let cHi = F.cHi, cMid = F.cMid, cLo = F.cLo;
+        if (F.autoSync) {
+          const pvdHex = S.pvdAuto ? rawLed : S.pvdHex;
+          const stBase = S.pvdOp > 0 ? mix('#454948', pvdHex, S.pvdOp / 135) : mix('#646867', '#16181a', S.dark / 112);
+          cMid = stBase;
+          cHi  = mix(stBase, '#ffffff', clamp(0.36 * ctrK, 0.1, 0.75));
+          cLo  = mix(stBase, '#050709', clamp(0.55 * ctrK, 0.15, 0.85));
+        } else if (ctrK !== 1) {
+          cHi = mix(cMid, cHi, clamp(ctrK, 0.2, 1.5));
+          cLo = mix(cMid, cLo, clamp(ctrK, 0.2, 1.5));
+        }
+        const cCollar = mix(cMid, '#2a2d2c', 0.45);
+
+        // Kolor kanału szczeliny CAD
+        let gapColor = '#07090b';
+        if (F.gapMode === 'graphite') gapColor = '#171b21';
+        else if (F.gapMode === 'bottle') gapColor = '#071d15';
+        else if (F.gapMode === 'autoLed') gapColor = mix('#06080a', rawLed, 0.22);
+        else if (F.gapMode === 'custom') gapColor = F.gapHex || '#07090b';
+
+        // PŁYNNY ODDECH CSS (ZAKOTWICZONY DO APP_T0 — ZERO ZRYWANIA FAZY PRZY SUWAKACH!)
+        let animStyle = '';
+        const hz = clamp(P.hz, 0.2, 3.5);
+        const period = 1 / hz;
+        const isAnim = !opts.noAnim && P.mode !== 'static' && P.minGlow < 99 && pwrK > 0.01;
+        const clsBody = isAnim ? ' class="' + id('ab') + '"' : '';
+        const clsPeak = isAnim ? ' class="' + id('ap') + '"' : '';
+
+        if (isAnim) {
+          const flB = f2(clamp(P.minGlow / 100, 0.04, 0.94));
+          const flP = f2(clamp((P.minGlow / 100) * 0.52, 0.02, 0.88));
+          const delay = -(((performance.now() - APP_T0) / 1000) % period).toFixed(3) + 's';
+          let kfB = '', kfP = '', ease = 'cubic-bezier(0.45, 0.05, 0.55, 0.95)';
+          if (P.mode === 'double') {
+            kfB = '0%,100%{opacity:' + flB + '}32%{opacity:0.94}52%{opacity:' + f2((Number(flB) + 0.94) * 0.5) + '}76%{opacity:1}';
+            kfP = '0%,100%{opacity:' + flP + '}32%{opacity:0.90}52%{opacity:' + f2((Number(flP) + 0.90) * 0.48) + '}76%{opacity:1}';
+          } else if (P.mode === 'even') {
+            ease = 'ease-in-out';
+            kfB = '0%,100%{opacity:' + flB + '}45%,55%{opacity:1}';
+            kfP = '0%,100%{opacity:' + flP + '}45%,55%{opacity:1}';
+          } else {
+            kfB = '0%,100%{opacity:' + flB + '}50%{opacity:1}';
+            kfP = '0%,100%{opacity:' + flP + '}50%{opacity:1}';
+          }
+          animStyle = '@keyframes ' + id('kfb') + '{' + kfB + '}@keyframes ' + id('kfp') + '{' + kfP + '}' +
+            '.' + id('ab') + '{animation:' + id('kfb') + ' ' + period.toFixed(2) + 's ' + ease + ' ' + delay + ' infinite;}' +
+            '.' + id('ap') + '{animation:' + id('kfp') + ' ' + period.toFixed(2) + 's ' + ease + ' ' + delay + ' infinite;}';
+        }
+
+        // Geometria wewnętrznej ściany ramki i warstw płyty
+        const fx0 = CX - (W * 0.5 - fW), fx1 = CX + (W * 0.5 - fW);
+        const fy0 = CY - (H * 0.5 - fW), fy1 = CY + (H * 0.5 - fW);
+        const fInW = Math.max(40, fx1 - fx0), fInH = Math.max(40, fy1 - fy0);
+
+        const insCollarOut = fW + gap;
+        const insGroove    = insCollarOut + colW;
+        const insPlate     = insGroove + (colW > 0.2 ? 1.2 : 0);
+        const maxPlateDelta = insPlate - insCollarOut;
+
+        const bw = Math.max(36, W - 2 * insCollarOut), bh = Math.max(36, H - 2 * insCollarOut);
+        const cornerClear = isChamfer
+          ? clamp(R * 0.78 - insCollarOut * 0.58, 4, Math.min(bw, bh) * 0.42)
+          : clamp(R - insCollarOut, 2, Math.min(bw, bh) * 0.48);
+
+        let dCollarOut = '', dGroove = '', dPlate = '';
+        let pBox = { x: CX - (W * 0.5 - insPlate), y: CY - (H * 0.5 - insPlate), w: Math.max(32, W - 2 * insPlate), h: Math.max(32, H - 2 * insPlate) };
+        let ringOutD = '', ringInD = '', ringMidD = '';
+        const stripGroups = [];
+
+        if (design.ring360) {
+          const rH = clamp(design.ringH || 11, 5, 22);
+          ringOutD = boxOutlinePath(W, H, R, insCollarOut, isChamfer);
+          ringInD  = boxOutlinePath(W, H, R, insCollarOut + rH, isChamfer);
+          ringMidD = boxOutlinePath(W, H, R, insCollarOut + rH * 0.5, isChamfer);
+          const push = rH + gap;
+          dCollarOut = boxOutlinePath(W, H, R, insCollarOut + push, isChamfer);
+          dGroove    = boxOutlinePath(W, H, R, insGroove + push, isChamfer);
+          dPlate     = boxOutlinePath(W, H, R, insPlate + push, isChamfer);
+          pBox = { x: CX - (W * 0.5 - (insPlate + push)), y: CY - (H * 0.5 - (insPlate + push)), w: Math.max(30, W - 2 * (insPlate + push)), h: Math.max(30, H - 2 * (insPlate + push)) };
+        } else {
+          // 4 NIEZALEŻNE BOKI LED
+          const edgeConfigs = [
+            { key: 'top',    fSpan: fInW, bSpan: bw, ox: fx0, oy: fy0, rot: 0,   maxDepth: fInH * 0.42 },
+            { key: 'right',  fSpan: fInH, bSpan: bh, ox: fx1, oy: fy0, rot: 90,  maxDepth: fInW * 0.40 },
+            { key: 'bottom', fSpan: fInW, bSpan: bw, ox: fx1, oy: fy1, rot: 180, maxDepth: fInH * 0.42 },
+            { key: 'left',   fSpan: fInH, bSpan: bh, ox: fx0, oy: fy1, rot: -90, maxDepth: fInW * 0.40 }
+          ];
+          const edgeRecs = { top: [], right: [], bottom: [], left: [] };
+
+          edgeConfigs.forEach(ec => {
+            const scfg = design.sides[ec.key];
+            if (!scfg || !scfg.on) return;
+            const count = clamp(Math.round(scfg.count || 1), 1, 3);
+            const ledH = clamp(scfg.hPx, 4, Math.min(26, ec.maxDepth));
+            const cotA = 1 / Math.tan((clamp(scfg.angle || 45, 30, 62) * Math.PI) / 180);
+
+            const dLedOut = clamp(gap + num(scfg.gapAdj, 0), 1.5, gap + 12);
+            const dLedIn  = dLedOut + ledH;
+            const gMoat   = Math.max(2.3, gap * 0.92);
+            const dFloorBase = Math.max(gap + 1.5, dLedIn + gMoat);
+
+            const straightStart = gap + cornerClear + 4;
+            const straightEnd   = ec.fSpan - (gap + cornerClear + 4);
+            const availTotal    = straightEnd - straightStart;
+            if (availTotal < 26) return;
+
+            const interGap = count > 1 ? clamp(availTotal * 0.05, 6, 15) : 0;
+            const slotMax  = (availTotal - interGap * (count - 1)) / count;
+            if (slotMax < 16) return;
+
+            const desiredW = ec.bSpan * (clamp(scfg.wPct, 15, 82) / 100);
+            const segW     = count === 1 ? desiredW : (desiredW / count);
+            const recExp   = (gMoat + maxPlateDelta) * Math.hypot(1, cotA);
+            const maxHw    = Math.max(6, slotMax * 0.5 - recExp - 2);
+            const minHw    = Math.min(maxHw, Math.max(6, ledH * cotA + 3));
+            const hwOut    = clamp(segW * 0.5, minHw, maxHw);
+            const hwIn     = Math.max(2.2, hwOut - ledH * cotA);
+
+            const groupSpan = count * (hwOut * 2) + (count - 1) * (interGap + recExp * 1.4);
+            const slack     = Math.max(0, availTotal - (groupSpan + recExp * 2));
+            const shiftPx   = (clamp(scfg.offsetPct || 0, -40, 40) / 40) * (slack * 0.5);
+            const centerE   = ec.fSpan * 0.5 + shiftPx;
+
+            for (let i = 0; i < count; i++) {
+              const rel = i - (count - 1) * 0.5;
+              const pitch = hwOut * 2 + interGap + recExp * 1.55;
+              const uCenter = clamp(centerE + rel * pitch, straightStart + hwOut + recExp + 1, straightEnd - hwOut - recExp - 1);
+              const rec = {
+                side: ec.key, idx: stripGroups.length,
+                ox: ec.ox, oy: ec.oy, rot: ec.rot,
+                uCenter, hwOut, hwIn, ledH, cotA,
+                dLedOut, dLedIn, gMoat, dFloorBase
+              };
+              edgeRecs[ec.key].push(rec);
+              stripGroups.push(rec);
+            }
+          });
+
+          const mapUV = (sk, u, v) => {
+            if (sk === 'top')    return { x: fx0 + u, y: fy0 + v };
+            if (sk === 'right')  return { x: fx1 - v, y: fy0 + u };
+            if (sk === 'bottom') return { x: fx1 - u, y: fy1 - v };
+            return { x: fx0 + v, y: fy1 - u };
+          };
+
+          const buildNotchedPath = dIn => {
+            const vEdge = gap + dIn;
+            const cmds = [];
+            const cCut = isChamfer
+              ? clamp(R * 0.78 - (fW + vEdge) * 0.58, 3, Math.min(bw, bh) * 0.42)
+              : clamp(cornerClear - dIn, 1.8, Math.min(bw - 2 * dIn, bh - 2 * dIn) * 0.48);
+
+            edgeConfigs.forEach((ec, ei) => {
+              const uS = vEdge + cCut, uE = ec.fSpan - (vEdge + cCut);
+              const pS = mapUV(ec.key, uS, vEdge);
+              cmds.push((ei === 0 ? 'M ' : 'L ') + f2(pS.x) + ' ' + f2(pS.y));
+
+              edgeRecs[ec.key].forEach(rc => {
+                const vFl = rc.dFloorBase + dIn;
+                const dep = vFl - vEdge;
+                if (dep > 1.0) {
+                  const wSh = (rc.gMoat + dIn) * Math.hypot(1, rc.cotA);
+                  const hwT = rc.hwOut + wSh - (vEdge - rc.dLedOut) * rc.cotA;
+                  const hwB = Math.max(2.2, hwT - dep * rc.cotA);
+                  const u1 = Math.max(uS + 1.5, rc.uCenter - hwT), u4 = Math.min(uE - 1.5, rc.uCenter + hwT);
+                  const u2 = Math.min(rc.uCenter - 1.2, rc.uCenter - hwB), u3 = Math.max(rc.uCenter + 1.2, rc.uCenter + hwB);
+
+                  const ft = Math.min(3.4, dep * 0.35, Math.max(1.0, (u1 - uS) * 0.45));
+                  const fb = Math.min(4.0, dep * 0.38, Math.max(1.0, (u3 - u2) * 0.38));
+                  const slL = Math.hypot(u2 - u1, dep) || 1;
+                  const sux = (u2 - u1) / slL, svy = dep / slL;
+
+                  const a0 = mapUV(ec.key, u1 - ft, vEdge), v1 = mapUV(ec.key, u1, vEdge), a1 = mapUV(ec.key, u1 + sux * ft, vEdge + svy * ft);
+                  const b0 = mapUV(ec.key, u2 - sux * fb, vFl - svy * fb), v2 = mapUV(ec.key, u2, vFl), b1 = mapUV(ec.key, u2 + fb, vFl);
+                  const c0 = mapUV(ec.key, u3 - fb, vFl), v3 = mapUV(ec.key, u3, vFl), c1 = mapUV(ec.key, u3 + sux * fb, vFl - svy * fb);
+                  const d0 = mapUV(ec.key, u4 - sux * ft, vEdge + svy * ft), v4 = mapUV(ec.key, u4, vEdge), d1 = mapUV(ec.key, u4 + ft, vEdge);
+
+                  cmds.push(
+                    'L ' + f2(a0.x) + ' ' + f2(a0.y) + ' Q ' + f2(v1.x) + ' ' + f2(v1.y) + ' ' + f2(a1.x) + ' ' + f2(a1.y) +
+                    ' L ' + f2(b0.x) + ' ' + f2(b0.y) + ' Q ' + f2(v2.x) + ' ' + f2(v2.y) + ' ' + f2(b1.x) + ' ' + f2(b1.y) +
+                    ' L ' + f2(c0.x) + ' ' + f2(c0.y) + ' Q ' + f2(v3.x) + ' ' + f2(v3.y) + ' ' + f2(c1.x) + ' ' + f2(c1.y) +
+                    ' L ' + f2(d0.x) + ' ' + f2(d0.y) + ' Q ' + f2(v4.x) + ' ' + f2(v4.y) + ' ' + f2(d1.x) + ' ' + f2(d1.y)
+                  );
+                }
+              });
+
+              const pE = mapUV(ec.key, uE, vEdge);
+              const nextEc = edgeConfigs[(ei + 1) % 4];
+              const pNext = mapUV(nextEc.key, vEdge + cCut, vEdge);
+              cmds.push('L ' + f2(pE.x) + ' ' + f2(pE.y));
+              if (isChamfer) cmds.push('L ' + f2(pNext.x) + ' ' + f2(pNext.y));
+              else cmds.push('A ' + f2(cCut) + ' ' + f2(cCut) + ' 0 0 1 ' + f2(pNext.x) + ' ' + f2(pNext.y));
+            });
+            cmds.push('Z');
+            return cmds.join(' ');
+          };
+
+          dCollarOut = buildNotchedPath(0);
+          dGroove    = buildNotchedPath(colW);
+          dPlate     = buildNotchedPath(maxPlateDelta);
+        }
+
+        const dOuter0   = boxOutlinePath(W, H, R, 0, isChamfer);
+        const dRimIn    = boxOutlinePath(W, H, R, 1.35, isChamfer);
+        const dMidRidge = boxOutlinePath(W, H, R, fW * 0.5, isChamfer);
+        const dSlopeOut = boxOutlinePath(W, H, R, Math.max(2.2, fW - 2.6), isChamfer);
+        const dFrameIn  = boxOutlinePath(W, H, R, fW, isChamfer);
+
+        const defs = [];
+        let haloXml = '', moatXml = '', rimCatchXml = '', wallBounceXml = '', flashlightXml = '', frameBurnXml = '', ledXml = '';
+
+        const wallK = clamp(L.wallBounce / 100, 0, 1.8) * pwrK;
+        const haloK = clamp(L.halo / 100, 0, 1.8) * pwrK;
+        const haloBlurR = clamp(L.haloBlur || 18, 4, 36);
+        const hotOn = L.hotSize > 0 && L.hotPower > 0 && pwrK > 0.02;
+        const burnK = clamp(L.frameBurn / 100, 0, 1.8) * pwrK;
+
+        // Paląca się ramka CNC (Przy Diodzie / Górna Połowa / Cała Ramka 360°)
+        if (burnK > 0.01) {
+          const gb = id('gburn');
+          if (L.frameBurnZone === '360' || design.ring360) {
+            defs.push('<radialGradient id="' + gb + '" cx="50%" cy="50%" r="54%"><stop offset="70%" stop-color="' + rawLed + '" stop-opacity="0"/><stop offset="94%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.62 * burnK, 0, 0.98)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+          } else {
+            const rPct = L.frameBurnZone === 'half' ? '68%' : '36%';
+            defs.push('<radialGradient id="' + gb + '" cx="50%" cy="6%" r="' + rPct + '"><stop offset="0%" stop-color="' + cHotCenter + '" stop-opacity="' + f2(clamp(0.72 * burnK, 0, 1)) + '"/><stop offset="55%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.32 * burnK, 0, 0.7)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+          }
+          frameBurnXml = '<path fill-rule="evenodd" fill="url(#' + gb + ')" d="' + dOuter0 + ' ' + dFrameIn + '"' + clsPeak + '/>';
+        }
+
+        if (design.ring360) {
+          if (haloK > 0.01) {
+            const gh = id('gh360');
+            defs.push('<radialGradient id="' + gh + '" cx="50%" cy="50%" r="55%"><stop offset="72%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.36 * haloK, 0, 0.85)) + '"/><stop offset="90%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.14 * haloK, 0, 0.45)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+            haloXml = '<ellipse cx="' + CX + '" cy="' + CY + '" rx="' + f2(W * 0.5 + haloBlurR * 1.4) + '" ry="' + f2(H * 0.5 + haloBlurR * 1.4) + '" fill="url(#' + gh + ')"' + clsPeak + '/>';
+          }
+          const gr = id('gr360');
+          defs.push('<linearGradient id="' + gr + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + cBodyPeak + '"/><stop offset="50%" stop-color="' + rawLed + '"/><stop offset="100%" stop-color="' + cBodyPeak + '"/></linearGradient>');
+          ledXml = '<path id="led-housing" fill-rule="evenodd" fill="' + cHousingDark + '" d="' + ringOutD + ' ' + ringInD + '"/>' +
+                   (pwrK > 0.01 ? '<path fill-rule="evenodd" fill="url(#' + gr + ')" opacity="' + f2(clamp(pwrK, 0, 1)) + '" d="' + ringOutD + ' ' + ringInD + '"' + clsBody + '/>' +
+                                  '<path fill="none" stroke="' + cHotCenter + '" stroke-opacity="' + f2(clamp(0.6 * pwrK, 0, 1)) + '" stroke-width="0.85" d="' + ringMidD + '"' + clsPeak + '/>' : '');
+          if (wallK > 0.01) {
+            wallBounceXml = '<path fill="none" stroke="' + cBodyPeak + '" stroke-opacity="' + f2(clamp(0.58 * wallK, 0, 0.96)) + '" stroke-width="1.4" d="' + dCollarOut + '"' + clsPeak + '/>';
+          }
+        } else {
+          stripGroups.forEach(sg => {
+            const k = sg.idx;
+            const grpO = '<g transform="translate(' + f2(sg.ox) + ',' + f2(sg.oy) + ') rotate(' + sg.rot + ')">';
+            const grpC = '</g>';
+
+            // 1. Zewnętrzna mgiełka Halo nad paskiem LED
+            if (haloK > 0.01) {
+              const ghId = id('gh' + k);
+              const rx = sg.hwOut * 1.32 + haloBlurR * 0.5, ry = 12 + haloBlurR * 1.15;
+              defs.push('<radialGradient id="' + ghId + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(rx) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2(-fW * 0.6) + ') scale(1,' + f2(ry / rx) + ')">' +
+                '<stop offset="0%" stop-color="' + mix(rawLed, '#c4fff0', 0.38) + '" stop-opacity="' + f2(clamp(0.45 * haloK, 0, 0.9)) + '"/>' +
+                '<stop offset="46%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.21 * haloK, 0, 0.6)) + '"/>' +
+                '<stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+              haloXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(-fW * 0.6) + '" rx="' + f2(rx) + '" ry="' + f2(ry) + '" fill="url(#' + ghId + ')"' + clsPeak + '/>' + grpC;
+            }
+
+            // 2. Poświata w czarnym kanale + odblask pod wewnętrznym rantem ramki zewnętrznej + ścianki 45°
+            if (wallK > 0.01) {
+              const mId = id('gm' + k);
+              const mRx = sg.hwOut * 1.25, mRy = sg.ledH * 2.2, mCy = sg.dLedOut + sg.ledH * 0.45;
+              defs.push('<radialGradient id="' + mId + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(mRx) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2(mCy) + ') scale(1,' + f2(mRy / mRx) + ')">' +
+                '<stop offset="0%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.34 * wallK, 0, 0.78)) + '"/><stop offset="62%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.11 * wallK, 0, 0.35)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+              moatXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(mCy) + '" rx="' + f2(mRx) + '" ry="' + f2(mRy) + '" fill="url(#' + mId + ')"' + clsBody + '/>' + grpC;
+
+              // Odblask pod rantem ramki (v = -0.35)
+              const grId = id('grim' + k), rSp = sg.hwOut * 1.18;
+              defs.push('<linearGradient id="' + grId + '" gradientUnits="userSpaceOnUse" x1="' + f2(sg.uCenter - rSp) + '" y1="0" x2="' + f2(sg.uCenter + rSp) + '" y2="0">' +
+                '<stop offset="0%" stop-color="' + rawLed + '" stop-opacity="0"/><stop offset="22%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.45 * wallK, 0, 0.92)) + '"/>' +
+                '<stop offset="50%" stop-color="' + (hotOn ? cHotMid : cBodyPeak) + '" stop-opacity="' + f2(clamp(0.92 * wallK, 0, 1)) + '"/>' +
+                '<stop offset="78%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.45 * wallK, 0, 0.92)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></linearGradient>');
+              rimCatchXml += grpO + '<line x1="' + f2(sg.uCenter - rSp) + '" y1="-0.35" x2="' + f2(sg.uCenter + rSp) + '" y2="-0.35" stroke="url(#' + grId + ')" stroke-width="1.65" stroke-linecap="round"' + clsPeak + '/>' + grpC;
+
+              // Odbicie na fazowanych ściankach wnęki 45° poniżej diody
+              const vWT = gap + 0.55, vWB = sg.dFloorBase + 0.55, depW = Math.max(1.2, vWB - vWT);
+              const wSh = (sg.gMoat + 0.55) * Math.hypot(1, sg.cotA);
+              const hwWT = sg.hwOut + wSh - (vWT - sg.dLedOut) * sg.cotA;
+              const hwWB = Math.max(2.2, hwWT - depW * sg.cotA);
+              const wu0 = sg.uCenter - hwWT - 8, wu1 = sg.uCenter - hwWT, wu2 = sg.uCenter - hwWB;
+              const wu3 = sg.uCenter + hwWB, wu4 = sg.uCenter + hwWT, wu5 = sg.uCenter + hwWT + 8;
+              const wPath = 'M ' + f2(wu0) + ' ' + f2(vWT) + ' L ' + f2(wu1) + ' ' + f2(vWT) + ' L ' + f2(wu2) + ' ' + f2(vWB) + ' L ' + f2(wu3) + ' ' + f2(vWB) + ' L ' + f2(wu4) + ' ' + f2(vWT) + ' L ' + f2(wu5) + ' ' + f2(vWT);
+
+              const gwS = id('gws' + k), gwC = id('gwc' + k);
+              defs.push('<linearGradient id="' + gwS + '" gradientUnits="userSpaceOnUse" x1="' + f2(wu0) + '" y1="0" x2="' + f2(wu5) + '" y2="0"><stop offset="0%" stop-color="' + rawLed + '" stop-opacity="0"/><stop offset="14%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.30 * wallK, 0, 0.75)) + '"/><stop offset="50%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.58 * wallK, 0, 0.96)) + '"/><stop offset="86%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.30 * wallK, 0, 0.75)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></linearGradient>');
+              defs.push('<linearGradient id="' + gwC + '" gradientUnits="userSpaceOnUse" x1="' + f2(wu0) + '" y1="0" x2="' + f2(wu5) + '" y2="0"><stop offset="0%" stop-color="' + rawLed + '" stop-opacity="0"/><stop offset="12%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.44 * wallK, 0, 0.9)) + '"/><stop offset="50%" stop-color="' + (hotOn ? cHotCenter : cBodyPeak) + '" stop-opacity="' + f2(clamp(0.96 * wallK, 0, 1)) + '"/><stop offset="88%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.44 * wallK, 0, 0.9)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></linearGradient>');
+              wallBounceXml += grpO +
+                '<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(2.4, colW * 0.95)) + '" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsBody + '/>' +
+                '<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsPeak + '/>' +
+              grpC;
+            }
+
+            // 3. Zaawansowany strumień świetlny „Latarka” na stal (gdy wybrany w Sekcji 2 LED)
+            if (L.flashlightMode !== 'none' && L.flashlightPower > 0 && pwrK > 0.02) {
+              const flK = clamp(L.flashlightPower / 100, 0, 1.5) * pwrK;
+              const maxD = (sg.side === 'top' || sg.side === 'bottom') ? pBox.h : pBox.w;
+              const beamLen = Math.max(16, maxD * (clamp(L.flashlightDepth || 48, 15, 95) / 100));
+              const vStart = sg.dFloorBase + maxPlateDelta;
+              const gfId = id('gfl' + k);
+
+              if (L.flashlightMode === 'mist' || L.flashlightMode === 'curtain') {
+                const rxF = L.flashlightMode === 'curtain' ? sg.hwOut * 1.15 : sg.hwOut * 0.95;
+                defs.push('<radialGradient id="' + gfId + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(rxF) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2(vStart) + ') scale(1,' + f2(beamLen / Math.max(8, rxF)) + ')">' +
+                  '<stop offset="0%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.38 * flK, 0, 0.85)) + '"/>' +
+                  '<stop offset="52%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.16 * flK, 0, 0.45)) + '"/>' +
+                  '<stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+                flashlightXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(vStart) + '" rx="' + f2(rxF) + '" ry="' + f2(beamLen) + '" fill="url(#' + gfId + ')"' + clsPeak + '/>' + grpC;
+              } else {
+                // Stożek Latarka lub Wąski Snop
+                const topHalf = L.flashlightMode === 'spot' ? sg.hwIn * 0.48 : sg.hwIn * 0.92;
+                const spreadTan = Math.tan((clamp(L.flashlightSpread || 18, -30, 60) * Math.PI) / 180);
+                const botHalf = Math.max(4, topHalf + beamLen * spreadTan);
+                defs.push('<linearGradient id="' + gfId + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(vStart) + '" x2="0" y2="' + f2(vStart + beamLen) + '">' +
+                  '<stop offset="0%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.44 * flK, 0, 0.88)) + '"/>' +
+                  '<stop offset="48%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.18 * flK, 0, 0.48)) + '"/>' +
+                  '<stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></linearGradient>');
+                const poly = roundPolyQ([
+                  { x: sg.uCenter - topHalf, y: vStart - 1 },
+                  { x: sg.uCenter + topHalf, y: vStart - 1 },
+                  { x: sg.uCenter + botHalf, y: vStart + beamLen },
+                  { x: sg.uCenter - botHalf, y: vStart + beamLen }
+                ], 8);
+                flashlightXml += grpO + '<path fill="url(#' + gfId + ')" d="' + poly + '"' + clsPeak + '/>' + grpC;
+              }
+            }
+
+            // 4. Fizyczna Dioda LED (Nieruchoma ciemna baza akrylowa #led-housing + żyjące wnętrze + 5 dyfuzorów)
+            const mkTrap = (ins, rC) => {
+              const vT = sg.dLedOut + ins, vB = sg.dLedIn - ins;
+              const hwT = Math.max(3.2, sg.hwOut - ins * (1 + sg.cotA));
+              const hwB = Math.max(1.8, sg.hwIn - ins * 0.55);
+              return roundPolyQ([
+                { x: sg.uCenter - hwT, y: vT }, { x: sg.uCenter + hwT, y: vT },
+                { x: sg.uCenter + hwB, y: vB }, { x: sg.uCenter - hwB, y: vB }
+              ], rC);
+            };
+
+            const dSeal    = mkTrap(-0.85, 2.0);
+            const dOuter   = mkTrap(0, 1.65);
+            const dChamfer = mkTrap(clamp(sg.ledH * 0.17, 1.2, 2.8), 1.15);
+            const dRingIn  = mkTrap(clamp(sg.ledH * 0.30, 1.8, 4.2), 0.9);
+            const uL = sg.uCenter - sg.hwOut, uR = sg.uCenter + sg.hwOut;
+
+            const gSt = id('gst' + k), gBd = id('gbd' + k), gCh = id('gch' + k), gHt = id('ght' + k), cLn = id('cln' + k);
+            defs.push('<clipPath id="' + cLn + '"><path d="' + dOuter + '"/></clipPath>');
+            defs.push('<linearGradient id="' + gSt + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cHousingDark + '"/><stop offset="50%" stop-color="' + mix(rawLed, '#04241b', 0.72) + '"/><stop offset="100%" stop-color="' + cHousingDark + '"/></linearGradient>');
+            defs.push('<linearGradient id="' + gBd + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cTipEnd + '"/><stop offset="15%" stop-color="' + cBodyMid + '"/><stop offset="35%" stop-color="' + rawLed + '"/><stop offset="50%" stop-color="' + cBodyPeak + '"/><stop offset="65%" stop-color="' + rawLed + '"/><stop offset="85%" stop-color="' + cBodyMid + '"/><stop offset="100%" stop-color="' + cTipEnd + '"/></linearGradient>');
+            defs.push('<linearGradient id="' + gCh + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + mix(rawLed, '#083b2d', 0.55) + '"/><stop offset="28%" stop-color="' + mix(rawLed, '#8cfce0', 0.35) + '"/><stop offset="50%" stop-color="' + (hotOn ? cHotCenter : cBodyPeak) + '"/><stop offset="72%" stop-color="' + mix(rawLed, '#8cfce0', 0.35) + '"/><stop offset="100%" stop-color="' + mix(rawLed, '#083b2d', 0.55) + '"/></linearGradient>');
+
+            let hotXml = '';
+            if (hotOn) {
+              const hRx = Math.max(7, sg.hwOut * (clamp(L.hotSize, 4, 85) / 100) * 1.16);
+              const hRy = Math.max(2.2, sg.ledH * (L.diffuser === 'laser' ? 0.24 : 0.48));
+              const hCy = sg.dLedOut + sg.ledH * 0.52;
+              const hOp = clamp((L.hotPower / 100) * pwrK, 0, 1.35);
+              defs.push('<radialGradient id="' + gHt + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(hRx) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2(hCy) + ') scale(1,' + f2(hRy / hRx) + ')">' +
+                '<stop offset="0%" stop-color="' + cHotCenter + '" stop-opacity="' + f2(clamp(0.95 * hOp, 0, 1)) + '"/>' +
+                '<stop offset="36%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.68 * hOp, 0, 0.96)) + '"/>' +
+                '<stop offset="72%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.24 * hOp, 0, 0.55)) + '"/>' +
+                '<stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
+              hotXml = '<g clip-path="url(#' + cLn + ')"><ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(hCy) + '" rx="' + f2(hRx) + '" ry="' + f2(hRy) + '" fill="url(#' + gHt + ')"' + clsPeak + '/></g>';
+            }
+
+            // Profil dyfuzora (akryl30, oled, laser, ring, ribs)
+            const ribsK = L.diffuser === 'oled' ? 0 : clamp((L.diffuser === 'ribs' ? Math.max(85, L.ribsOp) : L.ribsOp) / 100, 0, 1);
+            let diffuserXml = '';
+            if (L.diffuser === 'laser') {
+              const ly = sg.dLedOut + sg.ledH * 0.5;
+              const lw = Math.max(4, sg.hwOut - sg.ledH * 0.5 * sg.cotA - 3);
+              diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.45 * pwrK, 0, 0.8)) + '" d="' + dOuter + '"' + clsBody + '/>' +
+                '<line x1="' + f2(sg.uCenter - lw) + '" y1="' + f2(ly) + '" x2="' + f2(sg.uCenter + lw) + '" y2="' + f2(ly) + '" stroke="' + cHotCenter + '" stroke-opacity="' + f2(clamp(0.95 * pwrK, 0, 1)) + '" stroke-width="' + f2(Math.max(1.6, sg.ledH * 0.22)) + '" stroke-linecap="round"' + clsPeak + '/>';
+            } else if (L.diffuser === 'ring') {
+              diffuserXml = '<path fill-rule="evenodd" fill="url(#' + gBd + ')" opacity="' + f2(clamp(pwrK, 0, 1)) + '" d="' + dOuter + ' ' + dRingIn + '"' + clsBody + '/>' +
+                '<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.9" d="' + dChamfer + '"' + clsPeak + '/>';
+            } else {
+              diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(pwrK, 0, 1)) + '" d="' + dOuter + '"' + clsBody + '/>';
+            }
+
+            let ribsLines = '';
+            if (ribsK > 0.02 && L.diffuser !== 'laser') {
+              const rCnt = L.diffuser === 'ribs' ? 5 : (sg.ledH >= 15 ? 4 : 3);
+              for (let ri = 1; ri <= rCnt; ri++) {
+                const t = ri / (rCnt + 1);
+                const rv = sg.dLedOut + sg.ledH * t;
+                const rHw = Math.max(3, sg.hwOut - (sg.ledH * t) * sg.cotA - 2.3);
+                ribsLines += '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv) + '" x2="' + f2(sg.uCenter + rHw) + '" y2="' + f2(rv) + '" stroke="#02120d" stroke-opacity="' + f2(0.46 * ribsK) + '" stroke-width="0.65"/>' +
+                             '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv + 0.65) + '" x2="' + f2(sg.uCenter + rHw) + '" y2="' + f2(rv + 0.65) + '" stroke="#c8fff0" stroke-opacity="' + f2(0.22 * ribsK) + '" stroke-width="0.48"/>';
+              }
+            }
+
+            const faskaXml = (ribsK > 0.05 && L.diffuser !== 'oled')
+              ? '<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.85" opacity="' + f2(clamp(0.88 * ribsK * pwrK, 0, 1)) + '" d="' + dChamfer + '"' + clsBody + '/>'
+              : '';
+
+            ledXml += grpO +
+              '<path fill="#030806" d="' + dSeal + '"/>' +
+              '<path id="led-housing-' + k + '" fill="url(#' + gSt + ')" d="' + dOuter + '"/>' +
+              (pwrK > 0.01 ? diffuserXml + hotXml : '') +
+              ribsLines + faskaXml +
+              '<path fill="none" stroke="' + mix(rawLed, '#06261d', 0.62) + '" stroke-width="0.7" d="' + dOuter + '"/>' +
+            grpC;
+          });
+        }
+
+        // TABLICA 3 WARSTW REFLEKSÓW SZKŁA (R1–R3)
+        let reflexXml = '';
+        RF.slots.forEach((sl, si) => {
+          if (!sl.on || sl.op <= 0) return;
+          const op = clamp(sl.op / 100, 0, 0.85);
+          const sh = clamp(sl.sh / 100, 0, 1);
+          const wPct = clamp(sl.w, 8, 120);
+          const cxR = pBox.x + pBox.w * (0.5 + num(sl.x, 0) / 100);
+          const cyR = pBox.y + pBox.h * (0.5 + num(sl.y, 0) / 100);
+
+          if (sl.shape === 'arc') {
+            const aid = id('garc' + si);
+            const rArc = Math.max(pBox.w, pBox.h) * 1.05;
+            defs.push('<radialGradient id="' + aid + '" gradientUnits="userSpaceOnUse" cx="' + f2(cxR) + '" cy="' + f2(cyR - rArc * 0.78) + '" r="' + f2(rArc) + '">' +
+              '<stop offset="' + f2(clamp(70 - wPct * 0.22, 10, 90)) + '%" stop-color="#ffffff" stop-opacity="0"/>' +
+              '<stop offset="75%" stop-color="#ffffff" stop-opacity="' + f2(op) + '"/>' +
+              '<stop offset="' + f2(clamp(75.6 + (1 - sh) * 12, 76, 99)) + '%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>');
+            reflexXml += '<rect x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + f2(pBox.w) + '" height="' + f2(pBox.h) + '" fill="url(#' + aid + ')" transform="rotate(' + num(sl.ang, 0) + ' ' + f2(cxR) + ' ' + f2(cyR) + ')"/>';
+          } else if (sl.shape === 'soft') {
+            const sid = id('gsoft' + si);
+            const sR = Math.max(pBox.w, pBox.h) * (wPct / 100) * 1.05;
+            defs.push('<radialGradient id="' + sid + '" gradientUnits="userSpaceOnUse" cx="' + f2(cxR) + '" cy="' + f2(cyR) + '" r="' + f2(sR) + '">' +
+              '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(op) + '"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>');
+            reflexXml += '<rect x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + f2(pBox.w) + '" height="' + f2(pBox.h) + '" fill="url(#' + sid + ')"/>';
+          } else {
+            const lid = id('gref' + si);
+            const rad = ((num(sl.ang, 130) - 90) * Math.PI) / 180;
+            const span = Math.hypot(pBox.w, pBox.h) * 0.55;
+            const x1 = cxR - Math.cos(rad) * span, y1 = cyR - Math.sin(rad) * span;
+            const x2 = cxR + Math.cos(rad) * span, y2 = cyR + Math.sin(rad) * span;
+            const half = wPct * 0.34, feather = Math.max(0.6, (1 - sh) * 16);
+            let stops = '';
+            if (sl.shape === 'cut') {
+              stops = '<stop offset="' + f2(clamp(50 - half - 0.5, 2, 95)) + '%" stop-color="#ffffff" stop-opacity="0"/>' +
+                      '<stop offset="' + f2(clamp(50 - half, 3, 96)) + '%" stop-color="#ffffff" stop-opacity="' + f2(op) + '"/>' +
+                      '<stop offset="' + f2(clamp(50 + half + feather, 5, 99)) + '%" stop-color="#ffffff" stop-opacity="0"/>';
+            } else if (sl.shape === 'double') {
+              stops = '<stop offset="' + f2(clamp(43 - half * 0.5 - feather * 0.4, 2, 88)) + '%" stop-color="#ffffff" stop-opacity="0"/>' +
+                      '<stop offset="' + f2(clamp(43 - half * 0.25, 4, 90)) + '%" stop-color="#ffffff" stop-opacity="' + f2(op) + '"/>' +
+                      '<stop offset="49%" stop-color="#ffffff" stop-opacity="0"/><stop offset="54%" stop-color="#ffffff" stop-opacity="0"/>' +
+                      '<stop offset="56.5%" stop-color="#ffffff" stop-opacity="' + f2(op * 0.85) + '"/>' +
+                      '<stop offset="' + f2(clamp(59 + feather * 0.35, 58, 98)) + '%" stop-color="#ffffff" stop-opacity="0"/>';
+            } else {
+              stops = '<stop offset="' + f2(clamp(50 - half - feather, 1, 94)) + '%" stop-color="#ffffff" stop-opacity="0"/>' +
+                      '<stop offset="50%" stop-color="#ffffff" stop-opacity="' + f2(op) + '"/>' +
+                      '<stop offset="' + f2(clamp(50 + half + feather, 6, 99)) + '%" stop-color="#ffffff" stop-opacity="0"/>';
+            }
+            defs.push('<linearGradient id="' + lid + '" gradientUnits="userSpaceOnUse" x1="' + f2(x1) + '" y1="' + f2(y1) + '" x2="' + f2(x2) + '" y2="' + f2(y2) + '">' + stops + '</linearGradient>');
+            reflexXml += '<rect x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + f2(pBox.w) + '" height="' + f2(pBox.h) + '" fill="url(#' + lid + ')"/>';
+          }
+        });
+
+        // 6 PROFILI FAZOWANIA RAMKI
+        let bevelXml = '';
+        if (F.bevelId === 'vcut') {
+          bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="1.5" opacity="0.92" d="' + dMidRidge + '"/>';
+        } else if (F.bevelId === 'ugroove') {
+          bevelXml = '<path fill="none" stroke="#080a0d" stroke-width="' + f2(Math.max(1.8, fW * 0.32)) + '" opacity="0.74" d="' + dMidRidge + '"/>' +
+                     '<path fill="none" stroke="' + cHi + '" stroke-width="0.8" opacity="0.72" d="' + boxOutlinePath(W, H, R, fW * 0.32, isChamfer) + '"/>';
+        } else if (F.bevelId === 'ipChr' || F.bevelId === 'roller') {
+          bevelXml = '<path fill="none" stroke="#ffffff" stroke-width="' + f2(Math.max(1.3, fW * 0.25)) + '" opacity="' + (F.bevelId === 'ipChr' ? '0.64' : '0.38') + '" d="' + boxOutlinePath(W, H, R, fW * 0.36, isChamfer) + '"/>';
+        } else if (F.bevelId === 'ipTit') {
+          bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="0.95" opacity="0.78" d="' + boxOutlinePath(W, H, R, 1.8, isChamfer) + '"/>';
+        }
+
+        // Kąt padania światła na ramkę
+        const lRad = ((num(F.lightAng, 135) - 90) * Math.PI) / 180;
+        const lx1 = f2(50 - Math.cos(lRad) * 45) + '%', ly1 = f2(50 - Math.sin(lRad) * 45) + '%';
+        const lx2 = f2(50 + Math.cos(lRad) * 45) + '%', ly2 = f2(50 + Math.sin(lRad) * 45) + '%';
+
+        // TEKSTURA STALI (9 GOTOWYCH LUB WŁASNE ZDJĘCIE UŻYTKOWNIKA!)
+        const texUri = S.customUri ? S.customUri : getProceduralTextureUri(S.texId, S.dark);
+        const tScale = clamp(S.texScale || 100, 40, 240) / 100;
+        const patW = f2(256 * tScale), patH = f2(128 * tScale);
+        const patTr = num(S.texRot, 0) !== 0 ? ' patternTransform="rotate(' + f2(S.texRot) + ' ' + CX + ' ' + CY + ')"' : '';
+        const basePlateCol = mix('#545857', '#0b0d0e', clamp(S.dark, 0, 92) / 100);
+        const pvdCol = S.pvdAuto ? mix('#072119', rawLed, 0.62) : (S.pvdHex || '#0c3828');
+        const vigOp = f2(clamp((S.vignette ?? 38) / 100, 0, 0.85));
+
+        // NAPISY WEKTOROWE SVG
+        let typoXml = '', fontImport = '';
+        const drawText = T.on && (!opts.isExport || ui.exportWithText);
+        if (drawText) {
+          const fo = FONTS_10.find(x => x.id === T.fontId) || FONTS_10[0];
+          if (opts.isExport) fontImport = "@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');";
+          const r1 = esc(opts.txtOv ? opts.txtOv.l1 : T.l1);
+          const r2 = esc(opts.txtOv ? opts.txtOv.l2 : T.l2);
+          const bTxt = esc(opts.txtOv && opts.txtOv.badge !== undefined ? opts.txtOv.badge : T.badge);
+
+          const sc = clamp(pBox.w / 400, 0.62, 1.35);
+          const padL = (!design.ring360 && design.sides.left.on) ? pBox.w * 0.11 : pBox.w * 0.075;
+          const padR = (!design.ring360 && design.sides.right.on) ? pBox.w * 0.11 : pBox.w * 0.075;
+
+          let anc = 'start', tx = pBox.x + padL + num(T.ox);
+          if (T.align === 'center') { anc = 'middle'; tx = CX + num(T.ox); }
+          else if (T.align === 'right') { anc = 'end'; tx = pBox.x + pBox.w - padR + num(T.ox); }
+
+          const s1 = f2(T.s1 * sc), s2 = f2(T.s2 * sc);
+          const cyT = CY + 4 + num(T.oy);
+          const has2 = r2.trim().length > 0;
+          const y1 = has2 ? (cyT - 5 * sc) : (cyT + Number(s1) * 0.34);
+          const y2 = cyT + Number(s2) + 3.5 * sc;
+
+          let fill1 = T.color || '#f8fafc', extra1 = '';
+          if (T.style === 'gold') {
+            const tg = id('gtg');
+            defs.push('<linearGradient id="' + tg + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff7d6"/><stop offset="52%" stop-color="#e2b857"/><stop offset="100%" stop-color="#9e6d16"/></linearGradient>');
+            fill1 = 'url(#' + tg + ')';
+          } else if (T.style === 'chrome') {
+            const tc = id('gtc');
+            defs.push('<linearGradient id="' + tc + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#dbe4f0"/><stop offset="100%" stop-color="#8795a8"/></linearGradient>');
+            fill1 = 'url(#' + tc + ')';
+          } else if (T.style === 'neon') {
+            fill1 = mix(rawLed, '#ffffff', 0.58);
+            extra1 = '<text x="' + f2(tx) + '" y="' + f2(y1) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" stroke="' + rawLed + '" stroke-width="3.6" stroke-opacity="0.38" fill="none">' + r1 + '</text>';
+          } else if (T.style === 'engrave') {
+            fill1 = '#131618';
+            extra1 = '<text x="' + f2(tx) + '" y="' + f2(y1 + 1.15) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" fill="#ffffff" opacity="0.26">' + r1 + '</text>';
+          }
+
+          const sh1 = T.style === 'engrave' ? '' : '<text x="' + f2(tx) + '" y="' + f2(y1 + 1.8) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" fill="#000000" opacity="0.62">' + r1 + '</text>';
+          let badgeXml = '';
+          if (bTxt.trim().length > 0) {
+            const bW = Math.max(58, bTxt.length * 10.5 + 22) * sc, bH = 29 * sc;
+            const bxB = pBox.x + pBox.w - padR - bW, byB = cyT - bH * 0.5;
+            badgeXml = '<rect x="' + f2(bxB) + '" y="' + f2(byB) + '" width="' + f2(bW) + '" height="' + f2(bH) + '" rx="' + f2(bH * 0.48) + '" fill="#10151a" stroke="' + cHi + '" stroke-opacity="0.68" stroke-width="1.15"/>' +
+              '<text x="' + f2(bxB + bW * 0.5) + '" y="' + f2(byB + bH * 0.5 + 4.4 * sc) + '" text-anchor="middle" font-family="' + esc(fo.fam) + '" font-size="' + f2(13 * sc) + '" font-weight="700" fill="' + cHotCenter + '">' + bTxt + '</text>';
+          }
+
+          typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' +
+            sh1 + extra1 +
+            '<text x="' + f2(tx) + '" y="' + f2(y1) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" fill="' + fill1 + '">' + r1 + '</text>' +
+            (has2 ? '<text x="' + f2(tx) + '" y="' + f2(y2) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600" fill="#cbd5e1" opacity="0.86">' + r2 + '</text>' : '') +
+            badgeXml + '</g>';
+        }
+
+        const ox0 = CX - W * 0.5, oy0 = CY - H * 0.5;
+        const tight = opts.forceTight || (ui.tightExport && opts.isExport);
+        let dropShadowXml = '';
+        if (!tight) {
+          [11, 7.5, 4.5, 2].forEach((sp, si) => {
+            const opS = [0.045, 0.08, 0.13, 0.20][si];
+            dropShadowXml += '<path fill="#000000" opacity="' + opS + '" transform="translate(0,' + f2(1.5 + sp * 0.28) + ')" d="' + boxOutlinePath(W + sp * 2, H + sp * 2, R + sp, 0, isChamfer) + '"/>';
+          });
+        }
+
+        const padH = tight ? 0 : Math.max(20, haloBlurR + 12);
+        const vb = opts.customVb || (f2(ox0 - padH) + ' ' + f2(oy0 - padH) + ' ' + f2(W + padH * 2) + ' ' + f2(H + padH * 2));
+
+        // Zapis stanu wewnątrz eksportowanego pliku .SVG (do ponownej edycji!)
+        let metaDesc = '';
+        if (opts.isExport) {
+          const stCopy = clone(design);
+          if (stCopy.steel.customUri && stCopy.steel.customUri.length > 180000) stCopy.steel.customUri = '';
+          metaDesc = '\n  <desc id="spinwin-v15-state">' + esc(JSON.stringify(stCopy)) + '</desc>';
+        }
+
+        const pvdBlendCss = S.pvdBlend === 'glass' ? 'normal' : 'color';
+        const pvdAlpha = S.pvdBlend === 'glass' ? f2(clamp((S.pvdOp / 100) * 0.68, 0, 0.88)) : f2(clamp(S.pvdOp / 100, 0, 0.92));
+
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
+          '<defs>' +
+            ((fontImport || animStyle) ? '<style>' + fontImport + animStyle + '</style>' : '') +
+            '<clipPath id="' + id('cplate') + '"><path d="' + dPlate + '"/></clipPath>' +
+            '<clipPath id="' + id('cmoat') + '"><path fill-rule="evenodd" d="' + dFrameIn + ' ' + dCollarOut + '"/></clipPath>' +
+            (texUri ? '<pattern id="' + id('ptex') + '" patternUnits="userSpaceOnUse" x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + patW + '" height="' + patH + '"' + patTr + '><image href="' + texUri + '" x="0" y="0" width="' + patW + '" height="' + patH + '" preserveAspectRatio="none"/></pattern>' : '') +
+            '<linearGradient id="' + id('gfr-rim') + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '"><stop offset="0%" stop-color="' + cHi + '"/><stop offset="55%" stop-color="' + cMid + '"/><stop offset="100%" stop-color="' + cLo + '"/></linearGradient>' +
+            '<linearGradient id="' + id('gfr-body') + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '"><stop offset="0%" stop-color="' + mix(cHi, cMid, 0.35) + '"/><stop offset="52%" stop-color="' + cMid + '"/><stop offset="100%" stop-color="' + mix(cMid, cLo, 0.55) + '"/></linearGradient>' +
+            '<linearGradient id="' + id('gfr-slope') + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="' + mix(cLo, '#000000', 0.38) + '"/><stop offset="100%" stop-color="' + mix(cMid, cLo, 0.5) + '"/></linearGradient>' +
+            '<linearGradient id="' + id('gcol') + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="' + mix(cCollar, '#ffffff', 0.18) + '"/><stop offset="100%" stop-color="' + mix(cCollar, '#000000', 0.3) + '"/></linearGradient>' +
+            '<radialGradient id="' + id('gvig') + '" cx="50%" cy="48%" r="68%"><stop offset="52%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity="' + vigOp + '"/></radialGradient>' +
+            defs.join('') +
+          '</defs>' +
+
+          dropShadowXml +
+          haloXml +
+
+          '<!-- Ramka Zewnętrzna CNC -->' +
+          '<path fill-rule="evenodd" fill="#25231f" d="' + dOuter0 + ' ' + dFrameIn + '"/>' +
+          '<path fill-rule="evenodd" fill="url(#' + id('gfr-rim') + ')" d="' + boxOutlinePath(W, H, R, 0.7, isChamfer) + ' ' + dFrameIn + '"/>' +
+          '<path fill-rule="evenodd" fill="url(#' + id('gfr-body') + ')" d="' + dRimIn + ' ' + dFrameIn + '"/>' +
+          bevelXml +
+          '<path fill-rule="evenodd" fill="url(#' + id('gfr-slope') + ')" d="' + dSlopeOut + ' ' + dFrameIn + '"/>' +
+          frameBurnXml +
+
+          '<!-- Szczelina Obwodowa CAD + Odblask pod Rantem -->' +
+          '<path fill-rule="evenodd" fill="' + esc(gapColor) + '" d="' + dFrameIn + ' ' + dPlate + '"/>' +
+          (moatXml ? '<g clip-path="url(#' + id('cmoat') + ')">' + moatXml + '</g>' : '') +
+          '<path fill="none" stroke="#020304" stroke-width="1.1" opacity="0.86" d="' + dFrameIn + '"/>' +
+          rimCatchXml +
+
+          '<!-- Wewnętrzny Kołnierz i Ścianki 45° + Odbicie Światła -->' +
+          (colW > 0.2 ? '<path fill-rule="evenodd" fill="url(#' + id('gcol') + ')" d="' + dCollarOut + ' ' + dGroove + '"/><path fill-rule="evenodd" fill="#0f1214" d="' + dGroove + ' ' + dPlate + '"/>' : '') +
+          wallBounceXml +
+
+          '<!-- Tafla Stali + Własna Tekstura / 9 Tekstur + Maski PVD + Refleksy -->' +
+          '<g opacity="' + f2(clamp(S.alpha / 100, 0.1, 1)) + '">' +
+            '<path fill="' + basePlateCol + '" d="' + dPlate + '"/>' +
+            (texUri && S.texOp > 0 ? '<path fill="url(#' + id('ptex') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '" d="' + dPlate + '"/>' : '') +
+            (S.pvdOp > 0 ? '<path fill="' + pvdCol + '" opacity="' + pvdAlpha + '" style="mix-blend-mode:' + pvdBlendCss + '" d="' + dPlate + '"/>' : '') +
+            (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlate + '"/>' : '') +
+            '<g clip-path="url(#' + id('cplate') + ')">' +
+              reflexXml +
+              flashlightXml +
+            '</g>' +
+            '<path fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.7" d="' + dPlate + '"/>' +
+          '</g>' +
+
+          typoXml +
+          ledXml +
+        '</svg>';
+      }
+
+      /* =========================================================================
+         7. REAKTYWNY SYSTEM UI IN-PLACE (NAPRAWIA ZAMYKANIE PRÓBNIKA KOLORÓW iOS!)
+         ========================================================================= */
+      let syncHooks = [];
+      function resetSyncHooks() { syncHooks = []; }
+      function onSync(fn) { syncHooks.push(fn); fn(); }
+      function syncUI() { for (let i = 0; i < syncHooks.length; i++) syncHooks[i](); }
+
+      let rafPending = 0;
+      function schedulePreview() {
+        if (rafPending) return;
+        rafPending = requestAnimationFrame(() => { rafPending = 0; renderStage(); });
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.classList.remove('opacity-0', 'translate-y-2');
+        t.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.classList.remove('opacity-100', 'translate-y-0');
+          t.classList.add('opacity-0', 'translate-y-2');
+        }, 2100);
+      }
+
+      function el(tag, cls, html) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (html !== undefined) n.innerHTML = html;
+        return n;
+      }
+
+      function makeSlider(cfg) {
+        const card = el('div', 'slider-card' + (cfg.hi ? ' hi' : ''));
+        const head = el('div', 'flex items-center justify-between gap-2 text-xs mb-1');
+        const lbl  = el('span', 'text-slate-200 font-medium truncate', esc(cfg.label));
+        const val  = el('span', 'mono text-[#e5cfa9] font-bold shrink-0');
+        head.append(lbl, val);
+
+        const row = el('div', 'flex items-center gap-2');
+        const bMin = el('button', 'step-btn', '−'); bMin.type = 'button';
+        const bPls = el('button', 'step-btn', '+'); bPls.type = 'button';
+        const trk = el('div', 'fader-track');
+        const rail = el('div', 'fader-rail');
+        const fill = el('div', 'fader-fill');
+        const thm  = el('div', 'fader-thumb');
+        rail.appendChild(fill); trk.append(rail, thm);
+        row.append(bMin, trk, bPls);
+        card.append(head, row);
+
+        const dec = (String(cfg.step).split('.')[1] || '').length;
+        const snap = raw => {
+          let v = cfg.step > 0 ? Math.round((raw - cfg.min) / cfg.step) * cfg.step + cfg.min : raw;
+          return clamp(Number(v.toFixed(dec)), cfg.min, cfg.max);
+        };
+
+        function paint() {
+          const cur = clamp(cfg.get(), cfg.min, cfg.max);
+          const pct = clamp(((cur - cfg.min) / ((cfg.max - cfg.min) || 1)) * 100, 0, 100);
+          fill.style.width = pct + '%';
+          thm.style.left = pct + '%';
+          val.textContent = cfg.format ? cfg.format(cur) : (cur + (cfg.unit || ''));
+          if (cfg.dynLabel) lbl.textContent = cfg.dynLabel();
+        }
+
+        function commit(next) {
+          cfg.set(snap(next));
+          syncUI();
+          schedulePreview();
+        }
+
+        bMin.addEventListener('click', () => commit(num(cfg.get()) - cfg.step));
+        bPls.addEventListener('click', () => commit(num(cfg.get()) + cfg.step));
+
+        let drag = false;
+        const scrub = cx => {
+          const r = trk.getBoundingClientRect();
+          if (!r.width) return;
+          commit(cfg.min + clamp((cx - r.left) / r.width, 0, 1) * (cfg.max - cfg.min));
+        };
+        trk.addEventListener('pointerdown', e => {
+          e.preventDefault(); e.stopPropagation();
+          drag = true;
+          try { trk.setPointerCapture(e.pointerId); } catch (err) {}
+          scrub(e.clientX);
+        });
+        trk.addEventListener('pointermove', e => {
+          if (!drag) return;
+          e.preventDefault(); e.stopPropagation();
+          scrub(e.clientX);
+        });
+        const end = e => {
+          if (!drag) return;
+          drag = false;
+          try { trk.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+        trk.addEventListener('pointerup', end);
+        trk.addEventListener('pointercancel', end);
+
+        onSync(paint);
+        return card;
+      }
+
+      // Trwały natywny próbnik <input type="color"> (nie niszczy DOM, więc nie zamyka się na iPhonie!)
+      function makeColorChip(label, getHex, setHex, isActiveFn) {
+        const lab = el('label', 'subcard px-2.5 py-1.5 inline-flex items-center gap-2 cursor-pointer select-none');
+        const sp  = el('span', 'text-xs font-semibold text-slate-200', esc(label));
+        const inp = document.createElement('input');
+        inp.type = 'color';
+        inp.className = 'w-7 h-6 shrink-0';
+        inp.value = getHex();
+        inp.addEventListener('input', () => {
+          setHex(inp.value);
+          syncUI();
+          schedulePreview();
+        });
+        lab.append(sp, inp);
+        onSync(() => {
+          const h = getHex();
+          if (document.activeElement !== inp && inp.value.toLowerCase() !== h.toLowerCase()) inp.value = h;
+          const act = isActiveFn ? isActiveFn() : false;
+          lab.style.borderColor = act ? '#34d399' : '#1b2636';
+        });
+        return lab;
+      }
+
+      function makeAccordion(secId, title, badgeFn, buildFn) {
+        const wrap = el('section', 'acc-card');
+        const head = el('button', 'acc-head'); head.type = 'button';
+        const tEl  = el('span', 'text-xs sm:text-[13px] font-bold text-white truncate', esc(title));
+        const rBox = el('div', 'flex items-center gap-2 shrink-0');
+        const bdg  = el('span', 'text-[10px] mono px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30');
+        const arr  = el('span', 'text-slate-400 text-xs');
+        rBox.append(bdg, arr); head.append(tEl, rBox);
+
+        const body = el('div', 'acc-body space-y-2.5');
+        buildFn(body);
+
+        function syncOpen() {
+          const list = ui.openSec[ui.tab] || [];
+          const open = list.includes(secId);
+          body.style.display = open ? 'block' : 'none';
+          arr.textContent = open ? '▲' : '▼';
+          if (badgeFn) bdg.textContent = badgeFn();
+        }
+        head.addEventListener('click', () => {
+          const list = ui.openSec[ui.tab] || [];
+          const i = list.indexOf(secId);
+          if (i >= 0) list.splice(i, 1); else list.push(secId);
+          ui.openSec[ui.tab] = list;
+          syncOpen();
+        });
+        onSync(syncOpen);
+        wrap.append(head, body);
+        return wrap;
+      }
+
+      /* =========================================================================
+         8. RENDEROWANIE SCENY PODGLĄDU ORAZ 5 ZAKŁADEK ROBOCZYCH
+         ========================================================================= */
+      function renderStage() {
+        const box = document.getElementById('stage-svg-box');
+        const camTxt = { '1to1': '👁 1:1', '2col': '👁 2 Kol.', 'macro': '🔍 Makro 2.5x' };
+        const bgTxt  = { dark: 'Tło: Czarne', mesh: 'Deseń iOS', photo: 'Jasne Foto' };
+        document.getElementById('pill-cam').textContent = camTxt[ui.cam];
+        document.getElementById('pill-bg').textContent  = bgTxt[ui.bg];
+
+        if (ui.cam === '2col') {
+          box.innerHTML = '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
+            compileSvg(st, { uid: 'c1' }) +
+            compileSvg(st, { uid: 'c2', hexOv: '#f08c18', txtOv: { l1: 'Teddy To Go', l2: 'SN: T2G-01', badge: '50/50' } }) + '</div>';
+        } else if (ui.cam === 'macro') {
+          const W = st.shape.w, H = st.shape.h;
+          const zw = Math.round(W * 0.46), zh = Math.round(H * 0.46);
+          let vx = Math.round(CX - zw * 0.5), vy = Math.round(CY - H * 0.5 - 22);
+          if (!st.ring360) {
+            if (st.activeSide === 'bottom') vy = Math.round(CY + H * 0.5 - zh + 22);
+            else if (st.activeSide === 'left') { vx = Math.round(CX - W * 0.5 - 22); vy = Math.round(CY - zh * 0.5); }
+            else if (st.activeSide === 'right') { vx = Math.round(CX + W * 0.5 - zw + 22); vy = Math.round(CY - zh * 0.5); }
+          }
+          box.innerHTML = compileSvg(st, { uid: 'm1', customVb: vx + ' ' + vy + ' ' + zw + ' ' + zh });
+        } else {
+          box.innerHTML = compileSvg(st, { uid: 'p1' });
+        }
+      }
+
+      const SIDE_LBL = { top: '▲ Góra', bottom: '▼ Dół', left: '◀ Lewo', right: '▶ Prawo' };
+      const PAIR_MAP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+
+      function setSideProp(prop, val) {
+        st.ring360 = false;
+        st.factoryId = 'custom';
+        const sKey = st.activeSide || 'top';
+        st.sides[sKey].on = true;
+        const targets = st.sideSync === 'all'
+          ? ['top', 'bottom', 'left', 'right']
+          : (st.sideSync === 'pairs' ? [sKey, PAIR_MAP[sKey]] : [sKey]);
+        targets.forEach(k => { st.sides[k][prop] = val; });
+      }
+
+      function buildActiveTab() {
+        const host = document.getElementById('panel-host');
+        host.innerHTML = '';
+        resetSyncHooks();
+
+        /* =====================================================================
+           TAB 1: ✨ SZABLONY (14 GOTOWYCH FABRYCZNYCH + MOJE ZAPISANE)
+           ===================================================================== */
+        if (ui.tab === 1) {
+          host.appendChild(createTemplatesSection1());
+          host.appendChild(createTemplatesSection2());
+          return;
+        }
+
+        /* =====================================================================
+           TAB 2: 💡 LED (2 CZYTELNIE ROZDZIELONE RUBRYKI!)
+           ===================================================================== */
+        if (ui.tab === 2) {
+          // RUBRYKA 1: PROSTA PERSONALIZACJA STYLU #30 I PŁYNNY ODDECH
+          host.appendChild(makeAccordion('t2_s1', '1. Styl #30 i Płynny Oddech (Prosta Personalizacja)', () => st.led.hex.toUpperCase(), body => {
+            // 12 szybkich próbek + trwały próbnik iOS
+            const swBox = el('div', 'subcard p-2.5 space-y-2');
+            const swGrid = el('div', 'grid grid-cols-3 sm:grid-cols-6 gap-1.5');
+            LED_SWATCHES_12.forEach(sw => {
+              const b = el('button', 'p-1.5 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer');
+              b.type = 'button';
+              const dot = el('span', 'w-3.5 h-3.5 rounded-full shrink-0 border border-white/30');
+              dot.style.background = sw.hex;
+              b.append(dot, el('span', 'text-[10.5px] font-semibold text-slate-200 truncate', esc(sw.name)));
+              b.addEventListener('click', () => {
+                st.factoryId = 'custom'; setLedHex(st, sw.hex);
+                syncUI(); schedulePreview();
+              });
+              onSync(() => {
+                const act = st.led.hex.toLowerCase() === sw.hex.toLowerCase();
+                b.style.borderColor = act ? '#34d399' : '#1b2636';
+                b.style.background  = act ? '#132723' : '#0d131c';
+              });
+              swGrid.appendChild(b);
+            });
+            swBox.appendChild(swGrid);
+
+            const pickRow = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-1');
+            pickRow.appendChild(makeColorChip('🎨 Własny Kolor iOS', () => st.led.hex, hx => {
+              st.factoryId = 'custom'; setLedHex(st, hx);
+            }));
+            const hexTag = el('span', 'mono text-xs font-bold text-emerald-300');
+            onSync(() => { hexTag.textContent = st.led.hex.toUpperCase(); });
+            pickRow.appendChild(hexTag);
+            swBox.appendChild(pickRow);
+
+            // 3 płynne suwaki HSL
+            const hslGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1');
+            hslGrid.append(
+              makeSlider({ label: 'Odcień Barwy (H)', min: 0, max: 360, step: 1, hi: true, get: () => st.led.h, set: v => { st.led.h = v; st.led.hex = hslToHex(st.led.h, st.led.s, st.led.l); }, unit: '°' }),
+              makeSlider({ label: 'Nasycenie (S)', min: 0, max: 100, step: 1, get: () => st.led.s, set: v => { st.led.s = v; st.led.hex = hslToHex(st.led.h, st.led.s, st.led.l); }, unit: '%' }),
+              makeSlider({ label: 'Jasność Koloru (L)', min: 20, max: 80, step: 1, get: () => st.led.l, set: v => { st.led.l = v; st.led.hex = hslToHex(st.led.h, st.led.s, st.led.l); }, unit: '%' })
+            );
+            swBox.appendChild(hslGrid);
+            body.appendChild(swBox);
+
+            // Kluczowe suwaki efektu #30
+            const mainSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            mainSliders.append(
+              makeSlider({ label: 'Moc Świecenia Diody', min: 0, max: 180, step: 2, hi: true, get: () => st.led.power, set: v => st.led.power = v, unit: '%' }),
+              makeSlider({ label: 'Odbicie na Ściankach 45° i pod Ramką', min: 0, max: 160, step: 4, hi: true, get: () => st.led.wallBounce, set: v => st.led.wallBounce = v, unit: '%' }),
+              makeSlider({ label: 'Wielkość Hotspotu (0% = Równy)', min: 0, max: 85, step: 1, get: () => st.led.hotSize, set: v => { st.led.hotSize = v; if (v > 0 && st.led.hotPower === 0) st.led.hotPower = 85; }, format: v => v === 0 ? '0% (Równy)' : v + '%' }),
+              makeSlider({ label: 'Jasność Hotspotu', min: 0, max: 150, step: 2, get: () => st.led.hotPower, set: v => st.led.hotPower = v, unit: '%' }),
+              makeSlider({ label: 'Mgiełka Poświaty na Zewnątrz (Halo)', min: 0, max: 160, step: 4, get: () => st.led.halo, set: v => st.led.halo = v, unit: '%' })
+            );
+            body.appendChild(mainSliders);
+
+            // Odcień Hotspotu
+            const tintRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            [
+              { id: 'mint30', lbl: 'Miętowy #30 (Naturalny)' },
+              { id: 'led',    lbl: 'Czysty Kolor LED' },
+              { id: 'gold',   lbl: 'Ciepłe Złoto' },
+              { id: 'xenon',  lbl: 'Biały Xenon' }
+            ].forEach(ht => {
+              const b = el('button', 'pill-btn', esc(ht.lbl)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.led.hotTint = ht.id;
+                if (st.led.hotSize === 0) { st.led.hotSize = 22; st.led.hotPower = 88; }
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('on', st.led.hotTint === ht.id));
+              tintRow.appendChild(b);
+            });
+            body.appendChild(tintRow);
+
+            // 6 Gotowych Płynnych Stylów Pulsowania (Bez gaśnięcia klosza)
+            body.appendChild(el('div', 'text-[11px] text-emerald-300 font-bold pt-1', 'Gotowe płynne style pulsowania (bez gaśnięcia szkła klosza):'));
+            const pGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+            PULSE_PRESETS_6.forEach(pp => {
+              const b = el('button', 'pill-btn', esc(pp.name)); b.type = 'button';
+              b.addEventListener('click', () => { setPulsePreset(st, pp.id); syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.pulse.id === pp.id));
+              pGrid.appendChild(b);
+            });
+            body.appendChild(pGrid);
+
+            const pSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            pSliders.append(
+              makeSlider({
+                label: 'Prędkość / Częstotliwość', min: 0.20, max: 3.50, step: 0.05, hi: true,
+                get: () => st.pulse.hz,
+                set: v => { st.pulse.id = 'custom'; if (st.pulse.mode === 'static') st.pulse.mode = 'sine'; st.pulse.hz = v; },
+                format: v => Number(v).toFixed(2) + ' Hz (' + (1 / v).toFixed(1) + 's)'
+              }),
+              makeSlider({
+                label: 'Minimalny Żar przy Przygasaniu', min: 0, max: 85, step: 2,
+                get: () => st.pulse.minGlow,
+                set: v => { st.pulse.id = 'custom'; if (st.pulse.mode === 'static') st.pulse.mode = 'sine'; st.pulse.minGlow = v; },
+                unit: '%'
+              })
+            );
+            body.appendChild(pSliders);
+          }));
+
+          // RUBRYKA 2: ZAAWANSOWANE PARAMETRY LED I OSOBNE 4 BOKI (DOMYŚLNIE ZWINIĘTA!)
+          host.appendChild(makeAccordion('t2_s2', '2. Zaawansowane Parametry LED i Osobne 4 Boki (Pełna Tabela)', () => {
+            if (st.ring360) return 'Obwód 360°';
+            return ['top','bottom','left','right'].filter(k => st.sides[k].on).length + ' bok(i)';
+          }, body => {
+            // Przełączniki 4 boków + 360°
+            const sideTogs = el('div', 'grid grid-cols-3 sm:grid-cols-5 gap-1.5');
+            ['top', 'bottom', 'left', 'right'].forEach(sk => {
+              const b = el('button', 'pill-btn', esc(SIDE_LBL[sk])); b.type = 'button';
+              b.addEventListener('click', () => {
+                if (st.ring360) { st.ring360 = false; ['top','bottom','left','right'].forEach(k => st.sides[k].on = (k === sk)); }
+                else st.sides[sk].on = !st.sides[sk].on;
+                if (st.sides[sk].on) st.activeSide = sk;
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('on', !st.ring360 && st.sides[sk].on));
+              sideTogs.appendChild(b);
+            });
+            const b360 = el('button', 'pill-btn', '● Obwód 360°'); b360.type = 'button';
+            b360.addEventListener('click', () => { st.ring360 = !st.ring360; syncUI(); schedulePreview(); });
+            onSync(() => b360.classList.toggle('gold-on', st.ring360));
+            sideTogs.appendChild(b360);
+            body.appendChild(sideTogs);
+
+            // Tryb synchronizacji wymiarów boków
+            const syncRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+            [
+              { id: 'single', lbl: '🔓 Każdy bok osobno' },
+              { id: 'pairs',  lbl: '⚖️ Parami (G=D, L=P)' },
+              { id: 'all',    lbl: '🔗 Wszystkie 4 równe' }
+            ].forEach(sm => {
+              const b = el('button', 'pill-btn', esc(sm.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.sideSync = sm.id; syncUI(); });
+              onSync(() => b.classList.toggle('gold-on', st.sideSync === sm.id));
+              syncRow.appendChild(b);
+            });
+            body.appendChild(syncRow);
+
+            // Wybór edytowanego boku + kopiowanie
+            const editRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            ['top', 'bottom', 'left', 'right'].forEach(sk => {
+              const b = el('button', 'pill-btn'); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.ring360 = false; st.activeSide = sk; st.sides[sk].on = true;
+                syncUI(); schedulePreview();
+              });
+              onSync(() => {
+                const s = st.sides[sk];
+                b.textContent = SIDE_LBL[sk] + ' (' + s.wPct + '%×' + s.hPx + 'px)';
+                b.classList.toggle('on', !st.ring360 && st.activeSide === sk);
+              });
+              editRow.appendChild(b);
+            });
+            body.appendChild(editRow);
+
+            const cpBtn = el('button', 'pill-btn w-full !py-1.5 !text-[11px]', '⇄ Kopiuj wymiary: Góra ➔ Dół oraz Lewo ➔ Prawo');
+            cpBtn.type = 'button';
+            cpBtn.addEventListener('click', () => {
+              const bOn = st.sides.bottom.on, rOn = st.sides.right.on;
+              st.sides.bottom = Object.assign({}, clone(st.sides.top), { on: bOn });
+              st.sides.right  = Object.assign({}, clone(st.sides.left), { on: rOn });
+              syncUI(); schedulePreview();
+              toast('Skopiowano wymiary Góra➔Dół i Lewo➔Prawo');
+            });
+            body.appendChild(cpBtn);
+
+            // 6 suwaków indywidualnego boku
+            const sGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            sGrid.append(
+              makeSlider({
+                label: 'Szerokość Paska', dynLabel: () => st.ring360 ? 'Pierścień 360°' : ('Szerokość (' + SIDE_LBL[st.activeSide] + ')'),
+                min: 15, max: 82, step: 1, hi: true,
+                get: () => st.sides[st.activeSide].wPct, set: v => setSideProp('wPct', v), unit: '%'
+              }),
+              makeSlider({
+                label: 'Wysokość Diody', dynLabel: () => st.ring360 ? 'Grubość Pierścienia 360°' : ('Wysokość (' + SIDE_LBL[st.activeSide] + ')'),
+                min: 4, max: 26, step: 0.5, hi: true,
+                get: () => st.ring360 ? st.ringH : st.sides[st.activeSide].hPx,
+                set: v => { if (st.ring360) st.ringH = v; else setSideProp('hPx', v); }, unit: ' px'
+              }),
+              makeSlider({ label: 'Przesunięcie wzdłuż Krawędzi', min: -40, max: 40, step: 1, get: () => st.sides[st.activeSide].offsetPct, set: v => setSideProp('offsetPct', v), unit: '%' }),
+              makeSlider({ label: 'Korekta Odległości od Ramki (0 = 1:1)', min: -5, max: 12, step: 0.5, get: () => st.sides[st.activeSide].gapAdj, set: v => setSideProp('gapAdj', v), unit: ' px' }),
+              makeSlider({ label: 'Kąt Ścięcia Wnęki', min: 30, max: 62, step: 1, get: () => st.sides[st.activeSide].angle, set: v => setSideProp('angle', v), unit: '°' }),
+              makeSlider({ label: 'Ilość Segmentów na Boku', min: 1, max: 3, step: 1, get: () => st.sides[st.activeSide].count, set: v => setSideProp('count', Math.round(v)), unit: ' szt.' })
+            );
+            body.appendChild(sGrid);
+
+            // 5 Profili Dyfuzora
+            body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-1', '5 Profili Dyfuzora Klosza:'));
+            const dRow = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+            [
+              { id: 'akryl30', lbl: 'Klosz Akrylowy #30' },
+              { id: 'oled',    lbl: 'Gładki OLED' },
+              { id: 'laser',   lbl: 'Żarnik Laser' },
+              { id: 'ring',    lbl: 'Tunel Ring' },
+              { id: 'ribs',    lbl: 'Gęste Prążki' }
+            ].forEach(df => {
+              const b = el('button', 'pill-btn', esc(df.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.led.diffuser = df.id; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.led.diffuser === df.id));
+              dRow.appendChild(b);
+            });
+            body.appendChild(dRow);
+
+            const dfSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            dfSliders.append(
+              makeSlider({ label: 'Mikro-Prążki i Faska Klosza', min: 0, max: 100, step: 4, get: () => st.led.ribsOp, set: v => st.led.ribsOp = v, unit: '%' }),
+              makeSlider({ label: 'Przyciemnienie Końców 45°', min: 0, max: 100, step: 2, get: () => st.led.darkEnds, set: v => st.led.darkEnds = v, unit: '%' })
+            );
+            body.appendChild(dfSliders);
+
+            // Strumień „Latarka” na stal
+            body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-1', 'Strumień Świetlny na Stal („Latarka”):'));
+            const flRow = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+            [
+              { id: 'none',    lbl: 'Brak (Ścianki #30)' },
+              { id: 'mist',    lbl: 'Subtelna Mgła' },
+              { id: 'curtain', lbl: 'Równa Kurtyna' },
+              { id: 'cone',    lbl: 'Stożek Latarka' },
+              { id: 'spot',    lbl: 'Wąski Snop' }
+            ].forEach(fm => {
+              const b = el('button', 'pill-btn', esc(fm.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.led.flashlightMode = fm.id; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.led.flashlightMode === fm.id));
+              flRow.appendChild(b);
+            });
+            body.appendChild(flRow);
+
+            const flSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+            flSliders.append(
+              makeSlider({ label: 'Moc Latarki na Stali', min: 0, max: 150, step: 5, get: () => st.led.flashlightPower, set: v => { st.led.flashlightPower = v; if (v > 0 && st.led.flashlightMode === 'none') st.led.flashlightMode = 'cone'; }, unit: '%' }),
+              makeSlider({ label: 'Zasięg Strumienia w Głąb', min: 15, max: 95, step: 2, get: () => st.led.flashlightDepth, set: v => st.led.flashlightDepth = v, unit: '%' }),
+              makeSlider({ label: 'Kąt Rozwarcia Stożka', min: -30, max: 60, step: 2, get: () => st.led.flashlightSpread, set: v => st.led.flashlightSpread = v, unit: '°' })
+            );
+            body.appendChild(flSliders);
+
+            // Paląca się ramka CNC 360°
+            body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-1', 'Paląca się Zewnętrzna Ramka CNC:'));
+            const bzRow = el('div', 'grid grid-cols-3 gap-1.5');
+            [
+              { id: 'led',  lbl: 'Przy Diodzie' },
+              { id: 'half', lbl: 'Górna Połowa' },
+              { id: '360',  lbl: 'Cała Ramka 360°' }
+            ].forEach(bz => {
+              const b = el('button', 'pill-btn', esc(bz.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.led.frameBurnZone = bz.id; if (st.led.frameBurn === 0) st.led.frameBurn = 65; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('gold-on', st.led.frameBurnZone === bz.id && st.led.frameBurn > 0));
+              bzRow.appendChild(b);
+            });
+            body.appendChild(bzRow);
+
+            const bzSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            bzSliders.append(
+              makeSlider({ label: 'Moc Palenia Ramki', min: 0, max: 160, step: 5, get: () => st.led.frameBurn, set: v => st.led.frameBurn = v, unit: '%' }),
+              makeSlider({ label: 'Promień Rozmycia Halo', min: 4, max: 36, step: 1, get: () => st.led.haloBlur, set: v => st.led.haloBlur = v, unit: ' px' })
+            );
+            body.appendChild(bzSliders);
+          }));
+          return;
+        }
+
+        /* =====================================================================
+           TAB 3: 🔩 STAL I TEKSTURY (9 TEKSTUR + WŁASNE ZDJĘCIE + PVD + REFLEKSY)
+           ===================================================================== */
+        if (ui.tab === 3) {
+          // SEKCJA 1: BIBLIOTEKA 9 TEKSTUR I WŁASNA TEKSTURA Z TELEFONU
+          host.appendChild(makeAccordion('t3_s1', '1. Biblioteka Tekstur Stali i Własna Tekstura', () => {
+            return st.steel.customUri ? 'Własna' : st.steel.texId;
+          }, body => {
+            const upRow = el('div', 'flex flex-wrap items-center gap-2');
+            const bUp = el('button', 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer', '📂 Wgraj własną teksturę stali (JPG / PNG / WebP / SVG)');
+            bUp.type = 'button';
+            bUp.addEventListener('click', () => document.getElementById('tex-file-in').click());
+            upRow.appendChild(bUp);
+
+            const bClr = el('button', 'px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 cursor-pointer', '✕ Usuń własną');
+            bClr.type = 'button';
+            bClr.addEventListener('click', () => {
+              st.steel.customUri = ''; st.steel.customName = '';
+              syncUI(); schedulePreview();
+              toast('Przywrócono proceduralną teksturę stali');
+            });
+            onSync(() => { bClr.style.display = st.steel.customUri ? 'inline-flex' : 'none'; });
+            upRow.appendChild(bClr);
+            body.appendChild(upRow);
+
+            const texGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+            TEXTURES_9.forEach(tx => {
+              const b = el('button', 'p-2 rounded-xl border text-left cursor-pointer transition-all');
+              b.type = 'button';
+              b.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(tx.name) + '</div><div class="text-[10px] text-slate-400 truncate">' + esc(tx.sub) + '</div>';
+              b.addEventListener('click', () => {
+                st.steel.customUri = ''; st.steel.texId = tx.id;
+                syncUI(); schedulePreview();
+              });
+              onSync(() => {
+                const act = !st.steel.customUri && st.steel.texId === tx.id;
+                b.style.borderColor = act ? '#34d399' : '#1b2636';
+                b.style.background  = act ? '#132723' : '#0b1018';
+              });
+              texGrid.appendChild(b);
+            });
+            body.appendChild(texGrid);
+
+            const stSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1');
+            stSliders.append(
+              makeSlider({ label: 'Intensywność / Krycie Tekstury', min: 0, max: 100, step: 2, hi: true, get: () => st.steel.texOp, set: v => st.steel.texOp = v, unit: '%' }),
+              makeSlider({ label: 'Skala Tekstury', min: 40, max: 240, step: 5, get: () => st.steel.texScale, set: v => st.steel.texScale = v, unit: '%' }),
+              makeSlider({ label: 'Obrót Tekstury', min: 0, max: 180, step: 5, get: () => st.steel.texRot, set: v => st.steel.texRot = v, unit: '°' }),
+              makeSlider({ label: 'Przyciemnienie Bazy Stali', min: 0, max: 90, step: 2, hi: true, get: () => st.steel.dark, set: v => st.steel.dark = v, unit: '%' }),
+              makeSlider({ label: 'Przezroczystość Tafli (Alpha Szkło)', min: 10, max: 100, step: 2, get: () => st.steel.alpha, set: v => st.steel.alpha = v, unit: '%' }),
+              makeSlider({ label: 'Winieta Wgłębienia 3D', min: 0, max: 100, step: 4, get: () => st.steel.vignette, set: v => st.steel.vignette = v, unit: '%' })
+            );
+            body.appendChild(stSliders);
+          }));
+
+          // SEKCJA 2: KOLOROWE MASKI PVD (BUTELKOWA ZIELEŃ I INNE) + RAMKA = STAL
+          host.appendChild(makeAccordion('t3_s2', '2. Kolorowe Maski PVD (Butelkowa Zieleń i inne) + Ramka = Stal', () => {
+            return st.steel.pvdOp > 0 ? (st.steel.pvdOp + '%') : 'Brak';
+          }, body => {
+            const mGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+            PVD_MASKS_10.forEach(pm => {
+              const b = el('button', 'pill-btn !text-[10.5px]', esc(pm.name)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.steel.pvdId = pm.id; st.steel.pvdHex = pm.hex; st.steel.pvdOp = pm.op; st.steel.pvdAuto = Boolean(pm.auto);
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('on', st.steel.pvdId === pm.id));
+              mGrid.appendChild(b);
+            });
+            body.appendChild(mGrid);
+
+            const blendRow = el('div', 'flex flex-wrap items-center gap-1.5');
+            [
+              { id: 'pvd',   lbl: 'Anodowanie PVD (Zachowaj Rysy)' },
+              { id: 'glass', lbl: 'Przydymione Szkło' }
+            ].forEach(bm => {
+              const b = el('button', 'pill-btn flex-1', esc(bm.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.steel.pvdBlend = bm.id; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.steel.pvdBlend === bm.id));
+              blendRow.appendChild(b);
+            });
+            blendRow.appendChild(makeColorChip('Własna Maska', () => st.steel.pvdHex, hx => {
+              st.steel.pvdId = 'custom'; st.steel.pvdAuto = false; st.steel.pvdHex = hx;
+              if (st.steel.pvdOp === 0) st.steel.pvdOp = 42;
+            }, () => st.steel.pvdId === 'custom'));
+            body.appendChild(blendRow);
+
+            body.appendChild(makeSlider({
+              label: 'Moc / Krycie Maski Kolorowej', min: 0, max: 100, step: 2, hi: true,
+              get: () => st.steel.pvdOp, set: v => st.steel.pvdOp = v,
+              format: v => v + '% (Przezr. ' + (100 - v) + '%)'
+            }));
+
+            const syncRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+            const bSnap = el('button', 'pill-btn !border-[#d4b483]/50 !text-[#fef3c7]', '⚡ Dostosuj Ramkę do Stali (Teraz)');
+            bSnap.type = 'button';
+            bSnap.addEventListener('click', () => {
+              const pvdH = st.steel.pvdAuto ? st.led.hex : st.steel.pvdHex;
+              const base = st.steel.pvdOp > 0 ? mix('#454948', pvdH, st.steel.pvdOp / 135) : mix('#646867', '#16181a', st.steel.dark / 112);
+              st.frame.cMid = base; st.frame.cHi = mix(base, '#ffffff', 0.36); st.frame.cLo = mix(base, '#050709', 0.55);
+              st.frame.matId = 'custom';
+              syncUI(); schedulePreview();
+              toast('Dopasowano kolor ramki do stali');
+            });
+            const bAuto = el('button', 'pill-btn'); bAuto.type = 'button';
+            bAuto.addEventListener('click', () => { st.frame.autoSync = !st.frame.autoSync; syncUI(); schedulePreview(); });
+            onSync(() => {
+              bAuto.textContent = '🔗 Auto-Sync Ramki ze Stalą: ' + (st.frame.autoSync ? 'WŁ' : 'WYŁ');
+              bAuto.classList.toggle('gold-on', st.frame.autoSync);
+            });
+            syncRow.append(bSnap, bAuto);
+            body.appendChild(syncRow);
+          }));
+
+          // SEKCJA 3: TABLICA REFLEKSÓW SZKŁA (3 WARSTWY R1–R3)
+          host.appendChild(makeAccordion('t3_s3', '3. Tablica Refleksów Szkła (3 Warstwy R1–R3)', () => {
+            return st.reflex.slots.filter(x => x.on && x.op > 0).length + ' akt.';
+          }, body => {
+            const topR = el('div', 'flex items-center justify-between gap-2');
+            topR.appendChild(el('span', 'text-[11px] text-slate-300 font-semibold', 'Gotowe układy refleksów:'));
+            const bRnd = el('button', 'px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer', '🎲 Losuj Wariację');
+            bRnd.type = 'button';
+            bRnd.addEventListener('click', () => {
+              const shapes = ['band', 'cut', 'double', 'arc', 'soft'];
+              st.reflex.presetId = 'custom';
+              st.reflex.slots = [0, 1, 2].map(i => ({
+                on: i === 0 || Math.random() > 0.35,
+                shape: shapes[Math.floor(Math.random() * shapes.length)],
+                op: 12 + Math.floor(Math.random() * 18),
+                ang: Math.floor(Math.random() * 180),
+                x: -30 + Math.floor(Math.random() * 60),
+                y: -25 + Math.floor(Math.random() * 50),
+                w: 22 + Math.floor(Math.random() * 36),
+                sh: 15 + Math.floor(Math.random() * 75)
+              }));
+              syncUI(); schedulePreview();
+              toast('Wylosowano nową kombinację refleksów');
+            });
+            topR.appendChild(bRnd);
+            body.appendChild(topR);
+
+            const rpGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+            REFLEX_PRESETS_6.forEach(rp => {
+              const b = el('button', 'pill-btn', esc(rp.name)); b.type = 'button';
+              b.addEventListener('click', () => { applyReflexPreset(st, rp.id); syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.reflex.presetId === rp.id));
+              rpGrid.appendChild(b);
+            });
+            body.appendChild(rpGrid);
+
+            const slotRow = el('div', 'grid grid-cols-3 gap-1.5 pt-1');
+            [0, 1, 2].forEach(i => {
+              const b = el('button', 'pill-btn'); b.type = 'button';
+              b.addEventListener('click', () => { st.reflex.activeSlot = i; syncUI(); });
+              onSync(() => {
+                const s = st.reflex.slots[i];
+                b.textContent = 'Warstwa R' + (i + 1) + ' (' + (s.on && s.op > 0 ? s.op + '%' : 'WYŁ') + ')';
+                b.classList.toggle('gold-on', st.reflex.activeSlot === i);
+              });
+              slotRow.appendChild(b);
+            });
+            body.appendChild(slotRow);
+
+            const curS = () => st.reflex.slots[st.reflex.activeSlot];
+            const togBtn = el('button', 'pill-btn w-full'); togBtn.type = 'button';
+            togBtn.addEventListener('click', () => {
+              curS().on = !curS().on;
+              if (curS().on && curS().op === 0) curS().op = 20;
+              st.reflex.presetId = 'custom';
+              syncUI(); schedulePreview();
+            });
+            onSync(() => {
+              togBtn.textContent = curS().on ? ('✓ Warstwa R' + (st.reflex.activeSlot + 1) + ' Włączona') : ('Warstwa R' + (st.reflex.activeSlot + 1) + ' Wyłączona');
+              togBtn.classList.toggle('on', curS().on);
+            });
+            body.appendChild(togBtn);
+
+            const shRow = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+            [
+              { id: 'band',   lbl: 'Miękki Pas' },
+              { id: 'cut',    lbl: 'Ostre Cięcie' },
+              { id: 'double', lbl: 'Podwójna' },
+              { id: 'arc',    lbl: 'Wygięty Łuk' },
+              { id: 'soft',   lbl: 'Softbox' }
+            ].forEach(sh => {
+              const b = el('button', 'pill-btn', esc(sh.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { curS().shape = sh.id; curS().on = true; st.reflex.presetId = 'custom'; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', curS().shape === sh.id));
+              shRow.appendChild(b);
+            });
+            body.appendChild(shRow);
+
+            const rfSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            rfSliders.append(
+              makeSlider({ label: 'Moc Refleksu', min: 0, max: 100, step: 1, hi: true, get: () => curS().op, set: v => { curS().op = v; if (v > 0) curS().on = true; st.reflex.presetId = 'custom'; }, unit: '%' }),
+              makeSlider({ label: 'Kąt Obrotu', min: 0, max: 360, step: 4, hi: true, get: () => curS().ang, set: v => { curS().ang = v; st.reflex.presetId = 'custom'; }, unit: '°' }),
+              makeSlider({ label: 'Pozycja X', min: -100, max: 100, step: 4, get: () => curS().x, set: v => { curS().x = v; st.reflex.presetId = 'custom'; }, unit: '%' }),
+              makeSlider({ label: 'Pozycja Y', min: -100, max: 100, step: 4, get: () => curS().y, set: v => { curS().y = v; st.reflex.presetId = 'custom'; }, unit: '%' }),
+              makeSlider({ label: 'Szerokość Smugi', min: 8, max: 120, step: 2, get: () => curS().w, set: v => { curS().w = v; st.reflex.presetId = 'custom'; }, unit: '%' }),
+              makeSlider({ label: 'Ostrość Odcięcia', min: 0, max: 100, step: 4, get: () => curS().sh, set: v => { curS().sh = v; st.reflex.presetId = 'custom'; }, unit: '%' })
+            );
+            body.appendChild(rfSliders);
+          }));
+          return;
+        }
+
+        /* =====================================================================
+           TAB 4: 📐 RAMKA I KSZTAŁT
+           ===================================================================== */
+        if (ui.tab === 4) {
+          host.appendChild(makeAccordion('t4_s1', '1. Kształt i Proporcje (Spin Win, Prostokąty, Kwadraty)', () => {
+            return Math.round(st.shape.w) + '×' + Math.round(st.shape.h);
+          }, body => {
+            const shGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            SHAPES_7.forEach(sh => {
+              const b = el('button', 'pill-btn', esc(sh.name)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.shape = { id: sh.id, w: sh.w, h: sh.h, r: sh.r, chamfer45: sh.chamfer };
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('on', st.shape.id === sh.id));
+              shGrid.appendChild(b);
+            });
+            const chBtn = el('button', 'pill-btn', 'Ścięte Narożniki 45°'); chBtn.type = 'button';
+            chBtn.addEventListener('click', () => { st.shape.chamfer45 = !st.shape.chamfer45; syncUI(); schedulePreview(); });
+            onSync(() => chBtn.classList.toggle('gold-on', st.shape.chamfer45));
+            shGrid.appendChild(chBtn);
+            body.appendChild(shGrid);
+
+            const slGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+            slGrid.append(
+              makeSlider({ label: 'Szerokość W', min: 220, max: 640, step: 2, hi: true, get: () => st.shape.w, set: v => { st.shape.id = 'custom'; st.shape.w = v; }, unit: ' px' }),
+              makeSlider({ label: 'Wysokość H', min: 160, max: 480, step: 2, hi: true, get: () => st.shape.h, set: v => { st.shape.id = 'custom'; st.shape.h = v; }, unit: ' px' }),
+              makeSlider({ label: 'Promień Zaokrąglenia R', min: 8, max: 180, step: 1, get: () => st.shape.r, set: v => st.shape.r = v, unit: ' px' })
+            );
+            body.appendChild(slGrid);
+          }));
+
+          host.appendChild(makeAccordion('t4_s2', '2. Szerokość Ramki, 6 Fazowań iPhone/CNC i Kolory', () => st.frame.w + ' px', body => {
+            const bvGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+            BEVELS_6.forEach(bv => {
+              const b = el('button', 'pill-btn', esc(bv.name)); b.type = 'button';
+              b.addEventListener('click', () => { st.frame.bevelId = bv.id; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.frame.bevelId === bv.id));
+              bvGrid.appendChild(b);
+            });
+            body.appendChild(bvGrid);
+
+            const mtGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            FRAME_METALS_7.forEach(mt => {
+              const b = el('button', 'pill-btn', esc(mt.name)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.frame.matId = mt.id; st.frame.autoSync = false;
+                st.frame.cHi = mt.cHi; st.frame.cMid = mt.cMid; st.frame.cLo = mt.cLo;
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('gold-on', !st.frame.autoSync && st.frame.matId === mt.id));
+              mtGrid.appendChild(b);
+            });
+            body.appendChild(mtGrid);
+
+            const cRow = el('div', 'flex flex-wrap items-center gap-2');
+            cRow.append(
+              makeColorChip('Jasny Połysk', () => st.frame.cHi, hx => { st.frame.matId = 'custom'; st.frame.autoSync = false; st.frame.cHi = hx; }),
+              makeColorChip('Środek Ramki', () => st.frame.cMid, hx => { st.frame.matId = 'custom'; st.frame.autoSync = false; st.frame.cMid = hx; }),
+              makeColorChip('Cień / Rant', () => st.frame.cLo, hx => { st.frame.matId = 'custom'; st.frame.autoSync = false; st.frame.cLo = hx; })
+            );
+            body.appendChild(cRow);
+
+            const frSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+            frSliders.append(
+              makeSlider({ label: 'Szerokość Zewnętrznej Ramki', min: 4, max: 26, step: 0.5, hi: true, get: () => st.frame.w, set: v => st.frame.w = v, unit: ' px' }),
+              makeSlider({ label: 'Kontrast i Połysk Fasek', min: 20, max: 180, step: 5, get: () => st.frame.contrast, set: v => st.frame.contrast = v, unit: '%' }),
+              makeSlider({ label: 'Kąt Światła Ramki', min: 0, max: 360, step: 5, get: () => st.frame.lightAng, set: v => st.frame.lightAng = v, unit: '°' })
+            );
+            body.appendChild(frSliders);
+          }));
+
+          host.appendChild(makeAccordion('t4_s3', '3. Szczelina Obwodowa CAD 360°', () => st.frame.gap + ' px', body => {
+            const gSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            gSliders.append(
+              makeSlider({ label: 'Grubość Czarnej Szczeliny (1:1 z LED)', min: 2, max: 20, step: 0.5, hi: true, get: () => st.frame.gap, set: v => st.frame.gap = v, unit: ' px' }),
+              makeSlider({ label: 'Wewnętrzny Rant (Ścianka Stali 45°)', min: 0, max: 8, step: 0.2, get: () => st.frame.collarW, set: v => st.frame.collarW = v, unit: ' px' })
+            );
+            body.appendChild(gSliders);
+
+            const gmRow = el('div', 'flex flex-wrap items-center gap-1.5');
+            [
+              { id: 'black',    lbl: 'Głęboka Czerń' },
+              { id: 'graphite', lbl: 'Grafit' },
+              { id: 'bottle',   lbl: 'Butelkowa Zieleń' },
+              { id: 'autoLed',  lbl: 'Auto: Pod Kolor LED' }
+            ].forEach(gm => {
+              const b = el('button', 'pill-btn', esc(gm.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.frame.gapMode = gm.id; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('on', st.frame.gapMode === gm.id));
+              gmRow.appendChild(b);
+            });
+            gmRow.appendChild(makeColorChip('Własna Szczelina', () => st.frame.gapHex, hx => {
+              st.frame.gapMode = 'custom'; st.frame.gapHex = hx;
+            }, () => st.frame.gapMode === 'custom'));
+            body.appendChild(gmRow);
+          }));
+          return;
+        }
+
+        /* =====================================================================
+           TAB 5: 🔤 NAPISY I .SVG
+           ===================================================================== */
+        host.appendChild(makeAccordion('t5_s1', '1. Edytor Napisów, Czcionki i Wzorce', () => st.typo.on ? st.typo.l1 : 'Czysty #30', body => {
+          const tsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+          TEXT_STYLES_8.forEach(ts => {
+            const b = el('button', 'pill-btn', esc(ts.name)); b.type = 'button';
+            b.addEventListener('click', () => {
+              st.typo.presetId = ts.id; st.typo.on = ts.on; st.typo.style = ts.st;
+              st.typo.align = ts.al; st.typo.fontId = ts.f1; st.typo.color = ts.c1;
+              if (ts.bdg && !st.typo.badge) st.typo.badge = '100%';
+              if (!ts.bdg && ts.id !== 'badge') st.typo.badge = '';
+              if (ts.id === 'counter') { st.typo.l1 = '12 450'; st.typo.l2 = 'LICZNIK AKTYWNY'; }
+              syncUI(); schedulePreview();
+            });
+            onSync(() => b.classList.toggle('on', st.typo.presetId === ts.id && st.typo.on === ts.on));
+            tsGrid.appendChild(b);
+          });
+          body.appendChild(tsGrid);
+
+          const chips = [
+            { lbl: 'Spin Win | SPW-01',    on: true,  l1: 'Spin Win',    l2: 'SN: SPW-01',    bdg: '' },
+            { lbl: 'Teddy To Go | T2G-01', on: true,  l1: 'Teddy To Go', l2: 'SN: T2G-01',    bdg: '' },
+            { lbl: 'Lucky Star | LS-01',   on: true,  l1: 'Lucky Star',  l2: 'SN: LS-01',     bdg: '' },
+            { lbl: 'Pink Date | PD-01',    on: true,  l1: 'Pink Date',   l2: 'SN: PD-01',     bdg: '' },
+            { lbl: 'Cymbergaj | CYM-01',   on: true,  l1: 'Cymbergaj',   l2: 'SN: CYM-01',    bdg: '' },
+            { lbl: 'Kołobrzeg + 100%',     on: true,  l1: 'Kołobrzeg',   l2: 'Salon Aktywny', bdg: '100%' },
+            { lbl: 'Pobierowo + 50/50',    on: true,  l1: 'Pobierowo',   l2: 'Rozliczenie',   bdg: '50/50' },
+            { lbl: 'Czysty (Bez Napisu)',  on: false, l1: 'Spin Win',    l2: 'SN: SPW-01',    bdg: '' }
+          ];
+          const chWrap = el('div', 'flex flex-wrap gap-1.5');
+          chips.forEach(ch => {
+            const b = el('button', 'pill-btn !py-1.5 !px-2.5 !text-[10.5px]', esc(ch.lbl)); b.type = 'button';
+            b.addEventListener('click', () => {
+              st.typo.on = ch.on; st.typo.l1 = ch.l1; st.typo.l2 = ch.l2; st.typo.badge = ch.bdg;
+              if (ch.on && st.typo.presetId === 'none') st.typo.presetId = 'ios';
+              syncUI(); schedulePreview();
+            });
+            chWrap.appendChild(b);
+          });
+          body.appendChild(chWrap);
+
+          const inpRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+          const mkInp = (lbl, getV, setV) => {
+            const w = el('div', 'subcard p-2 space-y-1');
+            w.appendChild(el('span', 'text-[11px] text-slate-300 font-semibold block', esc(lbl)));
+            const i = document.createElement('input');
+            i.type = 'text';
+            i.className = 'w-full bg-[#121a28] border border-white/15 rounded-lg px-2.5 py-1.5 text-white outline-none';
+            i.value = getV();
+            i.addEventListener('input', () => { st.typo.on = true; setV(i.value); syncUI(); schedulePreview(); });
+            onSync(() => { if (document.activeElement !== i) i.value = getV(); });
+            w.appendChild(i);
+            return w;
+          };
+          inpRow.append(
+            mkInp('Tytuł (Linia 1):', () => st.typo.l1, v => st.typo.l1 = v),
+            mkInp('Podtytuł / SN (Linia 2):', () => st.typo.l2, v => st.typo.l2 = v),
+            mkInp('Plakietka Badge (np. 100%):', () => st.typo.badge, v => st.typo.badge = v)
+          );
+          body.appendChild(inpRow);
+
+          const fnRow = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+          FONTS_10.forEach(fn => {
+            const b = el('button', 'pill-btn truncate', esc(fn.name)); b.type = 'button';
+            b.style.fontFamily = fn.fam;
+            b.addEventListener('click', () => { st.typo.on = true; st.typo.fontId = fn.id; syncUI(); schedulePreview(); });
+            onSync(() => b.classList.toggle('on', st.typo.fontId === fn.id));
+            fnRow.appendChild(b);
+          });
+          body.appendChild(fnRow);
+
+          const alRow = el('div', 'flex flex-wrap items-center gap-1.5');
+          const bShow = el('button', 'pill-btn'); bShow.type = 'button';
+          bShow.addEventListener('click', () => { st.typo.on = !st.typo.on; syncUI(); schedulePreview(); });
+          onSync(() => { bShow.textContent = st.typo.on ? '✓ Pokaż Napisy: WŁ' : 'Pokaż Napisy: WYŁ'; bShow.classList.toggle('on', st.typo.on); });
+          alRow.appendChild(bShow);
+
+          [['left', 'Lewo'], ['center', 'Środek'], ['right', 'Prawo']].forEach(al => {
+            const b = el('button', 'pill-btn', esc(al[1])); b.type = 'button';
+            b.addEventListener('click', () => { st.typo.align = al[0]; syncUI(); schedulePreview(); });
+            onSync(() => b.classList.toggle('gold-on', st.typo.align === al[0]));
+            alRow.appendChild(b);
+          });
+          alRow.appendChild(makeColorChip('Kolor Tytułu', () => st.typo.color, hx => {
+            st.typo.on = true; st.typo.style = 'solid'; st.typo.color = hx;
+          }));
+          body.appendChild(alRow);
+
+          const tySliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          tySliders.append(
+            makeSlider({ label: 'Rozmiar Tytułu', min: 14, max: 48, step: 0.5, hi: true, get: () => st.typo.s1, set: v => { st.typo.on = true; st.typo.s1 = v; }, unit: ' px' }),
+            makeSlider({ label: 'Rozmiar SN', min: 9, max: 24, step: 0.5, get: () => st.typo.s2, set: v => { st.typo.on = true; st.typo.s2 = v; }, unit: ' px' }),
+            makeSlider({ label: 'Pozycja X', min: -110, max: 110, step: 2, get: () => st.typo.ox, set: v => st.typo.ox = v, unit: ' px' }),
+            makeSlider({ label: 'Pozycja Y', min: -60, max: 60, step: 2, get: () => st.typo.oy, set: v => st.typo.oy = v, unit: ' px' })
+          );
+          body.appendChild(tySliders);
+        }));
+
+        host.appendChild(makeAccordion('t5_s2', '2. Pobieranie Plików .SVG i Pakiet 6 Kolorów', () => '.SVG', body => {
+          const optRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+          const bHalo = el('button', 'pill-btn'); bHalo.type = 'button';
+          bHalo.addEventListener('click', () => { ui.tightExport = !ui.tightExport; syncUI(); });
+          const bTxt = el('button', 'pill-btn'); bTxt.type = 'button';
+          bTxt.addEventListener('click', () => { ui.exportWithText = !ui.exportWithText; syncUI(); });
+          onSync(() => {
+            bHalo.textContent = ui.tightExport ? 'Kadr: Ciasny 0px Marginesu' : '✓ Kadr: Z Marginesem na Poświatę Halo';
+            bHalo.classList.toggle('on', !ui.tightExport);
+            bTxt.textContent = ui.exportWithText ? '✓ Eksportuj z Napisami' : 'Eksportuj Czystą Bazę (Bez Napisu)';
+            bTxt.classList.toggle('gold-on', ui.exportWithText);
+          });
+          optRow.append(bHalo, bTxt);
+          body.appendChild(optRow);
+
+          const mainBtns = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+          const bDl = el('button', 'py-3 rounded-xl text-xs font-bold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer', '⬇ Pobierz Gotowy Plik .SVG');
+          bDl.type = 'button'; bDl.addEventListener('click', () => downloadSvgVariant());
+
+          const bCp = el('button', 'py-3 rounded-xl text-xs font-semibold subcard text-white cursor-pointer', '📋 Kopiuj Kod .SVG');
+          bCp.type = 'button'; bCp.addEventListener('click', copyCurrentSvg);
+
+          const bLd = el('button', 'py-3 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 cursor-pointer', '📂 Wczytaj Plik .SVG do Edycji');
+          bLd.type = 'button'; bLd.addEventListener('click', () => document.getElementById('svg-file-in').click());
+          mainBtns.append(bDl, bCp, bLd);
+          body.appendChild(mainBtns);
+
+          body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-2 border-t border-white/10', 'Pakiet Szybkiego Pobrania (bieżący kształt i tekstura w 6 wariantach jednym kliknięciem):'));
+          const packGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+          [
+            { slug: 'turkus-30',        lbl: '⬇ Turkus #30',       hex: '#1cb892' },
+            { slug: 'butelkowa-zielen', lbl: '⬇ Butelkowa Zieleń', hex: '#0f8a5f' },
+            { slug: 'zloty-bursztyn',   lbl: '⬇ Złoty Bursztyn',   hex: '#f08c18' },
+            { slug: 'szafir',           lbl: '⬇ Szafir',           hex: '#247bf0' },
+            { slug: 'rubin',            lbl: '⬇ Rubin',            hex: '#e02850' },
+            { slug: 'standby-25',       lbl: '⬇ Standby 25%',      hex: st.led.hex, pwr: 25 }
+          ].forEach(pk => {
+            const b = el('button', 'pill-btn flex items-center justify-center gap-1.5'); b.type = 'button';
+            const dot = el('span', 'w-2.5 h-2.5 rounded-full shrink-0'); dot.style.background = pk.hex;
+            b.append(dot, el('span', '', esc(pk.lbl)));
+            b.addEventListener('click', () => downloadSvgVariant(pk.slug, pk.hex, pk.pwr));
+            packGrid.appendChild(b);
+          });
+          body.appendChild(packGrid);
+        }));
+      }
+
+      /* =========================================================================
+         9. SEKCJE ZAKŁADKI 1: GOTOWE SZABLONY FABRYCZNE + MOJE ZAPISANE
+         ========================================================================= */
+      function createTemplatesSection1() {
+        return makeAccordion('t1_s1', '1. Gotowe Szablony Fabryczne (14 Stylów)', () => {
+          const f = FACTORY_TEMPLATES_14.find(x => x.id === st.factoryId);
+          return f ? f.name : 'Własny';
+        }, body => {
+          const optRow = el('div', 'flex items-center justify-between gap-2 pb-1');
+          optRow.appendChild(el('span', 'text-[11px] text-slate-400', 'Dotknij szablonu, aby załadować kompletny styl:'));
+          const txtChk = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]'); txtChk.type = 'button';
+          txtChk.addEventListener('click', () => { st.applySampleTextOnTemplate = !st.applySampleTextOnTemplate; syncUI(); });
+          onSync(() => {
+            txtChk.textContent = st.applySampleTextOnTemplate ? '✓ Zmień też przykładowy napis' : 'Zachowaj mój obecny napis';
+            txtChk.classList.toggle('gold-on', st.applySampleTextOnTemplate);
+          });
+          optRow.appendChild(txtChk);
+          body.appendChild(optRow);
+
+          const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          FACTORY_TEMPLATES_14.forEach(ft => {
+            const card = el('button', 'p-2.5 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer transition-all');
+            card.type = 'button';
+            const dot = el('span', 'w-4 h-4 rounded-full shrink-0 border border-white/30');
+            dot.style.background = ft.dot;
+            dot.style.boxShadow = '0 0 10px ' + ft.dot;
+            const info = el('div', 'min-w-0 flex-1');
+            info.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(ft.name) + '</div><div class="text-[10.5px] text-slate-400 truncate">' + esc(ft.sub) + '</div>';
+            card.append(dot, info);
+
+            card.addEventListener('click', () => {
+              const keepTypo = clone(st.typo);
+              const keepShape = clone(st.shape);
+              const keepCustomTex = st.steel.customUri;
+              st.factoryId = ft.id;
+              ft.apply(st);
+              st.shape = keepShape;
+              if (keepCustomTex) st.steel.customUri = keepCustomTex;
+              if (!st.applySampleTextOnTemplate) st.typo = keepTypo;
+              else { st.typo.on = true; st.typo.l1 = ft.name.replace(/^#30\s*/, ''); st.typo.l2 = 'SN: SPW-15'; }
+              syncUI();
+              schedulePreview();
+              toast('Szablon: ' + ft.name);
+            });
+
+            onSync(() => {
+              const act = st.factoryId === ft.id;
+              card.style.borderColor = act ? '#34d399' : '#1b2636';
+              card.style.background  = act ? '#132723' : '#0b1018';
+            });
+            grid.appendChild(card);
+          });
+          body.appendChild(grid);
+        });
+      }
+
+      function createTemplatesSection2() {
+        return makeAccordion('t1_s2', '2. Moje Zapisane Szablony i Kopia (.JSON / .SVG)', () => userTemplates.length + ' zapis.', body => {
+          const saveRow = el('div', 'flex flex-col sm:flex-row gap-2');
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.value = ui.saveName;
+          inp.placeholder = 'Nazwa Twojego szablonu...';
+          inp.className = 'flex-1 bg-[#121a28] border border-white/15 rounded-xl px-3 py-2 text-white outline-none';
+          inp.addEventListener('input', () => { ui.saveName = inp.value; });
+
+          const bSave = el('button', 'py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer shrink-0', '💾 Zapisz bieżący projekt');
+          bSave.type = 'button';
+          bSave.addEventListener('click', saveUserTemplate);
+          saveRow.append(inp, bSave);
+          body.appendChild(saveRow);
+
+          const ioRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+          const bSvgIn = el('button', 'pill-btn !text-sky-200 !border-sky-500/40', '📂 Wczytaj plik .SVG do edycji');
+          bSvgIn.type = 'button'; bSvgIn.addEventListener('click', () => document.getElementById('svg-file-in').click());
+
+          const bJsonOut = el('button', 'pill-btn', 'Eksport .JSON');
+          bJsonOut.type = 'button'; bJsonOut.addEventListener('click', () => {
+            downloadFile('spinwin-v15-szablony.json', JSON.stringify(userTemplates, null, 2), 'application/json;charset=utf-8');
+          });
+
+          const bJsonIn = el('button', 'pill-btn !text-emerald-300', 'Import .JSON');
+          bJsonIn.type = 'button'; bJsonIn.addEventListener('click', () => document.getElementById('json-file-in').click());
+          ioRow.append(bSvgIn, bJsonOut, bJsonIn);
+          body.appendChild(ioRow);
+
+          const listWrap = el('div', 'space-y-1.5 pt-1');
+          if (!userTemplates.length) {
+            listWrap.appendChild(el('div', 'text-xs text-slate-400 text-center py-3 subcard', 'Brak zapisanych własnych szablonów — kliknij „💾 Zapisz” powyżej.'));
+          } else {
+            userTemplates.forEach(ut => {
+              const row = el('div', 'subcard p-2.5 flex flex-wrap items-center justify-between gap-2');
+              const left = el('div', 'flex items-center gap-2 min-w-0');
+              const d = el('span', 'w-3.5 h-3.5 rounded-full shrink-0');
+              d.style.background = (ut.data && ut.data.led && ut.data.led.hex) || '#1cb892';
+              left.append(d, el('span', 'text-xs font-bold text-white truncate', esc(ut.name)));
+
+              const btns = el('div', 'flex items-center gap-1 shrink-0');
+              const bL = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-200 cursor-pointer', 'Wczytaj');
+              bL.type = 'button';
+              bL.addEventListener('click', () => {
+                st = mergeState(ut.data);
+                ui.saveName = ut.name;
+                buildActiveTab(); renderStage();
+                toast('Wczytano: ' + ut.name);
+              });
+
+              const bO = el('button', 'px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-200 cursor-pointer', 'Nadpisz');
+              bO.type = 'button';
+              bO.addEventListener('click', () => {
+                ut.data = clone(st);
+                persistTemplates();
+                buildActiveTab();
+                toast('Nadpisano: ' + ut.name);
+              });
+
+              const bD = el('button', 'px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 text-sky-200 cursor-pointer', '⬇ .SVG');
+              bD.type = 'button';
+              bD.addEventListener('click', () => {
+                const svg = compileSvg(mergeState(ut.data), { uid: 'exp', isExport: true });
+                const slug = ut.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'szablon';
+                downloadFile(slug + '.svg', svg, 'image/svg+xml;charset=utf-8');
+              });
+
+              const bX = el('button', 'px-2 py-1 rounded-lg text-[11px] bg-rose-500/20 text-rose-300 cursor-pointer', '✕');
+              bX.type = 'button';
+              bX.addEventListener('click', () => {
+                userTemplates = userTemplates.filter(x => x.id !== ut.id);
+                persistTemplates();
+                buildActiveTab();
+              });
+
+              btns.append(bL, bO, bD, bX);
+              row.append(left, btns);
+              listWrap.appendChild(row);
+            });
+          }
+          body.appendChild(listWrap);
+        });
+      }
+
+      /* =========================================================================
+         10. ZAPIS, EKSPORT, IMPORT PLIKÓW I ZDARZENIA GLOBALNE
+         ========================================================================= */
+      function mergeState(raw) {
+        const base = createDefaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        ['shape', 'led', 'pulse', 'steel', 'frame', 'typo'].forEach(k => {
+          if (raw[k]) Object.assign(base[k], clone(raw[k]));
+        });
+        if (raw.sides) {
+          ['top', 'bottom', 'left', 'right'].forEach(sk => {
+            if (raw.sides[sk]) Object.assign(base.sides[sk], clone(raw.sides[sk]));
+          });
+        }
+        if (raw.reflex && Array.isArray(raw.reflex.slots)) {
+          base.reflex = clone(raw.reflex);
+        }
+        base.ring360 = Boolean(raw.ring360);
+        if (raw.ringH) base.ringH = raw.ringH;
+        setLedHex(base, base.led.hex);
+        return base;
+      }
+
+      function loadPersistedTemplates() {
+        try {
+          const raw = safeGet(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) { userTemplates = arr; return; }
+          }
+        } catch (e) {}
+        userTemplates = [];
+      }
+
+      function persistTemplates() {
+        try {
+          const slim = userTemplates.map(u => {
+            const c = clone(u);
+            if (c.data && c.data.steel && c.data.steel.customUri && c.data.steel.customUri.length > 150000) {
+              c.data.steel.customUri = '';
+            }
+            return c;
+          });
+          safeSet(STORAGE_KEY, JSON.stringify(slim));
+        } catch (e) {}
+      }
+
+      function saveUserTemplate() {
+        const name = (ui.saveName || '').trim() || ('Szablon #' + (userTemplates.length + 1));
+        userTemplates.unshift({ id: 'ut_' + Date.now(), name, data: clone(st) });
+        persistTemplates();
+        if (ui.tab === 1) {
+          if (!ui.openSec[1].includes('t1_s2')) ui.openSec[1].push('t1_s2');
+          buildActiveTab();
+        }
+        toast('Zapisano szablon: ' + name);
+      }
+
+      function downloadFile(fname, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }
+
+      function downloadSvgVariant(slugSuffix, hexOv, pwrOv) {
+        const code = compileSvg(st, { uid: 'sw15', isExport: true, hexOv, powerOv: pwrOv });
+        const baseSlug = (st.typo.on && st.typo.l1 ? st.typo.l1 : 'spin-win-v15').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
+        const fname = baseSlug + (slugSuffix ? '-' + slugSuffix : '') + '.svg';
+        downloadFile(fname, code, 'image/svg+xml;charset=utf-8');
+        toast('Pobrano ' + fname);
+      }
+
+      function copyCurrentSvg() {
+        const code = compileSvg(st, { uid: 'sw15', isExport: true });
+        const ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Skopiowano kod .SVG do schowka!'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Pigułki na górnym podglądzie
+      document.getElementById('pill-cam').addEventListener('click', () => {
+        const order = ['1to1', '2col', 'macro'];
+        ui.cam = order[(order.indexOf(ui.cam) + 1) % order.length];
+        renderStage();
+      });
+      document.getElementById('pill-bg').addEventListener('click', () => {
+        const order = ['dark', 'mesh', 'photo'];
+        ui.bg = order[(order.indexOf(ui.bg) + 1) % order.length];
+        const stg = document.getElementById('top-stage');
+        stg.classList.remove('bg-stage-dark', 'bg-stage-mesh', 'bg-stage-photo');
+        stg.classList.add('bg-stage-' + ui.bg);
+        renderStage();
+      });
+      document.getElementById('pill-size').addEventListener('click', () => {
+        const order = ['std', 'large', 'mini'];
+        ui.stageH = order[(order.indexOf(ui.stageH) + 1) % order.length];
+        const stg = document.getElementById('top-stage');
+        stg.classList.remove('h-mini', 'h-large');
+        if (ui.stageH === 'mini') stg.classList.add('h-mini');
+        if (ui.stageH === 'large') stg.classList.add('h-large');
+        renderStage();
+      });
+      document.getElementById('pill-save').addEventListener('click', saveUserTemplate);
+      document.getElementById('pill-dl').addEventListener('click', () => downloadSvgVariant());
+
+      // Nawigacja zakładek 1..5
+      document.querySelectorAll('#tab-bar .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.tab = Number(btn.dataset.tab);
+          document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === ui.tab));
+          document.getElementById('workspace').scrollTop = 0;
+          buildActiveTab();
+        });
+      });
+
+      // Wgrywanie własnej tekstury stali z telefonu (JPG / PNG / WebP / SVG)
+      document.getElementById('tex-file-in').addEventListener('change', ev => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = e => {
+          st.steel.customUri = String(e.target.result || '');
+          st.steel.customName = f.name;
+          if (st.steel.texOp < 30) st.steel.texOp = 85;
+          syncUI();
+          schedulePreview();
+          toast('Wgrano teksturę: ' + f.name);
+        };
+        rd.readAsDataURL(f);
+        ev.target.value = '';
+      });
+
+      // Wczytywanie wyeksportowanego wcześniej pliku .SVG z powrotem do edycji
+      document.getElementById('svg-file-in').addEventListener('change', ev => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = e => {
+          try {
+            const doc = new DOMParser().parseFromString(String(e.target.result || ''), 'image/svg+xml');
+            const desc = doc.querySelector('desc#spinwin-v15-state') || doc.querySelector('desc#spinwin-state');
+            if (desc && desc.textContent) {
+              st = mergeState(JSON.parse(desc.textContent));
+              ui.saveName = f.name.replace(/\.svg$/i, '');
+              buildActiveTab();
+              renderStage();
+              toast('Przywrócono projekt z pliku .SVG!');
+            } else {
+              toast('Plik .SVG nie zawiera zapisanych parametrów Studia');
+            }
+          } catch (err) {
+            toast('Nie udało się odczytać pliku .SVG');
+          }
+        };
+        rd.readAsText(f);
+        ev.target.value = '';
+      });
+
+      // Import kopii zapasowej .JSON
+      document.getElementById('json-file-in').addEventListener('change', ev => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = e => {
+          try {
+            const arr = JSON.parse(String(e.target.result || '[]'));
+            if (Array.isArray(arr)) {
+              arr.forEach(item => {
+                if (item && item.data) {
+                  userTemplates.unshift({ id: 'imp_' + Date.now() + Math.random(), name: item.name || 'Import', data: item.data });
+                }
+              });
+              persistTemplates();
+              if (ui.tab === 1) buildActiveTab();
+              toast('Zaimportowano szablony (.JSON)!');
+            }
+          } catch (err) {
+            toast('Błędny plik .JSON');
+          }
+        };
+        rd.readAsText(f);
+        ev.target.value = '';
+      });
+
+      // INICJALIZACJA STARTOWA
+      loadPersistedTemplates();
+      FACTORY_TEMPLATES_14[0].apply(st);
+      buildActiveTab();
+      renderStage();
+    })();
+  </script>
+</body>
+</html>
