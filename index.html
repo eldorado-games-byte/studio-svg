@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v23 (Kształty LED od 1% + Pełna Synchronizacja Koloru i Migania Rantu 360° z LED)</title>
+<title>Spin Win — Studio SVG v26 (Wzorce Foto #7A/#7B 100% 1:1 + Tło i Cień Studyjny)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,6 +73,7 @@ background: rgba(16, 185, 120, 0.24); border-color: rgba(52, 211, 153, 0.75); co
 background: rgba(212, 180, 131, 0.20); border-color: rgba(212, 180, 131, 0.65); color: #fef3c7;
 }
 .bg-stage-dark  { background: radial-gradient(120% 95% at 50% 0%, #111927 0%, #05070a 86%); }
+.bg-stage-graphite { background: radial-gradient(120% 95% at 50% 45%, #23262b 0%, #141619 88%); }
 .bg-stage-photo { background: #f4f6f9; border-bottom-color: #cbd5e1 !important; }
 .bg-stage-mesh  {
 background-color: #09101d;
@@ -1153,6 +1154,74 @@ Object.assign(s.steel, { customUri: '', customName: '', texRot: 0, alpha: 100, p
 }
 const PHOTO_TEMPLATES_8 = [
 {
+id: 'p12', name: 'Foto #7A: Szampan-Inox CNC 100% (Tło + Cień 3D)',
+sub: '560×248 • Podwójna ramka CNC • Tło studyjne #484846 i cień', dot: '#f59e0b',
+apply: s => {
+prepPhotoShape(s, 'fotoDouble6', 560, 248, 36, 41.5, 16.2);
+s.sides.top.angle = 45; s.sides.top.gapAdj = 0.2;
+setLedHex(s, '#f28008');
+Object.assign(s.led, {
+power: 128, wallBounce: 132, hotSize: 33, hotPower: 136, hotTint: 'gold',
+halo: 64, haloBlur: 18, diffuser: 'glassBevel', ribsOp: 92, darkEnds: 66,
+flashlightMode: 'mist', flashlightPower: 38, flashlightDepth: 32, plateBlur: 20,
+frameBurnZone: 'led', frameBurn: 68,
+frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 42, frameSpread: 28, frameBlur: 7, frameInnerRim: 110, frameOuterRim: 70, frameTintMode: 'gold'
+});
+applyFramePreset(s, 'champ30', 'cncDouble');
+Object.assign(s.frame, {
+w: 11.2, outerBevelW: 2.2, outerRidgeW: 1.25, contrast: 122, lightAng: 158,
+cHi: '#fffdf7', cMid: '#b5a999', cLo: '#362e24',
+gap: 6.8, ledMoatGap: 3.4, gapMode: 'custom', gapHex: '#0b0905',
+innerOn: true, innerStyle: 'doubleBevel',
+collarW: 4.5, innerGrooveW: 1.55, innerBevel2W: 1.85, innerSplitPct: 68,
+innerContrast: 122, innerLightAng: 156, innerColorMode: 'custom',
+inHi: '#faf4e8', inMid: '#b5a999', inLo: '#362e24', inGrooveHex: '#181108',
+rimGlow: 0, plateRimHi: 48,
+dropShadowOn: true, dropShadowPwr: 136, dropShadowBlur: 17, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'black',
+outerPillow: 56, outerInnerShadow: 68
+});
+Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#484846', lumAdjust: 0, vignette: 44, bgInSvg: false });
+Object.assign(s.steel, { texId: 'champInox6', texOp: 98, texScale: 100, dark: 15, vignette: 28 });
+applyReflexPreset(s, 'matte');
+s.reflex.slots[0] = { on: true, shape: 'soft', op: 22, ang: 132, x: -26, y: -20, w: 58, sh: 12 };
+s.typo.on = false; s.typo.presetId = 'none';
+}
+},
+{
+id: 'p13', name: 'Foto #7B: Ciemny Grafit CNC 100% (Tło + Cień 3D)',
+sub: '560×248 • Ciemna stal + podwójna ramka • Tło #484846 i cień', dot: '#ea580c',
+apply: s => {
+prepPhotoShape(s, 'fotoDouble6', 560, 248, 36, 41.5, 16.2);
+s.sides.top.angle = 45; s.sides.top.gapAdj = 0.2;
+setLedHex(s, '#ef7a08');
+Object.assign(s.led, {
+power: 128, wallBounce: 130, hotSize: 33, hotPower: 136, hotTint: 'gold',
+halo: 58, haloBlur: 17, diffuser: 'glassBevel', ribsOp: 92, darkEnds: 68,
+flashlightMode: 'mist', flashlightPower: 34, flashlightDepth: 32, plateBlur: 20,
+frameBurnZone: 'led', frameBurn: 62,
+frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 38, frameSpread: 26, frameBlur: 7, frameInnerRim: 105, frameOuterRim: 65, frameTintMode: 'gold'
+});
+applyFramePreset(s, 'gun', 'cncDouble');
+Object.assign(s.frame, {
+w: 11.2, outerBevelW: 2.2, outerRidgeW: 1.25, contrast: 120, lightAng: 158,
+cHi: '#ebe9e4', cMid: '#736c64', cLo: '#1e1b18',
+gap: 6.8, ledMoatGap: 3.4, gapMode: 'custom', gapHex: '#030302',
+innerOn: true, innerStyle: 'doubleBevel',
+collarW: 4.5, innerGrooveW: 1.55, innerBevel2W: 1.85, innerSplitPct: 68,
+innerContrast: 120, innerLightAng: 156, innerColorMode: 'custom',
+inHi: '#dcdad5', inMid: '#6e6c68', inLo: '#1c1a17', inGrooveHex: '#0c0b09',
+rimGlow: 0, plateRimHi: 42,
+dropShadowOn: true, dropShadowPwr: 138, dropShadowBlur: 17, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'black',
+outerPillow: 56, outerInnerShadow: 72
+});
+Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#484846', lumAdjust: 0, vignette: 44, bgInSvg: false });
+Object.assign(s.steel, { texId: 'champInox6', texOp: 98, texScale: 100, dark: 66, vignette: 34 });
+applyReflexPreset(s, 'matte');
+s.reflex.slots[0] = { on: true, shape: 'soft', op: 15, ang: 132, x: -26, y: -20, w: 54, sh: 12 };
+s.typo.on = false; s.typo.presetId = 'none';
+}
+},
+{
 id: 'p09', name: 'Foto #5: Srebrny Inox + Podwójna Ramka CNC',
 sub: '560×257 • Podwójna ramka z faską • Szlif Inox i bursztyn', dot: '#f59e0b',
 apply: s => {
@@ -1876,7 +1945,21 @@ s.frame.autoSync = false;
 s.frame.rimGlow = 0;
 s.frame.rimGlowOn = true;
 s.frame.plateRimHi = 0;
+s.frame.plateRimSyncLed = false;
 s.frame.gapMode = 'black';
+s.frame.dropShadowOn = true;
+s.frame.dropShadowPwr = 55;
+s.frame.dropShadowBlur = 14;
+s.frame.dropShadowY = 7;
+s.frame.dropShadowX = 0;
+s.frame.dropShadowSpread = 1;
+s.frame.dropShadowColorMode = 'black';
+s.frame.dropShadowHex = '#000000';
+s.frame.outerPillow = 0;
+s.frame.outerInnerShadow = 0;
+if (s.stageBg) {
+  Object.assign(s.stageBg, { presetId: 'default', mode: 'stage', hex: '#1c1e22', lumAdjust: 0, vignette: 36, bgInSvg: false });
+}
 }
 function applyReflexPreset(s, rid) {
 const r = REFLEX_PRESETS_6.find(x => x.id === rid) || REFLEX_PRESETS_6[0];
@@ -2296,7 +2379,25 @@ rimWidth: 1.35,
 rimColorMode: 'led', 
 rimHex: '#ff6e0e',
 plateRimHi: 0,
-plateRimSyncLed: false
+plateRimSyncLed: false,
+dropShadowOn: true,
+dropShadowPwr: 55,
+dropShadowBlur: 14,
+dropShadowY: 7,
+dropShadowX: 0,
+dropShadowSpread: 1,
+dropShadowColorMode: 'black',
+dropShadowHex: '#000000',
+outerPillow: 0,
+outerInnerShadow: 0
+},
+stageBg: {
+presetId: 'default',
+mode: 'stage',
+hex: '#1c1e22',
+lumAdjust: 0,
+vignette: 36,
+bgInSvg: false
 },
 typo: {
 presetId: 'none',
@@ -2378,6 +2479,10 @@ return s;
 }
 let st = createDefaultState();
 let userTemplates = [];
+let refBaselineState = null;
+let refBaselineName = '';
+const USER_BG_KEY = 'sw_v25_user_bgs';
+let userBgSwatches = [];
 const ui = {
 cam: '1to1', 
 zoom: 1, 
@@ -4307,12 +4412,51 @@ fxBackXml + fxShadXml + fxGlowUnderXml + typoXml + fxTexXml + fxGlowOverXml + sn
 '</g>';
 }
 const tight = opts.forceTight || (ui.tightExport && opts.isExport);
+const bdInfo = resolveBackdropAndShadow(design, opts.hexOv);
+const dsOn = !tight && F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0;
+const dsPwrK = dsOn ? clamp(num(F.dropShadowPwr, 55) / 100, 0, 2.0) : 0;
+const dsBlur = clamp(num(F.dropShadowBlur, 14), 0, 48);
+const dsY = clamp(num(F.dropShadowY, 7), -28, 44);
+const dsX = clamp(num(F.dropShadowX, 0), -36, 36);
+const dsSpread = clamp(num(F.dropShadowSpread, 1), -8, 28);
 let dropShadowXml = '';
-if (!tight) {
-[11, 7.5, 4.5, 2].forEach((sp, si) => {
-const opS = [0.045, 0.08, 0.13, 0.20][si];
-dropShadowXml += '<path fill="#000000" opacity="' + opS + '" transform="translate(0,' + f2(1.5 + sp * 0.28) + ')" d="' + boxOutlinePath(W + sp * 2, H + sp * 2, R + sp, 0, isChamfer, SH, sp) + '"/>';
-});
+if (dsOn && dsPwrK > 0.01) {
+  const shCol = bdInfo.shadowHex;
+  const dShMain = boxOutlinePath(Math.max(40, W + dsSpread * 2), Math.max(40, H + dsSpread * 2), Math.max(4, R + dsSpread), 0, isChamfer, SH, dsSpread);
+  const dShContact = boxOutlinePath(W + 1.5, H + 1.5, R + 0.75, 0, isChamfer, SH, 0.75);
+  let shBody =
+    '<path fill="' + shCol + '" opacity="' + f2(clamp(0.42 * dsPwrK, 0, 0.92)) + '" transform="translate(' + f2(dsX * 0.35) + ',' + f2(Math.max(1, dsY * 0.32)) + ')" d="' + dShContact + '"/>' +
+    '<path fill="' + shCol + '" opacity="' + f2(clamp(0.68 * dsPwrK, 0, 0.98)) + '" transform="translate(' + f2(dsX) + ',' + f2(dsY) + ')" d="' + dShMain + '"/>';
+  if (dsBlur > 0.5) {
+    const fDsId = id('fds-shd');
+    const dsPad = Math.round(Math.abs(dsSpread) + dsBlur * 2.4 + Math.max(Math.abs(dsX), Math.abs(dsY)) + 34);
+    defs.push('<filter id="' + fDsId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(dsBlur * 0.54) + '"/></filter>');
+    shBody = '<g filter="url(#' + fDsId + ')">' + shBody + '</g>';
+  }
+  dropShadowXml = shBody;
+}
+let outerFrame3dXml = '';
+const pilK = clamp(num(F.outerPillow, 0) / 100, 0, 1.4);
+const inShK = clamp(num(F.outerInnerShadow, 0) / 100, 0, 1.4);
+if (pilK > 0.01 || inShK > 0.01) {
+  let o3d = '';
+  if (pilK > 0.01) {
+    const gPilId = id('gfr-pil');
+    defs.push(
+      '<linearGradient id="' + gPilId + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+      '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.28 * pilK, 0, 0.65)) + '"/>' +
+      '<stop offset="28%" stop-color="#ffffff" stop-opacity="0"/>' +
+      '<stop offset="72%" stop-color="#000000" stop-opacity="0"/>' +
+      '<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.46 * pilK, 0, 0.85)) + '"/>' +
+      '</linearGradient>'
+    );
+    o3d += '<path fill-rule="evenodd" fill="url(#' + gPilId + ')" d="' + dOuter0 + ' ' + dFrameIn + '"/>';
+    o3d += '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.16 * pilK, 0, 0.42)) + '" stroke-width="0.95" d="' + boxOutlinePath(W, H, R, 1.15, isChamfer, SH) + '"/>';
+  }
+  if (inShK > 0.01) {
+    o3d += '<path fill="none" stroke="#000000" stroke-opacity="' + f2(clamp(0.68 * inShK, 0, 0.94)) + '" stroke-width="' + f2(Math.max(1.4, fW * 0.24)) + '" d="' + dFrameIn + '"/>';
+  }
+  outerFrame3dXml = '<g clip-path="url(#' + id('cframe') + ')">' + o3d + '</g>';
 }
 let layerPad = 0;
 const layersMasterOn = !design.ledLayers || design.ledLayers.masterOn !== false;
@@ -4323,10 +4467,22 @@ layerPad = Math.max(layerPad, Math.round(num(ly.blur, 12) * 1.25 + num(ly.thickn
 }
 });
 }
+const dsReachPad = dsOn ? Math.round(Math.max(0, dsSpread) + dsBlur * 1.35 + Math.max(Math.abs(dsX), Math.abs(dsY)) + 8) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (haloEnabled && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad);
+const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad);
 const vb = opts.customVb || (f2(ox0 - padH) + ' ' + f2(oy0 - padH) + ' ' + f2(W + padH * 2) + ' ' + f2(H + padH * 2));
+let svgBackdropXml = '';
+if (opts.isExport && !tight && design.stageBg && design.stageBg.bgInSvg) {
+  const gBgSvg = id('gbg-exp');
+  defs.push(
+    '<radialGradient id="' + gBgSvg + '" cx="50%" cy="46%" r="68%">' +
+    '<stop offset="0%" stop-color="' + bdInfo.cCenter + '"/>' +
+    '<stop offset="100%" stop-color="' + bdInfo.cEdge + '"/>' +
+    '</radialGradient>'
+  );
+  svgBackdropXml = '<rect x="' + f2(ox0 - padH) + '" y="' + f2(oy0 - padH) + '" width="' + f2(W + padH * 2) + '" height="' + f2(H + padH * 2) + '" fill="url(#' + gBgSvg + ')"/>';
+}
 let metaDesc = '';
 const keepMeta = opts.keepMetaOv !== undefined ? opts.keepMetaOv : ui.exportKeepMeta;
 if (opts.isExport && keepMeta) {
@@ -4628,6 +4784,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="' + 
 '<radialGradient id="' + id('gvig') + '" cx="50%" cy="48%" r="68%"><stop offset="52%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity="' + vigOp + '"/></radialGradient>' +
 defs.join('') +
 '</defs>' +
+svgBackdropXml +
 dropShadowXml +
 outerHaloXml +
 haloXml +
@@ -4637,6 +4794,7 @@ haloXml +
 '<path fill-rule="evenodd" fill="url(#' + id('gfr-body') + ')" d="' + dRimIn + ' ' + dFrameIn + '"/>' +
 bevelXml +
 '<path fill-rule="evenodd" fill="url(#' + id('gfr-slope') + ')" d="' + dSlopeOut + ' ' + dFrameIn + '"/>' +
+outerFrame3dXml +
 frameBurnXml +
 frameOpticsXml +
 '<!-- Szczelina Obwodowa CAD + Odblask pod Rantem + Poświata Konturu 360° -->' +
@@ -5420,10 +5578,171 @@ layerPad = Math.max(layerPad, Math.round(num(ly.blur, 12) * 1.25 + num(ly.thickn
 }
 });
 }
+const F = design.frame || {};
+const dsOn = F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0;
+const dsReachPad = dsOn ? Math.round(Math.max(0, clamp(num(F.dropShadowSpread, 1), -8, 28)) + clamp(num(F.dropShadowBlur, 14), 0, 48) * 1.35 + Math.max(Math.abs(num(F.dropShadowX, 0)), Math.abs(num(F.dropShadowY, 7))) + 8) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (L.haloOn !== false && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const padH = Math.max(20, haloReachPad, outReachPad, layerPad);
+const padH = Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad);
 return { W, H, padH, baseW: W + padH * 2, baseH: H + padH * 2 };
+}
+function getDominantDesignColor(design, hexOv) {
+if (hexOv) return hexOv;
+const L = (design && design.led) || {};
+if (design && !design.ring360 && design.sides) {
+  for (const sk of ['top', 'bottom', 'left', 'right']) {
+    const sc = design.sides[sk];
+    if (sc && sc.on && sc.useHex && sc.hex) return sc.hex;
+  }
+}
+return L.hex || '#1cb892';
+}
+function resolveBackdropAndShadow(design, hexOv) {
+const BG = (design && design.stageBg) || { mode: 'stage', hex: '#1c1e22', lumAdjust: 0, vignette: 36 };
+const F = (design && design.frame) || {};
+const S = (design && design.steel) || {};
+const domLed = getDominantDesignColor(design, hexOv);
+const hslLed = hexToHsl(domLed);
+const lumShift = clamp(num(BG.lumAdjust, 0), -40, 40);
+const vigK = clamp(num(BG.vignette, 36) / 100, 0, 1);
+const effMode = (!BG.mode || BG.mode === 'stage') ? (ui.bg || 'dark') : BG.mode;
+let cCenter = '#111927', cEdge = '#05070a', isLight = false, label = 'Tło: Czarne', cssBg = '';
+if (effMode === 'graphite') {
+  const lC = clamp(15 + lumShift * 0.25, 6, 36);
+  const lE = clamp(lC - (4 + vigK * 5), 3, 28);
+  cCenter = hslToHex(216, 10, lC);
+  cEdge = hslToHex(216, 11, lE);
+  label = 'Tło: Grafit';
+} else if (effMode === 'autoDark') {
+  const sat = clamp(Math.round(hslLed.s * 0.26), 8, 28);
+  const lC = clamp(14 + lumShift * 0.26, 6, 34);
+  const lE = clamp(lC - (4.5 + vigK * 5.5), 3, 26);
+  cCenter = hslToHex(hslLed.h, sat, lC);
+  cEdge = hslToHex(hslLed.h, clamp(sat + 3, 8, 32), lE);
+  label = '🎨 Auto: Ciemny';
+} else if (effMode === 'autoLight') {
+  const sat = clamp(Math.round(hslLed.s * 0.22), 7, 24);
+  const lC = clamp(91 + lumShift * 0.18, 74, 97);
+  const lE = clamp(lC - (5 + vigK * 6), 66, 93);
+  cCenter = hslToHex(hslLed.h, sat, lC);
+  cEdge = hslToHex(hslLed.h, clamp(sat + 4, 8, 28), lE);
+  isLight = true;
+  label = '☀️ Auto: Jasny';
+} else if (effMode === 'autoSteel') {
+  const pvdH = S.pvdAuto ? domLed : (S.pvdHex || domLed);
+  const stBase = num(S.pvdOp, 0) > 0 ? mix('#454948', pvdH, num(S.pvdOp, 0) / 135) : mix('#646867', '#16181a', num(S.dark, 56) / 112);
+  const hSt = hexToHsl(stBase);
+  const lC = clamp(15 + lumShift * 0.25, 6, 34);
+  const lE = clamp(lC - (4.5 + vigK * 5), 3, 26);
+  cCenter = hslToHex(hSt.h, clamp(hSt.s, 6, 26), lC);
+  cEdge = hslToHex(hSt.h, clamp(hSt.s, 6, 28), lE);
+  label = '🔩 Auto: Stal';
+} else if (effMode === 'photo' || effMode === 'light') {
+  const lC = clamp(96 + lumShift * 0.14, 80, 99);
+  const lE = clamp(lC - (4 + vigK * 5), 72, 95);
+  cCenter = hslToHex(215, 16, lC);
+  cEdge = hslToHex(215, 18, lE);
+  isLight = true;
+  label = 'Jasne Foto';
+} else if (effMode === 'mesh') {
+  cCenter = '#0d1729';
+  cEdge = '#09101d';
+  label = 'Deseń iOS';
+} else if (effMode === 'custom') {
+  const baseH = BG.hex || '#1c1e22';
+  const hC = hexToHsl(baseH);
+  const lC = clamp(hC.l + lumShift * 0.35, 5, 96);
+  const lE = clamp(lC - (5 + vigK * 7), 2, 90);
+  cCenter = hslToHex(hC.h, hC.s, lC);
+  cEdge = hslToHex(hC.h, hC.s, lE);
+  isLight = lC > 60;
+  label = '🎨 Własne Tło';
+} else {
+  cCenter = '#111927';
+  cEdge = '#05070a';
+  label = 'Tło: Czarne';
+}
+if (effMode === 'mesh') {
+  cssBg = '';
+} else {
+  cssBg = 'radial-gradient(122% 96% at 50% 45%, ' + cCenter + ' 0%, ' + cEdge + ' 88%)';
+}
+let shadowHex = '#000000';
+const scm = F.dropShadowColorMode || 'black';
+if (scm === 'autoDark') shadowHex = mix('#000000', domLed, 0.24);
+else if (scm === 'ledTint') shadowHex = mix('#030508', domLed, 0.52);
+else if (scm === 'custom') shadowHex = F.dropShadowHex || '#000000';
+return { effMode, cCenter, cEdge, isLight, label, cssBg, shadowHex, domLed };
+}
+const BG_SHADOW_PRESETS_6 = [
+{
+  id: 'studioGraphite3d',
+  name: '🌑 Studio Grafit 3D (Foto)',
+  sub: 'Grafit #1C1E22 + głęboki cień pod ramką',
+  apply: s => {
+    Object.assign(s.stageBg, { presetId: 'studioGraphite3d', mode: 'graphite', lumAdjust: 0, vignette: 36 });
+    Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 118, dropShadowBlur: 18, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 2, dropShadowColorMode: 'black', outerPillow: 52, outerInnerShadow: 62 });
+  }
+},
+{
+  id: 'autoDarkLed',
+  name: '🎨 Auto Ciemny pod Kolor LED',
+  sub: 'Tło i cień same dopasowują się do koloru LED',
+  apply: s => {
+    Object.assign(s.stageBg, { presetId: 'autoDarkLed', mode: 'autoDark', lumAdjust: 2, vignette: 40 });
+    Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 115, dropShadowBlur: 20, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 2, dropShadowColorMode: 'autoDark', outerPillow: 46, outerInnerShadow: 55 });
+  }
+},
+{
+  id: 'autoLightLed',
+  name: '☀️ Auto Jasny pod Kolor LED',
+  sub: 'Jasne pastelowe tło + miękki cień bryły 3D',
+  apply: s => {
+    Object.assign(s.stageBg, { presetId: 'autoLightLed', mode: 'autoLight', lumAdjust: 0, vignette: 34 });
+    Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 88, dropShadowBlur: 18, dropShadowY: 8, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'autoDark', outerPillow: 38, outerInnerShadow: 45 });
+  }
+},
+{
+  id: 'autoSteelMatch',
+  name: '🔩 Auto Zgrany ze Stalą / PVD',
+  sub: 'Tło dopasowane do koloru blaszki i ramki',
+  apply: s => {
+    Object.assign(s.stageBg, { presetId: 'autoSteelMatch', mode: 'autoSteel', lumAdjust: 2, vignette: 38 });
+    Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 112, dropShadowBlur: 18, dropShadowY: 8, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black', outerPillow: 44, outerInnerShadow: 52 });
+  }
+},
+{
+  id: 'lightContrast',
+  name: '💎 Jasne Foto + Kontrastowy Cień',
+  sub: 'Biało-szare tło katalogowe + mocny cień',
+  apply: s => {
+    Object.assign(s.stageBg, { presetId: 'lightContrast', mode: 'light', lumAdjust: 0, vignette: 30 });
+    Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 95, dropShadowBlur: 18, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black', outerPillow: 35, outerInnerShadow: 40 });
+  }
+},
+{
+  id: 'oledBlack',
+  name: '⬛ Czerń OLED (Klasyczny #30)',
+  sub: 'Głęboka czerń #05070A + subtelny cień',
+  apply: s => {
+    Object.assign(s.stageBg, { presetId: 'oledBlack', mode: 'dark', lumAdjust: 0, vignette: 35 });
+    Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 55, dropShadowBlur: 14, dropShadowY: 7, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'black', outerPillow: 0, outerInnerShadow: 0 });
+  }
+}
+];
+function applyStageBackdropToDom() {
+const stg = document.getElementById('top-stage');
+if (!stg) return;
+const info = resolveBackdropAndShadow(st);
+stg.classList.remove('bg-stage-dark', 'bg-stage-graphite', 'bg-stage-mesh', 'bg-stage-photo');
+if (info.effMode === 'mesh') {
+  stg.style.background = '';
+  stg.classList.add('bg-stage-mesh');
+} else {
+  stg.style.background = info.cssBg;
+}
+stg.style.borderBottomColor = info.isLight ? '#cbd5e1' : '#1b2535';
+return info;
 }
 function clampCameraPan() {
 const bb = getStageBaseBox(st);
@@ -5447,12 +5766,12 @@ const vy = (CY + ui.panY) - vh * 0.5;
 return { vbStr: f2(vx) + ' ' + f2(vy) + ' ' + f2(vw) + ' ' + f2(vh), vw, vh };
 }
 function syncZoomHud() {
+const bdInfo = applyStageBackdropToDom();
 const isZoomed = ui.cam !== '2col' && (ui.zoom > 1.02 || Math.hypot(ui.panX, ui.panY) > 1);
 const camLbl = ui.cam === '2col' ? '👁 2 Kol.' : (ui.zoom > 1.02 ? ('🔍 ' + ui.zoom.toFixed(1) + 'x') : '👁 1:1');
-const bgTxt = { dark: 'Tło: Czarne', mesh: 'Deseń iOS', photo: 'Jasne Foto' };
 const szTxt = { std: '↕ Std', large: '↕ Duży', xl: '↕ XL', mini: '↕ Mini' };
 document.getElementById('pill-cam').textContent = camLbl;
-document.getElementById('pill-bg').textContent = bgTxt[ui.bg] || 'Tło: Czarne';
+document.getElementById('pill-bg').textContent = (bdInfo && bdInfo.label) || 'Tło: Czarne';
 document.getElementById('pill-size').textContent = szTxt[ui.stageH] || '↕ Std';
 const bRst = document.getElementById('btn-zm-rst');
 const bCyc = document.getElementById('btn-zn-cycle');
@@ -5461,7 +5780,16 @@ bRst.textContent = isZoomed ? (ui.zoom.toFixed(1) + 'x ↺') : '1.0x';
 bRst.classList.toggle('zm-active', isZoomed);
 }
 if (bCyc) {
-if (ui.cam === '2col') bCyc.textContent = '🎯 Strefa (1:1)';
+if (ui.cam === '2col') {
+  if (refBaselineState) {
+    const shortRef = (refBaselineName || 'Wczytany').slice(0, 15);
+    bCyc.textContent = '🔒 Prawy: ' + shortRef + ' ✕';
+    bCyc.title = 'Kliknij, aby odblokować i wyczyścić prawy kafelek wzorcowy';
+  } else {
+    bCyc.textContent = '🎯 Strefa (1:1)';
+    bCyc.title = 'Kliknij, aby przełączać zbliżenie w różne części kafelka';
+  }
+}
 else if (ui.zoneIdx >= 0 && ui.zoneIdx < ZOOM_ZONES_9.length) bCyc.textContent = ZOOM_ZONES_9[ui.zoneIdx].lbl + ' (' + (ui.zoneIdx + 1) + '/9)';
 else if (ui.zoneIdx === -2 || isZoomed) bCyc.textContent = '✋ Swobodny (Przesuwaj)';
 else bCyc.textContent = '🎯 Strefa: Cały';
@@ -5478,14 +5806,28 @@ syncZoomHud();
 function renderStage() {
 const box = document.getElementById('stage-svg-box');
 if (ui.cam === '2col') {
-const isHeroBtn = st.typo.on && st.typo.style === 'cnc3d' && !String(st.typo.l2 || '').trim() && st.typo.s1 >= 56;
-const pairTxt = isHeroBtn
-? { l1: (String(st.typo.l1 || '').trim().toUpperCase() === 'START' ? 'MENU' : 'START'), l2: '', badge: '' }
-: { l1: 'Teddy To Go', l2: 'SN: T2G-01', badge: '50/50' };
-const hasSideCol = !st.ring360 && ['top', 'bottom', 'left', 'right'].some(k => st.sides[k] && st.sides[k].on && st.sides[k].useHex);
-box.innerHTML = '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
-compileSvg(st, { uid: 'c1' }) +
-compileSvg(st, { uid: 'c2', hexOv: (isHeroBtn || hasSideCol) ? undefined : '#f08c18', txtOv: pairTxt }) + '</div>';
+if (refBaselineState) {
+  box.innerHTML =
+    '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
+      '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
+        compileSvg(st, { uid: 'c1' }) +
+        '<span class="absolute bottom-0.5 left-1.5 px-1.5 py-0.5 rounded bg-emerald-950/85 border border-emerald-400/45 text-[9.5px] font-bold text-emerald-200 pointer-events-none">✎ Edytowany</span>' +
+      '</div>' +
+      '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
+        compileSvg(refBaselineState, { uid: 'c2' }) +
+        '<span class="absolute bottom-0.5 right-1.5 px-1.5 py-0.5 rounded bg-amber-950/85 border border-amber-400/50 text-[9.5px] font-bold text-amber-200 pointer-events-none">🔒 Oryginał</span>' +
+      '</div>' +
+    '</div>';
+} else {
+  const isHeroBtn = st.typo.on && st.typo.style === 'cnc3d' && !String(st.typo.l2 || '').trim() && st.typo.s1 >= 56;
+  const pairTxt = isHeroBtn
+  ? { l1: (String(st.typo.l1 || '').trim().toUpperCase() === 'START' ? 'MENU' : 'START'), l2: '', badge: '' }
+  : { l1: 'Teddy To Go', l2: 'SN: T2G-01', badge: '50/50' };
+  const hasSideCol = !st.ring360 && ['top', 'bottom', 'left', 'right'].some(k => st.sides[k] && st.sides[k].on && st.sides[k].useHex);
+  box.innerHTML = '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
+  compileSvg(st, { uid: 'c1' }) +
+  compileSvg(st, { uid: 'c2', hexOv: (isHeroBtn || hasSideCol) ? undefined : '#f08c18', txtOv: pairTxt }) + '</div>';
+}
 } else {
 const useCustomCam = ui.zoom > 1.01 || Math.hypot(ui.panX, ui.panY) > 0.5 || ui.zoneIdx >= 0;
 const customVb = useCustomCam ? computeCameraVb(st).vbStr : undefined;
@@ -5526,7 +5868,8 @@ const TAB_SECTIONS_META = {
 { id: 't4_s1', short: '📐 1. Kształt' },
 { id: 't4_s2', short: '🖼 2. Ramka Zewn.' },
 { id: 't4_s3', short: '▣ 3. Ramka Wewn.' },
-{ id: 't4_s4', short: '⭕ 4. Szczelina' }
+{ id: 't4_s4', short: '⭕ 4. Szczelina' },
+{ id: 't4_s5', short: '🌑 5. Tło i Cień' }
 ],
 5: [
 { id: 't5_s1', short: '🔤 1. Napisy 3D' },
@@ -7056,6 +7399,10 @@ makeColorChip('Środek Ramki', () => st.frame.cMid, hx => { st.frame.matId = 'cu
 makeColorChip('Cień / Rant', () => st.frame.cLo, hx => { st.frame.matId = 'custom'; st.frame.autoSync = false; st.frame.cLo = hx; })
 );
 body.appendChild(cRow);
+const jumpShadowBtn = el('button', 'pill-btn w-full !border-amber-400/50 !text-[#fef3c7] !bg-amber-500/15 mt-1', '🌑 Cień pod Ramką Zewnętrzną i Automatyczne Tło pod Kolor ➔');
+jumpShadowBtn.type = 'button';
+jumpShadowBtn.addEventListener('click', () => jumpToSection('t4_s5'));
+body.appendChild(jumpShadowBtn);
 }));
 host.appendChild(makeAccordion('t4_s3', '3. Podwójna Ramka Wewnętrzna z Faską — Wymiary i Kolory', () => {
 if (st.frame.innerOn === false || num(st.frame.collarW, 0) <= 0.15) return 'WYŁ';
@@ -7282,6 +7629,254 @@ rimSyncToggles.append(
 );
 rimBox.appendChild(rimSyncToggles);
 body.appendChild(rimBox);
+}));
+
+host.appendChild(makeAccordion('t4_s5', '5. Tło Sceny i Cień Zewnętrznej Ramki (Auto-Kolor + Wzorce 3D)', () => {
+  const inf = resolveBackdropAndShadow(st);
+  const shPct = (st.frame.dropShadowOn !== false && num(st.frame.dropShadowPwr, 55) > 0) ? (' • Cień ' + Math.round(num(st.frame.dropShadowPwr, 55)) + '%') : '';
+  return inf.label + shPct;
+}, body => {
+  if (!st.stageBg) st.stageBg = { presetId: 'default', mode: 'stage', hex: '#1c1e22', lumAdjust: 0, vignette: 36, bgInSvg: false };
+
+  // A. Gotowe wzorce "Tło + Cień" (1-klik)
+  const preCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-500/40');
+  preCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '⚡ Gotowe Wzorce „Tło + Cień” (Dopasowują się automatycznie do koloru):'));
+  const preGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+  BG_SHADOW_PRESETS_6.forEach(bp => {
+    const b = el('button', 'p-2 rounded-xl border text-left cursor-pointer transition-all');
+    b.type = 'button';
+    b.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(bp.name) + '</div><div class="text-[10px] text-slate-400 truncate">' + esc(bp.sub) + '</div>';
+    b.addEventListener('click', () => {
+      bp.apply(st);
+      syncUI(); schedulePreview();
+      toast('Wzorzec: ' + bp.name);
+    });
+    onSync(() => {
+      const act = st.stageBg.presetId === bp.id;
+      b.style.borderColor = act ? '#f59e0b' : '#1b2636';
+      b.style.background = act ? '#211a11' : '#0b1018';
+    });
+    preGrid.appendChild(b);
+  });
+  preCard.appendChild(preGrid);
+  body.appendChild(preCard);
+
+  // B. Tryb Tła (Auto-Kolor LED / Grafit / Jasny / Własne) + Zapisywanie własnych teł
+  const bgCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
+  const bgHdr = el('div', 'flex items-center justify-between gap-2');
+  bgHdr.appendChild(el('span', 'text-xs font-bold text-emerald-300', '🎨 Tło Sceny i Kolorystyka (Auto lub Własne):'));
+  const liveHexBadge = el('span', 'mono text-[10.5px] px-2 py-0.5 rounded-md bg-white/10 text-slate-200');
+  onSync(() => {
+    const inf = resolveBackdropAndShadow(st);
+    liveHexBadge.textContent = inf.cCenter.toUpperCase();
+  });
+  bgHdr.appendChild(liveHexBadge);
+  bgCard.appendChild(bgHdr);
+
+  const bgModesGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+  [
+    { id: 'autoDark', lbl: '🎨 Auto: Ciemny LED' },
+    { id: 'autoLight', lbl: '☀️ Auto: Jasny LED' },
+    { id: 'autoSteel', lbl: '🔩 Auto: Pod Stal' },
+    { id: 'graphite', lbl: '🌑 Grafit Studyjny' },
+    { id: 'dark', lbl: '⬛ Czarny OLED' },
+    { id: 'light', lbl: '⬜ Jasny Foto' },
+    { id: 'mesh', lbl: '🎛 Deseń iOS' },
+    { id: 'custom', lbl: '🖌 Własny Kolor' }
+  ].forEach(bm => {
+    const b = el('button', 'pill-btn !text-[10.5px]', esc(bm.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      st.stageBg.presetId = 'custom';
+      st.stageBg.mode = bm.id;
+      if (bm.id === 'custom' && !st.stageBg.hex) st.stageBg.hex = '#1c1e22';
+      syncUI(); schedulePreview();
+    });
+    onSync(() => {
+      const curM = (!st.stageBg.mode || st.stageBg.mode === 'stage') ? ui.bg : st.stageBg.mode;
+      b.classList.toggle('on', curM === bm.id);
+    });
+    bgModesGrid.appendChild(b);
+  });
+  bgCard.appendChild(bgModesGrid);
+
+  // Szybkie próbki teł + własne dodane tła użytkownika
+  const swatchRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-0.5');
+  swatchRow.appendChild(makeColorChip('Kolor Tła', () => resolveBackdropAndShadow(st).cCenter, hx => {
+    st.stageBg.presetId = 'custom';
+    st.stageBg.mode = 'custom';
+    st.stageBg.hex = hx;
+    st.stageBg.lumAdjust = 0;
+  }, () => st.stageBg.mode === 'custom'));
+
+  const bSaveBg = el('button', 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 cursor-pointer', '➕ Dodaj to tło');
+  bSaveBg.type = 'button';
+  bSaveBg.title = 'Zapisz bieżący kolor tła do swojej palety';
+  const savedBgWrap = el('div', 'flex flex-wrap items-center gap-1.5');
+  const rebuildBgSwatches = () => {
+    savedBgWrap.innerHTML = '';
+    const builtins = ['#1c1e22', '#0b1915', '#1a1510', '#111827', '#26141b', '#e8edf3', '#f4efe6'];
+    builtins.forEach(hx => {
+      const sb = el('button', 'w-6 h-6 rounded-full border border-white/30 cursor-pointer shrink-0');
+      sb.type = 'button';
+      sb.style.background = hx;
+      sb.title = 'Ustaw tło ' + hx.toUpperCase();
+      sb.addEventListener('click', () => {
+        st.stageBg.presetId = 'custom';
+        st.stageBg.mode = 'custom';
+        st.stageBg.hex = hx;
+        st.stageBg.lumAdjust = 0;
+        syncUI(); schedulePreview();
+      });
+      savedBgWrap.appendChild(sb);
+    });
+    userBgSwatches.forEach((hx, idx) => {
+      const chip = el('div', 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#131c2b] border border-amber-400/50');
+      const sb = el('button', 'w-5 h-5 rounded-full border border-white/40 cursor-pointer');
+      sb.type = 'button';
+      sb.style.background = hx;
+      sb.addEventListener('click', () => {
+        st.stageBg.presetId = 'custom';
+        st.stageBg.mode = 'custom';
+        st.stageBg.hex = hx;
+        st.stageBg.lumAdjust = 0;
+        syncUI(); schedulePreview();
+      });
+      const del = el('button', 'text-[10px] text-rose-300 font-bold px-0.5 cursor-pointer bg-transparent border-0', '✕');
+      del.type = 'button';
+      del.addEventListener('click', () => {
+        userBgSwatches.splice(idx, 1);
+        persistUserBgs();
+        rebuildBgSwatches();
+      });
+      chip.append(sb, del);
+      savedBgWrap.appendChild(chip);
+    });
+  };
+  bSaveBg.addEventListener('click', () => {
+    const curC = resolveBackdropAndShadow(st).cCenter.toLowerCase();
+    if (!userBgSwatches.includes(curC)) {
+      userBgSwatches.unshift(curC);
+      if (userBgSwatches.length > 12) userBgSwatches.pop();
+      persistUserBgs();
+      rebuildBgSwatches();
+      toast('Dodano tło ' + curC.toUpperCase() + ' do Twojej palety');
+    } else {
+      toast('Ten kolor tła jest już w palecie');
+    }
+  });
+  rebuildBgSwatches();
+  swatchRow.append(bSaveBg, savedBgWrap);
+  bgCard.appendChild(swatchRow);
+
+  const bgSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+  bgSliders.append(
+    makeSlider({
+      label: 'Jasność Tła (Dostrojenie Auto / Własnego)', min: -40, max: 40, step: 2,
+      get: () => num(st.stageBg.lumAdjust, 0),
+      set: v => { st.stageBg.lumAdjust = v; },
+      format: v => (v > 0 ? '+' + v : v) + '%'
+    }),
+    makeSlider({
+      label: 'Winieta Studyjna Tła (Krawędzie)', min: 0, max: 100, step: 4,
+      get: () => num(st.stageBg.vignette, 36),
+      set: v => { st.stageBg.vignette = v; },
+      unit: '%'
+    })
+  );
+  bgCard.appendChild(bgSliders);
+
+  bgCard.appendChild(makeCheckTile(
+    '🖼 Wbuduj to Tło również do pobieranego pliku .SVG (domyślnie .SVG ma przezroczyste tło)',
+    () => Boolean(st.stageBg.bgInSvg),
+    val => { st.stageBg.bgInSvg = Boolean(val); },
+    () => st.stageBg.bgInSvg ? 'TŁO W .SVG' : 'PRZEZROCZYSTE'
+  ));
+  body.appendChild(bgCard);
+
+  // C. Cień i Bryła 3D Zewnętrznej Ramki (Drop Shadow + Profil Poduszkowy)
+  const shCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-500/35');
+  shCard.appendChild(makeCheckTile(
+    '🌑 Cień Zewnętrznej Ramki (Drop Shadow — Efekt Uniesionej Bryły 3D)',
+    () => st.frame.dropShadowOn !== false && num(st.frame.dropShadowPwr, 55) > 0,
+    val => {
+      st.frame.dropShadowOn = Boolean(val);
+      if (val && num(st.frame.dropShadowPwr, 0) <= 0) st.frame.dropShadowPwr = 110;
+    },
+    () => (st.frame.dropShadowOn !== false && num(st.frame.dropShadowPwr, 55) > 0) ? (Math.round(num(st.frame.dropShadowPwr, 55)) + '%') : 'WYŁ'
+  ));
+
+  const shColRow = el('div', 'flex flex-wrap items-center gap-1.5');
+  [
+    { id: 'black', lbl: '⬛ Czysta Czerń' },
+    { id: 'autoDark', lbl: '🔗 Auto: Zabarwiony LED' },
+    { id: 'ledTint', lbl: '✨ Poświata Cienia LED' }
+  ].forEach(sc => {
+    const b = el('button', 'pill-btn !text-[10.5px]', esc(sc.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      st.frame.dropShadowOn = true;
+      st.frame.dropShadowColorMode = sc.id;
+      if (num(st.frame.dropShadowPwr, 0) <= 0) st.frame.dropShadowPwr = 105;
+      syncUI(); schedulePreview();
+    });
+    onSync(() => b.classList.toggle('gold-on', (st.frame.dropShadowColorMode || 'black') === sc.id));
+    shColRow.appendChild(b);
+  });
+  shColRow.appendChild(makeColorChip('Kolor Cienia', () => st.frame.dropShadowHex || '#000000', hx => {
+    st.frame.dropShadowOn = true;
+    st.frame.dropShadowColorMode = 'custom';
+    st.frame.dropShadowHex = hx;
+  }, () => st.frame.dropShadowColorMode === 'custom'));
+  shCard.appendChild(shColRow);
+
+  const shSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+  shSliders.append(
+    makeSlider({
+      label: 'Moc / Głębokość Cienia pod Ramką', min: 0, max: 180, step: 4, hi: true,
+      get: () => num(st.frame.dropShadowPwr, 55),
+      set: v => { st.frame.dropShadowPwr = v; if (v > 0) st.frame.dropShadowOn = true; },
+      unit: '%'
+    }),
+    makeSlider({
+      label: 'Rozmycie Cienia (Miękki Blur)', min: 2, max: 44, step: 1, hi: true,
+      get: () => num(st.frame.dropShadowBlur, 14),
+      set: v => { st.frame.dropShadowOn = true; st.frame.dropShadowBlur = v; },
+      unit: ' px'
+    }),
+    makeSlider({
+      label: 'Przesunięcie Cienia w Dół (Y)', min: -20, max: 36, step: 1, hi: true,
+      get: () => num(st.frame.dropShadowY, 7),
+      set: v => { st.frame.dropShadowOn = true; st.frame.dropShadowY = v; },
+      unit: ' px'
+    }),
+    makeSlider({
+      label: 'Przesunięcie Cienia w Bok (X)', min: -28, max: 28, step: 1,
+      get: () => num(st.frame.dropShadowX, 0),
+      set: v => { st.frame.dropShadowOn = true; st.frame.dropShadowX = v; },
+      unit: ' px'
+    }),
+    makeSlider({
+      label: 'Rozlanie Cienia (Spread)', min: -6, max: 24, step: 0.5,
+      get: () => num(st.frame.dropShadowSpread, 1),
+      set: v => { st.frame.dropShadowOn = true; st.frame.dropShadowSpread = v; },
+      unit: ' px'
+    }),
+    makeSlider({
+      label: 'Wypukłość 3D Zewnętrznej Ramki (Profil)', min: 0, max: 100, step: 4, hi: true,
+      get: () => num(st.frame.outerPillow, 0),
+      set: v => { st.frame.outerPillow = v; },
+      unit: '%'
+    }),
+    makeSlider({
+      label: 'Cień Ramki od Strony Szczeliny', min: 0, max: 100, step: 4,
+      get: () => num(st.frame.outerInnerShadow, 0),
+      set: v => { st.frame.outerInnerShadow = v; },
+      unit: '%'
+    })
+  );
+  shCard.appendChild(shSliders);
+  body.appendChild(shCard);
 }));
 return;
 }
@@ -8415,7 +9010,7 @@ body.appendChild(packGrid);
 function createPhotoTemplatesSection0() {
 return makeAccordion('t1_s0', '0. Kolekcja Wzorców Foto 1:1 (99.9% ze Zdjęć — Pełna Edycja)', () => {
 const p = PHOTO_TEMPLATES_8.find(x => x.id === st.factoryId);
-return p ? p.name.split(':')[0] : '11 Wzorców';
+return p ? p.name.split(':')[0] : (PHOTO_TEMPLATES_8.length + ' Wzorców');
 }, body => {
 const optRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5 pb-1');
 optRow.appendChild(el('span', 'text-[11px] text-emerald-300 font-semibold', 'Dotknij wzorca, aby załadować kształt, ramkę, teksturę i czcionkę 1:1 do edycji:'));
@@ -8439,8 +9034,10 @@ const card = el('button', 'p-2 rounded-xl border text-left flex items-center gap
 card.type = 'button';
 const prevState = createDefaultState();
 pt.apply(prevState);
+const hasCustomBg = prevState.stageBg && prevState.stageBg.mode && prevState.stageBg.mode !== 'stage';
 const thumb = el('div', 'w-24 h-12 rounded-lg bg-[#07090c] border border-white/10 flex items-center justify-center p-1 shrink-0 overflow-hidden');
-thumb.innerHTML = compileSvg(prevState, { uid: 'th_' + pt.id, noAnim: true, forceTight: true });
+if (hasCustomBg) thumb.style.background = resolveBackdropAndShadow(prevState).cssBg;
+thumb.innerHTML = compileSvg(prevState, { uid: 'th_' + pt.id, noAnim: true, forceTight: !hasCustomBg });
 const info = el('div', 'min-w-0 flex-1');
 info.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(pt.name) + '</div><div class="text-[10.5px] text-slate-400 truncate">' + esc(pt.sub) + '</div>';
 card.append(thumb, info);
@@ -8556,16 +9153,21 @@ const bL = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald
 bL.type = 'button';
 bL.addEventListener('click', () => {
 st = mergeState(ut.data);
+refBaselineState = clone(st);
+refBaselineName = ut.name;
+initLedHistoryBaseline();
 ui.saveName = ut.name;
 buildActiveTab(); renderStage();
-toast('Wczytano: ' + ut.name);
+toast('Wczytano: ' + ut.name + ' (zablokowano po prawej w widoku 2 Kol.)');
 });
 const bO = el('button', 'px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-200 cursor-pointer', 'Nadpisz');
 bO.type = 'button';
 bO.addEventListener('click', () => {
 ut.data = clone(st);
+refBaselineState = null;
+refBaselineName = '';
 persistTemplates();
-buildActiveTab();
+buildActiveTab(); renderStage();
 toast('Nadpisano: ' + ut.name);
 });
 const bD = el('button', 'px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 text-sky-200 cursor-pointer', '⬇ .SVG');
@@ -8603,7 +9205,7 @@ body.appendChild(listWrap);
 function mergeState(raw) {
 const base = createDefaultState();
 if (!raw || typeof raw !== 'object') return base;
-['shape', 'led', 'pulse', 'steel', 'frame', 'typo'].forEach(k => {
+['shape', 'led', 'pulse', 'steel', 'frame', 'typo', 'stageBg'].forEach(k => {
 if (raw[k]) Object.assign(base[k], clone(raw[k]));
 });
 if (raw.typo) {
@@ -8659,6 +9261,18 @@ return;
 } catch (e) {}
 userTemplates = [];
 }
+function loadUserBgs() {
+try {
+  const raw = safeGet(USER_BG_KEY);
+  if (raw) {
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) userBgSwatches = arr.filter(x => typeof x === 'string');
+  }
+} catch (e) {}
+}
+function persistUserBgs() {
+try { safeSet(USER_BG_KEY, JSON.stringify(userBgSwatches)); } catch (e) {}
+}
 function persistTemplates() {
 try {
 const slim = userTemplates.map(u => {
@@ -8675,12 +9289,16 @@ function saveUserTemplate() {
 const name = (ui.saveName || '').trim() || ('Szablon #' + (userTemplates.length + 1));
 userTemplates.unshift({ id: 'ut_' + Date.now(), name, data: clone(st) });
 persistTemplates();
+const hadRef = Boolean(refBaselineState);
+refBaselineState = null;
+refBaselineName = '';
 if (ui.tab === 1) {
 if (ui.focusMode) ui.openSec[1] = ['t1_s2'];
 else if (!ui.openSec[1].includes('t1_s2')) ui.openSec[1].push('t1_s2');
 buildActiveTab();
 }
-toast('Zapisano szablon: ' + name);
+renderStage();
+toast(hadRef ? ('Zapisano: ' + name + ' (wzorzec po prawej wyczyszczony)') : ('Zapisano szablon: ' + name));
 }
 function downloadFile(fname, content, mime) {
 const blob = new Blob([content], { type: mime });
@@ -8762,7 +9380,16 @@ document.getElementById('btn-zm-rst').addEventListener('click', () => {
 if (ui.cam !== '2col' && (ui.zoom > 1.02 || Math.hypot(ui.panX, ui.panY) > 1)) resetCamera1to1();
 else { ui.cam = 'zoom'; ui.zoom = 2.6; ui.zoneIdx = 8; ui.panX = 0; ui.panY = 4; renderStage(); }
 });
-document.getElementById('btn-zn-cycle').addEventListener('click', () => jumpZoomZone(1));
+document.getElementById('btn-zn-cycle').addEventListener('click', () => {
+if (ui.cam === '2col' && refBaselineState) {
+  refBaselineState = null;
+  refBaselineName = '';
+  renderStage();
+  toast('Odblokowano prawy kafelek wzorcowy');
+  return;
+}
+jumpZoomZone(1);
+});
 document.getElementById('btn-zn-next').addEventListener('click', () => jumpZoomZone(1));
 document.getElementById('btn-zn-prev').addEventListener('click', () => jumpZoomZone(-1));
 (function initStageTouchAndMouse() {
@@ -8895,11 +9522,12 @@ const ws = document.getElementById('workspace');
 ws.scrollBy({ top: Math.round(ws.clientHeight * 0.78), behavior: 'smooth' });
 });
 document.getElementById('pill-bg').addEventListener('click', () => {
-const order = ['dark', 'mesh', 'photo'];
-ui.bg = order[(order.indexOf(ui.bg) + 1) % order.length];
-const stg = document.getElementById('top-stage');
-stg.classList.remove('bg-stage-dark', 'bg-stage-mesh', 'bg-stage-photo');
-stg.classList.add('bg-stage-' + ui.bg);
+const order = ['dark', 'graphite', 'autoDark', 'autoLight', 'mesh', 'photo'];
+const curBg = (!st.stageBg || st.stageBg.mode === 'stage') ? ui.bg : st.stageBg.mode;
+const nextBg = order[(order.indexOf(curBg) + 1) % order.length];
+ui.bg = nextBg;
+if (st.stageBg) { st.stageBg.mode = 'stage'; st.stageBg.presetId = 'custom'; }
+syncUI();
 renderStage();
 });
 document.getElementById('pill-size').addEventListener('click', () => {
@@ -8960,10 +9588,13 @@ rawState.steel.customUri = patHref;
 }
 }
 st = mergeState(rawState);
-ui.saveName = f.name.replace(/\.svg$/i, '');
+refBaselineState = clone(st);
+refBaselineName = f.name.replace(/\.svg$/i, '');
+initLedHistoryBaseline();
+ui.saveName = refBaselineName;
 buildActiveTab();
 renderStage();
-toast('Przywrócono projekt z pliku .SVG!');
+toast('Wczytano .SVG (zablokowano po prawej w widoku 2 Kol.)!');
 } else {
 toast('Plik .SVG nie zawiera zapisanych parametrów Studia');
 }
@@ -8999,6 +9630,7 @@ rd.readAsText(f);
 ev.target.value = '';
 });
 loadPersistedTemplates();
+loadUserBgs();
 FACTORY_TEMPLATES_14[0].apply(st);
 initLedHistoryBaseline();
 buildActiveTab();
