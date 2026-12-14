@@ -10,7 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Orbitron:wght@600;700;800&family=Oswald:wght@600;700&family=Rajdhani:wght@600;700&family=Russo+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Michroma&family=Montserrat:wght@600;700;800&family=Orbitron:wght@600;700;800&family=Oswald:wght@600;700&family=Rajdhani:wght@600;700&family=Russo+One&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -301,15 +301,18 @@
          3. DANE KATALOGOWE: 9 TEKSTUR, MASKI PVD, REFLEKSY, RAMKI, 14 SZABLONÓW
          ========================================================================= */
       const TEXTURES_9 = [
-        { id: 'steel30',  name: '1. Stal Szczotkowana #30', sub: 'Oryginalny poziomy szlif CNC' },
-        { id: 'satin',    name: '2. Drobna Satyna Tytan',   sub: 'Gładki mikro-szlif iPhone' },
-        { id: 'heavyCnc', name: '3. Gruby Szlif CNC',       sub: 'Wyraźne głębokie rysy metalu' },
-        { id: 'graphite', name: '4. Ciemny Grafit Anoda',   sub: 'Głęboki ciemny antracyt' },
-        { id: 'vertBrush',name: '5. Szlif Pionowy',         sub: 'Pionowe szczotkowanie 90°' },
-        { id: 'carbon',   name: '6. Karbon Pleciony CNC',   sub: 'Włókno węglowe skośne 3D' },
-        { id: 'hexMesh',  name: '7. Plaster Miodu (Hex)',   sub: 'Siatka heksagonalna arcade' },
-        { id: 'sandAlu',  name: '8. Piaskowane Aluminium',  sub: 'Drobnoziarnisty mat bead-blast' },
-        { id: 'smokedGl', name: '9. Gładkie Szkło',         sub: 'Czysta tafla bez rys' }
+        { id: 'steel30',    name: '1. Stal Szczotkowana #30',   sub: 'Oryginalny poziomy szlif CNC' },
+        { id: 'satin',      name: '2. Drobna Satyna Tytan',    sub: 'Gładki mikro-szlif iPhone' },
+        { id: 'heavyCnc',   name: '3. Gruby Szlif CNC',        sub: 'Wyraźne głębokie rysy metalu' },
+        { id: 'graphite',   name: '4. Ciemny Grafit Anoda',    sub: 'Głęboki ciemny antracyt' },
+        { id: 'vertBrush',  name: '5. Szlif Pionowy',          sub: 'Pionowe szczotkowanie 90°' },
+        { id: 'carbon',     name: '6. Karbon Pleciony CNC',    sub: 'Włókno węglowe skośne 3D' },
+        { id: 'hexMesh',    name: '7. Plaster Miodu (Hex)',    sub: 'Siatka heksagonalna arcade' },
+        { id: 'sandAlu',    name: '8. Piaskowane Aluminium',   sub: 'Drobnoziarnisty mat bead-blast' },
+        { id: 'smokedGl',   name: '9. Gładkie Szkło',          sub: 'Czysta tafla bez rys' },
+        { id: 'brightInox', name: '10. Jasny Inox Srebrny CNC',sub: 'Srebrna stal nierdzewna (Foto #1A)' },
+        { id: 'knurlCnc',   name: '11. Radełkowany Diament 3D',sub: 'Taktyczny mikro-knurl CNC (Foto #1B)' },
+        { id: 'matteSlate', name: '12. Satynowy Antracyt Mat', sub: 'Gładka anoda studyjna (Foto #2/#3)' }
       ];
 
       const PVD_MASKS_10 = [
@@ -412,6 +415,10 @@
       ];
 
       const SHAPES_EXTRA_8 = [
+        { id: 'fotoBar',     name: 'Belka Foto #1 (584×148)',   w: 584, h: 148, r: 32, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
+        { id: 'fotoStealth', name: 'Panel Stealth #2 (574×228)',w: 574, h: 228, r: 33, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
+        { id: 'fotoChamp32', name: 'Panel Tytan #3 (556×352)',  w: 556, h: 352, r: 32, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
+        { id: 'fotoHeroBtn', name: 'Przycisk Foto #4 (560×268)',w: 560, h: 268, r: 38, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
         { id: 'vertCard',   name: 'Pionowy Automat (320×430)', w: 320, h: 430, r: 40, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
         { id: 'slimHud',    name: 'Belka Licznika (620×168)',  w: 620, h: 168, r: 30, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
         { id: 'octTag',     name: 'Ośmiokąt Arcade (540×270)', w: 540, h: 270, r: 56, chamfer: true,  cornerStyle: 'chamfer', cornerMask: 'all', chamferPct: 92, indepCorners: false },
@@ -440,18 +447,65 @@
         { id: 'oswald',     name: 'Oswald',         fam: "'Oswald', sans-serif",        gp: 'Oswald:wght@600;700' },
         { id: 'russo',      name: 'Russo One',      fam: "'Russo One', sans-serif",     gp: 'Russo+One' },
         { id: 'cinzel',     name: 'Cinzel',         fam: "'Cinzel', serif",             gp: 'Cinzel:wght@600..800' },
-        { id: 'jbmono',     name: 'JetBrains Mono', fam: "'JetBrains Mono', monospace", gp: 'JetBrains+Mono:wght@500..700' }
+        { id: 'jbmono',     name: 'JetBrains Mono', fam: "'JetBrains Mono', monospace", gp: 'JetBrains+Mono:wght@500..700' },
+        { id: 'syncopate',  name: 'Syncopate Wide', fam: "'Syncopate', sans-serif",     gp: 'Syncopate:wght@700' },
+        { id: 'michroma',   name: 'Michroma CNC',   fam: "'Michroma', sans-serif",      gp: 'Michroma' }
       ];
 
       const TEXT_STYLES_8 = [
-        { id: 'none',    name: 'Bez Napisów (Czysty #30)', on: false, st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
-        { id: 'ios',     name: 'Klasyczny Kafelek iOS',    on: true,  st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
-        { id: 'engrave', name: 'Grawer Wklęsły CNC 3D',    on: true,  st: 'engrave', al: 'left',   bdg: false, f1: 'montserrat', c1: '#141718' },
-        { id: 'chrome',  name: 'Wypukły Chrom',            on: true,  st: 'chrome',  al: 'left',   bdg: false, f1: 'exo2',       c1: '#ffffff' },
-        { id: 'gold',    name: 'Złoto El Dorado',          on: true,  st: 'gold',    al: 'left',   bdg: false, f1: 'cinzel',     c1: '#fff3c4' },
-        { id: 'neon',    name: 'Neon Sync LED',            on: true,  st: 'neon',    al: 'left',   bdg: false, f1: 'orbitron',   c1: '#e2fff7' },
-        { id: 'badge',   name: 'Z Plakietką 100%',         on: true,  st: 'solid',   al: 'left',   bdg: true,  f1: 'inter',      c1: '#f8fafc' },
-        { id: 'counter', name: 'Duży Licznik',             on: true,  st: 'chrome',  al: 'center', bdg: false, f1: 'jbmono',     c1: '#ffffff' }
+        { id: 'none',     name: 'Bez Napisów (Czysty #30)', on: false, st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
+        { id: 'ios',      name: 'Klasyczny Kafelek iOS',    on: true,  st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
+        { id: 'engrave',  name: 'Grawer Wklęsły CNC 3D',    on: true,  st: 'engrave', al: 'left',   bdg: false, f1: 'montserrat', c1: '#141718' },
+        { id: 'chrome',   name: 'Wypukły Chrom',            on: true,  st: 'chrome',  al: 'left',   bdg: false, f1: 'exo2',       c1: '#ffffff' },
+        { id: 'gold',     name: 'Złoto El Dorado',          on: true,  st: 'gold',    al: 'left',   bdg: false, f1: 'cinzel',     c1: '#fff3c4' },
+        { id: 'neon',     name: 'Neon Sync LED',            on: true,  st: 'neon',    al: 'left',   bdg: false, f1: 'orbitron',   c1: '#e2fff7' },
+        { id: 'badge',    name: 'Z Plakietką 100%',         on: true,  st: 'solid',   al: 'left',   bdg: true,  f1: 'inter',      c1: '#f8fafc' },
+        { id: 'counter',  name: 'Duży Licznik',             on: true,  st: 'chrome',  al: 'center', bdg: false, f1: 'jbmono',     c1: '#ffffff' },
+        { id: 'cncMenu',  name: '🔥 3D Metal CNC (MENU)',   on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', hero: 'MENU',  metal: 'copper30' },
+        { id: 'cncStart', name: '🔥 3D Metal CNC (START)',  on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', hero: 'START', metal: 'copper30' },
+        { id: 'cnc3d',    name: '✨ 3D Metal Fazowany',     on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', metal: 'copper30' },
+        { id: 'cncGold',  name: '👑 3D Złoto 24K CNC',      on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#ffd86b', metal: 'gold24' }
+      ];
+
+      const CNC_TEXT_METALS_8 = [
+        {
+          id: 'copper30', name: 'Miedź-Szampan #30 (Foto)',
+          hiPeak: '#fffce0', hiMid: '#ffe0a3', hiEdge: '#e6b27e',
+          fTop: '#f5cca0', fUpper: '#dfaa70', fMid: '#9c6c47', fCore: '#4e2f18', fLower: '#865938', fBounce: '#d6a66e', fBot: '#59351a',
+          groove: '#331806', wall: '#180a02', glint: '#fff8cf'
+        },
+        {
+          id: 'gold24', name: 'Złoto 24K El Dorado',
+          hiPeak: '#ffffeb', hiMid: '#ffea8a', hiEdge: '#e0ad3e',
+          fTop: '#fff3b8', fUpper: '#edd56b', fMid: '#b8861b', fCore: '#5c3c05', fLower: '#9c6e12', fBounce: '#f0c44d', fBot: '#664306',
+          groove: '#331f03', wall: '#1a0f01', glint: '#ffffe0'
+        },
+        {
+          id: 'champTit', name: 'Szampański Tytan #30',
+          hiPeak: '#ffffff', hiMid: '#f2ead9', hiEdge: '#c9bea8',
+          fTop: '#eee6d6', fUpper: '#cfc5b2', fMid: '#8f8574', fCore: '#453f36', fLower: '#786f60', fBounce: '#c9bea9', fBot: '#4d463c',
+          groove: '#26221c', wall: '#12100d', glint: '#fffcf2'
+        },
+        {
+          id: 'chrome3d', name: 'Srebrny Chrom CNC',
+          hiPeak: '#ffffff', hiMid: '#eef4fc', hiEdge: '#bac7d6',
+          fTop: '#f5f9ff', fUpper: '#d0dbe8', fMid: '#7e8c9e', fCore: '#2f3742', fLower: '#697687', fBounce: '#c8d4e3', fBot: '#3b4452',
+          groove: '#181e26', wall: '#0b0e12', glint: '#ffffff'
+        },
+        {
+          id: 'bronze', name: 'Palony Brąz / Mosiądz',
+          hiPeak: '#fff3d1', hiMid: '#f0b87d', hiEdge: '#b87642',
+          fTop: '#e6ab73', fUpper: '#c27e46', fMid: '#7d4922', fCore: '#331a08', fLower: '#693c1b', fBounce: '#ba7a45', fBot: '#3d200b',
+          groove: '#241004', wall: '#120701', glint: '#ffecc2'
+        },
+        {
+          id: 'gunmetal', name: 'Ciemny Gunmetal 3D',
+          hiPeak: '#f0f6ff', hiMid: '#b6c1d1', hiEdge: '#6e7887',
+          fTop: '#9da7b8', fUpper: '#737d8c', fMid: '#454c57', fCore: '#1c2026', fLower: '#383e47', fBounce: '#7e8899', fBot: '#232830',
+          groove: '#101318', wall: '#07080a', glint: '#e6f0ff'
+        },
+        { id: 'syncLed', name: 'Auto: Pod Ramkę i LED', auto: true },
+        { id: 'custom',  name: 'Własny Kolor 3D (iOS)', custom: true }
       ];
 
       // 14 GOTOWYCH SZABLONÓW FABRYCZNYCH (OTWIERANE W ZAKŁADCE 1)
@@ -564,8 +618,123 @@
           }}
       ];
 
+      function prepPhotoShape(s, shId, w, h, r, topW, topH) {
+        s.shape = {
+          id: shId, w, h, r, chamfer45: false,
+          cornerStyle: 'round', cornerMask: 'all', chamferPct: 78,
+          indepCorners: false, rTL: r, rTR: r, rBR: r, rBL: r
+        };
+        setSingleTopSide(s, topW, topH);
+        s.sides.top.angle = 45;
+        setPulsePreset(s, 'calm30');
+        Object.assign(s.steel, { customUri: '', customName: '', texRot: 0, alpha: 100, pvdId: 'none', pvdOp: 0, pvdAuto: false });
+      }
+
+      // 8 WZORCÓW FOTO 1:1 (ODWZOROWANIE 99.9% PRZESŁANYCH ZDJĘĆ — KSZTAŁT + RAMKA + KONTUR 360° + TEKSTURA + 3D CNC)
+      const PHOTO_TEMPLATES_8 = [
+        {
+          id: 'p01', name: 'Foto #1A: Srebrny Inox + Kontur 360°',
+          sub: '584×148 • Jasna stal szczotkowana • Pomarańcz 360°', dot: '#ff7b14',
+          apply: s => {
+            prepPhotoShape(s, 'fotoBar', 584, 148, 32, 36, 11.5);
+            setLedHex(s, '#f0780c');
+            Object.assign(s.led, { power: 118, wallBounce: 120, hotSize: 27, hotPower: 110, hotTint: 'gold', halo: 44, haloBlur: 16, diffuser: 'akryl30', ribsOp: 86, darkEnds: 82, flashlightMode: 'mist', flashlightPower: 15, flashlightDepth: 36, frameBurnZone: 'led', frameBurn: 46 });
+            applyFramePreset(s, 'silver', 'ipTit');
+            Object.assign(s.frame, { w: 9.5, contrast: 108, lightAng: 174, cHi: '#ededeb', cMid: '#a5a49f', cLo: '#4a4944', gap: 4.2, collarW: 1.4, gapMode: 'custom', gapHex: '#110b08', rimGlow: 108, rimWidth: 1.35, rimColorMode: 'custom', rimHex: '#ff6a0c', plateRimHi: 82 });
+            Object.assign(s.steel, { texId: 'brightInox', texOp: 96, texScale: 100, dark: 14, vignette: 20 });
+            applyReflexPreset(s, 'matte');
+            s.reflex.slots[0] = { on: true, shape: 'band', op: 14, ang: 124, x: 8, y: -6, w: 48, sh: 16 };
+            s.typo.on = false; s.typo.presetId = 'none';
+          }
+        },
+        {
+          id: 'p02', name: 'Foto #1B: Czarny Knurl 3D + Kontur 360°',
+          sub: '584×148 • Radełkowany diament CNC • Pomarańcz 360°', dot: '#ff6a08',
+          apply: s => {
+            prepPhotoShape(s, 'fotoBar', 584, 148, 32, 36, 11.5);
+            setLedHex(s, '#f0760a');
+            Object.assign(s.led, { power: 118, wallBounce: 118, hotSize: 27, hotPower: 110, hotTint: 'gold', halo: 42, haloBlur: 16, diffuser: 'akryl30', ribsOp: 88, darkEnds: 84, flashlightMode: 'mist', flashlightPower: 18, flashlightDepth: 34, frameBurnZone: 'led', frameBurn: 42 });
+            applyFramePreset(s, 'gun', 'ipTit');
+            Object.assign(s.frame, { w: 9.5, contrast: 114, lightAng: 174, cHi: '#c8c8c6', cMid: '#58585a', cLo: '#18191b', gap: 4.2, collarW: 1.4, gapMode: 'black', rimGlow: 116, rimWidth: 1.35, rimColorMode: 'custom', rimHex: '#ff6808', plateRimHi: 70 });
+            Object.assign(s.steel, { texId: 'knurlCnc', texOp: 98, texScale: 68, dark: 46, vignette: 32 });
+            applyReflexPreset(s, 'matte');
+            s.reflex.slots[0] = { on: true, shape: 'soft', op: 12, ang: 0, x: 0, y: -36, w: 64, sh: 14 };
+            s.typo.on = false; s.typo.presetId = 'none';
+          }
+        },
+        {
+          id: 'p03', name: 'Foto #2: Stealth Mat Czarny + Neon 360°',
+          sub: '574×228 • Gładki czarny mat • Ostry kontur 360°', dot: '#ff7714',
+          apply: s => {
+            prepPhotoShape(s, 'fotoStealth', 574, 228, 33, 38, 12.5);
+            setLedHex(s, '#ef740a');
+            Object.assign(s.led, { power: 120, wallBounce: 116, hotSize: 28, hotPower: 112, hotTint: 'gold', halo: 34, haloBlur: 15, diffuser: 'akryl30', ribsOp: 90, darkEnds: 85, flashlightMode: 'mist', flashlightPower: 22, flashlightDepth: 34, frameBurnZone: 'led', frameBurn: 38 });
+            applyFramePreset(s, 'blackAn', 'cnc30');
+            Object.assign(s.frame, { w: 10.5, contrast: 92, lightAng: 175, cHi: '#3d3e42', cMid: '#212224', cLo: '#0d0e10', gap: 4.0, collarW: 1.2, gapMode: 'black', rimGlow: 134, rimWidth: 1.4, rimColorMode: 'custom', rimHex: '#ff7816', plateRimHi: 28 });
+            Object.assign(s.steel, { texId: 'matteSlate', texOp: 94, texScale: 100, dark: 74, vignette: 22 });
+            applyReflexPreset(s, 'matte');
+            s.reflex.slots[0] = { on: true, shape: 'soft', op: 5, ang: 0, x: 0, y: -28, w: 55, sh: 10 };
+            s.typo.on = false; s.typo.presetId = 'none';
+          }
+        },
+        {
+          id: 'p04', name: 'Foto #3: Szampański Tytan 3:2 (Baza)',
+          sub: '556×352 • Ramka szampańska • Kołnierz 45° i antracyt', dot: '#f59020',
+          apply: s => {
+            prepPhotoShape(s, 'fotoChamp32', 556, 352, 32, 44, 13.5);
+            setLedHex(s, '#f28516');
+            Object.assign(s.led, { power: 118, wallBounce: 128, hotSize: 27, hotPower: 106, hotTint: 'gold', halo: 96, haloBlur: 22, diffuser: 'akryl30', ribsOp: 90, darkEnds: 76, flashlightMode: 'mist', flashlightPower: 22, flashlightDepth: 34, frameBurnZone: 'led', frameBurn: 54 });
+            applyFramePreset(s, 'champ30', 'ipTit');
+            Object.assign(s.frame, { w: 11.5, contrast: 106, lightAng: 142, cHi: '#fdecd0', cMid: '#d5c09e', cLo: '#4a3d2c', gap: 5.4, collarW: 4.8, gapMode: 'black', rimGlow: 0, plateRimHi: 26 });
+            Object.assign(s.steel, { texId: 'matteSlate', texOp: 94, texScale: 100, dark: 42, vignette: 36 });
+            applyReflexPreset(s, 'matte');
+            s.reflex.slots[0] = { on: true, shape: 'soft', op: 14, ang: 0, x: -28, y: -24, w: 58, sh: 12 };
+            s.typo.on = false; s.typo.presetId = 'none';
+          }
+        },
+        {
+          id: 'p05', name: 'Foto #4A: Przycisk MENU (3D Metal CNC)',
+          sub: '560×268 • Miedź-Szampan 3D • Faza 45° i rowek CNC', dot: '#e6b479',
+          apply: s => {
+            prepPhotoShape(s, 'fotoHeroBtn', 560, 268, 38, 44, 13.5);
+            setLedHex(s, '#f08214');
+            Object.assign(s.led, { power: 118, wallBounce: 126, hotSize: 26, hotPower: 104, hotTint: 'gold', halo: 86, haloBlur: 20, diffuser: 'akryl30', ribsOp: 90, darkEnds: 76, flashlightMode: 'mist', flashlightPower: 22, flashlightDepth: 36, frameBurnZone: 'led', frameBurn: 48 });
+            applyFramePreset(s, 'champ30', 'ipTit');
+            Object.assign(s.frame, { w: 11.5, contrast: 106, lightAng: 142, cHi: '#f8e6c8', cMid: '#cfb896', cLo: '#453828', gap: 5.4, collarW: 4.6, gapMode: 'black', rimGlow: 0, plateRimHi: 24 });
+            Object.assign(s.steel, { texId: 'matteSlate', texOp: 94, texScale: 100, dark: 50, vignette: 38 });
+            applyReflexPreset(s, 'matte');
+            s.reflex.slots[0] = { on: true, shape: 'soft', op: 10, ang: 0, x: -24, y: -24, w: 56, sh: 12 };
+            Object.assign(s.typo, { on: true, presetId: 'cncMenu', style: 'cnc3d', metalId: 'copper30', fontId: 'montserrat', align: 'center', l1: 'MENU', l2: '', badge: '', s1: 86, tracking: 7, scaleX: 115, weight: 700, uppercase: true, ox: 0, oy: 4, bevelW: 100, depth3d: 105, shadow3d: 110, ledReflect: 90, glintPower: 95, sheenAng: 128 });
+          }
+        },
+        {
+          id: 'p06', name: 'Foto #4B: Przycisk START (3D Metal CNC)',
+          sub: '560×268 • Miedź-Szampan 3D • Błyski krawędzi', dot: '#e6b479',
+          apply: s => {
+            PHOTO_TEMPLATES_8[4].apply(s);
+            Object.assign(s.typo, { presetId: 'cncStart', l1: 'START', s1: 80, tracking: 6, scaleX: 113 });
+          }
+        },
+        {
+          id: 'p07', name: 'Foto #1A + 3D: Srebrny Inox SPIN WIN',
+          sub: '584×148 • Jasny Inox + Kontur 360° + Gunmetal 3D', dot: '#cbd5e1',
+          apply: s => {
+            PHOTO_TEMPLATES_8[0].apply(s);
+            Object.assign(s.typo, { on: true, presetId: 'cnc3d', style: 'cnc3d', metalId: 'gunmetal', fontId: 'montserrat', align: 'center', l1: 'SPIN WIN', l2: '', badge: '', s1: 48, tracking: 5, scaleX: 110, weight: 700, uppercase: true, ox: 0, oy: 7, bevelW: 95, depth3d: 100, shadow3d: 95, ledReflect: 80, glintPower: 90, sheenAng: 128 });
+          }
+        },
+        {
+          id: 'p08', name: 'Foto #2 + 3D: Stealth Mat EL DORADO',
+          sub: '574×228 • Czarny Mat + Neon 360° + Miedź-Szampan 3D', dot: '#ff8814',
+          apply: s => {
+            PHOTO_TEMPLATES_8[2].apply(s);
+            Object.assign(s.typo, { on: true, presetId: 'cnc3d', style: 'cnc3d', metalId: 'copper30', fontId: 'montserrat', align: 'center', l1: 'EL DORADO', l2: '', badge: '', s1: 54, tracking: 5.5, scaleX: 108, weight: 700, uppercase: true, ox: 0, oy: 6, bevelW: 100, depth3d: 105, shadow3d: 115, ledReflect: 92, glintPower: 95, sheenAng: 128 });
+          }
+        }
+      ];
+
       /* =========================================================================
-         4. GENERATOR 9 PROCEDURALNYCH TEKSTUR STALI / KARBONU / HEX (<canvas>)
+         4. GENERATOR 12 PROCEDURALNYCH TEKSTUR STALI / KNURL / KARBONU (<canvas>)
          ========================================================================= */
       const texCache = {};
       function getProceduralTextureUri(texId, darkPct, forceDraw) {
@@ -588,7 +757,60 @@
           let seed = 150030;
           const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 
-          if (texId === 'smokedGl') {
+          if (texId === 'brightInox') {
+            // Bezszwowy jasny poziomy szlif Inox CNC (bez pionowych szwów kafelkowania!)
+            ctx.fillStyle = mix('#9c9b96', '#1e2022', dk * 0.85);
+            ctx.fillRect(0, 0, W, H);
+            for (let y = 0; y < H; y++) {
+              const d = (rnd() - 0.48) * 0.082;
+              ctx.fillStyle = d > 0 ? 'rgba(255,255,255,' + d.toFixed(3) + ')' : 'rgba(0,0,0,' + (-d * 1.12).toFixed(3) + ')';
+              ctx.fillRect(0, y, W, 1);
+            }
+            for (let i = 0; i < 2200; i++) {
+              const y = Math.floor(rnd() * H), len = 30 + rnd() * 175, x = Math.floor(rnd() * W);
+              const a = 0.018 + rnd() * 0.044;
+              ctx.fillStyle = rnd() > 0.46 ? 'rgba(255,255,255,' + a.toFixed(3) + ')' : 'rgba(0,0,0,' + (a * 1.05).toFixed(3) + ')';
+              ctx.fillRect(x, y, len, 0.85);
+              if (x + len > W) ctx.fillRect(x - W, y, len, 0.85);
+            }
+          } else if (texId === 'knurlCnc') {
+            // Bezszwowy trójwymiarowy radełkowany diament CNC (Foto #1B)
+            const imgD = ctx.createImageData(W, H);
+            const dt = imgD.data;
+            const px = W / 48, py = H / 28;
+            const brK = clamp(1.36 - dk * 1.04, 0.26, 1.50);
+            for (let y = 0; y < H; y++) {
+              const yPy = y / py;
+              for (let x = 0; x < W; x++) {
+                const xPx = x / px;
+                const u = xPx + yPy, v = xPx - yPy;
+                const uF = u - Math.floor(u), vF = v - Math.floor(v);
+                const fu = 1 - 2 * Math.abs(uF - 0.5);
+                const fv = 1 - 2 * Math.abs(vF - 0.5);
+                const dome = Math.sin(1.570796 * fu) * Math.sin(1.570796 * fv);
+                const du = uF < 0.5 ? 1 : -1;
+                const dv = vF < 0.5 ? 1 : -1;
+                const spec = clamp(0.38 * (du - dv) + 0.12 * (du + dv), -0.8, 1) * (1 - dome * 0.42) * clamp(dome * 2.2, 0, 1);
+                const noise = (rnd() - 0.5) * 2.4;
+                const lum = clamp((9.5 + 68 * Math.pow(dome, 0.68) + 27 * spec + noise) * brK, 4, 226);
+                const idx = (y * W + x) * 4;
+                dt[idx]     = clamp(Math.round(lum + 1), 0, 255);
+                dt[idx + 1] = clamp(Math.round(lum + 1), 0, 255);
+                dt[idx + 2] = clamp(Math.round(lum - 1), 0, 255);
+                dt[idx + 3] = 255;
+              }
+            }
+            ctx.putImageData(imgD, 0, 0);
+          } else if (texId === 'matteSlate') {
+            // Satynowy drobnoziarnisty antracyt / czarny mat anodowany (Foto #2 / #3 / #4)
+            ctx.fillStyle = mix('#78746d', '#141516', dk * 0.92);
+            ctx.fillRect(0, 0, W, H);
+            for (let i = 0; i < 8200; i++) {
+              const x = Math.floor(rnd() * W), y = Math.floor(rnd() * H);
+              ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,252,245,0.024)' : 'rgba(0,0,0,0.032)';
+              ctx.fillRect(x, y, 1.25, 1.25);
+            }
+          } else if (texId === 'smokedGl') {
             // Czyste gładkie przydymione szkło
           } else if (texId === 'carbon') {
             const cell = 16;
@@ -854,6 +1076,9 @@
         s.frame.matId = m.id; s.frame.bevelId = bevId;
         s.frame.cHi = m.cHi; s.frame.cMid = m.cMid; s.frame.cLo = m.cLo;
         s.frame.autoSync = false;
+        s.frame.rimGlow = 0;
+        s.frame.plateRimHi = 0;
+        s.frame.gapMode = 'black';
       }
       function applyReflexPreset(s, rid) {
         const r = REFLEX_PRESETS_6.find(x => x.id === rid) || REFLEX_PRESETS_6[0];
@@ -935,7 +1160,12 @@
             gap: 5.5,
             collarW: 3.6,
             gapMode: 'black', // 'black' | 'graphite' | 'bottle' | 'autoLed' | 'custom'
-            gapHex: '#07090b'
+            gapHex: '#07090b',
+            rimGlow: 0,
+            rimWidth: 1.35,
+            rimColorMode: 'led', // 'led' | 'amber' | 'custom'
+            rimHex: '#ff6e0e',
+            plateRimHi: 0
           },
           typo: {
             presetId: 'none',
@@ -950,7 +1180,19 @@
             s2: 14.5,
             ox: 0,
             oy: 4,
-            color: '#f8fafc'
+            color: '#f8fafc',
+            metalId: 'copper30',
+            tracking: 0,
+            scaleX: 100,
+            weight: 700,
+            uppercase: false,
+            bevelW: 100,
+            depth3d: 100,
+            shadow3d: 100,
+            ledReflect: 85,
+            glintPower: 90,
+            sheenAng: 128,
+            apply3dSub: false
           }
         };
         return s;
@@ -964,8 +1206,10 @@
         bg: 'dark',        // 'dark' | 'mesh' | 'photo'
         stageH: 'std',     // 'std' | 'large' | 'mini'
         tab: 1,
+        photoKeepShape: false,
+        photoKeepTypo: false,
         openSec: {
-          1: ['t1_s1'],
+          1: ['t1_s0', 't1_s1'],
           2: ['t2_s1'],    // Sekcja 1 (#30) otwarta, Sekcja 2 (Zaawansowane) zwinięta!
           3: ['t3_s1'],
           4: ['t4_s1', 't4_s2'],
@@ -1169,19 +1413,21 @@
         const id = k => uid + '-' + k;
         const SH = design.shape, L = design.led, P = design.pulse, S = design.steel, RF = design.reflex, F = design.frame, T = design.typo;
 
-        const W = clamp(SH.w, 220, 640), H = clamp(SH.h, 160, 480), R = clamp(SH.r, 8, 180);
+        const W = clamp(SH.w, 220, 640), H = clamp(SH.h, 110, 480), R = clamp(SH.r, 8, 180);
         const isChamfer = Boolean(SH.chamfer45);
         const fW = clamp(F.w, 4, 26), gap = clamp(F.gap, 2, 20), colW = clamp(F.collarW, 0, 8);
 
-        // Barwa diody i podpowierzchniowego hotspotu
+        // Barwa diody i podpowierzchniowego hotspotu (100% zachowany profil #30 mint30 + czysty ogień dla gold/xenon/led)
         const rawLed = opts.hexOv || L.hex || '#1cb892';
         const pwrK = clamp((opts.powerOv !== undefined ? opts.powerOv : L.power) / 100, 0, 1.9);
         const darkEndK = clamp(L.darkEnds, 0, 100) / 100;
 
-        const cHousingDark = mix(rawLed, '#020b09', 0.86);
-        const cTipEnd      = mix(rawLed, '#03130f', darkEndK * 0.92);
-        const cBodyMid     = mix(rawLed, '#06382c', 0.22);
-        const cBodyPeak    = mix(rawLed, '#9effe6', 0.28);
+        const isMint30 = L.hotTint === 'mint30';
+        const isGoldTint = L.hotTint === 'gold';
+        const cHousingDark = isMint30 ? mix(rawLed, '#020b09', 0.86) : mix(rawLed, isGoldTint ? '#0c0401' : '#05070a', 0.86);
+        const cTipEnd      = isMint30 ? mix(rawLed, '#03130f', darkEndK * 0.92) : mix(rawLed, isGoldTint ? '#140500' : '#06080c', darkEndK * 0.93);
+        const cBodyMid     = isMint30 ? mix(rawLed, '#06382c', 0.22) : mix(rawLed, isGoldTint ? '#4a1300' : '#0d1117', 0.24);
+        const cBodyPeak    = isMint30 ? mix(rawLed, '#9effe6', 0.28) : mix(rawLed, isGoldTint ? '#ffe88a' : '#ffffff', 0.34);
 
         let cHotCenter = '#dffef6', cHotMid = mix(rawLed, '#a8ffea', 0.56);
         if (L.hotTint === 'led') { cHotCenter = mix(rawLed, '#ffffff', 0.12); cHotMid = rawLed; }
@@ -1552,10 +1798,13 @@
             const uL = sg.uCenter - sg.hwOut, uR = sg.uCenter + sg.hwOut;
 
             const gSt = id('gst' + k), gBd = id('gbd' + k), gCh = id('gch' + k), gHt = id('ght' + k), cLn = id('cln' + k);
+            const cStMid  = isMint30 ? mix(rawLed, '#04241b', 0.72) : mix(rawLed, isGoldTint ? '#260b01' : '#0a0f17', 0.72);
+            const cChEdge = isMint30 ? mix(rawLed, '#083b2d', 0.55) : mix(rawLed, isGoldTint ? '#3b1102' : '#0f1621', 0.55);
+            const cChMid  = isMint30 ? mix(rawLed, '#8cfce0', 0.35) : mix(rawLed, isGoldTint ? '#ffe299' : '#e2f2ff', 0.35);
             defs.push('<clipPath id="' + cLn + '"><path d="' + dOuter + '"/></clipPath>');
-            defs.push('<linearGradient id="' + gSt + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cHousingDark + '"/><stop offset="50%" stop-color="' + mix(rawLed, '#04241b', 0.72) + '"/><stop offset="100%" stop-color="' + cHousingDark + '"/></linearGradient>');
+            defs.push('<linearGradient id="' + gSt + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cHousingDark + '"/><stop offset="50%" stop-color="' + cStMid + '"/><stop offset="100%" stop-color="' + cHousingDark + '"/></linearGradient>');
             defs.push('<linearGradient id="' + gBd + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cTipEnd + '"/><stop offset="15%" stop-color="' + cBodyMid + '"/><stop offset="35%" stop-color="' + rawLed + '"/><stop offset="50%" stop-color="' + cBodyPeak + '"/><stop offset="65%" stop-color="' + rawLed + '"/><stop offset="85%" stop-color="' + cBodyMid + '"/><stop offset="100%" stop-color="' + cTipEnd + '"/></linearGradient>');
-            defs.push('<linearGradient id="' + gCh + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + mix(rawLed, '#083b2d', 0.55) + '"/><stop offset="28%" stop-color="' + mix(rawLed, '#8cfce0', 0.35) + '"/><stop offset="50%" stop-color="' + (hotOn ? cHotCenter : cBodyPeak) + '"/><stop offset="72%" stop-color="' + mix(rawLed, '#8cfce0', 0.35) + '"/><stop offset="100%" stop-color="' + mix(rawLed, '#083b2d', 0.55) + '"/></linearGradient>');
+            defs.push('<linearGradient id="' + gCh + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cChEdge + '"/><stop offset="28%" stop-color="' + cChMid + '"/><stop offset="50%" stop-color="' + (hotOn ? cHotCenter : cBodyPeak) + '"/><stop offset="72%" stop-color="' + cChMid + '"/><stop offset="100%" stop-color="' + cChEdge + '"/></linearGradient>');
 
             let hotXml = '';
             if (hotOn) {
@@ -1587,14 +1836,17 @@
             }
 
             let ribsLines = '';
+            const cRibDark = isMint30 ? '#02120d' : (isGoldTint ? '#1c0700' : mix(rawLed, '#040608', 0.88));
+            const cRibHi   = isMint30 ? '#c8fff0' : (isGoldTint ? '#ffeab8' : mix(cHotCenter, '#ffffff', 0.40));
+            const cOutStrk = isMint30 ? mix(rawLed, '#06261d', 0.62) : mix(rawLed, isGoldTint ? '#260a01' : '#080c12', 0.62);
             if (ribsK > 0.02 && L.diffuser !== 'laser') {
               const rCnt = L.diffuser === 'ribs' ? 5 : (sg.ledH >= 15 ? 4 : 3);
               for (let ri = 1; ri <= rCnt; ri++) {
                 const t = ri / (rCnt + 1);
                 const rv = sg.dLedOut + sg.ledH * t;
                 const rHw = Math.max(3, sg.hwOut - (sg.ledH * t) * sg.cotA - 2.3);
-                ribsLines += '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv) + '" x2="' + f2(sg.uCenter + rHw) + '" y2="' + f2(rv) + '" stroke="#02120d" stroke-opacity="' + f2(0.46 * ribsK) + '" stroke-width="0.65"/>' +
-                             '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv + 0.65) + '" x2="' + f2(sg.uCenter + rHw) + '" y2="' + f2(rv + 0.65) + '" stroke="#c8fff0" stroke-opacity="' + f2(0.22 * ribsK) + '" stroke-width="0.48"/>';
+                ribsLines += '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv) + '" x2="' + f2(sg.uCenter + rHw) + '" y2="' + f2(rv) + '" stroke="' + cRibDark + '" stroke-opacity="' + f2(0.46 * ribsK) + '" stroke-width="0.65"/>' +
+                             '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv + 0.65) + '" x2="' + f2(sg.uCenter + rHw) + '" y2="' + f2(rv + 0.65) + '" stroke="' + cRibHi + '" stroke-opacity="' + f2(0.22 * ribsK) + '" stroke-width="0.48"/>';
               }
             }
 
@@ -1603,11 +1855,11 @@
               : '';
 
             ledXml += grpO +
-              '<path fill="#030806" d="' + dSeal + '"/>' +
+              '<path fill="' + (isMint30 ? '#030806' : '#050403') + '" d="' + dSeal + '"/>' +
               '<path id="led-housing-' + k + '" fill="url(#' + gSt + ')" d="' + dOuter + '"/>' +
               (pwrK > 0.01 ? diffuserXml + hotXml : '') +
               ribsLines + faskaXml +
-              '<path fill="none" stroke="' + mix(rawLed, '#06261d', 0.62) + '" stroke-width="0.7" d="' + dOuter + '"/>' +
+              '<path fill="none" stroke="' + cOutStrk + '" stroke-width="0.7" d="' + dOuter + '"/>' +
             grpC;
           });
         }
@@ -1682,8 +1934,81 @@
         const lx1 = f2(50 - Math.cos(lRad) * 45) + '%', ly1 = f2(50 - Math.sin(lRad) * 45) + '%';
         const lx2 = f2(50 + Math.cos(lRad) * 45) + '%', ly2 = f2(50 + Math.sin(lRad) * 45) + '%';
 
-        // TEKSTURA STALI (9 GOTOWYCH LUB WŁASNE ZDJĘCIE UŻYTKOWNIKA + LEKKI EKSPORT .SVG!)
-        const basePlateCol = mix('#545857', '#0b0d0e', clamp(S.dark, 0, 92) / 100);
+        // TEKSTURA STALI (12 GOTOWYCH LUB WŁASNE ZDJĘCIE UŻYTKOWNIKA + LEKKI EKSPORT .SVG!)
+        const baseHiHex = S.texId === 'brightInox' ? '#9e9d98' : (S.texId === 'matteSlate' ? '#68655f' : '#545857');
+        const baseLoHex = S.texId === 'brightInox' ? '#1e2022' : '#0b0d0e';
+        const basePlateCol = mix(baseHiHex, baseLoHex, clamp(S.dark, 0, 92) / 100);
+
+        // Świecący Kontur Obwodowy 360° w Szczelinie CAD (Foto #1A / #1B / #2) + Cieniowanie Studyjne Płyty
+        let rimGlowSoftXml = '', rimGlowLineXml = '', plateShadeXml = '', plateRimXml = '';
+        const rimGlowK = clamp(num(F.rimGlow, 0) / 100, 0, 1.8) * clamp(0.35 + pwrK * 0.65, 0.25, 1.45);
+        if (rimGlowK > 0.01) {
+          const rimBase = F.rimColorMode === 'custom' ? (F.rimHex || '#ff6e0e') : (F.rimColorMode === 'amber' ? '#ff6e0e' : rawLed);
+          const rimHot  = mix(rimBase, '#ffe8a8', 0.48);
+          const rimDeep = mix(rimBase, '#9e2a00', 0.36);
+          const rw = clamp(num(F.rimWidth, 1.35), 0.6, 3.2);
+          const gRimId = id('grim360');
+          defs.push(
+            '<linearGradient id="' + gRimId + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+              '<stop offset="0%" stop-color="' + rimHot + '"/>' +
+              '<stop offset="35%" stop-color="' + rimBase + '"/>' +
+              '<stop offset="78%" stop-color="' + rimDeep + '"/>' +
+              '<stop offset="100%" stop-color="' + mix(rimBase, rimHot, 0.32) + '"/>' +
+            '</linearGradient>'
+          );
+          rimGlowSoftXml =
+            '<g clip-path="url(#' + id('cmoat') + ')">' +
+              '<path fill="none" stroke="' + rimBase + '" stroke-width="' + f2(rw * 3.8) + '" stroke-opacity="' + f2(clamp(0.28 * rimGlowK, 0, 0.68)) + '" stroke-linejoin="round" d="' + dCollarOut + '"' + clsBody + '/>' +
+              '<path fill="none" stroke="' + rimBase + '" stroke-width="' + f2(rw * 2.1) + '" stroke-opacity="' + f2(clamp(0.56 * rimGlowK, 0, 0.90)) + '" stroke-linejoin="round" d="' + dCollarOut + '"' + clsBody + '/>' +
+            '</g>';
+          rimGlowLineXml = colW >= 0.6
+            ? '<path fill="none" stroke="url(#' + gRimId + ')" stroke-width="' + f2(rw) + '" stroke-opacity="' + f2(clamp(0.95 * rimGlowK, 0, 1)) + '" stroke-linejoin="round" d="' + dCollarOut + '"' + clsBody + '/>'
+            : '<g clip-path="url(#' + id('cmoat') + ')"><path fill="none" stroke="url(#' + gRimId + ')" stroke-width="' + f2(rw * 1.65) + '" stroke-opacity="' + f2(clamp(0.96 * rimGlowK, 0, 1)) + '" stroke-linejoin="round" d="' + dCollarOut + '"' + clsBody + '/></g>';
+        }
+
+        if (!S.customUri && S.texId === 'brightInox') {
+          const gPsH = id('gpsinox-h'), gPsV = id('gpsinox-v');
+          defs.push(
+            '<linearGradient id="' + gPsH + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+              '<stop offset="0%" stop-color="#000000" stop-opacity="0.24"/>' +
+              '<stop offset="28%" stop-color="#000000" stop-opacity="0.06"/>' +
+              '<stop offset="56%" stop-color="#ffffff" stop-opacity="0.28"/>' +
+              '<stop offset="80%" stop-color="#ffffff" stop-opacity="0.06"/>' +
+              '<stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + gPsV + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>' +
+              '<stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>' +
+              '<stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>' +
+            '</linearGradient>'
+          );
+          plateShadeXml = '<path fill="url(#' + gPsH + ')" d="' + dPlate + '"/><path fill="url(#' + gPsV + ')" d="' + dPlate + '"/>';
+        } else if (!S.customUri && (S.texId === 'knurlCnc' || S.texId === 'matteSlate')) {
+          const gPs = id('gpshade');
+          const topOp = S.texId === 'knurlCnc' ? '0.15' : '0.12';
+          const botOp = S.texId === 'knurlCnc' ? '0.28' : '0.26';
+          defs.push(
+            '<linearGradient id="' + gPs + '" x1="18%" y1="0%" x2="82%" y2="100%">' +
+              '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + topOp + '"/>' +
+              '<stop offset="46%" stop-color="#ffffff" stop-opacity="0"/>' +
+              '<stop offset="100%" stop-color="#000000" stop-opacity="' + botOp + '"/>' +
+            '</linearGradient>'
+          );
+          plateShadeXml = '<path fill="url(#' + gPs + ')" d="' + dPlate + '"/>';
+        }
+
+        const pRimK = clamp(num(F.plateRimHi, 0) / 100, 0, 1.4);
+        if (pRimK > 0.01) {
+          const gPr = id('gprim');
+          defs.push(
+            '<linearGradient id="' + gPr + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+              '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.62 * pRimK, 0, 0.94)) + '"/>' +
+              '<stop offset="38%" stop-color="#cbd5e1" stop-opacity="' + f2(clamp(0.18 * pRimK, 0, 0.48)) + '"/>' +
+              '<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.46 * pRimK, 0, 0.78)) + '"/>' +
+            '</linearGradient>'
+          );
+          plateRimXml = '<path fill="none" stroke="url(#' + gPr + ')" stroke-width="1.15" d="' + dPlate + '"/>';
+        }
         let texUri = '';
         if (opts.isExport) {
           const ep = getActiveExportParams(opts);
@@ -1705,14 +2030,18 @@
         const pvdCol = S.pvdAuto ? mix('#072119', rawLed, 0.62) : (S.pvdHex || '#0c3828');
         const vigOp = f2(clamp((S.vignette ?? 38) / 100, 0, 0.85));
 
-        // NAPISY WEKTOROWE SVG
+        // NAPISY WEKTOROWE SVG + SILNIK 3D METAL CNC (STYL MENU / START)
         let typoXml = '', fontImport = '';
         const drawText = T.on && (!opts.isExport || ui.exportWithText);
         if (drawText) {
           const fo = FONTS_10.find(x => x.id === T.fontId) || FONTS_10[0];
           if (opts.isExport) fontImport = "@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');";
-          const r1 = esc(opts.txtOv ? opts.txtOv.l1 : T.l1);
-          const r2 = esc(opts.txtOv ? opts.txtOv.l2 : T.l2);
+          const rawStr1 = String(opts.txtOv ? opts.txtOv.l1 : (T.l1 ?? ''));
+          const rawStr2 = String(opts.txtOv ? opts.txtOv.l2 : (T.l2 ?? ''));
+          const dispStr1 = T.uppercase ? rawStr1.toUpperCase() : rawStr1;
+          const dispStr2 = T.uppercase ? rawStr2.toUpperCase() : rawStr2;
+          const r1 = esc(dispStr1);
+          const r2 = esc(dispStr2);
           const bTxt = esc(opts.txtOv && opts.txtOv.badge !== undefined ? opts.txtOv.badge : T.badge);
 
           const sc = clamp(pBox.w / 400, 0.62, 1.35);
@@ -1723,30 +2052,22 @@
           if (T.align === 'center') { anc = 'middle'; tx = CX + num(T.ox); }
           else if (T.align === 'right') { anc = 'end'; tx = pBox.x + pBox.w - padR + num(T.ox); }
 
-          const s1 = f2(T.s1 * sc), s2 = f2(T.s2 * sc);
+          const s1Num = T.s1 * sc, s2Num = T.s2 * sc;
+          const s1 = f2(s1Num), s2 = f2(s2Num);
+          const fw = clamp(Math.round(num(T.weight, 700) / 100) * 100, 500, 800);
+          const sx = clamp(num(T.scaleX, 100), 75, 155) / 100;
+          const trk1 = num(T.tracking, 0) * sc;
+          const trk2 = num(T.tracking, 0) * 0.55 * sc;
+          const xFix1 = anc === 'middle' ? f2(trk1 * 0.5) : (anc === 'end' ? f2(trk1) : '0');
+          const xFix2 = anc === 'middle' ? f2(trk2 * 0.5) : (anc === 'end' ? f2(trk2) : '0');
+          const trkAttr1 = Math.abs(trk1) > 0.05 ? ' letter-spacing="' + f2(trk1) + '"' : '';
+          const trkAttr2 = Math.abs(trk2) > 0.05 ? ' letter-spacing="' + f2(trk2) + '"' : '';
+
           const cyT = CY + 4 + num(T.oy);
           const has2 = r2.trim().length > 0;
-          const y1 = has2 ? (cyT - 5 * sc) : (cyT + Number(s1) * 0.34);
-          const y2 = cyT + Number(s2) + 3.5 * sc;
+          const y1 = has2 ? (cyT - 5 * sc) : (cyT + s1Num * 0.345);
+          const y2 = cyT + s2Num + 4.5 * sc;
 
-          let fill1 = T.color || '#f8fafc', extra1 = '';
-          if (T.style === 'gold') {
-            const tg = id('gtg');
-            defs.push('<linearGradient id="' + tg + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff7d6"/><stop offset="52%" stop-color="#e2b857"/><stop offset="100%" stop-color="#9e6d16"/></linearGradient>');
-            fill1 = 'url(#' + tg + ')';
-          } else if (T.style === 'chrome') {
-            const tc = id('gtc');
-            defs.push('<linearGradient id="' + tc + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#dbe4f0"/><stop offset="100%" stop-color="#8795a8"/></linearGradient>');
-            fill1 = 'url(#' + tc + ')';
-          } else if (T.style === 'neon') {
-            fill1 = mix(rawLed, '#ffffff', 0.58);
-            extra1 = '<text x="' + f2(tx) + '" y="' + f2(y1) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" stroke="' + rawLed + '" stroke-width="3.6" stroke-opacity="0.38" fill="none">' + r1 + '</text>';
-          } else if (T.style === 'engrave') {
-            fill1 = '#131618';
-            extra1 = '<text x="' + f2(tx) + '" y="' + f2(y1 + 1.15) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" fill="#ffffff" opacity="0.26">' + r1 + '</text>';
-          }
-
-          const sh1 = T.style === 'engrave' ? '' : '<text x="' + f2(tx) + '" y="' + f2(y1 + 1.8) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" fill="#000000" opacity="0.62">' + r1 + '</text>';
           let badgeXml = '';
           if (bTxt.trim().length > 0) {
             const bW = Math.max(58, bTxt.length * 10.5 + 22) * sc, bH = 29 * sc;
@@ -1755,11 +2076,217 @@
               '<text x="' + f2(bxB + bW * 0.5) + '" y="' + f2(byB + bH * 0.5 + 4.4 * sc) + '" text-anchor="middle" font-family="' + esc(fo.fam) + '" font-size="' + f2(13 * sc) + '" font-weight="700" fill="' + cHotCenter + '">' + bTxt + '</text>';
           }
 
-          typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' +
-            sh1 + extra1 +
-            '<text x="' + f2(tx) + '" y="' + f2(y1) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="700" fill="' + fill1 + '">' + r1 + '</text>' +
-            (has2 ? '<text x="' + f2(tx) + '" y="' + f2(y2) + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600" fill="#cbd5e1" opacity="0.86">' + r2 + '</text>' : '') +
-            badgeXml + '</g>';
+          if (T.style === 'cnc3d') {
+            // Rozwiązanie palety 8 stopów metalu CNC 3D
+            const resolveCncPalette = () => {
+              const mId = T.metalId || 'copper30';
+              if (mId === 'syncLed' || mId === 'custom') {
+                const baseC = mId === 'syncLed' ? mix(cMid, rawLed, 0.36) : (T.color || '#e6b479');
+                const hotC  = mId === 'syncLed' ? cHotCenter : mix(baseC, '#ffffe8', 0.82);
+                return {
+                  hiPeak: hotC,
+                  hiMid:  mix(baseC, '#fff8d6', 0.58),
+                  hiEdge: mix(baseC, '#ffffff', 0.22),
+                  fTop:   mix(baseC, '#fff5d6', 0.42),
+                  fUpper: mix(baseC, '#ffffff', 0.16),
+                  fMid:   mix(baseC, '#1a1008', 0.22),
+                  fCore:  mix(baseC, '#080503', 0.62),
+                  fLower: mix(baseC, '#140c06', 0.36),
+                  fBounce:mix(baseC, '#fff2cc', 0.26),
+                  fBot:   mix(baseC, '#080402', 0.58),
+                  groove: mix(baseC, '#050201', 0.80),
+                  wall:   mix(baseC, '#020100', 0.90),
+                  glint:  hotC
+                };
+              }
+              return CNC_TEXT_METALS_8.find(x => x.id === mId) || CNC_TEXT_METALS_8[0];
+            };
+
+            const pal = resolveCncPalette();
+            const sRad = ((num(T.sheenAng, 128) - 90) * Math.PI) / 180;
+            const refK = clamp(num(T.ledReflect, 85) / 100, 0, 1.8) * clamp(0.35 + pwrK * 0.65, 0.2, 1.5);
+            const ledTintPeak = mix(pal.glint, cHotCenter, 0.38);
+            const ledTintMid  = mix(pal.hiMid, rawLed, 0.36);
+
+            // Pozycja aktywnej diody LED do fizycznego odbicia na metalu 3D
+            let ledSrcX = CX, ledSrcY = fy0 + 12;
+            if (!design.ring360) {
+              if (!design.sides.top.on && design.sides.bottom.on) ledSrcY = fy1 - 12;
+              else if (!design.sides.top.on && design.sides.left.on && !design.sides.right.on) { ledSrcX = fx0 + 12; ledSrcY = CY; }
+              else if (!design.sides.top.on && design.sides.right.on && !design.sides.left.on) { ledSrcX = fx1 - 12; ledSrcY = CY; }
+            }
+
+            const renderCnc3dLine = (txtEsc, rawLen, pyBase, fSizeN, trkPx, trkAttr, xLocStr, lineTag, weightN) => {
+              if (!txtEsc.trim()) return '';
+              const kSz  = clamp(fSizeN / 105, 0.30, 1.55);
+              const bevK = clamp(num(T.bevelW, 100) / 100, 0.25, 2.2);
+              const depK = clamp(num(T.depth3d, 100) / 100, 0, 2.4);
+              const shdK = clamp(num(T.shadow3d, 100) / 100, 0, 2.2);
+              const glnK = clamp(num(T.glintPower, 90) / 100, 0, 1.8);
+              const xL   = Number(xLocStr);
+
+              // Dokładne współrzędne userSpaceOnUse względem wysokości wersalików (niezależne od ogonków g/j/p/y i bugów stroke w Safari!)
+              const yTop  = -fSizeN * 0.75;
+              const yBot  = fSizeN * 0.04;
+              const yMid  = (yTop + yBot) * 0.5;
+              const estW  = Math.max(fSizeN * 1.4, rawLen * (fSizeN * 0.64 + Math.max(0, trkPx)));
+              const xMin  = anc === 'middle' ? (-estW * 0.5) : (anc === 'end' ? -estW : 0);
+              const xMax  = anc === 'middle' ? (estW * 0.5)  : (anc === 'end' ? 0 : estW);
+              const cxLoc = (xMin + xMax) * 0.5;
+              const dSpan = Math.hypot(estW * 0.52, fSizeN * 0.45);
+              const sx1   = f2(cxLoc - Math.cos(sRad) * dSpan), sy1 = f2(yMid - Math.sin(sRad) * dSpan * 0.65);
+              const sx2   = f2(cxLoc + Math.cos(sRad) * dSpan), sy2 = f2(yMid + Math.sin(sRad) * dSpan * 0.65);
+              const ledLocX = f2((ledSrcX - tx) / sx);
+              const ledLocY = f2(yTop - fSizeN * 0.08);
+              const ledRad  = f2(Math.max(115, pBox.w * 0.44));
+
+              const gBevHi   = id('c3-bhi-' + lineTag);
+              const gBevSide = id('c3-bsd-' + lineTag);
+              const gBevLo   = id('c3-blo-' + lineTag);
+              const gFace    = id('c3-fac-' + lineTag);
+              const gSheen   = id('c3-shn-' + lineTag);
+              const gLedRef  = id('c3-led-' + lineTag);
+              const gGlint   = id('c3-gln-' + lineTag);
+
+              defs.push(
+                '<linearGradient id="' + gBevHi + '" gradientUnits="userSpaceOnUse" x1="' + f2(xMin) + '" y1="' + f2(yTop) + '" x2="' + f2(xMax) + '" y2="' + f2(yTop + fSizeN * 0.22) + '">' +
+                  '<stop offset="0%" stop-color="' + pal.hiEdge + '"/><stop offset="26%" stop-color="' + pal.hiMid + '"/>' +
+                  '<stop offset="50%" stop-color="' + pal.hiPeak + '"/><stop offset="74%" stop-color="' + pal.hiMid + '"/>' +
+                  '<stop offset="100%" stop-color="' + pal.hiEdge + '"/></linearGradient>' +
+                '<linearGradient id="' + gBevSide + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                  '<stop offset="0%" stop-color="' + pal.hiMid + '"/><stop offset="28%" stop-color="' + pal.fUpper + '"/>' +
+                  '<stop offset="58%" stop-color="' + pal.fCore + '"/><stop offset="85%" stop-color="' + pal.fBounce + '"/>' +
+                  '<stop offset="100%" stop-color="' + pal.groove + '"/></linearGradient>' +
+                '<linearGradient id="' + gBevLo + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot + 3 * kSz) + '">' +
+                  '<stop offset="0%" stop-color="' + pal.fBot + '"/><stop offset="55%" stop-color="' + pal.groove + '"/>' +
+                  '<stop offset="100%" stop-color="' + pal.wall + '"/></linearGradient>' +
+                '<linearGradient id="' + gFace + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                  '<stop offset="0%" stop-color="' + pal.fTop + '"/><stop offset="20%" stop-color="' + pal.fUpper + '"/>' +
+                  '<stop offset="46%" stop-color="' + pal.fMid + '"/><stop offset="66%" stop-color="' + pal.fCore + '"/>' +
+                  '<stop offset="85%" stop-color="' + pal.fLower + '"/><stop offset="95%" stop-color="' + pal.fBounce + '"/>' +
+                  '<stop offset="100%" stop-color="' + pal.fBot + '"/></linearGradient>' +
+                '<linearGradient id="' + gSheen + '" gradientUnits="userSpaceOnUse" x1="' + sx1 + '" y1="' + sy1 + '" x2="' + sx2 + '" y2="' + sy2 + '">' +
+                  '<stop offset="0%" stop-color="' + pal.hiMid + '" stop-opacity="0.28"/>' +
+                  '<stop offset="26%" stop-color="' + pal.fUpper + '" stop-opacity="0"/>' +
+                  '<stop offset="49%" stop-color="' + pal.hiPeak + '" stop-opacity="0.46"/>' +
+                  '<stop offset="67%" stop-color="' + pal.wall + '" stop-opacity="0.26"/>' +
+                  '<stop offset="93%" stop-color="' + pal.fBounce + '" stop-opacity="0.30"/></linearGradient>' +
+                '<radialGradient id="' + gLedRef + '" gradientUnits="userSpaceOnUse" cx="' + ledLocX + '" cy="' + ledLocY + '" r="' + ledRad + '">' +
+                  '<stop offset="0%" stop-color="' + ledTintPeak + '" stop-opacity="' + f2(clamp(0.62 * refK, 0, 0.96)) + '"/>' +
+                  '<stop offset="44%" stop-color="' + ledTintMid + '" stop-opacity="' + f2(clamp(0.22 * refK, 0, 0.58)) + '"/>' +
+                  '<stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>' +
+                '<linearGradient id="' + gGlint + '" gradientUnits="userSpaceOnUse" x1="' + f2(xMin) + '" y1="' + f2(yTop) + '" x2="' + f2(xMax) + '" y2="' + f2(yTop + fSizeN * 0.14) + '">' +
+                  '<stop offset="0%" stop-color="' + pal.hiMid + '" stop-opacity="0.25"/>' +
+                  '<stop offset="16%" stop-color="#ffffff" stop-opacity="0.95"/>' +
+                  '<stop offset="32%" stop-color="' + pal.hiMid + '" stop-opacity="0.18"/>' +
+                  '<stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>' +
+                  '<stop offset="68%" stop-color="' + pal.hiMid + '" stop-opacity="0.18"/>' +
+                  '<stop offset="84%" stop-color="#ffffff" stop-opacity="0.92"/>' +
+                  '<stop offset="100%" stop-color="' + pal.hiEdge + '" stop-opacity="0.25"/></linearGradient>'
+              );
+
+              const baseAttr = ' text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"' + trkAttr;
+              let layers = '';
+
+              // 1. Wielowarstwowy miękki cień kontaktowy AO na płycie
+              if (shdK > 0.02) {
+                const dMul = 0.45 + 0.55 * Math.max(0.4, depK);
+                layers +=
+                  '<text x="' + f2(xL) + '" y="' + f2(6.4 * kSz * dMul) + '"' + baseAttr + ' fill="#000000" stroke="#000000" stroke-width="' + f2(9.2 * kSz) + '" stroke-linejoin="round" opacity="' + f2(clamp(0.19 * shdK, 0, 0.55)) + '">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL + 0.3 * kSz) + '" y="' + f2(4.2 * kSz * dMul) + '"' + baseAttr + ' fill="#000000" stroke="#000000" stroke-width="' + f2(5.4 * kSz) + '" stroke-linejoin="round" opacity="' + f2(clamp(0.35 * shdK, 0, 0.78)) + '">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL + 0.2 * kSz) + '" y="' + f2(2.4 * kSz * dMul) + '"' + baseAttr + ' fill="#040302" stroke="#040302" stroke-width="' + f2(2.6 * kSz) + '" stroke-linejoin="round" opacity="' + f2(clamp(0.72 * shdK, 0, 0.96)) + '">' + txtEsc + '</text>';
+              }
+
+              // 2. Wytłoczona fizyczna ścianka boczna 3D
+              if (depK > 0.02) {
+                const swWall = f2(4.25 * kSz * bevK);
+                layers +=
+                  '<text x="' + f2(xL) + '" y="' + f2(2.15 * kSz * depK) + '"' + baseAttr + ' fill="' + pal.wall + '" stroke="' + pal.wall + '" stroke-width="' + swWall + '" stroke-linejoin="miter" stroke-miterlimit="2.6">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="' + f2(1.15 * kSz * depK) + '"' + baseAttr + ' fill="' + mix(pal.wall, pal.groove, 0.45) + '" stroke="' + mix(pal.wall, pal.groove, 0.45) + '" stroke-width="' + swWall + '" stroke-linejoin="miter" stroke-miterlimit="2.6">' + txtEsc + '</text>';
+              }
+
+              // 3. Zewnętrzna faza 45° CNC (dolny cień + boczny korpus + górny blask bez dolnego przebicia)
+              layers +=
+                '<text x="' + f2(xL + 0.32 * kSz * bevK) + '" y="' + f2(1.08 * kSz * bevK) + '"' + baseAttr + ' fill="none" stroke="url(#' + gBevLo + ')" stroke-width="' + f2(4.15 * kSz * bevK) + '" stroke-linejoin="miter" stroke-miterlimit="2.6">' + txtEsc + '</text>' +
+                '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="none" stroke="url(#' + gBevSide + ')" stroke-width="' + f2(4.00 * kSz * bevK) + '" stroke-linejoin="miter" stroke-miterlimit="2.6">' + txtEsc + '</text>' +
+                '<text x="' + f2(xL - 0.24 * kSz * bevK) + '" y="' + f2(-1.12 * kSz * bevK) + '"' + baseAttr + ' fill="none" stroke="url(#' + gBevHi + ')" stroke-width="' + f2(3.66 * kSz * bevK) + '" stroke-linejoin="miter" stroke-miterlimit="2.6">' + txtEsc + '</text>';
+
+              // 4. Wewnętrzny ciemny mikro-rowek CNC oddzielający faskę od lica
+              layers +=
+                '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="' + pal.groove + '" stroke="' + pal.groove + '" stroke-width="' + f2(1.68 * kSz * bevK) + '" stroke-linejoin="miter" stroke-miterlimit="2.6">' + txtEsc + '</text>';
+
+              // 5. Płaskie szczotkowane lico metalu + dolny refleks krawędziowy + ukośny połysk + oddech diody LED
+              layers +=
+                '<text x="' + f2(xL) + '" y="' + f2(0.40 * kSz) + '"' + baseAttr + ' fill="url(#' + gBevHi + ')" opacity="0.64">' + txtEsc + '</text>' +
+                '<text x="' + f2(xL) + '" y="' + f2(-0.30 * kSz) + '"' + baseAttr + ' fill="url(#' + gFace + ')">' + txtEsc + '</text>' +
+                '<text x="' + f2(xL) + '" y="' + f2(-0.30 * kSz) + '"' + baseAttr + ' fill="url(#' + gSheen + ')">' + txtEsc + '</text>' +
+                (refK > 0.02 ? '<text x="' + f2(xL) + '" y="' + f2(-0.30 * kSz) + '"' + baseAttr + ' fill="url(#' + gLedRef + ')"' + clsPeak + '>' + txtEsc + '</text>' : '');
+
+              // 6. Ostre błyski narożników (Glints) + filtr punktowego połysku 3D LED
+              if (glnK > 0.02) {
+                layers += '<text x="' + f2(xL + 0.36 * kSz) + '" y="' + f2(-1.18 * kSz * bevK) + '"' + baseAttr + ' fill="none" stroke="url(#' + gGlint + ')" stroke-width="' + f2(Math.max(0.55, 0.80 * kSz)) + '" stroke-linejoin="miter" stroke-miterlimit="3.8" opacity="' + f2(clamp(0.78 * glnK, 0, 1)) + '">' + txtEsc + '</text>';
+
+                const fSpecId = id('fsp-' + lineTag);
+                const locLy = f2(ledSrcY - pyBase);
+                const locLz = f2(95 + 35 * kSz);
+                defs.push(
+                  '<filter id="' + fSpecId + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-620" y="-220" width="1240" height="300" color-interpolation-filters="sRGB">' +
+                    '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f2(clamp(1.22 * kSz, 0.55, 2.05)) + '" result="b"/>' +
+                    '<feSpecularLighting in="b" surfaceScale="' + f2(3.8 * bevK) + '" specularConstant="' + f2(clamp(1.16 * glnK, 0.2, 2.1)) + '" specularExponent="32" lighting-color="' + ledTintPeak + '" result="s">' +
+                      '<fePointLight x="' + ledLocX + '" y="' + locLy + '" z="' + locLz + '"/>' +
+                    '</feSpecularLighting>' +
+                    '<feComposite in="s" in2="SourceAlpha" operator="in"/>' +
+                  '</filter>'
+                );
+                layers += '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="#000000" filter="url(#' + fSpecId + ')" opacity="' + f2(clamp(0.66 * glnK, 0, 0.95)) + '">' + txtEsc + '</text>';
+              }
+
+              return '<g transform="translate(' + f2(tx) + ',' + f2(pyBase) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' + layers + '</g>';
+            };
+
+            const line1Xml = renderCnc3dLine(r1, dispStr1.length, y1, s1Num, trk1, trkAttr1, xFix1, 'l1', fw);
+            let line2Xml = '';
+            if (has2) {
+              if (T.apply3dSub) {
+                line2Xml = renderCnc3dLine(r2, dispStr2.length, y2, s2Num, trk2, trkAttr2, xFix2, 'l2', Math.max(600, fw - 100));
+              } else {
+                line2Xml = '<g transform="translate(' + f2(tx) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' +
+                  '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>' +
+                  '<text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600"' + trkAttr2 + ' fill="' + pal.fTop + '" opacity="0.90">' + r2 + '</text></g>';
+              }
+            }
+
+            typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' + line1Xml + line2Xml + badgeXml + '</g>';
+          } else {
+            // Klasyczne style (solid, gold, chrome, neon, engrave) + obsługa Tracking, ScaleX, Weight i 140px
+            let fill1 = T.color || '#f8fafc', extra1 = '';
+            if (T.style === 'gold') {
+              const tg = id('gtg');
+              defs.push('<linearGradient id="' + tg + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff7d6"/><stop offset="52%" stop-color="#e2b857"/><stop offset="100%" stop-color="#9e6d16"/></linearGradient>');
+              fill1 = 'url(#' + tg + ')';
+            } else if (T.style === 'chrome') {
+              const tc = id('gtc');
+              defs.push('<linearGradient id="' + tc + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#dbe4f0"/><stop offset="100%" stop-color="#8795a8"/></linearGradient>');
+              fill1 = 'url(#' + tc + ')';
+            } else if (T.style === 'neon') {
+              fill1 = mix(rawLed, '#ffffff', 0.58);
+              extra1 = '<text x="' + xFix1 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' stroke="' + rawLed + '" stroke-width="3.6" stroke-opacity="0.38" fill="none">' + r1 + '</text>';
+            } else if (T.style === 'engrave') {
+              fill1 = '#131618';
+              extra1 = '<text x="' + xFix1 + '" y="1.15" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="#ffffff" opacity="0.26">' + r1 + '</text>';
+            }
+
+            const sh1 = T.style === 'engrave' ? '' : '<text x="' + xFix1 + '" y="1.8" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="#000000" opacity="0.62">' + r1 + '</text>';
+            const gTr1 = 'translate(' + f2(tx) + ',' + f2(y1) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
+            const gTr2 = 'translate(' + f2(tx) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
+
+            typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' +
+              '<g transform="' + gTr1 + '">' + sh1 + extra1 +
+                '<text x="' + xFix1 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="' + fill1 + '">' + r1 + '</text>' +
+              '</g>' +
+              (has2 ? '<g transform="' + gTr2 + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600"' + trkAttr2 + ' fill="#cbd5e1" opacity="0.86">' + r2 + '</text></g>' : '') +
+              badgeXml + '</g>';
+          }
         }
 
         const ox0 = CX - W * 0.5, oy0 = CY - H * 0.5;
@@ -1818,20 +2345,23 @@
           '<path fill-rule="evenodd" fill="url(#' + id('gfr-slope') + ')" d="' + dSlopeOut + ' ' + dFrameIn + '"/>' +
           frameBurnXml +
 
-          '<!-- Szczelina Obwodowa CAD + Odblask pod Rantem -->' +
+          '<!-- Szczelina Obwodowa CAD + Odblask pod Rantem + Poświata Konturu 360° -->' +
           '<path fill-rule="evenodd" fill="' + esc(gapColor) + '" d="' + dFrameIn + ' ' + dPlate + '"/>' +
           (moatXml ? '<g clip-path="url(#' + id('cmoat') + ')">' + moatXml + '</g>' : '') +
+          rimGlowSoftXml +
           '<path fill="none" stroke="#020304" stroke-width="1.1" opacity="0.86" d="' + dFrameIn + '"/>' +
           rimCatchXml +
 
-          '<!-- Wewnętrzny Kołnierz i Ścianki 45° + Odbicie Światła -->' +
+          '<!-- Wewnętrzny Kołnierz i Ścianki 45° + Kontur 360° + Odbicie Światła -->' +
           (colW > 0.2 ? '<path fill-rule="evenodd" fill="url(#' + id('gcol') + ')" d="' + dCollarOut + ' ' + dGroove + '"/><path fill-rule="evenodd" fill="#0f1214" d="' + dGroove + ' ' + dPlate + '"/>' : '') +
+          rimGlowLineXml +
           wallBounceXml +
 
-          '<!-- Tafla Stali + Własna Tekstura / 9 Tekstur + Maski PVD + Refleksy -->' +
+          '<!-- Tafla Stali + Własna Tekstura / 12 Tekstur + Maski PVD + Refleksy -->' +
           '<g opacity="' + f2(clamp(S.alpha / 100, 0.1, 1)) + '">' +
             '<path fill="' + basePlateCol + '" d="' + dPlate + '"/>' +
             (texUri && S.texOp > 0 ? '<path fill="url(#' + id('ptex') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '" d="' + dPlate + '"/>' : '') +
+            plateShadeXml +
             (S.pvdOp > 0 ? '<path fill="' + pvdCol + '" opacity="' + pvdAlpha + '" style="mix-blend-mode:' + pvdBlendCss + '" d="' + dPlate + '"/>' : '') +
             (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlate + '"/>' : '') +
             '<g clip-path="url(#' + id('cplate') + ')">' +
@@ -1839,6 +2369,7 @@
               flashlightXml +
             '</g>' +
             '<path fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.7" d="' + dPlate + '"/>' +
+            plateRimXml +
           '</g>' +
 
           typoXml +
@@ -2016,9 +2547,13 @@
         document.getElementById('pill-bg').textContent  = bgTxt[ui.bg];
 
         if (ui.cam === '2col') {
+          const isHeroBtn = st.typo.on && st.typo.style === 'cnc3d' && !String(st.typo.l2 || '').trim() && st.typo.s1 >= 56;
+          const pairTxt = isHeroBtn
+            ? { l1: (String(st.typo.l1 || '').trim().toUpperCase() === 'START' ? 'MENU' : 'START'), l2: '', badge: '' }
+            : { l1: 'Teddy To Go', l2: 'SN: T2G-01', badge: '50/50' };
           box.innerHTML = '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
             compileSvg(st, { uid: 'c1' }) +
-            compileSvg(st, { uid: 'c2', hexOv: '#f08c18', txtOv: { l1: 'Teddy To Go', l2: 'SN: T2G-01', badge: '50/50' } }) + '</div>';
+            compileSvg(st, { uid: 'c2', hexOv: isHeroBtn ? st.led.hex : '#f08c18', txtOv: pairTxt }) + '</div>';
         } else if (ui.cam === 'macro') {
           const W = st.shape.w, H = st.shape.h;
           const zw = Math.round(W * 0.46), zh = Math.round(H * 0.46);
@@ -2057,6 +2592,7 @@
            TAB 1: ✨ SZABLONY (14 GOTOWYCH FABRYCZNYCH + MOJE ZAPISANE)
            ===================================================================== */
         if (ui.tab === 1) {
+          host.appendChild(createPhotoTemplatesSection0());
           host.appendChild(createTemplatesSection1());
           host.appendChild(createTemplatesSection2());
           return;
@@ -2609,7 +3145,7 @@
             const slGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
             slGrid.append(
               makeSlider({ label: 'Szerokość W', min: 220, max: 640, step: 2, hi: true, get: () => st.shape.w, set: v => { st.shape.id = 'custom'; st.shape.w = v; }, unit: ' px' }),
-              makeSlider({ label: 'Wysokość H', min: 160, max: 480, step: 2, hi: true, get: () => st.shape.h, set: v => { st.shape.id = 'custom'; st.shape.h = v; }, unit: ' px' }),
+              makeSlider({ label: 'Wysokość H', min: 110, max: 480, step: 2, hi: true, get: () => st.shape.h, set: v => { st.shape.id = 'custom'; st.shape.h = v; }, unit: ' px' }),
               makeSlider({
                 label: 'Promień Zaokrąglenia R', min: 8, max: 180, step: 1,
                 get: () => st.shape.r,
@@ -2805,6 +3341,34 @@
               st.frame.gapMode = 'custom'; st.frame.gapHex = hx;
             }, () => st.frame.gapMode === 'custom'));
             body.appendChild(gmRow);
+
+            // Świecący Kontur Obwodowy 360° w Szczelinie CAD (ze zdjęć Foto #1A/#1B/#2)
+            const rimBox = el('div', 'subcard p-2.5 space-y-2 border border-amber-500/30 mt-1');
+            rimBox.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0]', '🔥 Świecący Kontur Obwodowy 360° w Szczelinie (Styl Foto #1 / #2):'));
+            const rimSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+            rimSliders.append(
+              makeSlider({ label: 'Moc Konturu 360°', min: 0, max: 160, step: 4, hi: true, get: () => num(st.frame.rimGlow, 0), set: v => st.frame.rimGlow = v, unit: '%' }),
+              makeSlider({ label: 'Grubość Nitki 360°', min: 0.6, max: 3.0, step: 0.05, get: () => num(st.frame.rimWidth, 1.35), set: v => st.frame.rimWidth = v, unit: ' px' }),
+              makeSlider({ label: 'Metaliczny Rant Płyty', min: 0, max: 100, step: 4, get: () => num(st.frame.plateRimHi, 0), set: v => st.frame.plateRimHi = v, unit: '%' })
+            );
+            rimBox.appendChild(rimSliders);
+
+            const rcRow = el('div', 'flex flex-wrap items-center gap-1.5');
+            [
+              { id: 'led',   lbl: 'Sync: Pod Kolor LED' },
+              { id: 'amber', lbl: 'Bursztyn Foto (#FF6E0E)' }
+            ].forEach(rm => {
+              const b = el('button', 'pill-btn', esc(rm.lbl)); b.type = 'button';
+              b.addEventListener('click', () => { st.frame.rimColorMode = rm.id; if (!st.frame.rimGlow) st.frame.rimGlow = 110; syncUI(); schedulePreview(); });
+              onSync(() => b.classList.toggle('gold-on', (st.frame.rimColorMode || 'led') === rm.id && num(st.frame.rimGlow, 0) > 0));
+              rcRow.appendChild(b);
+            });
+            rcRow.appendChild(makeColorChip('Własny Kontur 360°', () => st.frame.rimHex || '#ff6e0e', hx => {
+              st.frame.rimColorMode = 'custom'; st.frame.rimHex = hx;
+              if (!st.frame.rimGlow) st.frame.rimGlow = 110;
+            }, () => st.frame.rimColorMode === 'custom'));
+            rimBox.appendChild(rcRow);
+            body.appendChild(rimBox);
           }));
           return;
         }
@@ -2812,13 +3376,56 @@
         /* =====================================================================
            TAB 5: 🔤 NAPISY I .SVG
            ===================================================================== */
-        host.appendChild(makeAccordion('t5_s1', '1. Edytor Napisów, Czcionki i Wzorce', () => st.typo.on ? st.typo.l1 : 'Czysty #30', body => {
+        host.appendChild(makeAccordion('t5_s1', '1. Edytor Napisów, Czcionki i Wzorce (w tym 3D Metal CNC)', () => st.typo.on ? st.typo.l1 : 'Czysty #30', body => {
+          const applyHero3dWord = (word, s1Val, trkVal, sxVal, fullPhotoLook) => {
+            st.typo.on = true;
+            st.typo.style = 'cnc3d';
+            st.typo.presetId = word === 'MENU' ? 'cncMenu' : (word === 'START' ? 'cncStart' : 'cnc3d');
+            st.typo.metalId = 'copper30';
+            st.typo.fontId = 'montserrat';
+            st.typo.align = 'center';
+            st.typo.l1 = word;
+            st.typo.l2 = '';
+            st.typo.badge = '';
+            st.typo.s1 = s1Val;
+            st.typo.tracking = trkVal;
+            st.typo.scaleX = sxVal;
+            st.typo.weight = 700;
+            st.typo.uppercase = true;
+            st.typo.ox = 0;
+            st.typo.oy = 4;
+            st.typo.bevelW = 100;
+            st.typo.depth3d = 105;
+            st.typo.shadow3d = 110;
+            st.typo.ledReflect = 90;
+            st.typo.glintPower = 95;
+            st.typo.sheenAng = 128;
+            if (fullPhotoLook) {
+              st.factoryId = 'custom';
+              setLedHex(st, '#f28c18');
+              Object.assign(st.led, { power: 118, wallBounce: 122, hotSize: 24, hotPower: 96, hotTint: 'gold', halo: 82, diffuser: 'akryl30', darkEnds: 68, flashlightMode: 'mist', flashlightPower: 22 });
+              setSingleTopSide(st, 42, 13.5);
+              Object.assign(st.steel, { customUri: '', texId: 'sandAlu', dark: 66, texOp: 58, vignette: 42, pvdId: 'none', pvdOp: 0 });
+              applyFramePreset(st, 'champ30', 'ipTit');
+              st.frame.cHi = '#e8d8be'; st.frame.cMid = '#b8a386'; st.frame.cLo = '#3d3326';
+              applyReflexPreset(st, 'matte');
+              st.reflex.slots[0] = { on: true, shape: 'soft', op: 7, ang: 130, x: 0, y: -22, w: 52, sh: 12 };
+            }
+          };
+
           const tsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
           TEXT_STYLES_8.forEach(ts => {
             const b = el('button', 'pill-btn', esc(ts.name)); b.type = 'button';
             b.addEventListener('click', () => {
+              if (ts.hero === 'MENU') { applyHero3dWord('MENU', 86, 7, 115, false); syncUI(); schedulePreview(); return; }
+              if (ts.hero === 'START') { applyHero3dWord('START', 80, 6, 113, false); syncUI(); schedulePreview(); return; }
               st.typo.presetId = ts.id; st.typo.on = ts.on; st.typo.style = ts.st;
               st.typo.align = ts.al; st.typo.fontId = ts.f1; st.typo.color = ts.c1;
+              if (ts.metal) st.typo.metalId = ts.metal;
+              if (ts.st === 'cnc3d' && st.typo.s1 < 44 && !st.typo.l2.trim()) st.typo.s1 = 76;
+              if (ts.st !== 'cnc3d' && ts.id !== 'counter' && st.typo.s1 > 52 && st.typo.l2.trim().length > 0) {
+                st.typo.s1 = 27; st.typo.tracking = 0; st.typo.scaleX = 100; st.typo.uppercase = false;
+              }
               if (ts.bdg && !st.typo.badge) st.typo.badge = '100%';
               if (!ts.bdg && ts.id !== 'badge') st.typo.badge = '';
               if (ts.id === 'counter') { st.typo.l1 = '12 450'; st.typo.l2 = 'LICZNIK AKTYWNY'; }
@@ -2828,6 +3435,32 @@
             tsGrid.appendChild(b);
           });
           body.appendChild(tsGrid);
+
+          // Szybkie przyciski Hero 3D (wzorzec ze zdjęcia MENU / START + automaty)
+          const heroBox = el('div', 'subcard p-2 space-y-1.5 border border-[#d4b483]/35');
+          heroBox.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0]', '🔥 Gotowe Przyciski Monumentalne 3D Metal CNC (styl MENU / START):'));
+          const heroWrap = el('div', 'flex flex-wrap gap-1.5');
+          [
+            { lbl: '🔥 MENU (Komplet Foto #30)',  w: 'MENU',        s: 86, tr: 7, sx: 115, full: true },
+            { lbl: '🔥 START (Komplet Foto #30)', w: 'START',       s: 80, tr: 6, sx: 113, full: true },
+            { lbl: 'MENU (Sam Napis 3D)',         w: 'MENU',        s: 86, tr: 7, sx: 115, full: false },
+            { lbl: 'START (Sam Napis 3D)',        w: 'START',       s: 80, tr: 6, sx: 113, full: false },
+            { lbl: 'SPIN WIN 3D',                 w: 'SPIN WIN',    s: 62, tr: 5, sx: 108, full: false },
+            { lbl: 'PLAY 3D',                     w: 'PLAY',        s: 88, tr: 8, sx: 116, full: false },
+            { lbl: 'INSERT COIN 3D',              w: 'INSERT COIN', s: 46, tr: 4, sx: 106, full: false },
+            { lbl: 'VIP 3D',                      w: 'VIP',         s: 96, tr: 9, sx: 118, full: false }
+          ].forEach(hp => {
+            const b = el('button', 'pill-btn !py-1.5 !px-2.5 !text-[10.5px]' + (hp.full ? ' !border-[#d4b483]/60 !text-[#fef3c7]' : ''), esc(hp.lbl));
+            b.type = 'button';
+            b.addEventListener('click', () => {
+              applyHero3dWord(hp.w, hp.s, hp.tr, hp.sx, hp.full);
+              syncUI(); schedulePreview();
+              toast('Ustawiono napis 3D: ' + hp.w);
+            });
+            heroWrap.appendChild(b);
+          });
+          heroBox.appendChild(heroWrap);
+          body.appendChild(heroBox);
 
           const chips = [
             { lbl: 'Spin Win | SPW-01',    on: true,  l1: 'Spin Win',    l2: 'SN: SPW-01',    bdg: '' },
@@ -2845,6 +3478,12 @@
             b.addEventListener('click', () => {
               st.typo.on = ch.on; st.typo.l1 = ch.l1; st.typo.l2 = ch.l2; st.typo.badge = ch.bdg;
               if (ch.on && st.typo.presetId === 'none') st.typo.presetId = 'ios';
+              if (ch.on && st.typo.s1 > 46) {
+                st.typo.s1 = st.typo.style === 'cnc3d' ? 38 : 27;
+                st.typo.tracking = st.typo.style === 'cnc3d' ? 1.5 : 0;
+                st.typo.scaleX = 100;
+                st.typo.uppercase = false;
+              }
               syncUI(); schedulePreview();
             });
             chWrap.appendChild(b);
@@ -2865,13 +3504,65 @@
             return w;
           };
           inpRow.append(
-            mkInp('Tytuł (Linia 1):', () => st.typo.l1, v => st.typo.l1 = v),
-            mkInp('Podtytuł / SN (Linia 2):', () => st.typo.l2, v => st.typo.l2 = v),
+            mkInp('Tytuł (Linia 1 — np. MENU / START):', () => st.typo.l1, v => st.typo.l1 = v),
+            mkInp('Podtytuł / SN (Linia 2 — puste = 1 linia):', () => st.typo.l2, v => st.typo.l2 = v),
             mkInp('Plakietka Badge (np. 100%):', () => st.typo.badge, v => st.typo.badge = v)
           );
           body.appendChild(inpRow);
 
-          const fnRow = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+          // PANEL PARAMETRÓW METALU 3D CNC (Faza 45°, Rowek, Wytłoczenie, Błyski Narożników)
+          const cncBox = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
+          const cncHead = el('div', 'flex flex-wrap items-center justify-between gap-2');
+          cncHead.appendChild(el('span', 'text-xs font-bold text-emerald-300', '🔩 Kreator Liter 3D Metal CNC (Faza 45°, Rowek i Błyski):'));
+          const bAct3d = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]'); bAct3d.type = 'button';
+          bAct3d.addEventListener('click', () => {
+            st.typo.on = true;
+            st.typo.style = st.typo.style === 'cnc3d' ? 'solid' : 'cnc3d';
+            st.typo.presetId = st.typo.style === 'cnc3d' ? 'cnc3d' : 'ios';
+            syncUI(); schedulePreview();
+          });
+          onSync(() => {
+            const is3d = st.typo.style === 'cnc3d';
+            bAct3d.textContent = is3d ? '✓ Tryb 3D Metal CNC: AKTYWNY' : 'Włącz Tryb 3D Metal CNC';
+            bAct3d.classList.toggle('on', is3d);
+          });
+          cncHead.appendChild(bAct3d);
+          cncBox.appendChild(cncHead);
+
+          const mtGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+          CNC_TEXT_METALS_8.forEach(cm => {
+            const b = el('button', 'pill-btn !text-[10.5px]', esc(cm.name)); b.type = 'button';
+            b.addEventListener('click', () => {
+              st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.metalId = cm.id;
+              if (st.typo.presetId === 'none') st.typo.presetId = 'cnc3d';
+              syncUI(); schedulePreview();
+            });
+            onSync(() => b.classList.toggle('gold-on', st.typo.style === 'cnc3d' && (st.typo.metalId || 'copper30') === cm.id));
+            mtGrid.appendChild(b);
+          });
+          cncBox.appendChild(mtGrid);
+
+          const cncSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          cncSliders.append(
+            makeSlider({ label: 'Grubość Faski 45° i Rowka CNC', min: 30, max: 200, step: 5, hi: true, get: () => num(st.typo.bevelW, 100), set: v => { st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.bevelW = v; }, unit: '%' }),
+            makeSlider({ label: 'Wytłoczenie Boku Litery 3D', min: 0, max: 220, step: 5, hi: true, get: () => num(st.typo.depth3d, 100), set: v => { st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.depth3d = v; }, unit: '%' }),
+            makeSlider({ label: 'Miękki Cień Kontaktowy na Stali', min: 0, max: 200, step: 5, get: () => num(st.typo.shadow3d, 100), set: v => { st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.shadow3d = v; }, unit: '%' }),
+            makeSlider({ label: 'Odbicie Światła Diody LED na Licu', min: 0, max: 160, step: 5, get: () => num(st.typo.ledReflect, 85), set: v => { st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.ledReflect = v; }, unit: '%' }),
+            makeSlider({ label: 'Błyski Narożników i Krawędzi 3D', min: 0, max: 160, step: 5, get: () => num(st.typo.glintPower, 90), set: v => { st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.glintPower = v; }, unit: '%' }),
+            makeSlider({ label: 'Kąt Ukośnego Połysku Metalu', min: 0, max: 360, step: 4, get: () => num(st.typo.sheenAng, 128), set: v => { st.typo.on = true; st.typo.style = 'cnc3d'; st.typo.sheenAng = v; }, unit: '°' })
+          );
+          cncBox.appendChild(cncSliders);
+
+          const bSub3d = el('button', 'pill-btn w-full !py-1.5 !text-[11px]'); bSub3d.type = 'button';
+          bSub3d.addEventListener('click', () => { st.typo.apply3dSub = !st.typo.apply3dSub; syncUI(); schedulePreview(); });
+          onSync(() => {
+            bSub3d.textContent = st.typo.apply3dSub ? '✓ Pełny Metal 3D również na 2. linii (Podtytule): WŁ' : 'Podtytuł (Linia 2): Lekki płaski metal (czytelny dla małych SN)';
+            bSub3d.classList.toggle('on', Boolean(st.typo.apply3dSub));
+          });
+          cncBox.appendChild(bSub3d);
+          body.appendChild(cncBox);
+
+          const fnRow = el('div', 'grid grid-cols-2 sm:grid-cols-6 gap-1.5');
           FONTS_10.forEach(fn => {
             const b = el('button', 'pill-btn truncate', esc(fn.name)); b.type = 'button';
             b.style.fontFamily = fn.fam;
@@ -2893,17 +3584,38 @@
             onSync(() => b.classList.toggle('gold-on', st.typo.align === al[0]));
             alRow.appendChild(b);
           });
-          alRow.appendChild(makeColorChip('Kolor Tytułu', () => st.typo.color, hx => {
-            st.typo.on = true; st.typo.style = 'solid'; st.typo.color = hx;
+
+          const bCaps = el('button', 'pill-btn'); bCaps.type = 'button';
+          bCaps.addEventListener('click', () => { st.typo.on = true; st.typo.uppercase = !st.typo.uppercase; syncUI(); schedulePreview(); });
+          onSync(() => {
+            bCaps.textContent = st.typo.uppercase ? '✓ CAPS: WŁ' : 'AA Caps';
+            bCaps.classList.toggle('on', Boolean(st.typo.uppercase));
+          });
+          alRow.appendChild(bCaps);
+
+          [600, 700, 800].forEach(wVal => {
+            const b = el('button', 'pill-btn !px-2', 'W' + wVal); b.type = 'button';
+            b.addEventListener('click', () => { st.typo.on = true; st.typo.weight = wVal; syncUI(); schedulePreview(); });
+            onSync(() => b.classList.toggle('gold-on', num(st.typo.weight, 700) === wVal));
+            alRow.appendChild(b);
+          });
+
+          alRow.appendChild(makeColorChip('Kolor / Metal', () => st.typo.color, hx => {
+            st.typo.on = true;
+            st.typo.color = hx;
+            if (st.typo.style === 'cnc3d') st.typo.metalId = 'custom';
+            else st.typo.style = 'solid';
           }));
           body.appendChild(alRow);
 
           const tySliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
           tySliders.append(
-            makeSlider({ label: 'Rozmiar Tytułu', min: 14, max: 48, step: 0.5, hi: true, get: () => st.typo.s1, set: v => { st.typo.on = true; st.typo.s1 = v; }, unit: ' px' }),
-            makeSlider({ label: 'Rozmiar SN', min: 9, max: 24, step: 0.5, get: () => st.typo.s2, set: v => { st.typo.on = true; st.typo.s2 = v; }, unit: ' px' }),
-            makeSlider({ label: 'Pozycja X', min: -110, max: 110, step: 2, get: () => st.typo.ox, set: v => st.typo.ox = v, unit: ' px' }),
-            makeSlider({ label: 'Pozycja Y', min: -60, max: 60, step: 2, get: () => st.typo.oy, set: v => st.typo.oy = v, unit: ' px' })
+            makeSlider({ label: 'Rozmiar Tytułu (do 140 px!)', min: 14, max: 140, step: 0.5, hi: true, get: () => st.typo.s1, set: v => { st.typo.on = true; st.typo.s1 = v; }, unit: ' px' }),
+            makeSlider({ label: 'Rozmiar SN / Linii 2', min: 9, max: 56, step: 0.5, get: () => st.typo.s2, set: v => { st.typo.on = true; st.typo.s2 = v; }, unit: ' px' }),
+            makeSlider({ label: 'Rozstrzał Liter (Tracking)', min: -3, max: 28, step: 0.5, hi: true, get: () => num(st.typo.tracking, 0), set: v => { st.typo.on = true; st.typo.tracking = v; }, unit: ' px' }),
+            makeSlider({ label: 'Szerokość Liter (Skala X)', min: 75, max: 145, step: 1, hi: true, get: () => num(st.typo.scaleX, 100), set: v => { st.typo.on = true; st.typo.scaleX = v; }, unit: '%' }),
+            makeSlider({ label: 'Pozycja X', min: -140, max: 140, step: 2, get: () => st.typo.ox, set: v => st.typo.ox = v, unit: ' px' }),
+            makeSlider({ label: 'Pozycja Y', min: -80, max: 80, step: 1, get: () => st.typo.oy, set: v => st.typo.oy = v, unit: ' px' })
           );
           body.appendChild(tySliders);
         }));
@@ -3033,6 +3745,67 @@
       /* =========================================================================
          9. SEKCJE ZAKŁADKI 1: GOTOWE SZABLONY FABRYCZNE + MOJE ZAPISANE
          ========================================================================= */
+      function createPhotoTemplatesSection0() {
+        return makeAccordion('t1_s0', '0. Kolekcja Wzorców Foto 1:1 (99.9% ze Zdjęć — Pełna Edycja)', () => {
+          const p = PHOTO_TEMPLATES_8.find(x => x.id === st.factoryId);
+          return p ? p.name.split(':')[0] : '8 Wzorców';
+        }, body => {
+          const optRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5 pb-1');
+          optRow.appendChild(el('span', 'text-[11px] text-emerald-300 font-semibold', 'Dotknij wzorca, aby załadować kształt, ramkę, teksturę i czcionkę 1:1 do edycji:'));
+          const locks = el('div', 'flex items-center gap-1.5');
+
+          const bShp = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]'); bShp.type = 'button';
+          bShp.addEventListener('click', () => { ui.photoKeepShape = !ui.photoKeepShape; syncUI(); });
+          const bTyp = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]'); bTyp.type = 'button';
+          bTyp.addEventListener('click', () => { ui.photoKeepTypo = !ui.photoKeepTypo; syncUI(); });
+          onSync(() => {
+            bShp.textContent = ui.photoKeepShape ? '🔒 Zablokuj mój kształt' : '✓ Kształt z Foto 1:1';
+            bShp.classList.toggle('on', !ui.photoKeepShape);
+            bTyp.textContent = ui.photoKeepTypo ? '🔒 Zachowaj mój napis' : '✓ Czcionka z Foto 1:1';
+            bTyp.classList.toggle('gold-on', !ui.photoKeepTypo);
+          });
+          locks.append(bShp, bTyp);
+          optRow.appendChild(locks);
+          body.appendChild(optRow);
+
+          const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          PHOTO_TEMPLATES_8.forEach(pt => {
+            const card = el('button', 'p-2 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer transition-all');
+            card.type = 'button';
+
+            // Żywa wektorowa miniaturka SVG wzorca 1:1
+            const prevState = createDefaultState();
+            pt.apply(prevState);
+            const thumb = el('div', 'w-24 h-12 rounded-lg bg-[#07090c] border border-white/10 flex items-center justify-center p-1 shrink-0 overflow-hidden');
+            thumb.innerHTML = compileSvg(prevState, { uid: 'th_' + pt.id, noAnim: true, forceTight: true });
+
+            const info = el('div', 'min-w-0 flex-1');
+            info.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(pt.name) + '</div><div class="text-[10.5px] text-slate-400 truncate">' + esc(pt.sub) + '</div>';
+            card.append(thumb, info);
+
+            card.addEventListener('click', () => {
+              const keepShape = clone(st.shape);
+              const keepTypo  = clone(st.typo);
+              st.factoryId = pt.id;
+              pt.apply(st);
+              if (ui.photoKeepShape) st.shape = keepShape;
+              if (ui.photoKeepTypo)  st.typo  = keepTypo;
+              syncUI();
+              schedulePreview();
+              toast('Załadowano wzorzec 1:1: ' + pt.name);
+            });
+
+            onSync(() => {
+              const act = st.factoryId === pt.id;
+              card.style.borderColor = act ? '#f59e0b' : '#1b2636';
+              card.style.background  = act ? '#1f1912' : '#0b1018';
+            });
+            grid.appendChild(card);
+          });
+          body.appendChild(grid);
+        });
+      }
+
       function createTemplatesSection1() {
         return makeAccordion('t1_s1', '1. Gotowe Szablony Fabryczne (14 Stylów)', () => {
           const f = FACTORY_TEMPLATES_14.find(x => x.id === st.factoryId);
@@ -3208,6 +3981,7 @@
         if (raw.reflex && Array.isArray(raw.reflex.slots)) {
           base.reflex = clone(raw.reflex);
         }
+        if (raw.factoryId) base.factoryId = raw.factoryId;
         base.ring360 = Boolean(raw.ring360);
         if (raw.ringH) base.ringH = raw.ringH;
         setLedHex(base, base.led.hex);
