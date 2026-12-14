@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#07090c" />
-  <title>Spin Win — Studio SVG v15 (Szablony + Dwie Rubryki LED #30/Zaawansowane + Tekstury Stali + Refleksy)</title>
+  <title>Spin Win — Studio SVG v16 (Interaktywny Zoom Palcem + 9 Stref + Pasek Przewijania + Ergonomia UI)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,22 +27,52 @@
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     #app-shell {
+      position: relative;
       display: flex; flex-direction: column;
       width: 100%; height: 100%; max-width: 860px; margin: 0 auto;
       overflow: hidden; padding-top: env(safe-area-inset-top, 0px);
     }
 
-    /* 1. CZYSTY PODGLĄD KRAWĘDŹ-DO-KRAWĘDZI NA GÓRZE (24vh) */
+    /* 1. INTERAKTYWNA SCENA PODGLĄDU Z PRZESUWANIEM PALCEM I ZOOMEM STREFOWYM */
     #top-stage {
       flex: 0 0 auto; width: 100%;
-      height: 24vh; min-height: 156px; max-height: 236px;
+      height: 25vh; min-height: 168px; max-height: 248px;
       position: relative; border-bottom: 1px solid #1b2535;
       display: flex; align-items: center; justify-content: center;
-      padding: 28px 10px 8px; overflow: hidden; touch-action: none;
+      padding: 29px 10px 30px; overflow: hidden; touch-action: none;
       transition: height 0.18s ease, background 0.2s ease;
     }
-    #top-stage.h-mini  { height: 18vh; min-height: 118px; max-height: 148px; padding-top: 24px; }
-    #top-stage.h-large { height: 34vh; min-height: 228px; max-height: 330px; }
+    #top-stage.h-mini  { height: 19vh; min-height: 134px; max-height: 162px; padding-top: 26px; padding-bottom: 27px; }
+    #top-stage.h-large { height: 35vh; min-height: 236px; max-height: 340px; }
+    #top-stage.h-xl    { height: 46vh; min-height: 296px; max-height: 430px; }
+
+    #stage-svg-box { cursor: grab; touch-action: none; }
+    #stage-svg-box.grabbing { cursor: grabbing; }
+
+    #zoom-hud {
+      position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+      z-index: 22; display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(9, 13, 21, 0.88);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px; padding: 2px 5px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.48);
+      max-width: 97%; white-space: nowrap;
+    }
+    .zm-btn {
+      background: rgba(24, 34, 50, 0.85); border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0; font-size: 11px !important; font-weight: 700;
+      height: 22px; min-width: 24px; padding: 0 6px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; line-height: 1;
+    }
+    .zm-btn:active { transform: scale(0.93); background: #22324c; }
+    .zm-btn.zm-active {
+      background: rgba(16, 185, 120, 0.24); border-color: rgba(52, 211, 153, 0.75); color: #ecfdf5;
+    }
+    .zm-btn.zm-gold {
+      background: rgba(212, 180, 131, 0.20); border-color: rgba(212, 180, 131, 0.65); color: #fef3c7;
+    }
 
     .bg-stage-dark  { background: radial-gradient(120% 95% at 50% 0%, #111927 0%, #05070a 86%); }
     .bg-stage-photo { background: #f4f6f9; border-bottom-color: #cbd5e1 !important; }
@@ -82,27 +112,114 @@
       color: #4eeac1; background: rgba(16, 185, 120, 0.11); border-bottom-color: #10b978;
     }
 
-    /* 3. PRZESTRZEŃ ROBOCZA NA DOLE (~76vh) */
+    /* 3. PRZESTRZEŃ ROBOCZA + BEZPIECZNY PRAWY PASEK PRZEWIJANIA PALCEM */
+    #workspace-wrap {
+      position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+      display: flex; overflow: hidden;
+    }
     #workspace {
-      flex: 1 1 auto; min-height: 0; width: 100%;
+      flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
       overflow-y: auto; overflow-x: hidden;
       -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
       touch-action: pan-y;
-      padding: 10px 11px calc(62px + env(safe-area-inset-bottom, 16px));
+      padding: 0 calc(39px + env(safe-area-inset-right, 0px)) calc(68px + env(safe-area-inset-bottom, 16px)) 9px;
     }
+    #workspace::-webkit-scrollbar { display: none; }
+
+    /* Prawy bezpieczny pas przewijania pod kciuk (pointer-events: none przepuszcza 100% natywny scroll iOS!) */
+    #scroll-rail-visual {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: calc(33px + env(safe-area-inset-right, 0px));
+      padding-right: env(safe-area-inset-right, 0px);
+      background: linear-gradient(90deg, rgba(8, 12, 18, 0.55) 0%, rgba(10, 16, 25, 0.92) 100%);
+      border-left: 1px solid rgba(52, 211, 153, 0.22);
+      z-index: 19; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding-top: 5px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 8px));
+    }
+    .rail-jump-btn {
+      pointer-events: auto;
+      width: 25px; height: 24px; border-radius: 8px;
+      background: rgba(20, 30, 46, 0.92); border: 1px solid rgba(255,255,255,0.14);
+      color: #94a3b8; font-size: 11px !important; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .rail-jump-btn:active { background: #1e3a34; color: #4eeac1; transform: scale(0.92); }
+    #scroll-rail-track {
+      position: relative; flex: 1 1 auto; width: 6px; margin: 6px 0;
+      background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden;
+    }
+    #scroll-rail-thumb {
+      position: absolute; left: 0; right: 0; top: 0; height: 28%; min-height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #34d399 0%, #d4b483 100%);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+    }
+    .rail-grip-label {
+      writing-mode: vertical-rl; text-orientation: mixed;
+      font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px;
+      color: rgba(148, 163, 184, 0.44); margin: 4px 0;
+    }
+
+    /* Przyklejony pasek szybkiej nawigacji sekcji na górze zakładki */
+    .quick-nav-sticky {
+      position: sticky; top: 0; z-index: 16;
+      background: rgba(7, 10, 15, 0.93);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      padding: 7px 0; margin-bottom: 8px;
+      border-bottom: 1px solid #1a2536;
+      display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .quick-nav-sticky::-webkit-scrollbar { display: none; }
+    .qnav-pill {
+      flex: 0 0 auto; padding: 5px 8.5px; border-radius: 9px;
+      font-size: 11px !important; font-weight: 700;
+      background: #0e1520; border: 1px solid #1d2a3d; color: #94a3b8;
+      cursor: pointer; white-space: nowrap; line-height: 1.15;
+    }
+    .qnav-pill.active {
+      background: rgba(16, 185, 120, 0.20); border-color: rgba(52, 211, 153, 0.85); color: #ecfdf5;
+    }
+    .qnav-pill.focus-pill {
+      margin-left: auto;
+      background: rgba(212, 180, 131, 0.14); border-color: rgba(212, 180, 131, 0.45); color: #f3dfc0;
+    }
+    .qnav-pill.focus-pill.on {
+      background: rgba(212, 180, 131, 0.28); border-color: #e5c389; color: #fffbeb;
+    }
+
+    /* Wewnętrzne pod-zakładki w rozbudowanych modułach */
+    .subtab-bar {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      background: #080c12; border: 1px solid #1b2638; border-radius: 11px; padding: 3.5px;
+    }
+    .subtab-btn {
+      flex: 1 1 auto; padding: 6px 7px; border-radius: 8px;
+      font-size: 11px !important; font-weight: 700;
+      color: #94a3b8; background: transparent; border: 1px solid transparent;
+      cursor: pointer; text-align: center; white-space: nowrap;
+    }
+    .subtab-btn.active {
+      background: linear-gradient(180deg, rgba(16,185,120,0.26) 0%, rgba(16,185,120,0.14) 100%);
+      border-color: rgba(52, 211, 153, 0.72); color: #ecfdf5;
+    }
+    .hidden-sub { display: none !important; }
 
     .acc-card {
       background: #101621; border: 1px solid #1c2638; border-radius: 15px;
-      margin-bottom: 9px; overflow: hidden;
+      margin-bottom: 9px; overflow: hidden; transition: border-color 0.16s ease;
     }
+    .acc-card.is-open { border-color: rgba(52, 211, 153, 0.38); }
     .acc-head {
       width: 100%; padding: 11px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #121926; text-align: left; cursor: pointer;
     }
+    .acc-card.is-open > .acc-head { background: linear-gradient(90deg, #122126 0%, #121926 70%); }
     .acc-body { padding: 10px 11px 12px; border-top: 1px solid rgba(255,255,255,0.06); }
 
-    .slider-card { background: #0d131c; border: 1px solid #1b2636; border-radius: 13px; padding: 8.5px 10px; }
+    .slider-card { background: #0d131c; border: 1px solid #1b2636; border-radius: 13px; padding: 8px 9.5px; }
     .slider-card.hi { border-color: rgba(28, 184, 146, 0.44); }
     .subcard { background: #0b1018; border: 1px solid #1b2636; border-radius: 12px; }
 
@@ -123,10 +240,10 @@
       border: 1.5px solid rgba(255,255,255,0.45); border-radius: 7px;
     }
 
-    /* TOUCH-LOCKED FADER TRACK */
+    /* DIRECTION-LOCKED FADER TRACK (pan-y chroni przed przestawianiem suwaków przy przewijaniu w dół!) */
     .fader-track {
       position: relative; height: 34px; width: 100%;
-      touch-action: none !important; display: flex; align-items: center; cursor: pointer;
+      touch-action: pan-y !important; display: flex; align-items: center; cursor: pointer;
     }
     .fader-rail {
       position: relative; width: 100%; height: 7px;
@@ -185,18 +302,30 @@
   </div>
 
   <div id="app-shell">
-    <!-- 1. CZYSTY PODGLĄD KRAWĘDŹ-DO-KRAWĘDZI NA GÓRZE -->
+    <!-- 1. INTERAKTYWNY PODGLĄD NA GÓRZE (PRZESUWANIE PALCEM + PINCH + 9 STREF ZOOMU) -->
     <section id="top-stage" class="bg-stage-dark">
       <div class="absolute top-1.5 left-2 z-20 flex items-center gap-1">
         <button type="button" id="pill-cam" class="corner-pill">👁 1:1</button>
         <button type="button" id="pill-bg" class="corner-pill">Tło: Czarne</button>
-        <button type="button" id="pill-size" class="corner-pill" title="Wysokość podglądu">↕</button>
+        <button type="button" id="pill-size" class="corner-pill" title="Wysokość podglądu">↕ Std</button>
       </div>
       <div class="absolute top-1.5 right-2 z-20 flex items-center gap-1">
         <button type="button" id="pill-save" class="corner-pill text-[#f3dfc0]">💾 Zapisz</button>
         <button type="button" id="pill-dl" class="corner-pill !bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] !text-[#07090c] !border-0 font-bold">⬇ .SVG</button>
       </div>
+
       <div id="stage-svg-box" class="w-full h-full flex items-center justify-center overflow-hidden"></div>
+
+      <!-- Dolny pasek interaktywnego Zoomu i Przełączania 9 Stref -->
+      <div id="zoom-hud">
+        <button type="button" id="btn-zm-out" class="zm-btn" title="Oddal">−</button>
+        <button type="button" id="btn-zm-rst" class="zm-btn mono" title="Resetuj 1:1 / Przybliż">1.0x</button>
+        <button type="button" id="btn-zm-in" class="zm-btn" title="Przybliż">+</button>
+        <span class="text-white/20 text-[10px] px-0.5">|</span>
+        <button type="button" id="btn-zn-prev" class="zm-btn !px-1.5" title="Poprzednia część kafelka">◀</button>
+        <button type="button" id="btn-zn-cycle" class="zm-btn zm-gold" title="Kliknij, aby przełączać zbliżenie w różne części kafelka">🎯 Strefa: Cały</button>
+        <button type="button" id="btn-zn-next" class="zm-btn !px-1.5" title="Następna część kafelka">▶</button>
+      </div>
     </section>
 
     <!-- 2. PASEK 5 ZAKŁADEK -->
@@ -208,10 +337,18 @@
       <button type="button" data-tab="5" class="tab-btn">🔤 Napisy i .SVG</button>
     </nav>
 
-    <!-- 3. PRZESTRZEŃ ROBOCZA AKORDEONÓW -->
-    <main id="workspace">
-      <div id="panel-host"></div>
-    </main>
+    <!-- 3. PRZESTRZEŃ ROBOCZA + BEZPIECZNY PRAWY PASEK DO PRZEWIJANIA PALCEM -->
+    <div id="workspace-wrap">
+      <main id="workspace">
+        <div id="panel-host"></div>
+      </main>
+      <aside id="scroll-rail-visual" aria-hidden="true">
+        <button type="button" id="rail-btn-top" class="rail-jump-btn" title="Przewiń na samą górę">⬆</button>
+        <span class="rail-grip-label">⇅ PRZEWIJAJ</span>
+        <div id="scroll-rail-track"><div id="scroll-rail-thumb"></div></div>
+        <button type="button" id="rail-btn-bot" class="rail-jump-btn" title="Przewiń niżej">⬇</button>
+      </aside>
+    </div>
   </div>
 
   <script>
@@ -1388,18 +1525,30 @@
       let userTemplates = [];
 
       const ui = {
-        cam: '1to1',       // '1to1' | '2col' | 'macro'
+        cam: '1to1',       // '1to1' | 'zoom' | '2col'
+        zoom: 1,           // 1.0 .. 6.0
+        panX: 0,           // przesunięcie kamery X w jednostkach SVG
+        panY: 0,           // przesunięcie kamery Y w jednostkach SVG
+        zoneIdx: -1,       // -1: Cały 1:1, -2: Swobodny palcem, 0..8: 9 nazwanych części kafelka
         bg: 'dark',        // 'dark' | 'mesh' | 'photo'
-        stageH: 'std',     // 'std' | 'large' | 'mini'
+        stageH: 'std',     // 'std' | 'large' | 'xl' | 'mini'
         tab: 1,
+        focusMode: true,   // Fokus: otwiera aktywną sekcję bez wielometrowego przewijania
+        subTab: {
+          t2_s2: 'sides',
+          t2_s3: 'frame',
+          t2_s4: 'shape',
+          t4_s1: 'main',
+          t5_s1: 'presets'
+        },
         photoKeepShape: false,
         photoKeepTypo: false,
         openSec: {
-          1: ['t1_s0', 't1_s1'],
-          2: ['t2_s1', 't2_s3', 't2_s4'], // Sekcje 1, 3 i 4 (Kreator Warstw Kształtów LED) otwarte!
+          1: ['t1_s0'],
+          2: ['t2_s1'],
           3: ['t3_s1'],
-          4: ['t4_s1', 't4_s2'],
-          5: ['t5_s1', 't5_s2']
+          4: ['t4_s1'],
+          5: ['t5_s1']
         },
         tightExport: false,
         exportWithText: true,
@@ -3271,30 +3420,52 @@
         bMin.addEventListener('click', () => commit(num(cfg.get()) - cfg.step));
         bPls.addEventListener('click', () => commit(num(cfg.get()) + cfg.step));
 
-        let drag = false;
+        let gMode = 'idle', sx0 = 0, sy0 = 0, activePid = -1;
         const scrub = cx => {
           const r = trk.getBoundingClientRect();
           if (!r.width) return;
           commit(cfg.min + clamp((cx - r.left) / r.width, 0, 1) * (cfg.max - cfg.min));
         };
+        trk.addEventListener('touchmove', e => {
+          if (gMode === 'scrub') e.preventDefault();
+        }, { passive: false });
         trk.addEventListener('pointerdown', e => {
-          e.preventDefault(); e.stopPropagation();
-          drag = true;
-          try { trk.setPointerCapture(e.pointerId); } catch (err) {}
-          scrub(e.clientX);
+          if (e.button && e.button !== 0) return;
+          gMode = e.pointerType === 'mouse' ? 'scrub' : 'pending';
+          sx0 = e.clientX; sy0 = e.clientY; activePid = e.pointerId;
+          if (gMode === 'scrub') {
+            e.preventDefault();
+            try { trk.setPointerCapture(e.pointerId); } catch (err) {}
+            scrub(e.clientX);
+          }
         });
         trk.addEventListener('pointermove', e => {
-          if (!drag) return;
-          e.preventDefault(); e.stopPropagation();
-          scrub(e.clientX);
+          if (gMode === 'idle' || gMode === 'scroll' || e.pointerId !== activePid) return;
+          const dx = Math.abs(e.clientX - sx0), dy = Math.abs(e.clientY - sy0);
+          if (gMode === 'pending') {
+            if (dy > 7 && dy > dx * 1.1) { gMode = 'scroll'; return; }
+            if (dx > 5 && dx >= dy) {
+              gMode = 'scrub';
+              try { trk.setPointerCapture(e.pointerId); } catch (err) {}
+            } else return;
+          }
+          if (gMode === 'scrub') {
+            if (e.cancelable) e.preventDefault();
+            scrub(e.clientX);
+          }
         });
         const end = e => {
-          if (!drag) return;
-          drag = false;
-          try { trk.releasePointerCapture(e.pointerId); } catch (err) {}
+          if (e.pointerId !== activePid) return;
+          if (gMode === 'pending' && Math.abs(e.clientX - sx0) < 6 && Math.abs(e.clientY - sy0) < 6) {
+            scrub(e.clientX);
+          }
+          if (gMode === 'scrub') {
+            try { trk.releasePointerCapture(e.pointerId); } catch (err) {}
+          }
+          gMode = 'idle'; activePid = -1;
         };
         trk.addEventListener('pointerup', end);
-        trk.addEventListener('pointercancel', end);
+        trk.addEventListener('pointercancel', () => { gMode = 'idle'; activePid = -1; });
 
         onSync(paint);
         return card;
@@ -3323,8 +3494,113 @@
         return lab;
       }
 
+      function updateScrollRail() {
+        const ws = document.getElementById('workspace');
+        const th = document.getElementById('scroll-rail-thumb');
+        if (!ws || !th) return;
+        const sh = ws.scrollHeight, ch = ws.clientHeight;
+        if (sh <= ch + 4) {
+          th.style.height = '100%'; th.style.top = '0%';
+          return;
+        }
+        const hPct = clamp((ch / sh) * 100, 12, 85);
+        const maxTop = 100 - hPct;
+        const ratio = clamp(ws.scrollTop / Math.max(1, sh - ch), 0, 1);
+        th.style.height = hPct.toFixed(1) + '%';
+        th.style.top = (ratio * maxTop).toFixed(1) + '%';
+      }
+
+      function jumpToSection(secId) {
+        const list = ui.openSec[ui.tab] || [];
+        if (ui.focusMode) {
+          ui.openSec[ui.tab] = [secId];
+        } else if (!list.includes(secId)) {
+          list.push(secId);
+          ui.openSec[ui.tab] = list;
+        }
+        syncUI();
+        requestAnimationFrame(() => {
+          const ws = document.getElementById('workspace');
+          const secEl = document.getElementById('sec-' + secId);
+          if (ws && secEl) {
+            const topOff = Math.max(0, secEl.offsetTop - 44);
+            ws.scrollTo({ top: topOff, behavior: 'smooth' });
+          }
+          setTimeout(updateScrollRail, 180);
+        });
+      }
+
+      function makeQuickNavBar(sectionsMeta) {
+        const bar = el('div', 'quick-nav-sticky');
+        const allIds = sectionsMeta.map(s => s.id);
+        sectionsMeta.forEach(sm => {
+          const b = el('button', 'qnav-pill', esc(sm.short));
+          b.type = 'button';
+          b.addEventListener('click', () => jumpToSection(sm.id));
+          onSync(() => {
+            const list = ui.openSec[ui.tab] || [];
+            b.classList.toggle('active', list.includes(sm.id));
+          });
+          bar.appendChild(b);
+        });
+
+        const bFok = el('button', 'qnav-pill focus-pill');
+        bFok.type = 'button';
+        bFok.addEventListener('click', () => {
+          ui.focusMode = !ui.focusMode;
+          if (ui.focusMode) {
+            const cur = ui.openSec[ui.tab] || [];
+            ui.openSec[ui.tab] = [cur[0] || allIds[0]];
+            document.getElementById('workspace').scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            ui.openSec[ui.tab] = allIds.slice();
+          }
+          syncUI();
+          setTimeout(updateScrollRail, 120);
+        });
+        onSync(() => {
+          bFok.textContent = ui.focusMode ? '🎯 Fokus' : '📚 Wszystkie';
+          bFok.classList.toggle('on', ui.focusMode);
+        });
+        bar.appendChild(bFok);
+        return bar;
+      }
+
+      function makeSubTabBar(tabKey, groups) {
+        const bar = el('div', 'subtab-bar');
+        const fullGroups = groups.concat([{ id: 'all', lbl: 'Wszystkie', nodes: [] }]);
+        fullGroups.forEach(g => {
+          const b = el('button', 'subtab-btn', esc(g.lbl));
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            ui.subTab[tabKey] = g.id;
+            syncUI();
+            setTimeout(updateScrollRail, 60);
+          });
+          onSync(() => {
+            const cur = ui.subTab[tabKey] || groups[0].id;
+            b.classList.toggle('active', cur === g.id);
+          });
+          bar.appendChild(b);
+        });
+        onSync(() => {
+          const cur = ui.subTab[tabKey] || groups[0].id;
+          const visibleSet = new Set();
+          groups.forEach(g => {
+            if (cur === 'all' || cur === g.id) {
+              g.nodes.forEach(nd => { if (nd) visibleSet.add(nd); });
+            }
+          });
+          groups.forEach(g => {
+            g.nodes.forEach(nd => { if (nd) nd.classList.toggle('hidden-sub', !visibleSet.has(nd)); });
+          });
+        });
+        return bar;
+      }
+
       function makeAccordion(secId, title, badgeFn, buildFn) {
         const wrap = el('section', 'acc-card');
+        wrap.id = 'sec-' + secId;
         const head = el('button', 'acc-head'); head.type = 'button';
         const tEl  = el('span', 'text-xs sm:text-[13px] font-bold text-white truncate', esc(title));
         const rBox = el('div', 'flex items-center gap-2 shrink-0');
@@ -3339,15 +3615,27 @@
           const list = ui.openSec[ui.tab] || [];
           const open = list.includes(secId);
           body.style.display = open ? 'block' : 'none';
+          wrap.classList.toggle('is-open', open);
           arr.textContent = open ? '▲' : '▼';
           if (badgeFn) bdg.textContent = badgeFn();
         }
         head.addEventListener('click', () => {
           const list = ui.openSec[ui.tab] || [];
-          const i = list.indexOf(secId);
-          if (i >= 0) list.splice(i, 1); else list.push(secId);
-          ui.openSec[ui.tab] = list;
-          syncOpen();
+          const isOpen = list.includes(secId);
+          if (ui.focusMode) {
+            ui.openSec[ui.tab] = isOpen ? [] : [secId];
+          } else {
+            if (isOpen) ui.openSec[ui.tab] = list.filter(x => x !== secId);
+            else { list.push(secId); ui.openSec[ui.tab] = list; }
+          }
+          syncUI();
+          if (!isOpen && ui.focusMode) {
+            requestAnimationFrame(() => {
+              const ws = document.getElementById('workspace');
+              if (ws) ws.scrollTo({ top: Math.max(0, wrap.offsetTop - 44), behavior: 'smooth' });
+            });
+          }
+          setTimeout(updateScrollRail, 120);
         });
         onSync(syncOpen);
         wrap.append(head, body);
@@ -3355,15 +3643,95 @@
       }
 
       /* =========================================================================
-         8. RENDEROWANIE SCENY PODGLĄDU ORAZ 5 ZAKŁADEK ROBOCZYCH
+         8. INTERAKTYWNA KAMERA SCENY (PRZESUWANIE PALCEM + PINCH + 9 STREF ZOOMU)
          ========================================================================= */
+      const ZOOM_ZONES_9 = [
+        { id: 'topLed',   lbl: '💡 Dioda Góra',     pos: (W, H) => ({ x: 0,             y: -H * 0.5 + 14 }) },
+        { id: 'topRight', lbl: '↗ Róg Prawy-Góra',  pos: (W, H) => ({ x: W * 0.5 - 32,  y: -H * 0.5 + 24 }) },
+        { id: 'right',    lbl: '▶ Prawy Brzeg',     pos: (W, H) => ({ x: W * 0.5 - 24,  y: 0             }) },
+        { id: 'botRight', lbl: '↘ Róg Prawy-Dół',   pos: (W, H) => ({ x: W * 0.5 - 32,  y: H * 0.5 - 24  }) },
+        { id: 'bottom',   lbl: '▼ Dół Ramki / LED', pos: (W, H) => ({ x: 0,             y: H * 0.5 - 14  }) },
+        { id: 'botLeft',  lbl: '↙ Róg Lewy-Dół',    pos: (W, H) => ({ x: -W * 0.5 + 32, y: H * 0.5 - 24  }) },
+        { id: 'left',     lbl: '◀ Lewy Brzeg',      pos: (W, H) => ({ x: -W * 0.5 + 24, y: 0             }) },
+        { id: 'topLeft',  lbl: '↖ Róg Lewy-Góra',   pos: (W, H) => ({ x: -W * 0.5 + 32, y: -H * 0.5 + 24 }) },
+        { id: 'center',   lbl: '🔤 Środek / Napis', pos: ()     => ({ x: 0,             y: 4             }) }
+      ];
+
+      function getStageBaseBox(design) {
+        const SH = design.shape, L = design.led;
+        const W = clamp(SH.w, 220, 640), H = clamp(SH.h, 110, 480);
+        const haloBlurR = clamp(L.haloBlur || 18, 4, 36);
+        const pwrK = clamp(L.power / 100, 0, 1.9);
+        let layerPad = 0;
+        if (design.ledLayers && Array.isArray(design.ledLayers.items)) {
+          design.ledLayers.items.forEach(ly => {
+            if (ly && ly.on && ly.zOrder === 'overFrame') {
+              layerPad = Math.max(layerPad, Math.round(num(ly.blur, 12) * 1.25 + num(ly.thickness, 4.5) * 1.6 + 12));
+            }
+          });
+        }
+        const outReachPad = (num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
+        const padH = Math.max(20, haloBlurR + 12, outReachPad, layerPad);
+        return { W, H, padH, baseW: W + padH * 2, baseH: H + padH * 2 };
+      }
+
+      function clampCameraPan() {
+        const bb = getStageBaseBox(st);
+        const z = clamp(ui.zoom, 1, 6);
+        const maxX = z > 1.04 ? (bb.W * 0.5 + 28) : (bb.W * 0.35);
+        const maxY = z > 1.04 ? (bb.H * 0.5 + 28) : (bb.H * 0.35);
+        ui.panX = clamp(ui.panX, -maxX, maxX);
+        ui.panY = clamp(ui.panY, -maxY, maxY);
+      }
+
+      function computeCameraVb(design) {
+        const bb = getStageBaseBox(design);
+        const z = clamp(ui.zoom, 1, 6);
+        if (ui.zoneIdx >= 0 && ui.zoneIdx < ZOOM_ZONES_9.length) {
+          const zp = ZOOM_ZONES_9[ui.zoneIdx].pos(bb.W, bb.H);
+          ui.panX = zp.x; ui.panY = zp.y;
+        }
+        clampCameraPan();
+        const vw = bb.baseW / z, vh = bb.baseH / z;
+        const vx = (CX + ui.panX) - vw * 0.5;
+        const vy = (CY + ui.panY) - vh * 0.5;
+        return { vbStr: f2(vx) + ' ' + f2(vy) + ' ' + f2(vw) + ' ' + f2(vh), vw, vh };
+      }
+
+      function syncZoomHud() {
+        const isZoomed = ui.cam !== '2col' && (ui.zoom > 1.02 || Math.hypot(ui.panX, ui.panY) > 1);
+        const camLbl = ui.cam === '2col' ? '👁 2 Kol.' : (ui.zoom > 1.02 ? ('🔍 ' + ui.zoom.toFixed(1) + 'x') : '👁 1:1');
+        const bgTxt  = { dark: 'Tło: Czarne', mesh: 'Deseń iOS', photo: 'Jasne Foto' };
+        const szTxt  = { std: '↕ Std', large: '↕ Duży', xl: '↕ XL', mini: '↕ Mini' };
+        document.getElementById('pill-cam').textContent  = camLbl;
+        document.getElementById('pill-bg').textContent   = bgTxt[ui.bg] || 'Tło: Czarne';
+        document.getElementById('pill-size').textContent = szTxt[ui.stageH] || '↕ Std';
+
+        const bRst = document.getElementById('btn-zm-rst');
+        const bCyc = document.getElementById('btn-zn-cycle');
+        if (bRst) {
+          bRst.textContent = isZoomed ? (ui.zoom.toFixed(1) + 'x ↺') : '1.0x';
+          bRst.classList.toggle('zm-active', isZoomed);
+        }
+        if (bCyc) {
+          if (ui.cam === '2col') bCyc.textContent = '🎯 Strefa (1:1)';
+          else if (ui.zoneIdx >= 0 && ui.zoneIdx < ZOOM_ZONES_9.length) bCyc.textContent = ZOOM_ZONES_9[ui.zoneIdx].lbl + ' (' + (ui.zoneIdx + 1) + '/9)';
+          else if (ui.zoneIdx === -2 || isZoomed) bCyc.textContent = '✋ Swobodny (Przesuwaj)';
+          else bCyc.textContent = '🎯 Strefa: Cały';
+        }
+      }
+
+      function applyCameraFast() {
+        if (ui.cam === '2col') { renderStage(); return; }
+        const svg = document.querySelector('#stage-svg-box > svg');
+        if (!svg) { renderStage(); return; }
+        const cam = computeCameraVb(st);
+        svg.setAttribute('viewBox', cam.vbStr);
+        syncZoomHud();
+      }
+
       function renderStage() {
         const box = document.getElementById('stage-svg-box');
-        const camTxt = { '1to1': '👁 1:1', '2col': '👁 2 Kol.', 'macro': '🔍 Makro 2.5x' };
-        const bgTxt  = { dark: 'Tło: Czarne', mesh: 'Deseń iOS', photo: 'Jasne Foto' };
-        document.getElementById('pill-cam').textContent = camTxt[ui.cam];
-        document.getElementById('pill-bg').textContent  = bgTxt[ui.bg];
-
         if (ui.cam === '2col') {
           const isHeroBtn = st.typo.on && st.typo.style === 'cnc3d' && !String(st.typo.l2 || '').trim() && st.typo.s1 >= 56;
           const pairTxt = isHeroBtn
@@ -3373,19 +3741,12 @@
           box.innerHTML = '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
             compileSvg(st, { uid: 'c1' }) +
             compileSvg(st, { uid: 'c2', hexOv: (isHeroBtn || hasSideCol) ? undefined : '#f08c18', txtOv: pairTxt }) + '</div>';
-        } else if (ui.cam === 'macro') {
-          const W = st.shape.w, H = st.shape.h;
-          const zw = Math.round(W * 0.46), zh = Math.round(H * 0.46);
-          let vx = Math.round(CX - zw * 0.5), vy = Math.round(CY - H * 0.5 - 22);
-          if (!st.ring360) {
-            if (st.activeSide === 'bottom') vy = Math.round(CY + H * 0.5 - zh + 22);
-            else if (st.activeSide === 'left') { vx = Math.round(CX - W * 0.5 - 22); vy = Math.round(CY - zh * 0.5); }
-            else if (st.activeSide === 'right') { vx = Math.round(CX + W * 0.5 - zw + 22); vy = Math.round(CY - zh * 0.5); }
-          }
-          box.innerHTML = compileSvg(st, { uid: 'm1', customVb: vx + ' ' + vy + ' ' + zw + ' ' + zh });
         } else {
-          box.innerHTML = compileSvg(st, { uid: 'p1' });
+          const useCustomCam = ui.zoom > 1.01 || Math.hypot(ui.panX, ui.panY) > 0.5 || ui.zoneIdx >= 0;
+          const customVb = useCustomCam ? computeCameraVb(st).vbStr : undefined;
+          box.innerHTML = compileSvg(st, { uid: 'p1', customVb });
         }
+        syncZoomHud();
       }
 
       const SIDE_LBL = { top: '▲ Góra', bottom: '▼ Dół', left: '◀ Lewo', right: '▶ Prawo' };
@@ -3402,13 +3763,43 @@
         targets.forEach(k => { st.sides[k][prop] = val; });
       }
 
+      const TAB_SECTIONS_META = {
+        1: [
+          { id: 't1_s0', short: '📸 0. Foto 1:1' },
+          { id: 't1_s1', short: '🏭 1. Fabryczne' },
+          { id: 't1_s2', short: '💾 2. Zapisane' }
+        ],
+        2: [
+          { id: 't2_s1', short: '💡 1. Styl #30' },
+          { id: 't2_s2', short: '📐 2. 4 Boki' },
+          { id: 't2_s3', short: '✨ 3. Optyka' },
+          { id: 't2_s4', short: '★ 4. +Kształty' }
+        ],
+        3: [
+          { id: 't3_s1', short: '🔩 1. Tekstury' },
+          { id: 't3_s2', short: '🎨 2. Maski PVD' },
+          { id: 't3_s3', short: '💎 3. Refleksy' }
+        ],
+        4: [
+          { id: 't4_s1', short: '📐 1. Kształt' },
+          { id: 't4_s2', short: '🖼 2. Ramka CNC' },
+          { id: 't4_s3', short: '⭕ 3. Szczelina' }
+        ],
+        5: [
+          { id: 't5_s1', short: '🔤 1. Napisy 3D' },
+          { id: 't5_s2', short: '⬇ 2. Plik .SVG' }
+        ]
+      };
+
       function buildActiveTab() {
         const host = document.getElementById('panel-host');
         host.innerHTML = '';
         resetSyncHooks();
+        host.appendChild(makeQuickNavBar(TAB_SECTIONS_META[ui.tab] || []));
+        setTimeout(updateScrollRail, 50);
 
         /* =====================================================================
-           TAB 1: ✨ SZABLONY (14 GOTOWYCH FABRYCZNYCH + MOJE ZAPISANE)
+           TAB 1: ✨ SZABLONY (8 FOTO 1:1 + 14 FABRYCZNYCH + MOJE ZAPISANE)
            ===================================================================== */
         if (ui.tab === 1) {
           host.appendChild(createPhotoTemplatesSection0());
@@ -3695,7 +4086,8 @@
             body.appendChild(sGrid);
 
             // 5 Profili Dyfuzora
-            body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-1', '5 Profili Dyfuzora Klosza:'));
+            const dfHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', '5 Profili Dyfuzora Klosza:');
+            body.appendChild(dfHdr);
             const dRow = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
             [
               { id: 'akryl30', lbl: 'Klosz Akrylowy #30' },
@@ -3719,7 +4111,8 @@
             body.appendChild(dfSliders);
 
             // Strumień „Latarka” na stal
-            body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-1', 'Strumień Świetlny na Stal („Latarka”):'));
+            const flHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', 'Strumień Świetlny na Stal („Latarka”):');
+            body.appendChild(flHdr);
             const flRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
             [
               { id: 'none',         lbl: 'Brak (Ścianki #30)' },
@@ -3752,7 +4145,8 @@
             body.appendChild(flSliders);
 
             // Paląca się ramka CNC 360°
-            body.appendChild(el('div', 'text-[11px] text-slate-300 font-bold pt-1', 'Paląca się Zewnętrzna Ramka CNC:'));
+            const bzHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', 'Paląca się Zewnętrzna Ramka CNC:');
+            body.appendChild(bzHdr);
             const bzRow = el('div', 'grid grid-cols-3 gap-1.5');
             [
               { id: 'led',  lbl: 'Przy Diodzie' },
@@ -3772,6 +4166,12 @@
               makeSlider({ label: 'Promień Rozmycia Halo', min: 4, max: 36, step: 1, get: () => st.led.haloBlur, set: v => st.led.haloBlur = v, unit: ' px' })
             );
             body.appendChild(bzSliders);
+
+            body.insertBefore(makeSubTabBar('t2_s2', [
+              { id: 'sides', lbl: '🎨 Kolory i Wymiary', nodes: [mcCard, sGrid] },
+              { id: 'diff',  lbl: '💎 Dyfuzor Klosza',   nodes: [dfHdr, dRow, dfSliders] },
+              { id: 'beam',  lbl: '🔦 Latarka i Ramka',  nodes: [flHdr, flRow, flSliders, bzHdr, bzRow, bzSliders] }
+            ]), mcCard);
           }));
 
           // RUBRYKA 3: PRECYZYJNA OPTYKA ODBIĆ NA RAMCE, BLASZCE I POŚWIATA ZEWNĘTRZNA (RÓWNE ROZCIĄGANIE!)
@@ -4080,6 +4480,12 @@
             });
             qMulti.appendChild(qBtns);
             body.appendChild(qMulti);
+
+            body.insertBefore(makeSubTabBar('t2_s3', [
+              { id: 'frame', lbl: '🔩 A. Ramka',    nodes: [frCard, qMulti] },
+              { id: 'plate', lbl: '🛡 B. Blaszka',  nodes: [plCard] },
+              { id: 'outer', lbl: '🌟 C. Poświata', nodes: [outCard, qMulti] }
+            ]), frCard);
           }));
 
           // RUBRYKA 4: DODATKOWE KSZTAŁTY LED JAKO NIEZALEŻNE WARSTWY ŚWIETLNE (18 KSZTAŁTÓW + 6 STYLÓW ŚWIECENIA)
@@ -4384,6 +4790,12 @@
             );
             posCard.appendChild(posSliders);
             body.appendChild(posCard);
+
+            body.insertBefore(makeSubTabBar('t2_s4', [
+              { id: 'shape', lbl: '📐 A. Kształt (18)', nodes: [shCard] },
+              { id: 'glow',  lbl: '💡 B. Świecenie',    nodes: [glCard] },
+              { id: 'pos',   lbl: '🎯 C. Rozmiar/Poz.', nodes: [posCard] }
+            ]), shCard);
           }));
           return;
         }
@@ -4798,6 +5210,11 @@
             onSync(() => { c4Box.style.display = st.shape.indepCorners ? 'grid' : 'none'; });
             advBox.appendChild(c4Box);
             body.appendChild(advBox);
+
+            body.insertBefore(makeSubTabBar('t4_s1', [
+              { id: 'main', lbl: '📐 Główne i Wymiary',    nodes: [shGrid, slGrid] },
+              { id: 'cnc',  lbl: '⯃ Bryły CNC i Narożniki', nodes: [advBox] }
+            ]), shGrid);
           }));
 
           host.appendChild(makeAccordion('t4_s2', '2. Szerokość Ramki, 6 Fazowań iPhone/CNC i Kolory', () => st.frame.w + ' px', body => {
@@ -5141,6 +5558,15 @@
             makeSlider({ label: 'Pozycja Y', min: -80, max: 80, step: 1, get: () => st.typo.oy, set: v => st.typo.oy = v, unit: ' px' })
           );
           body.appendChild(tySliders);
+
+          // Pola wpisywania tekstu i szybkie przełączniki zawsze pod ręką na samej górze + pod-zakładki
+          body.insertBefore(inpRow, tsGrid);
+          body.insertBefore(alRow, tsGrid);
+          body.insertBefore(makeSubTabBar('t5_s1', [
+            { id: 'presets', lbl: '⚡ Wzorce i Automaty', nodes: [tsGrid, heroBox, chWrap] },
+            { id: 'cnc3d',   lbl: '🔩 3D Metal CNC',      nodes: [cncBox] },
+            { id: 'font',    lbl: '🔤 Font i Wymiary',    nodes: [fnRow, tySliders] }
+          ]), tsGrid);
         }));
 
         host.appendChild(makeAccordion('t5_s2', '2. Pobieranie Plików .SVG i Pakiet 6 Kolorów', () => {
@@ -5556,7 +5982,8 @@
         userTemplates.unshift({ id: 'ut_' + Date.now(), name, data: clone(st) });
         persistTemplates();
         if (ui.tab === 1) {
-          if (!ui.openSec[1].includes('t1_s2')) ui.openSec[1].push('t1_s2');
+          if (ui.focusMode) ui.openSec[1] = ['t1_s2'];
+          else if (!ui.openSec[1].includes('t1_s2')) ui.openSec[1].push('t1_s2');
           buildActiveTab();
         }
         toast('Zapisano szablon: ' + name);
@@ -5598,12 +6025,201 @@
         document.body.removeChild(ta);
       }
 
-      // Pigułki na górnym podglądzie
-      document.getElementById('pill-cam').addEventListener('click', () => {
-        const order = ['1to1', '2col', 'macro'];
-        ui.cam = order[(order.indexOf(ui.cam) + 1) % order.length];
+      // Pigułki na górnym podglądzie + Sterowanie Interaktywnym Zoomem, Przesuwaniem Palcem i 9 Strefami
+      function resetCamera1to1() {
+        ui.cam = '1to1'; ui.zoom = 1; ui.panX = 0; ui.panY = 0; ui.zoneIdx = -1;
         renderStage();
+      }
+
+      function stepZoomBy(factor) {
+        const was2col = ui.cam === '2col';
+        if (was2col) ui.cam = 'zoom';
+        ui.zoom = clamp(Number((ui.zoom * factor).toFixed(2)), 1, 6);
+        if (ui.zoom <= 1.03) {
+          resetCamera1to1();
+          return;
+        }
+        ui.cam = 'zoom';
+        if (was2col) renderStage(); else applyCameraFast();
+      }
+
+      function jumpZoomZone(delta) {
+        const was2col = ui.cam === '2col';
+        if (was2col) ui.cam = 'zoom';
+        if (ui.zoom < 2.2) ui.zoom = 2.6;
+        ui.cam = 'zoom';
+        if (ui.zoneIdx < 0) ui.zoneIdx = delta >= 0 ? 0 : (ZOOM_ZONES_9.length - 1);
+        else ui.zoneIdx = (ui.zoneIdx + delta + ZOOM_ZONES_9.length) % ZOOM_ZONES_9.length;
+        const bb = getStageBaseBox(st);
+        const zp = ZOOM_ZONES_9[ui.zoneIdx].pos(bb.W, bb.H);
+        ui.panX = zp.x; ui.panY = zp.y;
+        if (was2col) renderStage(); else applyCameraFast();
+      }
+
+      document.getElementById('pill-cam').addEventListener('click', () => {
+        if (ui.cam === '1to1' && ui.zoom <= 1.02) {
+          ui.cam = 'zoom'; ui.zoom = 2.6; ui.zoneIdx = 0;
+          const bb = getStageBaseBox(st);
+          const zp = ZOOM_ZONES_9[0].pos(bb.W, bb.H);
+          ui.panX = zp.x; ui.panY = zp.y;
+          renderStage();
+        } else if (ui.cam !== '2col') {
+          ui.cam = '2col';
+          renderStage();
+        } else {
+          resetCamera1to1();
+        }
       });
+
+      document.getElementById('btn-zm-in').addEventListener('click', () => stepZoomBy(1.38));
+      document.getElementById('btn-zm-out').addEventListener('click', () => stepZoomBy(1 / 1.38));
+      document.getElementById('btn-zm-rst').addEventListener('click', () => {
+        if (ui.cam !== '2col' && (ui.zoom > 1.02 || Math.hypot(ui.panX, ui.panY) > 1)) resetCamera1to1();
+        else { ui.cam = 'zoom'; ui.zoom = 2.6; ui.zoneIdx = 8; ui.panX = 0; ui.panY = 4; renderStage(); }
+      });
+      document.getElementById('btn-zn-cycle').addEventListener('click', () => jumpZoomZone(1));
+      document.getElementById('btn-zn-next').addEventListener('click', () => jumpZoomZone(1));
+      document.getElementById('btn-zn-prev').addEventListener('click', () => jumpZoomZone(-1));
+
+      // Gesty dotykowe (1 palec: płynne przesuwanie Pan X/Y; 2 palce: Pinch-to-Zoom; 2-klik: szybki Zoom w punkt) + Mysz
+      (function initStageTouchAndMouse() {
+        const stageBox = document.getElementById('stage-svg-box');
+        let t1 = null, pinch = null, lastTapT = 0, lastTapX = 0, lastTapY = 0, mDrag = null;
+
+        function getSvgPxScale() {
+          const svg = stageBox.querySelector('svg');
+          const bb = getStageBaseBox(st);
+          const z = clamp(ui.zoom, 1, 6);
+          const vw = bb.baseW / z, vh = bb.baseH / z;
+          if (!svg) return 1;
+          const r = svg.getBoundingClientRect();
+          if (!r.width || !r.height) return 1;
+          return Math.max(0.1, Math.min(r.width / vw, r.height / vh));
+        }
+
+        stageBox.addEventListener('touchstart', e => {
+          if (e.target.closest('button')) return;
+          if (e.touches.length === 2) {
+            if (ui.cam === '2col') { ui.cam = 'zoom'; renderStage(); }
+            const a = e.touches[0], b = e.touches[1];
+            pinch = {
+              dist: Math.max(14, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY)),
+              mx: (a.clientX + b.clientX) * 0.5,
+              my: (a.clientY + b.clientY) * 0.5,
+              zoom: ui.zoom, panX: ui.panX, panY: ui.panY
+            };
+            t1 = null;
+          } else if (e.touches.length === 1) {
+            const a = e.touches[0];
+            t1 = { x: a.clientX, y: a.clientY, panX: ui.panX, panY: ui.panY, moved: false };
+          }
+        }, { passive: true });
+
+        stageBox.addEventListener('touchmove', e => {
+          if (e.touches.length === 2 && pinch) {
+            e.preventDefault();
+            const a = e.touches[0], b = e.touches[1];
+            const dist = Math.max(14, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY));
+            ui.zoom = clamp(Number((pinch.zoom * (dist / pinch.dist)).toFixed(2)), 1, 6);
+            ui.cam = ui.zoom > 1.02 ? 'zoom' : '1to1';
+            const sc = getSvgPxScale();
+            const mx = (a.clientX + b.clientX) * 0.5, my = (a.clientY + b.clientY) * 0.5;
+            ui.panX = pinch.panX - (mx - pinch.mx) / sc;
+            ui.panY = pinch.panY - (my - pinch.my) / sc;
+            ui.zoneIdx = -2;
+            applyCameraFast();
+          } else if (e.touches.length === 1 && t1 && !pinch) {
+            const a = e.touches[0];
+            const dx = a.clientX - t1.x, dy = a.clientY - t1.y;
+            if (!t1.moved && Math.hypot(dx, dy) < 3.5) return;
+            e.preventDefault();
+            if (!t1.moved && ui.cam === '2col') {
+              ui.cam = 'zoom'; if (ui.zoom < 1.8) ui.zoom = 2.4;
+              renderStage();
+            }
+            t1.moved = true;
+            const sc = getSvgPxScale();
+            ui.panX = t1.panX - dx / sc;
+            ui.panY = t1.panY - dy / sc;
+            ui.zoneIdx = -2;
+            if (ui.zoom > 1.02) ui.cam = 'zoom';
+            applyCameraFast();
+          }
+        }, { passive: false });
+
+        stageBox.addEventListener('touchend', e => {
+          if (pinch && e.touches.length === 1) {
+            const a = e.touches[0];
+            pinch = null;
+            t1 = { x: a.clientX, y: a.clientY, panX: ui.panX, panY: ui.panY, moved: true };
+            return;
+          }
+          if (e.touches.length === 0) {
+            if (t1 && !t1.moved && !pinch) {
+              const now = Date.now();
+              if (now - lastTapT < 290 && Math.hypot(t1.x - lastTapX, t1.y - lastTapY) < 28) {
+                if (ui.cam !== '2col' && ui.zoom > 1.15) {
+                  resetCamera1to1();
+                } else {
+                  if (ui.cam === '2col') { ui.cam = 'zoom'; renderStage(); }
+                  const svg = stageBox.querySelector('svg');
+                  if (svg) {
+                    const r = svg.getBoundingClientRect();
+                    const sc = getSvgPxScale();
+                    ui.panX += (t1.x - (r.left + r.width * 0.5)) / sc;
+                    ui.panY += (t1.y - (r.top + r.height * 0.5)) / sc;
+                  }
+                  ui.zoom = 2.6; ui.cam = 'zoom'; ui.zoneIdx = -2;
+                  applyCameraFast();
+                }
+                lastTapT = 0;
+              } else {
+                lastTapT = now; lastTapX = t1.x; lastTapY = t1.y;
+              }
+            }
+            t1 = null; pinch = null;
+          }
+        });
+        stageBox.addEventListener('touchcancel', () => { t1 = null; pinch = null; });
+
+        // Obsługa myszy i kółka przewijania na komputerze
+        stageBox.addEventListener('mousedown', e => {
+          if (e.button !== 0 || e.target.closest('button')) return;
+          mDrag = { x: e.clientX, y: e.clientY, panX: ui.panX, panY: ui.panY, moved: false };
+          stageBox.classList.add('grabbing');
+        });
+        window.addEventListener('mousemove', e => {
+          if (!mDrag) return;
+          const dx = e.clientX - mDrag.x, dy = e.clientY - mDrag.y;
+          if (!mDrag.moved && Math.hypot(dx, dy) < 3) return;
+          if (!mDrag.moved && ui.cam === '2col') { ui.cam = 'zoom'; if (ui.zoom < 1.8) ui.zoom = 2.4; renderStage(); }
+          mDrag.moved = true;
+          const sc = getSvgPxScale();
+          ui.panX = mDrag.panX - dx / sc;
+          ui.panY = mDrag.panY - dy / sc;
+          ui.zoneIdx = -2;
+          applyCameraFast();
+        });
+        window.addEventListener('mouseup', () => {
+          if (mDrag) { mDrag = null; stageBox.classList.remove('grabbing'); }
+        });
+        stageBox.addEventListener('wheel', e => {
+          e.preventDefault();
+          stepZoomBy(e.deltaY < 0 ? 1.18 : (1 / 1.18));
+        }, { passive: false });
+      })();
+
+      // Obsługa prawej szyny przewijania (#workspace <-> #scroll-rail-visual)
+      document.getElementById('workspace').addEventListener('scroll', updateScrollRail, { passive: true });
+      window.addEventListener('resize', updateScrollRail);
+      document.getElementById('rail-btn-top').addEventListener('click', () => {
+        document.getElementById('workspace').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('rail-btn-bot').addEventListener('click', () => {
+        const ws = document.getElementById('workspace');
+        ws.scrollBy({ top: Math.round(ws.clientHeight * 0.78), behavior: 'smooth' });
+      });
+
       document.getElementById('pill-bg').addEventListener('click', () => {
         const order = ['dark', 'mesh', 'photo'];
         ui.bg = order[(order.indexOf(ui.bg) + 1) % order.length];
@@ -5613,13 +6229,15 @@
         renderStage();
       });
       document.getElementById('pill-size').addEventListener('click', () => {
-        const order = ['std', 'large', 'mini'];
+        const order = ['std', 'large', 'xl', 'mini'];
         ui.stageH = order[(order.indexOf(ui.stageH) + 1) % order.length];
         const stg = document.getElementById('top-stage');
-        stg.classList.remove('h-mini', 'h-large');
+        stg.classList.remove('h-mini', 'h-large', 'h-xl');
         if (ui.stageH === 'mini') stg.classList.add('h-mini');
         if (ui.stageH === 'large') stg.classList.add('h-large');
+        if (ui.stageH === 'xl') stg.classList.add('h-xl');
         renderStage();
+        setTimeout(updateScrollRail, 200);
       });
       document.getElementById('pill-save').addEventListener('click', saveUserTemplate);
       document.getElementById('pill-dl').addEventListener('click', () => downloadSvgVariant());
