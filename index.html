@@ -6,11 +6,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#07090c" />
-  <title>Spin Win — Studio SVG v18 (Podwójna Ramka CNC + 11 Wzorców Foto 1:1 + Ptaszki LED + Zoom Palcem)</title>
+  <title>Spin Win — Studio SVG v21 (Katalog 60 Czcionek i 30 Stylów Liter: Tekstury + Poświaty oraz Czyste Litery UI)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Michroma&family=Montserrat:wght@600;700;800&family=Orbitron:wght@600;700;800&family=Oswald:wght@600;700&family=Rajdhani:wght@600;700&family=Russo+One&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chewy&family=Coiny&family=DynaPuff:wght@600;700&family=Fredoka:wght@600;700&family=Lilita+One&family=Luckiest+Guy&family=Modak&family=Nunito:wght@700;800;900&family=Quicksand:wght@600;700&family=Rubik:wght@600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Audiowide&family=Black+Ops+One&family=Bodoni+Moda:wght@700;800&family=Cinzel+Decorative:wght@700;900&family=Lobster&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;800;900&family=Prata&family=Teko:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@500;600;700;800&family=Figtree:wght@500;600;700;800&family=Lato:wght@400;700;900&family=Lexend:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans:wght@500;600;700;800&family=Open+Sans:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700;800&family=Fira+Code:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@500;600;700&family=Kanit:wght@500;600;700;800&family=Merriweather:wght@400;700;900&family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Urbanist:wght@500;600;700;800&family=Work+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -338,11 +342,107 @@
       filter: saturate(0.55);
       transition: opacity 0.16s ease, filter 0.16s ease;
     }
+
+    /* PRZYCISK „✎ EDYTUJ” PRZY PTASZKACH LED + PODŚWIETLENIE DOCELOWEJ SEKCJI */
+    .chk-tile.chk-grid-card {
+      flex-direction: column; align-items: stretch; justify-content: space-between;
+      gap: 6px; padding: 7.5px 8.5px;
+    }
+    .chk-edit-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 3px 8px; border-radius: 7px; flex-shrink: 0;
+      font-size: 10.5px !important; font-weight: 800; line-height: 1.15;
+      background: rgba(212, 180, 131, 0.16);
+      border: 1px solid rgba(212, 180, 131, 0.52);
+      color: #fef3c7; cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .chk-edit-btn:hover {
+      background: rgba(212, 180, 131, 0.28);
+      border-color: #f3dfc0;
+    }
+    .chk-edit-btn:active {
+      transform: scale(0.93);
+      background: rgba(52, 211, 153, 0.28);
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+    @keyframes fxJumpPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.0), 0 0 0 2px #34d399; border-color: #34d399; }
+      30%  { box-shadow: 0 0 22px 4px rgba(52, 211, 153, 0.52), 0 0 0 2px #fde68a; border-color: #fde68a; }
+      70%  { box-shadow: 0 0 14px 2px rgba(52, 211, 153, 0.30), 0 0 0 1.5px #34d399; border-color: #34d399; }
+      100% { box-shadow: none; }
+    }
+    .fx-jump-flash {
+      animation: fxJumpPulse 1.55s ease-out 1;
+    }
+
+    /* ROZWIJANY KATALOG CZCIONEK Z PODGLĄDEM NA ŻYWO */
+    .font-cat-wrap {
+      background: #0b1019; border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 13px; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .font-cat-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px;
+      background: linear-gradient(90deg, rgba(16, 185, 120, 0.16) 0%, rgba(15, 23, 36, 0.96) 100%);
+      cursor: pointer;
+    }
+    .font-cat-panel {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px; background: #080c13;
+    }
+    .font-cat-scroll {
+      max-height: 262px; overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+      touch-action: pan-y; padding-right: 2px;
+    }
+    .font-cat-scroll::-webkit-scrollbar { width: 5px; }
+    .font-cat-scroll::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.45); border-radius: 999px; }
+    .font-opt-card {
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+      gap: 3px; padding: 8px 10px; border-radius: 10px;
+      background: #0d1420; border: 1px solid #1c283b;
+      color: #e2e8f0; cursor: pointer; text-align: left; width: 100%;
+      transition: background 0.13s ease, border-color 0.13s ease, transform 0.08s ease;
+    }
+    .font-opt-card:active { transform: scale(0.98); }
+    .font-opt-card.is-sel {
+      background: linear-gradient(180deg, rgba(16, 185, 120, 0.24) 0%, rgba(14, 30, 28, 0.95) 100%);
+      border-color: #34d399;
+      box-shadow: 0 0 12px rgba(16, 185, 120, 0.18);
+    }
+    .font-opt-card.is-tex-card {
+      background: linear-gradient(180deg, #101927 0%, #0a101a 100%);
+      border-color: rgba(212, 180, 131, 0.30);
+    }
+    .font-opt-card.is-tex-card.is-sel {
+      background: linear-gradient(180deg, rgba(212, 180, 131, 0.22) 0%, rgba(16, 32, 30, 0.96) 100%);
+      border-color: #f3dfc0;
+      box-shadow: 0 0 14px rgba(212, 180, 131, 0.24);
+    }
+    .font-cat-scroll {
+      max-height: 310px;
+    }
+    .cat-sec-div {
+      grid-column: 1 / -1;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.3px;
+      padding: 4px 8px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #34d399;
+      color: #a7f3d0; margin-top: 2px;
+    }
+    .cat-sec-div.gold {
+      border-left-color: #eab308;
+      color: #fde68a;
+    }
   </style>
 </head>
 <body>
   <!-- Ukryty Canvas do generowania 9 proceduralnych tekstur stali, karbonu i siatki Hex -->
   <canvas id="tex-cv" width="256" height="128" class="hidden"></canvas>
+  <canvas id="typo-tex-cv" width="128" height="64" class="hidden"></canvas>
   <canvas id="opt-cv" width="640" height="360" class="hidden"></canvas>
   <input id="tex-file-in" type="file" accept="image/*,.svg" class="hidden" />
   <input id="svg-file-in" type="file" accept=".svg,image/svg+xml" class="hidden" />
@@ -632,34 +732,335 @@
         { id: 'orig',  name: '🗄 Oryginał 1:1 (Bez kompresji)',maxPx: 9999, qual: 100,sub: 'Zachowuje surowy Base64 1:1 dokładnie jak w starszej wersji' }
       ];
 
+      const FONT_CATEGORIES_6 = [
+        { id: 'styles_all', lbl: '🌟 Gotowe Litery (30)' },
+        { id: 'st_texglow', lbl: '✨ Tekstura + Poświata (16)' },
+        { id: 'st_cleanui', lbl: '📱 Zwykłe Litery UI (14)' },
+        { id: 'all',        lbl: '🔤 Wszystkie Czcionki (61)' },
+        { id: 'clean',      lbl: '📖 Fonty: Aplikacje & Opisy' },
+        { id: 'tech',       lbl: '🔢 Fonty: Tech, Liczniki & SN' },
+        { id: 'round',      lbl: '🟡 Fonty: Okrągłe / Balon A' },
+        { id: 'bubble',     lbl: '🍬 Fonty: Balonowe / CAKE' },
+        { id: 'serif',      lbl: '👑 Fonty: Szeryf & Neon' }
+      ];
+
+      const TYPO_TEXTURES_10 = [
+        { id: 'none',          name: 'Brak (Gładkie Czyste Litery UI)', sub: 'Czysty wektor bez tekstury' },
+        { id: 'inoxFine',      name: '1. Szczotkowany Inox HD',         sub: 'Poziomy szlif srebrnej stali + połysk' },
+        { id: 'goldFoil',      name: '2. Złota Folia Szczotkowana 24K', sub: 'Ciepły szlif złota menniczego' },
+        { id: 'titaniumSatin', name: '3. Satynowy Tytan iOS',           sub: 'Drobny matowy mikro-szlif Apple Pro' },
+        { id: 'carbonBright',  name: '4. Jasny Karbon Tkany 3D',        sub: 'Czytelna plecionka włókna węglowego' },
+        { id: 'knurlMicro',    name: '5. Mikro-Diament CNC (Knurl)',    sub: 'Radełkowane fasetki metalu' },
+        { id: 'ledScan',       name: '6. Matryca Linie LED / Arcade',   sub: 'Poziome linie wyświetlacza automatu' },
+        { id: 'frostCrystal',  name: '7. Szroniony Lód / Kryształ',     sub: 'Iskrzące mikro-kryształki szkła' },
+        { id: 'copperSatin',   name: '8. Szczotkowana Miedź-Szampan',   sub: 'Ciepły metaliczny szlif miedziany' },
+        { id: 'plateSync',     name: '9. Sync: Tekstura z Blaszki',     sub: 'Nakłada teksturę tła z jasnym rantem' }
+      ];
+
+      const CAKE_PASTELS_6 = [
+        { fill: '#f3aec8', hi: '#ffe5f0', lo: '#b56584', rim: '#e089ab' }, // Róż Cukierkowy (C)
+        { fill: '#97c6ec', hi: '#e3f3ff', lo: '#4e82ad', rim: '#74aedc' }, // Błękit Pastelowy (A)
+        { fill: '#c5a7f2', hi: '#efe6ff', lo: '#7756ad', rim: '#a580e0' }, // Lawenda 3D (K)
+        { fill: '#f3dc6e', hi: '#fff9d6', lo: '#ad9226', rim: '#dec145' }, // Kremowy Żółty (E)
+        { fill: '#8ce6c3', hi: '#e0fff3', lo: '#3c9977', rim: '#62cba3' }, // Mięta Pastelowa
+        { fill: '#fbbd8a', hi: '#ffefe0', lo: '#b36e39', rim: '#e69b60' }  // Brzoskwinia
+      ];
+
       const FONTS_10 = [
-        { id: 'inter',      name: 'Inter / iOS',    fam: "'Inter', sans-serif",         gp: 'Inter:wght@400..800' },
-        { id: 'montserrat', name: 'Montserrat',     fam: "'Montserrat', sans-serif",    gp: 'Montserrat:wght@600..800' },
-        { id: 'orbitron',   name: 'Orbitron',       fam: "'Orbitron', sans-serif",      gp: 'Orbitron:wght@600..800' },
-        { id: 'rajdhani',   name: 'Rajdhani',       fam: "'Rajdhani', sans-serif",      gp: 'Rajdhani:wght@600;700' },
-        { id: 'chakra',     name: 'Chakra Petch',   fam: "'Chakra Petch', sans-serif",  gp: 'Chakra+Petch:wght@600;700' },
-        { id: 'exo2',       name: 'Exo 2',          fam: "'Exo 2', sans-serif",         gp: 'Exo+2:wght@600..800' },
-        { id: 'oswald',     name: 'Oswald',         fam: "'Oswald', sans-serif",        gp: 'Oswald:wght@600;700' },
-        { id: 'russo',      name: 'Russo One',      fam: "'Russo One', sans-serif",     gp: 'Russo+One' },
-        { id: 'cinzel',     name: 'Cinzel',         fam: "'Cinzel', serif",             gp: 'Cinzel:wght@600..800' },
-        { id: 'jbmono',     name: 'JetBrains Mono', fam: "'JetBrains Mono', monospace", gp: 'JetBrains+Mono:wght@500..700' },
-        { id: 'syncopate',  name: 'Syncopate Wide', fam: "'Syncopate', sans-serif",     gp: 'Syncopate:wght@700' },
-        { id: 'michroma',   name: 'Michroma CNC',   fam: "'Michroma', sans-serif",      gp: 'Michroma' }
+        // 0. Zwykłe, Ultra-Czytelne Czcionki Aplikacyjne i Opisowe (iOS / Dashboard / Opisy)
+        { id: 'sfpro',        cat: 'clean',  tag: 'Apple Natywny UI', name: 'SF Pro System (Apple iOS)',fam: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif", gp: '' },
+        { id: 'inter',        cat: 'clean',  tag: 'Standard App UI',  name: 'Inter (Czysty Interfejs)', fam: "'Inter', sans-serif",              gp: 'Inter:wght@400..800' },
+        { id: 'jakarta',      cat: 'clean',  tag: 'Dashboard Premium',name: 'Plus Jakarta Sans',        fam: "'Plus Jakarta Sans', sans-serif",  gp: 'Plus+Jakarta+Sans:wght@500;600;700;800' },
+        { id: 'lexend',       cat: 'clean',  tag: 'Maks. Czytelność', name: 'Lexend (Szybkie Czytanie)',fam: "'Lexend', sans-serif",             gp: 'Lexend:wght@500;600;700;800' },
+        { id: 'lato',         cat: 'clean',  tag: 'Polski Klasyk UI', name: 'Lato (Czytelne Opisy)',    fam: "'Lato', sans-serif",               gp: 'Lato:wght@400;700;900' },
+        { id: 'manrope',      cat: 'clean',  tag: 'Finanse & Kwoty',  name: 'Manrope (Aplikacje Pro)',  fam: "'Manrope', sans-serif",            gp: 'Manrope:wght@500;600;700;800' },
+        { id: 'dmsans',       cat: 'clean',  tag: 'Karty & Opisy',    name: 'DM Sans (Czysty Opis)',    fam: "'DM Sans', sans-serif",            gp: 'DM+Sans:wght@500;600;700;800' },
+        { id: 'figtree',      cat: 'clean',  tag: 'Nowoczesny iOS',   name: 'Figtree UI',               fam: "'Figtree', sans-serif",            gp: 'Figtree:wght@500;600;700;800' },
+        { id: 'atkinson',     cat: 'clean',  tag: 'Zero Pomyłek 0/O', name: 'Atkinson Hyperlegible',    fam: "'Atkinson Hyperlegible', sans-serif", gp: 'Atkinson+Hyperlegible:wght@400;700', maxW: 700 },
+        { id: 'roboto',       cat: 'clean',  tag: 'Android / Google', name: 'Roboto UI',                fam: "'Roboto', sans-serif",             gp: 'Roboto:wght@400;500;700;900' },
+        { id: 'opensans',     cat: 'clean',  tag: 'Długie Opisy',     name: 'Open Sans',                fam: "'Open Sans', sans-serif",          gp: 'Open+Sans:wght@500;600;700;800' },
+        { id: 'notosans',     cat: 'clean',  tag: 'Uniwersalny Tekst',name: 'Noto Sans',                fam: "'Noto Sans', sans-serif",          gp: 'Noto+Sans:wght@500;600;700;800' },
+        { id: 'sourcesans',   cat: 'clean',  tag: 'Adobe UI Czytelny',name: 'Source Sans 3',            fam: "'Source Sans 3', sans-serif",      gp: 'Source+Sans+3:wght@500;600;700;800' },
+        { id: 'worksans',     cat: 'clean',  tag: 'Ekranowy Sans',    name: 'Work Sans',                fam: "'Work Sans', sans-serif",          gp: 'Work+Sans:wght@500;600;700;800' },
+        { id: 'poppins',      cat: 'clean',  tag: 'Gładki Geometryk', name: 'Poppins',                  fam: "'Poppins', sans-serif",            gp: 'Poppins:wght@500;600;700;800' },
+        { id: 'outfit',       cat: 'clean',  tag: 'Nagłówki Aplikacji',name: 'Outfit Modern UI',        fam: "'Outfit', sans-serif",             gp: 'Outfit:wght@500;600;700;800' },
+        { id: 'urbanist',     cat: 'clean',  tag: 'Smukły Panel UI',  name: 'Urbanist Sans',            fam: "'Urbanist', sans-serif",           gp: 'Urbanist:wght@500;600;700;800' },
+        { id: 'sora',         cat: 'clean',  tag: 'Ostry Ekran HD',   name: 'Sora Crisp UI',            fam: "'Sora', sans-serif",               gp: 'Sora:wght@500;600;700;800' },
+
+        // 1. Techniczne Czytelne, Liczniki, Numery Seryjne (SN) i Wąskie Opisy
+        { id: 'spacegrotesk', cat: 'tech',   tag: 'Tech Opisowy',     name: 'Space Grotesk',            fam: "'Space Grotesk', sans-serif",      gp: 'Space+Grotesk:wght@500;600;700', maxW: 700 },
+        { id: 'ibmplex',      cat: 'tech',   tag: 'Inżynieryjny UI',  name: 'IBM Plex Sans',            fam: "'IBM Plex Sans', sans-serif",      gp: 'IBM+Plex+Sans:wght@500;600;700', maxW: 700 },
+        { id: 'barlow',       cat: 'tech',   tag: 'Tabliczka Maszyny',name: 'Barlow Industrial',        fam: "'Barlow', sans-serif",             gp: 'Barlow:wght@500;600;700;800' },
+        { id: 'barlowcond',   cat: 'tech',   tag: 'Wąski na Długi Opis',name: 'Barlow Condensed (Wąski)',fam: "'Barlow Condensed', sans-serif",  gp: 'Barlow+Condensed:wght@500;600;700;800' },
+        { id: 'kanit',        cat: 'tech',   tag: 'Wyraźny Automat',  name: 'Kanit Arcade UI',          fam: "'Kanit', sans-serif",              gp: 'Kanit:wght@500;600;700;800' },
+        { id: 'jbmono',       cat: 'tech',   tag: 'SN / Cyfry 0-9',   name: 'JetBrains Mono',           fam: "'JetBrains Mono', monospace",      gp: 'JetBrains+Mono:wght@500..700' },
+        { id: 'ibmmono',      cat: 'tech',   tag: 'Kod Seryjny CNC',  name: 'IBM Plex Mono',            fam: "'IBM Plex Mono', monospace",       gp: 'IBM+Plex+Mono:wght@500;600;700', maxW: 700 },
+        { id: 'firacode',     cat: 'tech',   tag: 'Licznik Tabelarycz.',name: 'Fira Code Mono',         fam: "'Fira Code', monospace",           gp: 'Fira+Code:wght@500;600;700', maxW: 700 },
+        { id: 'spacemono',    cat: 'tech',   tag: 'Raport / Terminal',name: 'Space Mono',               fam: "'Space Mono', monospace",          gp: 'Space+Mono:wght@400;700', maxW: 700 },
+        { id: 'rajdhani',     cat: 'tech',   tag: 'HUD / Licznik',    name: 'Rajdhani Tech',            fam: "'Rajdhani', sans-serif",           gp: 'Rajdhani:wght@600;700' },
+        { id: 'chakra',       cat: 'tech',   tag: 'Mecha / VR',       name: 'Chakra Petch Cyber',       fam: "'Chakra Petch', sans-serif",       gp: 'Chakra+Petch:wght@600;700' },
+        { id: 'oswald',       cat: 'tech',   tag: 'Wysoki Baner',     name: 'Oswald Condensed',         fam: "'Oswald', sans-serif",             gp: 'Oswald:wght@600;700' },
+        { id: 'teko',         cat: 'tech',   tag: 'Duży Jackpot',     name: 'Teko Tall Display',        fam: "'Teko', sans-serif",               gp: 'Teko:wght@600;700' },
+        { id: 'orbitron',     cat: 'tech',   tag: 'Neon Cyber LED',   name: 'Orbitron Sci-Fi',          fam: "'Orbitron', sans-serif",           gp: 'Orbitron:wght@600..800' },
+        { id: 'audiowide',    cat: 'tech',   tag: 'Tubus Neonowy',    name: 'Audiowide Synth LED',      fam: "'Audiowide', sans-serif",          gp: 'Audiowide', fixedW: 400 },
+        { id: 'michroma',     cat: 'tech',   tag: 'Szeroki Frez CNC', name: 'Michroma Wide CNC',        fam: "'Michroma', sans-serif",           gp: 'Michroma', fixedW: 400 },
+        { id: 'syncopate',    cat: 'tech',   tag: 'Panel Maszynowy',  name: 'Syncopate Wide',           fam: "'Syncopate', sans-serif",          gp: 'Syncopate:wght@700' },
+        { id: 'russo',        cat: 'tech',   tag: 'Boxer / Heavy',    name: 'Russo One Heavy',          fam: "'Russo One', sans-serif",          gp: 'Russo+One', fixedW: 400 },
+        { id: 'blackops',     cat: 'tech',   tag: 'Militarny Stencil',name: 'Black Ops Stencil CNC',    fam: "'Black Ops One', sans-serif",      gp: 'Black+Ops+One', fixedW: 400 },
+
+        // 2. Okrągłe, Geometryczne & Złoty Balon (Wzór Foto #1 „A”)
+        { id: 'fredoka',      cat: 'round',  tag: 'Wzór #1 Balon A',  name: 'Fredoka Bold (Balon A)',   fam: "'Fredoka', sans-serif",            gp: 'Fredoka:wght@600;700' },
+        { id: 'nunito',       cat: 'round',  tag: 'Okrągły 3D',       name: 'Nunito Black Rounded',     fam: "'Nunito', sans-serif",             gp: 'Nunito:wght@700;800;900' },
+        { id: 'rubik',        cat: 'round',  tag: 'Miękki Rant',      name: 'Rubik Bold Rounded',       fam: "'Rubik', sans-serif",              gp: 'Rubik:wght@600;700;800' },
+        { id: 'quicksand',    cat: 'round',  tag: 'Gładki Balon',     name: 'Quicksand Bold',           fam: "'Quicksand', sans-serif",          gp: 'Quicksand:wght@600;700' },
+        { id: 'montserrat',   cat: 'round',  tag: 'MENU / START',     name: 'Montserrat Geometric',     fam: "'Montserrat', sans-serif",         gp: 'Montserrat:wght@600..800' },
+        { id: 'exo2',         cat: 'round',  tag: 'Chrom Modern',     name: 'Exo 2 Modern',             fam: "'Exo 2', sans-serif",              gp: 'Exo+2:wght@600..800' },
+
+        // 3. Balonowe, Puszyste & Arcade Cartoon (Wzór Foto #2 „CAKE”)
+        { id: 'dynapuff',     cat: 'bubble', tag: 'Wzór #2 CAKE',     name: 'DynaPuff (Puszysty CAKE)', fam: "'DynaPuff', system-ui, sans-serif",gp: 'DynaPuff:wght@600;700' },
+        { id: 'coiny',        cat: 'bubble', tag: 'Wzór #2 Cukierek', name: 'Coiny Candy Bubble',       fam: "'Coiny', system-ui, sans-serif",   gp: 'Coiny', fixedW: 400 },
+        { id: 'modak',        cat: 'bubble', tag: 'Ultra-Balon 3D',   name: 'Modak Fat Pillow',         fam: "'Modak', system-ui, sans-serif",   gp: 'Modak', fixedW: 400 },
+        { id: 'titanone',     cat: 'bubble', tag: 'Pluszak / Teddy',  name: 'Titan One Plush',          fam: "'Titan One', sans-serif",          gp: 'Titan+One', fixedW: 400 },
+        { id: 'lilita',       cat: 'bubble', tag: 'Arcade Kids',      name: 'Lilita One Arcade',        fam: "'Lilita One', sans-serif",         gp: 'Lilita+One', fixedW: 400 },
+        { id: 'luckiest',     cat: 'bubble', tag: 'Lucky Star',       name: 'Luckiest Guy Cartoon',     fam: "'Luckiest Guy', cursive",          gp: 'Luckiest+Guy', fixedW: 400 },
+        { id: 'bungee',       cat: 'bubble', tag: 'Blokowy Automat',  name: 'Bungee Arcade Block',      fam: "'Bungee', sans-serif",             gp: 'Bungee', fixedW: 400 },
+        { id: 'chewy',        cat: 'bubble', tag: 'Guma Balonowa',    name: 'Chewy Soft Toy',           fam: "'Chewy', system-ui, cursive",      gp: 'Chewy', fixedW: 400 },
+
+        // 4. Szeryfowe Królewskie & Neon Script (Wzór Foto #3 „D” + Retro)
+        { id: 'merriweather', cat: 'serif',  tag: 'Czytelny Szeryf',  name: 'Merriweather Opisowy',     fam: "'Merriweather', serif",            gp: 'Merriweather:wght@400;700;900' },
+        { id: 'playfair',     cat: 'serif',  tag: 'Wzór #3 Złote D',  name: 'Playfair Display Black',   fam: "'Playfair Display', serif",        gp: 'Playfair+Display:wght@700;800;900' },
+        { id: 'cinzel',       cat: 'serif',  tag: 'El Dorado Gold',   name: 'Cinzel Roman Gold',        fam: "'Cinzel', serif",                  gp: 'Cinzel:wght@600..800' },
+        { id: 'cinzeldec',    cat: 'serif',  tag: 'Królewski VIP',    name: 'Cinzel Decorative VIP',    fam: "'Cinzel Decorative', serif",       gp: 'Cinzel+Decorative:wght@700;900' },
+        { id: 'abril',        cat: 'serif',  tag: 'Gruby Szeryf 3D',  name: 'Abril Fatface Luxury',     fam: "'Abril Fatface', serif",           gp: 'Abril+Fatface', fixedW: 400 },
+        { id: 'bodoni',       cat: 'serif',  tag: 'Diamentowy Szeryf',name: 'Bodoni Moda Bold',         fam: "'Bodoni Moda', serif",             gp: 'Bodoni+Moda:wght@700;800' },
+        { id: 'prata',        cat: 'serif',  tag: 'Klasyczna Menaż.', name: 'Prata Bullion Serif',      fam: "'Prata', serif",                   gp: 'Prata', fixedW: 400 },
+        { id: 'pacifico',     cat: 'serif',  tag: 'Rurka Neonowa',    name: 'Pacifico Neon Script',     fam: "'Pacifico', cursive",              gp: 'Pacifico', fixedW: 400 },
+        { id: 'lobster',      cat: 'serif',  tag: 'Pink Date Retro',  name: 'Lobster Retro Script',     fam: "'Lobster', cursive",               gp: 'Lobster', fixedW: 400 },
+        { id: 'permanent',    cat: 'serif',  tag: 'Street / Marker',  name: 'Permanent Marker',         fam: "'Permanent Marker', cursive",      gp: 'Permanent+Marker', fixedW: 400 }
+      ];
+
+      // 30 GOTOWYCH STYLÓW LITER DO WYBORU Z ROZWIJANEGO KATALOGU (16 CZYTELNYCH Z TEKSTURĄ I POŚWIATĄ + 14 ZWYKŁYCH CZYSTYCH LITER APLIKACJI UI)
+      const LETTER_CATALOG_STYLES_30 = [
+        // GRUPA 1: CZYTELNE LITERY OPISOWE Z NAŁOŻONĄ TEKSTURĄ I POŚWIATĄ (16)
+        {
+          id: 'ls_inox_led', grp: 'st_texglow', name: 'Szczotkowany Inox + Poświata LED', tag: 'Inox + Sync LED',
+          sub: 'Plus Jakarta • Szlif stali + poświata w kolorze diody', fontId: 'jakarta', weight: 700,
+          color: '#f1f5f9', style: 'solid', texId: 'inoxFine', texOp: 82, texRim: 58,
+          glowOn: true, glowMode: 'led', glowHex: '#1cb892', glowPwr: 95, glowBlur: 10, glowSpread: 3.0,
+          shadOn: true, shadOp: 80, shadBlur: 6.5, shadY: 5, backOn: false
+        },
+        {
+          id: 'ls_tit_xenon', grp: 'st_texglow', name: 'Satynowy Tytan iOS + Biały Xenon', tag: 'Tytan + Xenon',
+          sub: 'SF Pro iOS • Mikro-ziarno tytanu + chłodna biała aura', fontId: 'sfpro', weight: 700,
+          color: '#f8fafc', style: 'solid', texId: 'titaniumSatin', texOp: 78, texRim: 62,
+          glowOn: true, glowMode: 'xenon', glowHex: '#e0f2fe', glowPwr: 88, glowBlur: 9, glowSpread: 2.6,
+          shadOn: true, shadOp: 76, shadBlur: 6, shadY: 4.5, backOn: false
+        },
+        {
+          id: 'ls_gold_brush', grp: 'st_texglow', name: 'Złoty Szlif 24K + Ciepła Poświata', tag: 'Złoto 24K + Aura',
+          sub: 'Manrope • Szczotkowane złoto + ciepła bursztynowa łuna', fontId: 'manrope', weight: 800,
+          color: '#fef08a', style: 'gold', texId: 'goldFoil', texOp: 84, texRim: 64,
+          glowOn: true, glowMode: 'gold', glowHex: '#fbbf24', glowPwr: 98, glowBlur: 11, glowSpread: 3.2,
+          shadOn: true, shadOp: 84, shadBlur: 7, shadY: 5.5, backOn: true, backMode: 'plateWash', backColor: 'gold', backPwr: 88
+        },
+        {
+          id: 'ls_lex_emerald', grp: 'st_texglow', name: 'Szmaragdowy Szlif + Zielony Neon', tag: 'Lexend + Szmaragd',
+          sub: 'Lexend • Maksymalna czytelność + szlif i zielone LED', fontId: 'lexend', weight: 700,
+          color: '#d1fae5', style: 'solid', texId: 'inoxFine', texOp: 74, texRim: 54,
+          glowOn: true, glowMode: 'custom', glowHex: '#10b981', glowPwr: 106, glowBlur: 12, glowSpread: 3.4,
+          shadOn: true, shadOp: 80, shadBlur: 6.5, shadY: 5, backOn: true, backMode: 'plateWash', backColor: 'custom', backHex: '#10b981', backPwr: 90
+        },
+        {
+          id: 'ls_carbon_turq', grp: 'st_texglow', name: 'Jasny Karbon 3D + Turkus #30', tag: 'Karbon + Turkus',
+          sub: 'Space Grotesk • Plecionka karbonu wewnątrz liter + aura #30', fontId: 'spacegrotesk', weight: 700,
+          color: '#e2e8f0', style: 'solid', texId: 'carbonBright', texOp: 86, texRim: 64,
+          glowOn: true, glowMode: 'custom', glowHex: '#1cb892', glowPwr: 100, glowBlur: 11, glowSpread: 3.0,
+          shadOn: true, shadOp: 85, shadBlur: 7, shadY: 5.5, backOn: false
+        },
+        {
+          id: 'ls_frost_sky', grp: 'st_texglow', name: 'Szroniony Lód + Błękitna Poświata', tag: 'Kryształ + Błękit',
+          sub: 'DM Sans • Kryształki lodu na literach + błękitny neon', fontId: 'dmsans', weight: 700,
+          color: '#e0f2fe', style: 'solid', texId: 'frostCrystal', texOp: 82, texRim: 62,
+          glowOn: true, glowMode: 'custom', glowHex: '#38bdf8', glowPwr: 104, glowBlur: 12, glowSpread: 3.2,
+          shadOn: true, shadOp: 78, shadBlur: 6, shadY: 5, backOn: false
+        },
+        {
+          id: 'ls_copper_amber', grp: 'st_texglow', name: 'Miedź-Szampan + Bursztynowy Żar', tag: 'Miedź + Bursztyn',
+          sub: 'Outfit • Ciepły szlif miedzi + dolna rampa LED na stali', fontId: 'outfit', weight: 700,
+          color: '#ffedd5', style: 'solid', texId: 'copperSatin', texOp: 84, texRim: 58,
+          glowOn: true, glowMode: 'custom', glowHex: '#f97316', glowPwr: 100, glowBlur: 11, glowSpread: 3.0,
+          shadOn: true, shadOp: 82, shadBlur: 6.5, shadY: 5.5, backOn: true, backMode: 'bottomRamp', backColor: 'custom', backHex: '#f97316', backPwr: 96
+        },
+        {
+          id: 'ls_scan_cyan', grp: 'st_texglow', name: 'Matryca Linie LED + Cyjan Arcade', tag: 'Linie LED + Cyjan',
+          sub: 'Rajdhani • Paskowana matryca automatu + ostry cyjan', fontId: 'rajdhani', weight: 700,
+          color: '#cffafe', style: 'solid', texId: 'ledScan', texOp: 82, texRim: 48,
+          glowOn: true, glowMode: 'custom', glowHex: '#06b6d4', glowPwr: 112, glowBlur: 10, glowSpread: 3.2,
+          shadOn: true, shadOp: 82, shadBlur: 6, shadY: 5, backOn: false
+        },
+        {
+          id: 'ls_knurl_chr', grp: 'st_texglow', name: 'Diamentowy Knurl CNC + Chrom', tag: 'Knurl CNC + Blask',
+          sub: 'Barlow • Radełkowany diament wewnątrz liter + chrom', fontId: 'barlow', weight: 700,
+          color: '#f8fafc', style: 'chrome', texId: 'knurlMicro', texOp: 80, texRim: 66,
+          glowOn: true, glowMode: 'xenon', glowHex: '#e0f2fe', glowPwr: 86, glowBlur: 9, glowSpread: 2.4,
+          shadOn: true, shadOp: 86, shadBlur: 7, shadY: 5.5, backOn: false
+        },
+        {
+          id: 'ls_cond_back', grp: 'st_texglow', name: 'Wąski Opis Inox + Pełny Backlight', tag: 'Na Długie Opisy',
+          sub: 'Barlow Condensed • Mieści długie nazwy + łuna pod literami', fontId: 'barlowcond', weight: 700,
+          color: '#f8fafc', style: 'solid', texId: 'inoxFine', texOp: 76, texRim: 52,
+          glowOn: true, glowMode: 'led', glowHex: '#1cb892', glowPwr: 84, glowBlur: 8, glowSpread: 2.2,
+          shadOn: true, shadOp: 80, shadBlur: 6, shadY: 5, backOn: true, backMode: 'full', backColor: 'led', backPwr: 105
+        },
+        {
+          id: 'ls_atk_sn', grp: 'st_texglow', name: 'Kody / SN Hyper-Czytelny + Aura', tag: 'SN Zero Pomyłek',
+          sub: 'Atkinson • Wyraźne 0/O i 1/I + satyna i poświata LED', fontId: 'atkinson', weight: 700,
+          color: '#f0fdf4', style: 'solid', texId: 'titaniumSatin', texOp: 72, texRim: 48,
+          glowOn: true, glowMode: 'led', glowHex: '#1cb892', glowPwr: 88, glowBlur: 9, glowSpread: 2.5,
+          shadOn: true, shadOp: 78, shadBlur: 5.5, shadY: 4.5, backOn: false
+        },
+        {
+          id: 'ls_mono_meter', grp: 'st_texglow', name: 'Licznik Mono LED + Zielony Fosfor', tag: 'Licznik + Linie',
+          sub: 'IBM Plex Mono • Cyfry i kody z matrycą LED i poświatą', fontId: 'ibmmono', weight: 700,
+          color: '#dcfce7', style: 'solid', texId: 'ledScan', texOp: 74, texRim: 44,
+          glowOn: true, glowMode: 'custom', glowHex: '#22c55e', glowPwr: 108, glowBlur: 10, glowSpread: 2.8,
+          shadOn: true, shadOp: 82, shadBlur: 6, shadY: 5, backOn: false
+        },
+        {
+          id: 'ls_ruby_satin', grp: 'st_texglow', name: 'Rubinowa Satyna + Różowy Neon', tag: 'Satyna + Rubin',
+          sub: 'Urbanist • Czytelny opis z ciepłą różowo-rubinową aurą', fontId: 'urbanist', weight: 700,
+          color: '#ffe4e6', style: 'solid', texId: 'titaniumSatin', texOp: 78, texRim: 56,
+          glowOn: true, glowMode: 'custom', glowHex: '#f43f5e', glowPwr: 105, glowBlur: 12, glowSpread: 3.2,
+          shadOn: true, shadOp: 80, shadBlur: 6.5, shadY: 5, backOn: false
+        },
+        {
+          id: 'ls_violet_frost', grp: 'st_texglow', name: 'Fiolet VR Synth + Kryształowy Szlif', tag: 'Kryształ + VR',
+          sub: 'Sora • Ostry nowoczesny krój + szron i fioletowa łuna', fontId: 'sora', weight: 700,
+          color: '#f3e8ff', style: 'solid', texId: 'frostCrystal', texOp: 78, texRim: 55,
+          glowOn: true, glowMode: 'custom', glowHex: '#a855f7', glowPwr: 108, glowBlur: 13, glowSpread: 3.4,
+          shadOn: true, shadOp: 80, shadBlur: 6.5, shadY: 5, backOn: true, backMode: 'plateWash', backColor: 'custom', backHex: '#a855f7', backPwr: 88
+        },
+        {
+          id: 'ls_serif_gold', grp: 'st_texglow', name: 'Czytelny Szeryf + Złota Tekstura', tag: 'Szeryf + Złoto',
+          sub: 'Merriweather • Klasyczny opisowy szeryf ze złotą poświatą', fontId: 'merriweather', weight: 700,
+          color: '#fef3c7', style: 'gold', texId: 'goldFoil', texOp: 76, texRim: 52,
+          glowOn: true, glowMode: 'gold', glowHex: '#f59e0b', glowPwr: 90, glowBlur: 10, glowSpread: 2.6,
+          shadOn: true, shadOp: 84, shadBlur: 7, shadY: 5.5, backOn: false
+        },
+        {
+          id: 'ls_plate_sync', grp: 'st_texglow', name: 'Tekstura z Płyty + Tylny Kontur LED', tag: 'Sync ze Stalą',
+          sub: 'Kanit • Litery z teksturą blaszki wycięte światłem LED', fontId: 'kanit', weight: 700,
+          color: '#f8fafc', style: 'solid', texId: 'plateSync', texOp: 70, texRim: 74,
+          glowOn: true, glowMode: 'led', glowHex: '#1cb892', glowPwr: 94, glowBlur: 10, glowSpread: 2.6,
+          shadOn: true, shadOp: 84, shadBlur: 6.5, shadY: 5, backOn: true, backMode: 'rimBack', backColor: 'led', backPwr: 110
+        },
+
+        // GRUPA 2: ZWYKŁE, CZYSTE LITERY APLIKACYJNE UI (BEZ TEKSTUR I POŚWIAT — MAKSYMALNA CZYTELNOŚĆ) (14)
+        {
+          id: 'ui_sfpro', grp: 'st_cleanui', name: 'Apple iOS System (SF Pro Czysty)', tag: 'Zwykły iOS UI',
+          sub: 'Natywne gładkie litery z iPhone’a — czysta biel bez poświat', fontId: 'sfpro', weight: 600,
+          color: '#ffffff', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_inter_flat', grp: 'st_cleanui', name: 'Inter App Standard (100% Płaski)', tag: 'Czysty Inter',
+          sub: 'Klasyczny prosty font współczesnych aplikacji web i mobile', fontId: 'inter', weight: 600,
+          color: '#f8fafc', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_jakarta_card', grp: 'st_cleanui', name: 'Plus Jakarta Dashboard (Subtelny)', tag: 'Karta Aplikacji',
+          sub: 'Nowoczesne proste litery UI z lekkim cieniem czytelności', fontId: 'jakarta', weight: 700,
+          color: '#ffffff', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: true, shadOp: 52, shadBlur: 3.5, shadY: 2.5
+        },
+        {
+          id: 'ui_lato_pl', grp: 'st_cleanui', name: 'Lato Polski Opis (Naturalny)', tag: 'Polskie Opisy',
+          sub: 'Spokojne, niezwykle czytelne zwykłe litery do każdego opisu', fontId: 'lato', weight: 700,
+          color: '#f8fafc', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_lexend_read', grp: 'st_cleanui', name: 'Lexend Ultra-Czytelny Tekst', tag: 'Szybki Odczyt',
+          sub: 'Otwarte światło liter — najłatwiejszy odczyt na małym ekranie', fontId: 'lexend', weight: 600,
+          color: '#ffffff', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_manrope_fin', grp: 'st_cleanui', name: 'Manrope Rozliczenia & Liczby', tag: 'Kwoty / 50/50',
+          sub: 'Typowa czcionka aplikacji finansowych i rozliczeniowych', fontId: 'manrope', weight: 700,
+          color: '#f8fafc', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_dmsans_clean', grp: 'st_cleanui', name: 'DM Sans Prosty Kafelek UI', tag: 'Prosty Geometryk',
+          sub: 'Czyste, równe zwykłe litery bez żadnych ozdobników', fontId: 'dmsans', weight: 600,
+          color: '#f1f5f9', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_atkinson_code', grp: 'st_cleanui', name: 'Atkinson Kody & Numery Seryjne', tag: 'Wyraźne Znaki',
+          sub: 'Zwykłe litery z maksymalnym odróżnieniem 0/O oraz 1/l/I', fontId: 'atkinson', weight: 700,
+          color: '#ffffff', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_roboto_mat', grp: 'st_cleanui', name: 'Roboto Android UI (Medium)', tag: 'Lekki W500',
+          sub: 'Standardowy lekki krój systemowy Android / Google UI', fontId: 'roboto', weight: 500,
+          color: '#f8fafc', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_opensans_doc', grp: 'st_cleanui', name: 'Open Sans Długi Podpis / Opis', tag: 'Uniwersalny',
+          sub: 'Klasyczne zwykłe litery do wielowyrazowych opisów i notatek', fontId: 'opensans', weight: 600,
+          color: '#f1f5f9', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_figtree_app', grp: 'st_cleanui', name: 'Figtree Nowoczesna Aplikacja', tag: 'Czysty SaaS UI',
+          sub: 'Przyjazne, bardzo czytelne litery ze współczesnych aplikacji', fontId: 'figtree', weight: 700,
+          color: '#ffffff', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_barlow_narrow', grp: 'st_cleanui', name: 'Barlow Wąski Czytelny (Długi Tekst)', tag: 'Wąski UI',
+          sub: 'Zwykłe zwężane litery — mieszczą długi opis bez obcinania', fontId: 'barlowcond', weight: 600,
+          color: '#f8fafc', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_silver_muted', grp: 'st_cleanui', name: 'Source Sans Srebrny Opis (Stonowany)', tag: 'Srebrny Mat',
+          sub: 'Stonowany jasnoszary tekst pomocniczy jak w ustawieniach iOS', fontId: 'sourcesans', weight: 600,
+          color: '#cbd5e1', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        },
+        {
+          id: 'ui_jbmono_plain', grp: 'st_cleanui', name: 'JetBrains Mono Zwykły SN / Licznik', tag: 'Czysty Mono',
+          sub: 'Prosty techniczny napis stałoszerokościowy bez poświat', fontId: 'jbmono', weight: 600,
+          color: '#e2e8f0', style: 'solid', texId: 'none', texOp: 0, texRim: 0,
+          glowOn: false, backOn: false, shadOn: false
+        }
       ];
 
       const TEXT_STYLES_8 = [
-        { id: 'none',     name: 'Bez Napisów (Czysty #30)', on: false, st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
-        { id: 'ios',      name: 'Klasyczny Kafelek iOS',    on: true,  st: 'solid',   al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
-        { id: 'engrave',  name: 'Grawer Wklęsły CNC 3D',    on: true,  st: 'engrave', al: 'left',   bdg: false, f1: 'montserrat', c1: '#141718' },
-        { id: 'chrome',   name: 'Wypukły Chrom',            on: true,  st: 'chrome',  al: 'left',   bdg: false, f1: 'exo2',       c1: '#ffffff' },
-        { id: 'gold',     name: 'Złoto El Dorado',          on: true,  st: 'gold',    al: 'left',   bdg: false, f1: 'cinzel',     c1: '#fff3c4' },
-        { id: 'neon',     name: 'Neon Sync LED',            on: true,  st: 'neon',    al: 'left',   bdg: false, f1: 'orbitron',   c1: '#e2fff7' },
-        { id: 'badge',    name: 'Z Plakietką 100%',         on: true,  st: 'solid',   al: 'left',   bdg: true,  f1: 'inter',      c1: '#f8fafc' },
-        { id: 'counter',  name: 'Duży Licznik',             on: true,  st: 'chrome',  al: 'center', bdg: false, f1: 'jbmono',     c1: '#ffffff' },
-        { id: 'cncMenu',  name: '🔥 3D Metal CNC (MENU)',   on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', hero: 'MENU',  metal: 'copper30' },
-        { id: 'cncStart', name: '🔥 3D Metal CNC (START)',  on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', hero: 'START', metal: 'copper30' },
-        { id: 'cnc3d',    name: '✨ 3D Metal Fazowany',     on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', metal: 'copper30' },
-        { id: 'cncGold',  name: '👑 3D Złoto 24K CNC',      on: true,  st: 'cnc3d',   al: 'center', bdg: false, f1: 'montserrat', c1: '#ffd86b', metal: 'gold24' }
+        { id: 'cleanAppUi', name: '📱 Zwykłe Litery Aplikacji UI', on: true, st: 'solid',       al: 'left',   bdg: false, f1: 'sfpro',      c1: '#ffffff', catalogRef: 'ui_sfpro' },
+        { id: 'texInoxLed', name: '🔩 Tekstura Inox + Poświata',   on: true, st: 'solid',       al: 'left',   bdg: false, f1: 'jakarta',    c1: '#f1f5f9', catalogRef: 'ls_inox_led' },
+        { id: 'texGoldAur', name: '✨ Złoty Szlif + Ciepła Aura',  on: true, st: 'gold',        al: 'left',   bdg: false, f1: 'manrope',    c1: '#fef08a', catalogRef: 'ls_gold_brush' },
+        { id: 'balloonGold',name: '🟡 Złoty Balon 3D (Wzór „A”)', on: true, st: 'balloonGold', al: 'center', bdg: false, f1: 'fredoka',    c1: '#f5d77f' },
+        { id: 'puffyCake',  name: '🍬 Puszysty Balon „CAKE” 3D',  on: true, st: 'puffyCake',   al: 'center', bdg: false, f1: 'dynapuff',   c1: '#f3aec8', cakeMulti: true },
+        { id: 'royalGoldD', name: '👑 Królewskie Złoto (Wzór „D”)',on: true, st: 'royalGoldD', al: 'center', bdg: false, f1: 'playfair',   c1: '#facc15' },
+        { id: 'none',       name: 'Bez Napisów (Czysty #30)',    on: false, st: 'solid',       al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
+        { id: 'ios',        name: 'Klasyczny Kafelek iOS',       on: true,  st: 'solid',       al: 'left',   bdg: false, f1: 'inter',      c1: '#f8fafc' },
+        { id: 'engrave',    name: 'Grawer Wklęsły CNC 3D',       on: true,  st: 'engrave',     al: 'left',   bdg: false, f1: 'montserrat', c1: '#141718' },
+        { id: 'chrome',     name: 'Wypukły Chrom',               on: true,  st: 'chrome',      al: 'left',   bdg: false, f1: 'exo2',       c1: '#ffffff' },
+        { id: 'gold',       name: 'Złoto El Dorado',             on: true,  st: 'gold',        al: 'left',   bdg: false, f1: 'cinzel',     c1: '#fff3c4' },
+        { id: 'neon',       name: 'Neon Sync LED',               on: true,  st: 'neon',        al: 'left',   bdg: false, f1: 'orbitron',   c1: '#e2fff7' },
+        { id: 'badge',      name: 'Z Plakietką 100%',            on: true,  st: 'solid',       al: 'left',   bdg: true,  f1: 'inter',      c1: '#f8fafc' },
+        { id: 'counter',    name: 'Duży Licznik',                on: true,  st: 'chrome',      al: 'center', bdg: false, f1: 'jbmono',     c1: '#ffffff' },
+        { id: 'cncMenu',    name: '🔥 3D Metal CNC (MENU)',      on: true,  st: 'cnc3d',       al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', hero: 'MENU',  metal: 'copper30' },
+        { id: 'cncStart',   name: '🔥 3D Metal CNC (START)',     on: true,  st: 'cnc3d',       al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', hero: 'START', metal: 'copper30' },
+        { id: 'cnc3d',      name: '✨ 3D Metal Fazowany',        on: true,  st: 'cnc3d',       al: 'center', bdg: false, f1: 'montserrat', c1: '#e6b479', metal: 'copper30' },
+        { id: 'cncGold',    name: '👑 3D Złoto 24K CNC',         on: true,  st: 'cnc3d',       al: 'center', bdg: false, f1: 'montserrat', c1: '#ffd86b', metal: 'gold24' }
       ];
 
       const CNC_TEXT_METALS_8 = [
@@ -1192,6 +1593,210 @@
           texCache[key] = uri;
           return uri;
         } catch (e) { return ''; }
+      }
+
+      const typoTexCache = {};
+      function getTypoTextureUri(texMode, isExport, qualPct) {
+        if (!texMode || texMode === 'none' || texMode === 'plateSync') return '';
+        const qKey = isExport ? ('exp_' + Math.round(qualPct || 80)) : 'prev';
+        const cKey = texMode + '|' + qKey;
+        if (typoTexCache[cKey]) return typoTexCache[cKey];
+        try {
+          const cv = document.getElementById('typo-tex-cv');
+          if (!cv) return '';
+          const ctx = cv.getContext('2d');
+          const W = 128, H = 64;
+          ctx.clearRect(0, 0, W, H);
+
+          let seed = 902105;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+          if (texMode === 'inoxFine' || texMode === 'goldFoil' || texMode === 'copperSatin') {
+            const g = ctx.createLinearGradient(0, 0, W * 0.85, H);
+            if (texMode === 'goldFoil') {
+              g.addColorStop(0,    'rgba(255, 252, 210, 0.44)');
+              g.addColorStop(0.32, 'rgba(234, 179,   8, 0.18)');
+              g.addColorStop(0.62, 'rgba( 92,  48,   4, 0.38)');
+              g.addColorStop(0.88, 'rgba(254, 240, 138, 0.36)');
+              g.addColorStop(1,    'rgba(120,  62,   6, 0.30)');
+            } else if (texMode === 'copperSatin') {
+              g.addColorStop(0,    'rgba(255, 237, 213, 0.42)');
+              g.addColorStop(0.34, 'rgba(217, 119,  66, 0.22)');
+              g.addColorStop(0.64, 'rgba( 67,  20,   7, 0.38)');
+              g.addColorStop(0.88, 'rgba(254, 215, 170, 0.34)');
+              g.addColorStop(1,    'rgba( 84,  28,  10, 0.28)');
+            } else {
+              g.addColorStop(0,    'rgba(255, 255, 255, 0.38)');
+              g.addColorStop(0.32, 'rgba(255, 255, 255, 0.04)');
+              g.addColorStop(0.60, 'rgba(  5,  10,  18, 0.34)');
+              g.addColorStop(0.86, 'rgba(255, 255, 255, 0.28)');
+              g.addColorStop(1,    'rgba( 10,  15,  24, 0.24)');
+            }
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+
+            const hiRgb = texMode === 'goldFoil' ? '255,252,220' : (texMode === 'copperSatin' ? '255,235,215' : '255,255,255');
+            const loRgb = texMode === 'goldFoil' ? '70,35,2' : (texMode === 'copperSatin' ? '62,18,6' : '0,4,10');
+            for (let y = 0; y < H; y++) {
+              const d = (rnd() - 0.48) * 0.28;
+              ctx.fillStyle = d > 0
+                ? 'rgba(' + hiRgb + ',' + d.toFixed(3) + ')'
+                : 'rgba(' + loRgb + ',' + (-d * 1.15).toFixed(3) + ')';
+              ctx.fillRect(0, y, W, 1);
+            }
+            for (let i = 0; i < 620; i++) {
+              const y = Math.floor(rnd() * H), len = 14 + rnd() * 76, x = Math.floor(rnd() * W);
+              const a = 0.08 + rnd() * 0.20;
+              ctx.fillStyle = rnd() > 0.45
+                ? 'rgba(' + hiRgb + ',' + a.toFixed(3) + ')'
+                : 'rgba(' + loRgb + ',' + (a * 1.05).toFixed(3) + ')';
+              ctx.fillRect(x, y, len, 0.85);
+              if (x + len > W) ctx.fillRect(x - W, y, len, 0.85);
+            }
+          } else if (texMode === 'titaniumSatin') {
+            const g = ctx.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0,   'rgba(255,255,255,0.32)');
+            g.addColorStop(0.5, 'rgba(255,255,255,0.02)');
+            g.addColorStop(1,   'rgba(0,0,0,0.30)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            for (let i = 0; i < 2400; i++) {
+              const x = Math.floor(rnd() * W), y = Math.floor(rnd() * H);
+              ctx.fillStyle = rnd() > 0.48 ? 'rgba(255,255,255,0.24)' : 'rgba(0,0,0,0.25)';
+              ctx.fillRect(x, y, 1.15, 1.15);
+            }
+          } else if (texMode === 'carbonBright') {
+            const cw = 8, ch = 4;
+            for (let y = 0; y < H; y += ch) {
+              const odd = ((y / ch) % 2) === 1;
+              for (let x = -cw; x < W + cw; x += cw) {
+                const ox = x + (odd ? cw * 0.5 : 0);
+                const g = ctx.createLinearGradient(ox, y, ox + cw, y + ch);
+                g.addColorStop(0,   'rgba(255,255,255,0.38)');
+                g.addColorStop(0.45,'rgba(255,255,255,0.06)');
+                g.addColorStop(1,   'rgba(0,0,0,0.46)');
+                ctx.fillStyle = g;
+                ctx.fillRect(ox, y, cw - 0.8, ch - 0.8);
+                ctx.fillStyle = 'rgba(0,0,0,0.52)';
+                ctx.fillRect(ox, y + ch - 0.8, cw, 0.8);
+              }
+            }
+          } else if (texMode === 'knurlMicro') {
+            const p = 8;
+            for (let y = 0; y < H; y += p) {
+              for (let x = 0; x < W; x += p) {
+                ctx.beginPath();
+                ctx.moveTo(x + p * 0.5, y);
+                ctx.lineTo(x + p, y + p * 0.5);
+                ctx.lineTo(x + p * 0.5, y + p);
+                ctx.lineTo(x, y + p * 0.5);
+                ctx.closePath();
+                const g = ctx.createLinearGradient(x, y, x + p, y + p);
+                g.addColorStop(0,   'rgba(255,255,255,0.42)');
+                g.addColorStop(0.5, 'rgba(255,255,255,0.04)');
+                g.addColorStop(1,   'rgba(0,0,0,0.46)');
+                ctx.fillStyle = g;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(0,0,0,0.44)';
+                ctx.lineWidth = 0.75;
+                ctx.stroke();
+              }
+            }
+          } else if (texMode === 'ledScan') {
+            for (let y = 0; y < H; y += 3) {
+              ctx.fillStyle = 'rgba(255,255,255,0.34)';
+              ctx.fillRect(0, y, W, 1);
+              ctx.fillStyle = 'rgba(0,0,0,0.54)';
+              ctx.fillRect(0, y + 2, W, 1);
+            }
+            for (let x = 0; x < W; x += 4) {
+              ctx.fillStyle = 'rgba(0,0,0,0.16)';
+              ctx.fillRect(x, 0, 0.8, H);
+            }
+          } else if (texMode === 'frostCrystal') {
+            const g = ctx.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0,   'rgba(230,248,255,0.38)');
+            g.addColorStop(0.5, 'rgba( 14,116,144,0.18)');
+            g.addColorStop(1,   'rgba(255,255,255,0.34)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            for (let i = 0; i < 1100; i++) {
+              const x = Math.floor(rnd() * W), y = Math.floor(rnd() * H), sz = 1 + rnd() * 1.6;
+              ctx.fillStyle = rnd() > 0.38 ? 'rgba(255,255,255,0.40)' : 'rgba(7,38,66,0.28)';
+              ctx.fillRect(x, y, sz, sz);
+            }
+          }
+
+          let outUri = cv.toDataURL('image/png');
+          if (isExport) {
+            try {
+              const wp = cv.toDataURL('image/webp', clamp((qualPct || 82) / 100, 0.5, 0.95));
+              if (wp.startsWith('data:image/webp') && wp.length < outUri.length) outUri = wp;
+            } catch (e) {}
+          }
+          typoTexCache[cKey] = outUri;
+          return outUri;
+        } catch (e) { return ''; }
+      }
+
+      function applyLetterCatalogPreset(s, presetObj) {
+        if (!s || !presetObj) return;
+        const T = s.typo;
+        T.on = true;
+        T.catalogStyleId = presetObj.id;
+        T.fontId = presetObj.fontId;
+        T.weight = presetObj.weight || 700;
+        T.style = presetObj.style || 'solid';
+        T.presetId = presetObj.style === 'gold' ? 'gold' : (presetObj.style === 'chrome' ? 'chrome' : 'ios');
+        T.color = presetObj.color || '#f8fafc';
+
+        // Jeśli wcześniej był gigantyczny napis 1-słowny (np. 86px MENU), a użytkownik ma 2 linie opisu, dopasuj czytelny rozmiar
+        if (String(T.l2 || '').trim().length > 0 && T.s1 > 48) {
+          T.s1 = 28; T.tracking = 0.5; T.scaleX = 100; T.uppercase = false;
+        } else if (!String(T.l2 || '').trim() && T.s1 < 24) {
+          T.s1 = 34;
+        }
+
+        // Tekstura nałożona na litery
+        T.fxTexOn = Boolean(presetObj.texId && presetObj.texId !== 'none' && num(presetObj.texOp, 0) > 0);
+        if (T.fxTexOn) {
+          T.fxTexId = presetObj.texId;
+          T.fxTexOp = presetObj.texOp;
+          T.fxTexRim = num(presetObj.texRim, 55);
+        } else {
+          T.fxTexOp = 0;
+        }
+
+        // Poświata
+        T.fxGlowOn = Boolean(presetObj.glowOn);
+        if (presetObj.glowOn) {
+          T.fxGlowColorMode = presetObj.glowMode || 'led';
+          if (presetObj.glowHex) T.fxGlowHex = presetObj.glowHex;
+          T.fxGlowPwr = num(presetObj.glowPwr, 95);
+          T.fxGlowBlur = num(presetObj.glowBlur, 10);
+          T.fxGlowSpread = num(presetObj.glowSpread, 3.0);
+        }
+
+        // Cień
+        T.fxShadowOn = Boolean(presetObj.shadOn);
+        if (presetObj.shadOn) {
+          T.fxShadowOp = num(presetObj.shadOp, 78);
+          T.fxShadowBlur = num(presetObj.shadBlur, 6);
+          T.fxShadowX = 0;
+          T.fxShadowY = num(presetObj.shadY, 5);
+          T.fxShadowSpread = 1.4;
+          T.fxShadowHex = '#000000';
+        }
+
+        // Podświetlenie LED (Backlight)
+        T.fxBacklightOn = Boolean(presetObj.backOn);
+        if (presetObj.backOn) {
+          T.fxBacklightMode = presetObj.backMode || 'plateWash';
+          T.fxBacklightColorMode = presetObj.backColor || 'led';
+          if (presetObj.backHex) T.fxBacklightHex = presetObj.backHex;
+          T.fxBacklightPwr = num(presetObj.backPwr, 95);
+          T.fxBacklightBlur = 22;
+        }
       }
 
       /* =========================================================================
@@ -1854,7 +2459,41 @@
             ledReflect: 85,
             glintPower: 90,
             sheenAng: 128,
-            apply3dSub: false
+            apply3dSub: false,
+            cakeMulti: true,
+            balloonRim: 100,
+            domeGloss: 100,
+            // Uniwersalne Efekty Czcionki: Poświata, Cień i Podświetlenie (dla wszystkich 35 czcionek!)
+            fxSubOn: true,
+            fxGlowOn: false,
+            fxGlowPwr: 95,
+            fxGlowBlur: 11,
+            fxGlowSpread: 3.5,
+            fxGlowColorMode: 'led', // 'led' | 'font' | 'gold' | 'xenon' | 'custom'
+            fxGlowHex: '#1cb892',
+            fxGlowPulse: true,
+            fxShadowOn: false,
+            fxShadowOp: 78,
+            fxShadowBlur: 6.5,
+            fxShadowX: 0,
+            fxShadowY: 5.5,
+            fxShadowSpread: 1.8,
+            fxShadowHex: '#000000',
+            fxBacklightOn: false,
+            fxBacklightMode: 'full', // 'full' | 'plateWash' | 'rimBack' | 'bottomRamp'
+            fxBacklightPwr: 105,
+            fxBacklightBlur: 22,
+            fxBacklightColorMode: 'led', // 'led' | 'font' | 'gold' | 'ice' | 'custom'
+            fxBacklightHex: '#1cb892',
+            fxBacklightPulse: true,
+            // Tekstura nałożona bezpośrednio na litery
+            catalogStyleId: '',
+            fxTexOn: false,
+            fxTexId: 'inoxFine',
+            fxTexOp: 80,
+            fxTexScale: 100,
+            fxTexRot: 0,
+            fxTexRim: 56
           }
         };
         return s;
@@ -1880,6 +2519,9 @@
           t4_s1: 'main',
           t5_s1: 'presets'
         },
+        fontCatalogOpen: false,
+        fontCatFilter: 'styles_all',
+        fontSearch: '',
         photoKeepShape: false,
         photoKeepTypo: false,
         openSec: {
@@ -3211,7 +3853,7 @@
         const drawText = T.on && (!opts.isExport || ui.exportWithText);
         if (drawText) {
           const fo = FONTS_10.find(x => x.id === T.fontId) || FONTS_10[0];
-          if (opts.isExport) fontImport = "@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');";
+          if (opts.isExport && fo.gp) fontImport = "@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');";
           const rawStr1 = String(opts.txtOv ? opts.txtOv.l1 : (T.l1 ?? ''));
           const rawStr2 = String(opts.txtOv ? opts.txtOv.l2 : (T.l2 ?? ''));
           const dispStr1 = T.uppercase ? rawStr1.toUpperCase() : rawStr1;
@@ -3230,7 +3872,8 @@
 
           const s1Num = T.s1 * sc, s2Num = T.s2 * sc;
           const s1 = f2(s1Num), s2 = f2(s2Num);
-          const fw = clamp(Math.round(num(T.weight, 700) / 100) * 100, 500, 800);
+          const fw = fo.fixedW ? fo.fixedW : clamp(Math.round(num(T.weight, 700) / 100) * 100, 400, fo.maxW || 900);
+          const fwSub = fo.fixedW ? fo.fixedW : Math.min(600, fo.maxW || 600);
           const sx = clamp(num(T.scaleX, 100), 75, 155) / 100;
           const trk1 = num(T.tracking, 0) * sc;
           const trk2 = num(T.tracking, 0) * 0.55 * sc;
@@ -3426,17 +4069,220 @@
             let line2Xml = '';
             if (has2) {
               if (T.apply3dSub) {
-                line2Xml = renderCnc3dLine(r2, dispStr2.length, y2, s2Num, trk2, trkAttr2, xFix2, 'l2', Math.max(600, fw - 100));
+                line2Xml = renderCnc3dLine(r2, dispStr2.length, y2, s2Num, trk2, trkAttr2, xFix2, 'l2', fo.fixedW ? fo.fixedW : Math.max(600, fw - 100));
               } else {
                 line2Xml = '<g transform="translate(' + f2(tx) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' +
-                  '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>' +
-                  '<text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600"' + trkAttr2 + ' fill="' + pal.fTop + '" opacity="0.90">' + r2 + '</text></g>';
+                  (T.fxShadowOn ? '' : '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>') +
+                  '<text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + pal.fTop + '" opacity="0.90">' + r2 + '</text></g>';
               }
             }
 
-            typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' + line1Xml + line2Xml + badgeXml + '</g>';
+            typoXml = line1Xml + line2Xml;
+          } else if (T.style === 'balloonGold' || T.style === 'puffyCake' || T.style === 'royalGoldD') {
+            // 3 NOWE STYLE 3D Z PRZESŁANYCH WZORÓW FOTO:
+            // 1) balloonGold (Wzór #1 „A” — Okrągły Złoty Balon 3D)
+            // 2) puffyCake   (Wzór #2 „CAKE” — Puszysty Cukierkowy Balon z Obwódką)
+            // 3) royalGoldD  (Wzór #3 „D” — Królewskie Wypukłe Złoto Szeryfowe z Rowkiem)
+            const rimK   = clamp(num(T.balloonRim, 100) / 100, 0.25, 2.2);
+            const glossK = clamp(num(T.domeGloss, 100) / 100, 0, 2.0);
+            const shd3dK = clamp(num(T.shadow3d, 100) / 100, 0, 2.2);
+
+            const renderPhoto3dStyleLine = (rawStr, txtEsc, pyBase, fSizeN, trkPx, trkAttr, xLocStr, lineTag, weightN) => {
+              if (!txtEsc.trim()) return '';
+              const kSz = clamp(fSizeN / 96, 0.28, 1.65);
+              const xL  = Number(xLocStr);
+              const yTop = -fSizeN * 0.78, yBot = fSizeN * 0.08;
+              const baseAttr = ' text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"' + trkAttr;
+              let lOut = '';
+
+              // Cień kontaktowy 3D (jeśli nie zastąpiony własnym cieniem fxShadowOn)
+              if (!T.fxShadowOn && shd3dK > 0.02) {
+                const sOffY = (T.style === 'puffyCake' ? 5.6 : 4.8) * kSz;
+                const sOffX = (T.style === 'puffyCake' ? -1.8 : 0) * kSz;
+                lOut +=
+                  '<text x="' + f2(xL + sOffX) + '" y="' + f2(sOffY * 1.28) + '"' + baseAttr + ' fill="#000000" stroke="#000000" stroke-width="' + f2(8.5 * kSz) + '" stroke-linejoin="round" opacity="' + f2(clamp(0.22 * shd3dK, 0, 0.55)) + '">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL + sOffX * 0.6) + '" y="' + f2(sOffY * 0.72) + '"' + baseAttr + ' fill="#050302" stroke="#050302" stroke-width="' + f2(4.0 * kSz) + '" stroke-linejoin="round" opacity="' + f2(clamp(0.54 * shd3dK, 0, 0.88)) + '">' + txtEsc + '</text>';
+              }
+
+              if (T.style === 'puffyCake') {
+                // WZÓR #2: PUSZYSTY BALON „CAKE” (Pastel Multi-Color per litera lub Jednolity Kolor + Obwódka Piping + Połysk Kopuły 3D)
+                const useMulti = Boolean(T.cakeMulti);
+                const baseC = T.color || '#f3aec8';
+                const singlePal = {
+                  fill: baseC,
+                  hi:   mix(baseC, '#ffffff', 0.66),
+                  lo:   mix(baseC, '#1e102b', 0.44),
+                  rim:  mix(baseC, '#2d193d', 0.24)
+                };
+
+                let innerBodyTspans = '', rimDarkTspans = '', rimPipeTspans = '';
+                if (useMulti) {
+                  let cIdx = 0;
+                  Array.from(rawStr).forEach(ch => {
+                    const chEsc = esc(ch);
+                    if (!ch.trim()) {
+                      innerBodyTspans += chEsc;
+                      rimDarkTspans   += chEsc;
+                      rimPipeTspans   += chEsc;
+                    } else {
+                      const cp = CAKE_PASTELS_6[cIdx % CAKE_PASTELS_6.length];
+                      cIdx++;
+                      const gChar = id('gck-' + lineTag + '-' + cIdx);
+                      defs.push('<linearGradient id="' + gChar + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                        '<stop offset="0%" stop-color="' + cp.hi + '"/>' +
+                        '<stop offset="32%" stop-color="' + cp.fill + '"/>' +
+                        '<stop offset="76%" stop-color="' + mix(cp.fill, cp.lo, 0.34) + '"/>' +
+                        '<stop offset="100%" stop-color="' + cp.lo + '"/></linearGradient>');
+                      innerBodyTspans += '<tspan fill="url(#' + gChar + ')">' + chEsc + '</tspan>';
+                      rimDarkTspans   += '<tspan stroke="' + mix(cp.lo, '#140c1c', 0.45) + '" fill="' + mix(cp.lo, '#140c1c', 0.45) + '">' + chEsc + '</tspan>';
+                      rimPipeTspans   += '<tspan stroke="' + mix(cp.fill, '#ffffff', 0.24) + '" fill="none">' + chEsc + '</tspan>';
+                    }
+                  });
+                } else {
+                  const gUni = id('gcku-' + lineTag);
+                  defs.push('<linearGradient id="' + gUni + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                    '<stop offset="0%" stop-color="' + singlePal.hi + '"/>' +
+                    '<stop offset="32%" stop-color="' + singlePal.fill + '"/>' +
+                    '<stop offset="76%" stop-color="' + mix(singlePal.fill, singlePal.lo, 0.34) + '"/>' +
+                    '<stop offset="100%" stop-color="' + singlePal.lo + '"/></linearGradient>');
+                  innerBodyTspans = txtEsc;
+                  rimDarkTspans   = txtEsc;
+                  rimPipeTspans   = txtEsc;
+                }
+
+                const swOuterSeam = f2(6.4 * kSz * rimK);
+                const swPipeRim   = f2(4.5 * kSz * rimK);
+                const swInTrough  = f2(2.0 * kSz * rimK);
+                const fDomeId     = id('fck-dm-' + lineTag);
+                defs.push(
+                  '<filter id="' + fDomeId + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-620" y="-220" width="1240" height="300" color-interpolation-filters="sRGB">' +
+                    '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f2(clamp(3.3 * kSz, 1.1, 5.2)) + '" result="b"/>' +
+                    '<feSpecularLighting in="b" surfaceScale="' + f2(6.5 * kSz) + '" specularConstant="' + f2(clamp(1.18 * glossK, 0.15, 2.1)) + '" specularExponent="19" lighting-color="#ffffff" result="s">' +
+                      '<fePointLight x="' + f2(-80 * kSz) + '" y="' + f2(yTop - 75 * kSz) + '" z="' + f2(125 * kSz) + '"/>' +
+                    '</feSpecularLighting>' +
+                    '<feComposite in="s" in2="SourceAlpha" operator="in"/>' +
+                  '</filter>'
+                );
+
+                const uFillAttr = useMulti ? '' : (' fill="url(#' + id('gcku-' + lineTag) + ')"');
+                const uDarkAttr = useMulti ? '' : (' stroke="' + mix(singlePal.lo, '#140c1c', 0.45) + '" fill="' + mix(singlePal.lo, '#140c1c', 0.45) + '"');
+                const uPipeAttr = useMulti ? '' : (' stroke="' + mix(singlePal.fill, '#ffffff', 0.24) + '" fill="none"');
+
+                lOut +=
+                  // 1. Zewnętrzny ciemniejszy szew 3D i wypukła obwódka balonowa (Piping Rim ze zdjęcia CAKE)
+                  '<text x="' + f2(xL) + '" y="' + f2(0.8 * kSz) + '"' + baseAttr + uDarkAttr + ' stroke-width="' + swOuterSeam + '" stroke-linejoin="round" stroke-linecap="round">' + rimDarkTspans + '</text>' +
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + uPipeAttr + ' stroke-width="' + swPipeRim + '" stroke-linejoin="round" stroke-linecap="round">' + rimPipeTspans + '</text>' +
+                  '<text x="' + f2(xL) + '" y="' + f2(0.35 * kSz) + '"' + baseAttr + ' fill="none" stroke="#180e24" stroke-opacity="0.34" stroke-width="' + swInTrough + '" stroke-linejoin="round">' + txtEsc + '</text>' +
+                  // 2. Puszysta poduszka wewnętrzna + miękki błysk 3D na górnych łukach
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + uFillAttr + '>' + innerBodyTspans + '</text>' +
+                  (glossK > 0.04 ? '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="#000000" filter="url(#' + fDomeId + ')" opacity="' + f2(clamp(0.86 * glossK, 0, 1)) + '">' + txtEsc + '</text>' : '');
+
+              } else if (T.style === 'balloonGold') {
+                // WZÓR #1: OKRĄGŁY ZŁOTY BALON 3D („A” — Płynne Złoto z Zaokrąglonym Rantem Lustrzanym)
+                const baseG = T.color || '#f5d77f';
+                const cRimDark = mix(baseG, '#170f02', 0.80);
+                const cRimSpec = mix(baseG, '#ffffff', 0.78);
+                const cFaceTop = mix(baseG, '#fffce6', 0.62);
+                const cFaceMid = baseG;
+                const cFaceBot = mix(baseG, '#6e4b0a', 0.56);
+
+                const gBgRim  = id('gbg-rm-' + lineTag);
+                const gBgSpec = id('gbg-sp-' + lineTag);
+                const gBgFace = id('gbg-fc-' + lineTag);
+                const fBgDome = id('fbg-dm-' + lineTag);
+                defs.push(
+                  '<linearGradient id="' + gBgRim + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                    '<stop offset="0%" stop-color="' + mix(cRimDark, '#ffffff', 0.25) + '"/>' +
+                    '<stop offset="45%" stop-color="' + cRimDark + '"/>' +
+                    '<stop offset="85%" stop-color="' + mix(baseG, '#3b2705', 0.62) + '"/>' +
+                    '<stop offset="100%" stop-color="#120b01"/></linearGradient>' +
+                  '<linearGradient id="' + gBgSpec + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                    '<stop offset="0%" stop-color="#ffffff"/>' +
+                    '<stop offset="28%" stop-color="' + cRimSpec + '"/>' +
+                    '<stop offset="68%" stop-color="' + mix(baseG, '#784e08', 0.48) + '"/>' +
+                    '<stop offset="92%" stop-color="' + cRimSpec + '"/>' +
+                    '<stop offset="100%" stop-color="' + cRimDark + '"/></linearGradient>' +
+                  '<linearGradient id="' + gBgFace + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                    '<stop offset="0%" stop-color="' + cFaceTop + '"/>' +
+                    '<stop offset="38%" stop-color="' + cFaceMid + '"/>' +
+                    '<stop offset="80%" stop-color="' + mix(cFaceMid, cFaceBot, 0.55) + '"/>' +
+                    '<stop offset="95%" stop-color="' + cFaceTop + '"/>' +
+                    '<stop offset="100%" stop-color="' + cFaceBot + '"/></linearGradient>' +
+                  '<filter id="' + fBgDome + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-620" y="-220" width="1240" height="300" color-interpolation-filters="sRGB">' +
+                    '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f2(clamp(2.5 * kSz, 0.9, 4.2)) + '" result="b"/>' +
+                    '<feSpecularLighting in="b" surfaceScale="' + f2(5.4 * kSz) + '" specularConstant="' + f2(clamp(1.22 * glossK, 0.2, 2.1)) + '" specularExponent="26" lighting-color="#fffef2" result="s">' +
+                      '<fePointLight x="0" y="' + f2(yTop - 65 * kSz) + '" z="' + f2(115 * kSz) + '"/>' +
+                    '</feSpecularLighting>' +
+                    '<feComposite in="s" in2="SourceAlpha" operator="in"/>' +
+                  '</filter>'
+                );
+
+                lOut +=
+                  '<text x="' + f2(xL) + '" y="' + f2(0.7 * kSz) + '"' + baseAttr + ' fill="url(#' + gBgRim + ')" stroke="url(#' + gBgRim + ')" stroke-width="' + f2(5.4 * kSz * rimK) + '" stroke-linejoin="round" stroke-linecap="round">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="none" stroke="url(#' + gBgSpec + ')" stroke-width="' + f2(3.2 * kSz * rimK) + '" stroke-linejoin="round" stroke-linecap="round">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="' + f2(0.25 * kSz) + '"' + baseAttr + ' fill="none" stroke="' + cRimDark + '" stroke-opacity="0.72" stroke-width="' + f2(1.4 * kSz * rimK) + '" stroke-linejoin="round">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="url(#' + gBgFace + ')">' + txtEsc + '</text>' +
+                  (glossK > 0.04 ? '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="#000000" filter="url(#' + fBgDome + ')" opacity="' + f2(clamp(0.78 * glossK, 0, 1)) + '">' + txtEsc + '</text>' : '');
+
+              } else {
+                // WZÓR #3: KRÓLEWSKIE ZŁOTO WYPUKŁE („D” — Zewnętrzna Złota Warga + Ciemny Brązowy Kanał + Wypukły Złoty Grzbiet)
+                const baseR = T.color || '#facc15';
+                const cLipHi   = mix(baseR, '#ffffeb', 0.72);
+                const cLipMid  = mix(baseR, '#b45309', 0.34);
+                const cTrough  = mix(baseR, '#1a0c01', 0.82);
+                const cSpineHi = mix(baseR, '#fffef0', 0.64);
+                const cSpineLo = mix(baseR, '#78350f', 0.52);
+
+                const gRgLip   = id('grg-lp-' + lineTag);
+                const gRgSpine = id('grg-sp-' + lineTag);
+                const fRgDome  = id('frg-dm-' + lineTag);
+                defs.push(
+                  '<linearGradient id="' + gRgLip + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + f2(yTop) + '" x2="0" y2="' + f2(yBot) + '">' +
+                    '<stop offset="0%" stop-color="' + cLipHi + '"/>' +
+                    '<stop offset="48%" stop-color="' + baseR + '"/>' +
+                    '<stop offset="82%" stop-color="' + cLipMid + '"/>' +
+                    '<stop offset="100%" stop-color="' + cTrough + '"/></linearGradient>' +
+                  '<linearGradient id="' + gRgSpine + '" gradientUnits="userSpaceOnUse" x1="' + f2(-40 * kSz) + '" y1="' + f2(yTop) + '" x2="' + f2(50 * kSz) + '" y2="' + f2(yBot) + '">' +
+                    '<stop offset="0%" stop-color="' + cSpineHi + '"/>' +
+                    '<stop offset="28%" stop-color="' + baseR + '"/>' +
+                    '<stop offset="56%" stop-color="' + cSpineLo + '"/>' +
+                    '<stop offset="82%" stop-color="' + mix(baseR, '#fef08a', 0.42) + '"/>' +
+                    '<stop offset="100%" stop-color="' + cSpineLo + '"/></linearGradient>' +
+                  '<filter id="' + fRgDome + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-620" y="-220" width="1240" height="300" color-interpolation-filters="sRGB">' +
+                    '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f2(clamp(2.1 * kSz, 0.8, 3.8)) + '" result="b"/>' +
+                    '<feSpecularLighting in="b" surfaceScale="' + f2(5.2 * kSz) + '" specularConstant="' + f2(clamp(1.28 * glossK, 0.2, 2.2)) + '" specularExponent="28" lighting-color="#fffbeb" result="s">' +
+                      '<fePointLight x="' + f2(-45 * kSz) + '" y="' + f2(yTop - 55 * kSz) + '" z="' + f2(95 * kSz) + '"/>' +
+                    '</feSpecularLighting>' +
+                    '<feComposite in="s" in2="SourceAlpha" operator="in"/>' +
+                  '</filter>'
+                );
+
+                lOut +=
+                  // Zewnętrzna precyzyjna złota warga + ciemny wklęsły kanał + wypukły złoty rdzeń 3D
+                  '<text x="' + f2(xL) + '" y="' + f2(0.8 * kSz) + '"' + baseAttr + ' fill="' + cTrough + '" stroke="' + cTrough + '" stroke-width="' + f2(5.4 * kSz * rimK) + '" stroke-linejoin="round">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="none" stroke="url(#' + gRgLip + ')" stroke-width="' + f2(4.2 * kSz * rimK) + '" stroke-linejoin="round">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="none" stroke="' + cTrough + '" stroke-width="' + f2(2.15 * kSz * rimK) + '" stroke-linejoin="round">' + txtEsc + '</text>' +
+                  '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="url(#' + gRgSpine + ')">' + txtEsc + '</text>' +
+                  (glossK > 0.04 ? '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="#000000" filter="url(#' + fRgDome + ')" opacity="' + f2(clamp(0.84 * glossK, 0, 1)) + '">' + txtEsc + '</text>' : '');
+              }
+
+              return '<g transform="translate(' + f2(tx) + ',' + f2(pyBase) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' + lOut + '</g>';
+            };
+
+            const p3Line1 = renderPhoto3dStyleLine(dispStr1, r1, y1, s1Num, trk1, trkAttr1, xFix1, 'l1', fw);
+            let p3Line2 = '';
+            if (has2) {
+              if (T.apply3dSub) {
+                p3Line2 = renderPhoto3dStyleLine(dispStr2, r2, y2, s2Num, trk2, trkAttr2, xFix2, 'l2', fwSub);
+              } else {
+                p3Line2 = '<g transform="translate(' + f2(tx) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' +
+                  (T.fxShadowOn ? '' : '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>') +
+                  '<text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + (T.style === 'puffyCake' ? '#f8fafc' : mix(T.color || '#facc15', '#ffffff', 0.35)) + '" opacity="0.92">' + r2 + '</text></g>';
+              }
+            }
+            typoXml = p3Line1 + p3Line2;
           } else {
-            // Klasyczne style (solid, gold, chrome, neon, engrave) + obsługa Tracking, ScaleX, Weight i 140px
+            // Klasyczne style (solid, gold, chrome, neon, engrave) + obsługa 35 czcionek, Tracking, ScaleX, Weight i 140px
             let fill1 = T.color || '#f8fafc', extra1 = '';
             if (T.style === 'gold') {
               const tg = id('gtg');
@@ -3454,17 +4300,163 @@
               extra1 = '<text x="' + xFix1 + '" y="1.15" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="#ffffff" opacity="0.26">' + r1 + '</text>';
             }
 
-            const sh1 = T.style === 'engrave' ? '' : '<text x="' + xFix1 + '" y="1.8" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="#000000" opacity="0.62">' + r1 + '</text>';
+            const sh1 = (T.style === 'engrave' || T.fxShadowOn) ? '' : '<text x="' + xFix1 + '" y="1.8" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="#000000" opacity="0.62">' + r1 + '</text>';
             const gTr1 = 'translate(' + f2(tx) + ',' + f2(y1) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
             const gTr2 = 'translate(' + f2(tx) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
 
-            typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' +
+            const subFillCol = mix(T.color || '#f8fafc', '#cbd5e1', 0.52);
+            const sh2 = (T.style === 'engrave' || T.fxShadowOn) ? '' : '<text x="' + xFix2 + '" y="1.3" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.56">' + r2 + '</text>';
+            typoXml =
               '<g transform="' + gTr1 + '">' + sh1 + extra1 +
                 '<text x="' + xFix1 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="' + fill1 + '">' + r1 + '</text>' +
               '</g>' +
-              (has2 ? '<g transform="' + gTr2 + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="600"' + trkAttr2 + ' fill="#cbd5e1" opacity="0.86">' + r2 + '</text></g>' : '') +
-              badgeXml + '</g>';
+              (has2 ? '<g transform="' + gTr2 + '">' + sh2 + '<text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + subFillCol + '" opacity="0.92">' + r2 + '</text></g>' : '');
           }
+
+          // UNIWERSALNE AUTOMATYCZNE EFEKTY CZCIONKI: 1) PODŚWIETLENIE (BACKLIGHT LED), 2) CIEŃ 3D, 3) POŚWIATA (GLOW)
+          let fxBackXml = '', fxShadXml = '', fxGlowUnderXml = '', fxGlowOverXml = '';
+          const gTrMain = 'translate(' + f2(tx) + ',' + f2(y1) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
+          const gTrSub  = 'translate(' + f2(tx) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
+          const incSubFx = has2 && T.fxSubOn !== false;
+
+          const buildRawTextPair = (fillCol, strkCol, swMain, swSub, dxPx, dyPx) => {
+            const strk1 = swMain > 0.05 ? (' stroke="' + strkCol + '" stroke-width="' + f2(swMain) + '" stroke-linejoin="round" stroke-linecap="round"') : '';
+            const strk2 = swSub > 0.05  ? (' stroke="' + strkCol + '" stroke-width="' + f2(swSub) + '" stroke-linejoin="round" stroke-linecap="round"') : '';
+            const tr1 = 'translate(' + f2(tx + dxPx) + ',' + f2(y1 + dyPx) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
+            const tr2 = 'translate(' + f2(tx + dxPx * 0.7) + ',' + f2(y2 + dyPx * 0.7) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
+            return (r1.trim() ? '<g transform="' + tr1 + '"><text x="' + xFix1 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="' + fillCol + '"' + strk1 + '>' + r1 + '</text></g>' : '') +
+                   (incSubFx ? '<g transform="' + tr2 + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + fillCol + '"' + strk2 + '>' + r2 + '</text></g>' : '');
+          };
+
+          // 1) PODŚWIETLENIE CZCIONKI (BACKLIGHT LED NA BLASZCE + TYLNY KONTUR RIM-LIGHT)
+          if (T.fxBacklightOn && num(T.fxBacklightPwr, 0) > 0 && (r1.trim() || has2)) {
+            const blK = clamp(num(T.fxBacklightPwr, 105) / 100, 0, 2.0);
+            const blBlur = clamp(num(T.fxBacklightBlur, 22), 3, 54);
+            const blMode = T.fxBacklightMode || 'full';
+            let blCol = rawLed;
+            if (T.fxBacklightColorMode === 'font') blCol = T.color || '#f8fafc';
+            else if (T.fxBacklightColorMode === 'gold') blCol = '#f59e0b';
+            else if (T.fxBacklightColorMode === 'ice') blCol = '#bae6fd';
+            else if (T.fxBacklightColorMode === 'custom') blCol = T.fxBacklightHex || rawLed;
+            const blHot = mix(blCol, '#ffffff', 0.62);
+            const blCls = (T.fxBacklightPulse !== false && isAnim) ? clsPeak : '';
+
+            const estSpanW = Math.max(s1Num * 1.8, dispStr1.length * (s1Num * 0.62 + Math.max(0, trk1)) * sx);
+            const blCenterX = anc === 'middle' ? tx : (anc === 'end' ? (tx - estSpanW * 0.5) : (tx + estSpanW * 0.5));
+            const blCenterY = has2 ? (cyT + 4 * sc) : (y1 - s1Num * 0.34);
+
+            let blParts = '';
+            if (blMode === 'full' || blMode === 'plateWash' || blMode === 'bottomRamp') {
+              const gBlId = id('gbl-wash');
+              const rxW = Math.max(38, estSpanW * 0.64 + blBlur * 1.45);
+              const ryW = blMode === 'bottomRamp'
+                ? Math.max(14, s1Num * 0.38 + blBlur * 0.72)
+                : Math.max(22, (has2 ? (s1Num + s2Num) * 0.65 : s1Num * 0.68) + blBlur * 1.15);
+              const cyW = blMode === 'bottomRamp' ? (has2 ? y2 + 4 * sc : y1 + 3 * sc) : blCenterY;
+              defs.push('<radialGradient id="' + gBlId + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(rxW) + '" gradientTransform="translate(' + f2(blCenterX) + ',' + f2(cyW) + ') scale(1,' + f2(ryW / rxW) + ')">' +
+                '<stop offset="0%" stop-color="' + blHot + '" stop-opacity="' + f2(clamp(0.56 * blK, 0, 0.95)) + '"/>' +
+                '<stop offset="44%" stop-color="' + blCol + '" stop-opacity="' + f2(clamp(0.30 * blK, 0, 0.75)) + '"/>' +
+                '<stop offset="100%" stop-color="' + blCol + '" stop-opacity="0"/></radialGradient>');
+              blParts += '<ellipse cx="' + f2(blCenterX) + '" cy="' + f2(cyW) + '" rx="' + f2(rxW) + '" ry="' + f2(ryW) + '" fill="url(#' + gBlId + ')"/>';
+            }
+            if (blMode === 'full' || blMode === 'rimBack') {
+              const fBlRim = id('fbl-rim');
+              defs.push('<filter id="' + fBlRim + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 50) + '" y="' + f2(oy0 - 50) + '" width="' + f2(W + 100) + '" height="' + f2(H + 100) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(clamp(blBlur * 0.24, 1.4, 14)) + '"/></filter>');
+              blParts +=
+                '<g filter="url(#' + fBlRim + ')" opacity="' + f2(clamp(0.88 * blK, 0, 1)) + '">' + buildRawTextPair(blCol, blCol, 5.2 * sc, 3.0 * sc, 0, 0) + '</g>' +
+                '<g opacity="' + f2(clamp(0.76 * blK, 0, 0.98)) + '">' + buildRawTextPair('none', blHot, 2.2 * sc, 1.3 * sc, 0, 0) + '</g>';
+            }
+            fxBackXml = '<g' + blCls + '>' + blParts + '</g>';
+          }
+
+          // 2) CIEŃ CZCIONKI (REGULOWANY DROP SHADOW 3D)
+          if (T.fxShadowOn && num(T.fxShadowOp, 0) > 0 && (r1.trim() || has2)) {
+            const shOp  = clamp(num(T.fxShadowOp, 78) / 100, 0, 1);
+            const shBlr = clamp(num(T.fxShadowBlur, 6.5), 0, 36);
+            const shDx  = num(T.fxShadowX, 0) * sc;
+            const shDy  = num(T.fxShadowY, 5.5) * sc;
+            const shSpr = clamp(num(T.fxShadowSpread, 1.8), 0, 18) * sc;
+            const shCol = T.fxShadowHex || '#000000';
+            let shInner = buildRawTextPair(shCol, shCol, shSpr * 2, shSpr * 1.2, shDx, shDy);
+            if (shBlr > 0.35) {
+              const fShId = id('ftx-shd');
+              defs.push('<filter id="' + fShId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 50) + '" y="' + f2(oy0 - 50) + '" width="' + f2(W + 100) + '" height="' + f2(H + 100) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(shBlr * 0.52) + '"/></filter>');
+              shInner = '<g filter="url(#' + fShId + ')">' + shInner + '</g>';
+            }
+            fxShadXml = '<g opacity="' + f2(shOp) + '">' + shInner + '</g>';
+          }
+
+          // 3) POŚWIATA CZCIONKI (NEON / AURA ZEWNĘTRZNA I WEWNĘTRZNA)
+          if (T.fxGlowOn && num(T.fxGlowPwr, 0) > 0 && (r1.trim() || has2)) {
+            const glK   = clamp(num(T.fxGlowPwr, 95) / 100, 0, 2.0);
+            const glBlr = clamp(num(T.fxGlowBlur, 11), 1, 44);
+            const glSpr = clamp(num(T.fxGlowSpread, 3.5), 0, 20) * sc;
+            let glCol = rawLed;
+            if (T.fxGlowColorMode === 'font') glCol = T.color || '#f8fafc';
+            else if (T.fxGlowColorMode === 'gold') glCol = '#fbbf24';
+            else if (T.fxGlowColorMode === 'xenon') glCol = '#e0f2fe';
+            else if (T.fxGlowColorMode === 'custom') glCol = T.fxGlowHex || rawLed;
+            const glCore = mix(glCol, '#ffffff', 0.58);
+            const glCls  = (T.fxGlowPulse !== false && isAnim) ? clsPeak : '';
+
+            const fGlOut = id('ftx-glo');
+            defs.push('<filter id="' + fGlOut + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 60) + '" y="' + f2(oy0 - 60) + '" width="' + f2(W + 120) + '" height="' + f2(H + 120) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(glBlr * 0.52) + '"/></filter>');
+            fxGlowUnderXml = '<g' + glCls + '>' +
+              '<g filter="url(#' + fGlOut + ')" opacity="' + f2(clamp(0.82 * glK, 0, 1)) + '">' + buildRawTextPair(glCol, glCol, glSpr * 2.2 + 2, glSpr * 1.3 + 1, 0, 0) + '</g>' +
+              (glBlr > 3 ? '<g filter="url(#' + fGlOut + ')" opacity="' + f2(clamp(0.45 * glK, 0, 0.92)) + '">' + buildRawTextPair(glCore, glCore, glSpr + 1, glSpr * 0.6, 0, 0) + '</g>' : '') +
+            '</g>';
+            fxGlowOverXml = '<g' + glCls + ' opacity="' + f2(clamp(0.38 * glK, 0, 0.82)) + '">' +
+              buildRawTextPair('none', glCore, Math.max(0.8, glSpr * 0.32), Math.max(0.5, glSpr * 0.2), 0, 0) +
+            '</g>';
+          }
+
+          // 4) TEKSTURA NAŁOŻONA BEZPOŚREDNIO NA LITERY + OSTRY RANT CZYTELNOŚCI
+          let fxTexXml = '';
+          if (T.fxTexOn && T.fxTexId && T.fxTexId !== 'none' && num(T.fxTexOp, 0) > 0 && (r1.trim() || has2)) {
+            const epT = opts.isExport ? getActiveExportParams(opts) : { mode: 'light', qual: 82 };
+            const lTexUri = T.fxTexId === 'plateSync'
+              ? texUri
+              : (epT.mode === 'notex' ? '' : getTypoTextureUri(T.fxTexId, Boolean(opts.isExport), epT.qual));
+            const texOpK = clamp(num(T.fxTexOp, 80) / 100, 0, 1);
+            const rimOpK = clamp(num(T.fxTexRim, 56) / 100, 0, 1);
+            const yOff1  = T.style === 'cnc3d' ? f2(-0.30 * clamp(s1Num / 105, 0.30, 1.55)) : '0';
+
+            if (lTexUri) {
+              const pTypoId = id('ptypo');
+              const ltScale = clamp(num(T.fxTexScale, 100), 35, 250) / 100;
+              const bwT = T.fxTexId === 'plateSync' ? f2(160 * ltScale) : f2(128 * ltScale);
+              const bhT = T.fxTexId === 'plateSync' ? f2(80 * ltScale)  : f2(64 * ltScale);
+              const ltRot = num(T.fxTexRot, 0);
+              const ltTr  = Math.abs(ltRot) > 0.2 ? ' patternTransform="rotate(' + f2(ltRot) + ' ' + CX + ' ' + CY + ')"' : '';
+              defs.push('<pattern id="' + pTypoId + '" patternUnits="userSpaceOnUse" x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + bwT + '" height="' + bhT + '"' + ltTr + '><image href="' + lTexUri + '" x="0" y="0" width="' + bwT + '" height="' + bhT + '" preserveAspectRatio="none"/></pattern>');
+
+              if (r1.trim()) {
+                fxTexXml += '<g transform="' + gTrMain + '"><text x="' + xFix1 + '" y="' + yOff1 + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK) + '">' + r1 + '</text></g>';
+              }
+              if (incSubFx) {
+                fxTexXml += '<g transform="' + gTrSub + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK * 0.78) + '">' + r2 + '</text></g>';
+              }
+            }
+
+            if (rimOpK > 0.03) {
+              const gTrRim = id('gtrim-hi');
+              const rimTopC = (T.fxTexId === 'goldFoil' || T.style === 'gold') ? '#fffbeb' : (T.fxTexId === 'copperSatin' ? '#ffedd5' : '#ffffff');
+              defs.push('<linearGradient id="' + gTrRim + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+                '<stop offset="0%" stop-color="' + rimTopC + '" stop-opacity="' + f2(clamp(0.86 * rimOpK, 0, 1)) + '"/>' +
+                '<stop offset="52%" stop-color="' + rimTopC + '" stop-opacity="' + f2(clamp(0.24 * rimOpK, 0, 0.6)) + '"/>' +
+                '<stop offset="100%" stop-color="#05070a" stop-opacity="' + f2(clamp(0.62 * rimOpK, 0, 0.9)) + '"/></linearGradient>');
+              if (r1.trim()) {
+                fxTexXml += '<g transform="' + gTrMain + '"><text x="' + xFix1 + '" y="' + yOff1 + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="none" stroke="url(#' + gTrRim + ')" stroke-width="' + f2(clamp(s1Num * 0.024, 0.55, 1.35)) + '" stroke-linejoin="round">' + r1 + '</text></g>';
+              }
+              if (incSubFx) {
+                fxTexXml += '<g transform="' + gTrSub + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="none" stroke="url(#' + gTrRim + ')" stroke-width="0.5" stroke-linejoin="round">' + r2 + '</text></g>';
+              }
+            }
+          }
+
+          typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' +
+            fxBackXml + fxShadXml + fxGlowUnderXml + typoXml + fxTexXml + fxGlowOverXml + badgeXml +
+          '</g>';
         }
 
         const tight = opts.forceTight || (ui.tightExport && opts.isExport);
@@ -4029,28 +5021,125 @@
         return lab;
       }
 
-      // Komponent czytelnego kafelka z Ptaszkiem (☑ / ☐)
-      function makeCheckTile(label, getOn, setOn, getMeta) {
-        const btn = el('button', 'chk-tile');
-        btn.type = 'button';
+      // Podświetlenie i płynne przewinięcie do wskazanych elementów DOM w przestrzeni roboczej
+      function scrollAndFlashTargets(domIds) {
+        const ids = Array.isArray(domIds) ? domIds : [domIds];
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const ws = document.getElementById('workspace');
+            const els = ids.map(idStr => (typeof idStr === 'string' ? document.getElementById(idStr) : idStr)).filter(Boolean);
+            if (ws && els.length > 0) {
+              const first = els[0];
+              const wsRect = ws.getBoundingClientRect();
+              const elRect = first.getBoundingClientRect();
+              const targetTop = Math.max(0, elRect.top - wsRect.top + ws.scrollTop - 52);
+              ws.scrollTo({ top: targetTop, behavior: 'smooth' });
+              els.forEach(node => {
+                node.classList.remove('fx-jump-flash');
+                void node.offsetWidth;
+                node.classList.add('fx-jump-flash');
+                setTimeout(() => node.classList.remove('fx-jump-flash'), 1600);
+              });
+            }
+            setTimeout(updateScrollRail, 220);
+          }, 32);
+        });
+      }
+
+      const FX_EDIT_TARGETS = {
+        main:      { tab: 2, sec: 't2_s1', subKey: '',      subVal: '',      domIds: ['fx-target-main', 'fx-target-main-color'], label: 'Dioda Główna LED' },
+        hot:       { tab: 2, sec: 't2_s1', subKey: '',      subVal: '',      domIds: ['fx-target-hot', 'fx-target-hot-pwr', 'fx-target-hot-tint'], label: 'Gorący Hotspot' },
+        wall:      { tab: 2, sec: 't2_s1', subKey: '',      subVal: '',      domIds: ['fx-target-wall'], label: 'Ścianki 45° i Kanał' },
+        halo:      { tab: 2, sec: 't2_s1', subKey: '',      subVal: '',      domIds: ['fx-target-halo'], label: 'Mgiełka Halo (#30)' },
+        pulse:     { tab: 2, sec: 't2_s1', subKey: '',      subVal: '',      domIds: ['fx-target-pulse', 'fx-target-pulse-grid', 'fx-target-pulse-sl'], label: 'Puls / Oddech LED' },
+        beam:      { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'plate', domIds: ['fx-target-beam'], label: 'Latarka na Blaszkę' },
+        burn:      { tab: 2, sec: 't2_s2', subKey: 't2_s2', subVal: 'beam',  domIds: ['fx-target-burn', 'fx-target-burn-row', 'fx-target-burn-sl'], label: 'Palenie Gorącej Ramki' },
+        frameGlow: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'frame', domIds: ['fx-target-frameGlow'], label: 'Optyka Brzegów Ramki' },
+        plateEdge: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'plate', domIds: ['fx-target-plateEdge', 'fx-target-plateEdge-sp'], label: 'Rant Wewn. Blaszki' },
+        outerGlow: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'outer', domIds: ['fx-target-outerGlow'], label: 'Poświata Zewnętrzna' },
+        rimGlow:   { tab: 4, sec: 't4_s4', subKey: '',      subVal: '',      domIds: ['fx-target-rimGlow'], label: 'Kontur 360° Szczeliny' },
+        layers:    { tab: 2, sec: 't2_s4', subKey: 't2_s4', subVal: 'shape', domIds: ['fx-target-layers', 'fx-target-layers-sh'], label: 'Dodatkowe Kształty LED' }
+      };
+
+      function jumpToLedFxEditor(fxKey) {
+        const cfg = FX_EDIT_TARGETS[fxKey];
+        if (!cfg) return;
+        if (cfg.subKey && cfg.subVal) {
+          ui.subTab[cfg.subKey] = (fxKey === 'layers' && st.ledLayers && Array.isArray(st.ledLayers.items) && st.ledLayers.items.length > 0)
+            ? 'glow' : cfg.subVal;
+        }
+        const list = ui.openSec[cfg.tab] || [];
+        if (ui.focusMode) {
+          ui.openSec[cfg.tab] = [cfg.sec];
+        } else if (!list.includes(cfg.sec)) {
+          list.push(cfg.sec);
+          ui.openSec[cfg.tab] = list;
+        }
+        if (ui.tab !== cfg.tab) {
+          ui.tab = cfg.tab;
+          document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === ui.tab));
+          buildActiveTab();
+        } else {
+          syncUI();
+        }
+        const targetIds = (fxKey === 'layers' && ui.subTab.t2_s4 === 'glow')
+          ? ['fx-target-layers', 'fx-target-layers-gl']
+          : cfg.domIds;
+        scrollAndFlashTargets(targetIds);
+        toast('✎ Edycja: ' + cfg.label);
+      }
+
+      // Komponent czytelnego kafelka z Ptaszkiem (☑ / ☐) oraz opcjonalnym przyciskiem „✎ Edytuj”
+      function makeCheckTile(label, getOn, setOn, getMeta, opts) {
+        const hasEdit = Boolean(opts && typeof opts.onEdit === 'function');
+        const isGridCard = Boolean(hasEdit && opts && opts.gridCard);
+        const root = el(hasEdit ? 'div' : 'button', 'chk-tile' + (isGridCard ? ' chk-grid-card' : ''));
+        if (!hasEdit) root.type = 'button';
+
         const left = el('span', 'flex items-center gap-2 min-w-0');
         const box = el('span', 'chk-box', '✓');
         const txt = el('span', 'text-[11px] font-bold truncate', esc(label));
         left.append(box, txt);
-        const meta = getMeta ? el('span', 'chk-meta') : null;
-        if (meta) btn.append(left, meta); else btn.appendChild(left);
 
-        btn.addEventListener('click', () => {
+        const meta = getMeta ? el('span', 'chk-meta') : null;
+        let editBtn = null;
+        if (hasEdit) {
+          editBtn = el('button', 'chk-edit-btn', esc((opts && opts.editLabel) || '✎ Edytuj'));
+          editBtn.type = 'button';
+          editBtn.title = 'Przejdź bezpośrednio do ustawień tej funkcji';
+          editBtn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            opts.onEdit();
+          });
+        }
+
+        if (isGridCard) {
+          const botRow = el('div', 'flex items-center justify-between gap-1.5 pt-0.5 border-t border-white/5');
+          if (meta) botRow.appendChild(meta); else botRow.appendChild(el('span', ''));
+          botRow.appendChild(editBtn);
+          root.append(left, botRow);
+        } else if (hasEdit) {
+          const rightGrp = el('span', 'flex items-center gap-1.5 shrink-0');
+          if (meta) rightGrp.appendChild(meta);
+          rightGrp.appendChild(editBtn);
+          root.append(left, rightGrp);
+        } else {
+          if (meta) root.append(left, meta); else root.appendChild(left);
+        }
+
+        root.addEventListener('click', e => {
+          if (hasEdit && e.target.closest('.chk-edit-btn')) return;
           setOn(!getOn());
           syncUI();
           schedulePreview();
         });
         onSync(() => {
           const on = Boolean(getOn());
-          btn.classList.toggle('is-checked', on);
+          root.classList.toggle('is-checked', on);
           if (meta && getMeta) meta.textContent = getMeta();
         });
-        return btn;
+        return root;
       }
 
       // Pasek nagłówkowy sekcji z wyraźnym Ptaszkiem WŁ/WYŁ i opcjonalnym przygaszaniem kontrolek
@@ -4127,7 +5216,8 @@
                 buildActiveTab();
               }
             },
-            () => getLedFxMetaText(st, item.key)
+            () => getLedFxMetaText(st, item.key),
+            { gridCard: true, editLabel: '✎ Edytuj', onEdit: () => jumpToLedFxEditor(item.key) }
           ));
         });
         card.appendChild(grid);
@@ -4462,6 +5552,7 @@
           host.appendChild(makeAccordion('t2_s1', '1. Styl #30 i Płynny Oddech (Prosta Personalizacja)', () => st.led.hex.toUpperCase(), body => {
             // 12 szybkich próbek + trwały próbnik iOS
             const swBox = el('div', 'subcard p-2.5 space-y-2');
+            swBox.id = 'fx-target-main-color';
             const swGrid = el('div', 'grid grid-cols-3 sm:grid-cols-6 gap-1.5');
             LED_SWATCHES_12.forEach(sw => {
               const b = el('button', 'p-1.5 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer');
@@ -4501,7 +5592,7 @@
             swBox.appendChild(hslGrid);
             body.appendChild(swBox);
 
-            // Ptaszki składowych bazy #30 (Dioda, Ścianki 45°, Hotspot, Mgiełka Halo)
+            // Ptaszki składowych bazy #30 (Dioda, Ścianki 45°, Hotspot, Mgiełka Halo) + szybkie „✎ Edytuj”
             const coreChecks = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
             [
               { key: 'main', lbl: '💡 Dioda Główna' },
@@ -4509,23 +5600,34 @@
               { key: 'hot',  lbl: '🔥 Hotspot' },
               { key: 'halo', lbl: '☁️ Mgiełka Halo' }
             ].forEach(ck => {
-              coreChecks.appendChild(makeCheckTile(ck.lbl, () => isLedFxOn(st, ck.key), v => setLedFxOn(st, ck.key, v), () => getLedFxMetaText(st, ck.key)));
+              coreChecks.appendChild(makeCheckTile(
+                ck.lbl,
+                () => isLedFxOn(st, ck.key),
+                v => setLedFxOn(st, ck.key, v),
+                () => getLedFxMetaText(st, ck.key),
+                { gridCard: true, editLabel: '✎ Edytuj', onEdit: () => jumpToLedFxEditor(ck.key) }
+              ));
             });
             body.appendChild(coreChecks);
 
-            // Kluczowe suwaki efektu #30 (przesunięcie suwaka > 0 automatycznie zaznacza ptaszek!)
+            // Kluczowe suwaki efektu #30 (z kotwicami ID do szybkiego skoku „✎ Edytuj”)
             const mainSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
-            mainSliders.append(
-              makeSlider({ label: 'Moc Świecenia Diody', min: 0, max: 180, step: 2, hi: true, get: () => st.led.power, set: v => { st.led.power = v; if (v > 0) st.led.mainOn = true; }, unit: '%' }),
-              makeSlider({ label: 'Odbicie na Ściankach 45° i pod Ramką', min: 0, max: 160, step: 4, hi: true, get: () => st.led.wallBounce, set: v => { st.led.wallBounce = v; if (v > 0) st.led.wallOn = true; }, unit: '%' }),
-              makeSlider({ label: 'Wielkość Hotspotu (0% = Równy)', min: 0, max: 85, step: 1, get: () => st.led.hotSize, set: v => { st.led.hotSize = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotPower === 0) st.led.hotPower = 85; } }, format: v => v === 0 ? '0% (Równy)' : v + '%' }),
-              makeSlider({ label: 'Jasność Hotspotu', min: 0, max: 150, step: 2, get: () => st.led.hotPower, set: v => { st.led.hotPower = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotSize === 0) st.led.hotSize = 22; } }, unit: '%' }),
-              makeSlider({ label: 'Mgiełka Poświaty na Zewnątrz (Halo)', min: 0, max: 160, step: 4, get: () => st.led.halo, set: v => { st.led.halo = v; if (v > 0) st.led.haloOn = true; }, unit: '%' })
-            );
+            const slMainPwr  = makeSlider({ label: 'Moc Świecenia Diody', min: 0, max: 180, step: 2, hi: true, get: () => st.led.power, set: v => { st.led.power = v; if (v > 0) st.led.mainOn = true; }, unit: '%' });
+            const slWallBnc  = makeSlider({ label: 'Odbicie na Ściankach 45° i pod Ramką', min: 0, max: 160, step: 4, hi: true, get: () => st.led.wallBounce, set: v => { st.led.wallBounce = v; if (v > 0) st.led.wallOn = true; }, unit: '%' });
+            const slHotSize  = makeSlider({ label: 'Wielkość Hotspotu (0% = Równy)', min: 0, max: 85, step: 1, get: () => st.led.hotSize, set: v => { st.led.hotSize = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotPower === 0) st.led.hotPower = 85; } }, format: v => v === 0 ? '0% (Równy)' : v + '%' });
+            const slHotPwr   = makeSlider({ label: 'Jasność Hotspotu', min: 0, max: 150, step: 2, get: () => st.led.hotPower, set: v => { st.led.hotPower = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotSize === 0) st.led.hotSize = 22; } }, unit: '%' });
+            const slHaloBase = makeSlider({ label: 'Mgiełka Poświaty na Zewnątrz (Halo)', min: 0, max: 160, step: 4, get: () => st.led.halo, set: v => { st.led.halo = v; if (v > 0) st.led.haloOn = true; }, unit: '%' });
+            slMainPwr.id  = 'fx-target-main';
+            slWallBnc.id  = 'fx-target-wall';
+            slHotSize.id  = 'fx-target-hot';
+            slHotPwr.id   = 'fx-target-hot-pwr';
+            slHaloBase.id = 'fx-target-halo';
+            mainSliders.append(slMainPwr, slWallBnc, slHotSize, slHotPwr, slHaloBase);
             body.appendChild(mainSliders);
 
             // Odcień Hotspotu
             const tintRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            tintRow.id = 'fx-target-hot-tint';
             [
               { id: 'mint30', lbl: 'Miętowy #30 (Naturalny)' },
               { id: 'led',    lbl: 'Czysty Kolor LED' },
@@ -4548,7 +5650,11 @@
             // 6 Gotowych Płynnych Stylów Pulsowania z wyraźnym Ptaszkiem WŁ / WYŁ
             const pGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
             const pSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
-            body.appendChild(makeFxCheckHeader('🌊 Płynny Oddech / Pulsowanie LED (bez gaśnięcia klosza)', 'pulse', () => [pGrid, pSliders]));
+            const pHdr = makeFxCheckHeader('🌊 Płynny Oddech / Pulsowanie LED (bez gaśnięcia klosza)', 'pulse', () => [pGrid, pSliders]);
+            pHdr.id = 'fx-target-pulse';
+            pGrid.id = 'fx-target-pulse-grid';
+            pSliders.id = 'fx-target-pulse-sl';
+            body.appendChild(pHdr);
 
             PULSE_PRESETS_6.forEach(pp => {
               const b = el('button', 'pill-btn', esc(pp.name)); b.type = 'button';
@@ -4580,20 +5686,53 @@
             if (st.ring360) return 'Obwód 360°';
             return ['top','bottom','left','right'].filter(k => st.sides[k].on).length + ' bok(i)';
           }, body => {
-            // Przełączniki 4 boków + 360° z wyraźnymi Ptaszkami ☑ / ☐
+            // Przełączniki 4 boków + 360° z wyraźnymi Ptaszkami ☑ / ☐ oraz szybkim „✎ Edytuj” dla każdego boku
             const sideTogs = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
             ['top', 'bottom', 'left', 'right'].forEach(sk => {
-              sideTogs.appendChild(makeCheckTile(SIDE_LBL[sk], () => !st.ring360 && Boolean(st.sides[sk].on), () => {
-                st.led.mainOn = true;
-                if (st.ring360) { st.ring360 = false; ['top','bottom','left','right'].forEach(k => st.sides[k].on = (k === sk)); }
-                else st.sides[sk].on = !st.sides[sk].on;
-                if (st.sides[sk].on) st.activeSide = sk;
-              }));
+              sideTogs.appendChild(makeCheckTile(
+                SIDE_LBL[sk],
+                () => !st.ring360 && Boolean(st.sides[sk].on),
+                () => {
+                  st.led.mainOn = true;
+                  if (st.ring360) { st.ring360 = false; ['top','bottom','left','right'].forEach(k => st.sides[k].on = (k === sk)); }
+                  else st.sides[sk].on = !st.sides[sk].on;
+                  if (st.sides[sk].on) st.activeSide = sk;
+                },
+                () => st.sides[sk].wPct + '%',
+                {
+                  gridCard: true,
+                  editLabel: '✎ Edytuj',
+                  onEdit: () => {
+                    st.ring360 = false;
+                    st.activeSide = sk;
+                    ui.subTab.t2_s2 = 'sides';
+                    syncUI(); schedulePreview();
+                    scrollAndFlashTargets(['fx-target-side-sliders', 'fx-target-side-colors']);
+                    toast('✎ Edycja boku: ' + SIDE_LBL[sk]);
+                  }
+                }
+              ));
             });
-            sideTogs.appendChild(makeCheckTile('● Obwód 360°', () => Boolean(st.ring360), () => {
-              st.led.mainOn = true;
-              st.ring360 = !st.ring360;
-            }));
+            sideTogs.appendChild(makeCheckTile(
+              '● Obwód 360°',
+              () => Boolean(st.ring360),
+              () => {
+                st.led.mainOn = true;
+                st.ring360 = !st.ring360;
+              },
+              () => st.ringH + 'px',
+              {
+                gridCard: true,
+                editLabel: '✎ Edytuj',
+                onEdit: () => {
+                  st.ring360 = true;
+                  ui.subTab.t2_s2 = 'sides';
+                  syncUI(); schedulePreview();
+                  scrollAndFlashTargets(['fx-target-side-sliders']);
+                  toast('✎ Edycja: Pierścień Obwód 360°');
+                }
+              }
+            ));
             body.appendChild(sideTogs);
 
             // Tryb synchronizacji wymiarów boków
@@ -4640,6 +5779,7 @@
 
             // MATRYCA NIEZALEŻNYCH KOLORÓW I MOCY DLA KAŻDEGO Z 4 BOKÓW (Dioda + Ramka + Poświata + Blaszka)
             const mcCard = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/40');
+            mcCard.id = 'fx-target-side-colors';
             mcCard.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0]', '🎨 Osobny Kolor i Moc LED dla Każdego z 4 Boków (Dioda + Ramka + Poświata):'));
 
             const mcPresets = el('div', 'flex flex-wrap gap-1.5');
@@ -4724,6 +5864,7 @@
 
             // 6 suwaków indywidualnego boku
             const sGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            sGrid.id = 'fx-target-side-sliders';
             sGrid.append(
               makeSlider({
                 label: 'Szerokość Paska', dynLabel: () => st.ring360 ? 'Pierścień 360°' : ('Szerokość (' + SIDE_LBL[st.activeSide] + ')'),
@@ -4817,6 +5958,9 @@
             const bzRow = el('div', 'grid grid-cols-3 gap-1.5');
             const bzSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
             const bzHdr = makeFxCheckHeader('🔥 Paląca się Gorąca Ramka CNC', 'burn', () => [bzRow, bzSliders]);
+            bzHdr.id = 'fx-target-burn';
+            bzRow.id = 'fx-target-burn-row';
+            bzSliders.id = 'fx-target-burn-sl';
             body.appendChild(bzHdr);
 
             [
@@ -4869,11 +6013,18 @@
 
             // PODSEKCJA 3A: METALOWA RAMKA I BRZEGI RAMKI Z PTASZKIEM WŁ / WYŁ (+ SZYBKI PTASZEK PALENIA RAMKI)
             const frCard = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/35');
+            frCard.id = 'fx-target-frameGlow';
             const fmGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
             const frSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
             const frColRow = el('div', 'flex flex-wrap items-center gap-1.5');
             frCard.appendChild(makeFxCheckHeader('🔩 A. Optyka Podświetlenia Brzegów Ramki', 'frameGlow', () => [fmGrid, frSliders, frColRow]));
-            frCard.appendChild(makeCheckTile('🔥 Palenie Gorącej Ramki CNC (Żar na Metalu)', () => isLedFxOn(st, 'burn'), v => setLedFxOn(st, 'burn', v), () => getLedFxMetaText(st, 'burn')));
+            frCard.appendChild(makeCheckTile(
+              '🔥 Palenie Gorącej Ramki CNC (Żar na Metalu)',
+              () => isLedFxOn(st, 'burn'),
+              v => setLedFxOn(st, 'burn', v),
+              () => getLedFxMetaText(st, 'burn'),
+              { editLabel: '✎ Edytuj', onEdit: () => jumpToLedFxEditor('burn') }
+            ));
 
             [
               { id: 'innerRim',   lbl: 'Brzeg Wewnętrzny' },
@@ -4958,6 +6109,7 @@
 
             // PODSEKCJA 3B: ODBICIE ŚWIATŁA I STOŻEK NA BLASZCE Z PTASZKAMI WŁ / WYŁ
             const plCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/30');
+            plCard.id = 'fx-target-beam';
             const pmGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
             const plSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
             plCard.appendChild(makeFxCheckHeader('🔦 B1. Latarka / Stożek Światła na Blaszce', 'beam', () => [pmGrid]));
@@ -4993,7 +6145,13 @@
             });
             plCard.appendChild(pmGrid);
 
-            plCard.appendChild(makeCheckTile('⭕ B2. Świetlisty Rant Wewnętrznej Blaszki', () => isLedFxOn(st, 'plateEdge'), v => setLedFxOn(st, 'plateEdge', v), () => getLedFxMetaText(st, 'plateEdge')));
+            plCard.appendChild(makeCheckTile(
+              '⭕ B2. Świetlisty Rant Wewnętrznej Blaszki',
+              () => isLedFxOn(st, 'plateEdge'),
+              v => setLedFxOn(st, 'plateEdge', v),
+              () => getLedFxMetaText(st, 'plateEdge'),
+              { editLabel: '✎ Edytuj', onEdit: () => jumpToLedFxEditor('plateEdge') }
+            ));
 
             plSliders.append(
               makeSlider({
@@ -5040,33 +6198,48 @@
                 set: v => { st.led.opticsPreset = 'custom'; st.led.plateCore = v; },
                 unit: '%'
               }),
-              makeSlider({
-                label: 'Świetlisty Rant Wewnętrznej Blaszki', min: 0, max: 160, step: 4, hi: true,
-                get: () => num(st.led.plateEdgeGlow, 0),
-                set: v => { st.led.opticsPreset = 'custom'; st.led.plateEdgeGlow = v; if (v > 0) st.led.plateEdgeOn = true; },
-                unit: '%'
-              }),
-              makeSlider({
-                label: 'Rozciągnięcie Rantu Blaszki (do 360°)', min: 15, max: 100, step: 1,
-                get: () => num(st.led.plateEdgeSpread, 72),
-                set: v => {
-                  st.led.plateEdgeOn = true;
-                  st.led.opticsPreset = 'custom'; st.led.plateEdgeSpread = v;
-                  if (num(st.led.plateEdgeGlow, 0) === 0) st.led.plateEdgeGlow = 84;
-                },
-                format: v => v >= 99 ? '100% (Pełne 360°)' : v + '%'
-              })
+              (() => {
+                const s = makeSlider({
+                  label: 'Świetlisty Rant Wewnętrznej Blaszki', min: 0, max: 160, step: 4, hi: true,
+                  get: () => num(st.led.plateEdgeGlow, 0),
+                  set: v => { st.led.opticsPreset = 'custom'; st.led.plateEdgeGlow = v; if (v > 0) st.led.plateEdgeOn = true; },
+                  unit: '%'
+                });
+                s.id = 'fx-target-plateEdge';
+                return s;
+              })(),
+              (() => {
+                const s = makeSlider({
+                  label: 'Rozciągnięcie Rantu Blaszki (do 360°)', min: 15, max: 100, step: 1,
+                  get: () => num(st.led.plateEdgeSpread, 72),
+                  set: v => {
+                    st.led.plateEdgeOn = true;
+                    st.led.opticsPreset = 'custom'; st.led.plateEdgeSpread = v;
+                    if (num(st.led.plateEdgeGlow, 0) === 0) st.led.plateEdgeGlow = 84;
+                  },
+                  format: v => v >= 99 ? '100% (Pełne 360°)' : v + '%'
+                });
+                s.id = 'fx-target-plateEdge-sp';
+                return s;
+              })()
             );
             plCard.appendChild(plSliders);
             body.appendChild(plCard);
 
             // PODSEKCJA 3C: POŚWIATA ZEWNĘTRZNA ZA RAMKĄ Z PTASZKIEM WŁ / WYŁ
             const outCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-500/30');
+            outCard.id = 'fx-target-outerGlow';
             const ozGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
             const outSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
             const outColRow = el('div', 'flex flex-wrap items-center gap-1.5');
             outCard.appendChild(makeFxCheckHeader('🌟 C. Poświata Zewnętrzna poza Ramką (Aura)', 'outerGlow', () => [ozGrid, outColRow]));
-            outCard.appendChild(makeCheckTile('☁️ Klasyczna Mgiełka Halo przy Diodzie (#30)', () => isLedFxOn(st, 'halo'), v => setLedFxOn(st, 'halo', v), () => getLedFxMetaText(st, 'halo')));
+            outCard.appendChild(makeCheckTile(
+              '☁️ Klasyczna Mgiełka Halo przy Diodzie (#30)',
+              () => isLedFxOn(st, 'halo'),
+              v => setLedFxOn(st, 'halo', v),
+              () => getLedFxMetaText(st, 'halo'),
+              { editLabel: '✎ Edytuj', onEdit: () => scrollAndFlashTargets(['fx-target-halo3c']) }
+            ));
 
             [
               { id: 'led',  lbl: 'Nad Diodą (#30)' },
@@ -5106,12 +6279,16 @@
                 set: v => { st.led.opticsPreset = 'custom'; st.led.outerBlur = v; if (num(st.led.outerGlow, 0) === 0) st.led.outerGlow = 96; },
                 unit: ' px'
               }),
-              makeSlider({
-                label: 'Klasyczna Mgiełka przy Diodzie (#30)', min: 0, max: 160, step: 4,
-                get: () => st.led.halo,
-                set: v => { st.led.halo = v; if (v > 0) st.led.haloOn = true; },
-                unit: '%'
-              })
+              (() => {
+                const s = makeSlider({
+                  label: 'Klasyczna Mgiełka przy Diodzie (#30)', min: 0, max: 160, step: 4,
+                  get: () => st.led.halo,
+                  set: v => { st.led.halo = v; if (v > 0) st.led.haloOn = true; },
+                  unit: '%'
+                });
+                s.id = 'fx-target-halo3c';
+                return s;
+              })()
             );
             outCard.appendChild(outSliders);
             [
@@ -5208,6 +6385,7 @@
 
             // 1. Pasek dodawania nowej warstwy + 6 gotowych presetów warstw 1-klik
             const addCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/40');
+            addCard.id = 'fx-target-layers';
             const addTop = el('div', 'flex flex-wrap items-center justify-between gap-2');
             const bAddNew = el('button', 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-b from-[#34d399] to-[#0e9f74] text-[#04130e] cursor-pointer', '➕ Dodaj Nową Warstwę Kształtu LED');
             bAddNew.type = 'button';
@@ -5286,8 +6464,18 @@
                   else item.on = !item.on;
                   refreshStackUI(); syncUI(); schedulePreview();
                 });
+                const bEditLayer = el('button', 'chk-edit-btn', '✎ Edytuj');
+                bEditLayer.type = 'button';
+                bEditLayer.addEventListener('click', () => {
+                  st.ledLayers.activeIdx = idx;
+                  if (ui.subTab.t2_s4 !== 'glow' && ui.subTab.t2_s4 !== 'pos') ui.subTab.t2_s4 = 'glow';
+                  refreshStackUI(); syncUI();
+                  scrollAndFlashTargets([ui.subTab.t2_s4 === 'pos' ? posCard : 'fx-target-layers-gl']);
+                  toast('✎ Edycja warstwy W' + (idx + 1) + ': ' + shMeta.name);
+                });
                 tools.append(
                   bChkLayer,
+                  bEditLayer,
                   mkTool('⧉', 'bg-sky-500/20 text-sky-200', () => {
                     const cp = clone(item); cp.id = 'll_' + Date.now(); cp.ox = num(cp.ox, 0) + 12; cp.oy = num(cp.oy, 0) + 10;
                     arr.splice(idx + 1, 0, cp); st.ledLayers.activeIdx = idx + 1;
@@ -5319,6 +6507,7 @@
 
             // 2. WYBÓR KSZTAŁTU Z LISTY 18 KSZTAŁTÓW LED (Z WEKTOROWYMI MINI-IKONAMI PODGLĄDU!)
             const shCard = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/35');
+            shCard.id = 'fx-target-layers-sh';
             shCard.appendChild(el('div', 'text-xs font-bold text-[#f3dfc0]', '📐 A. Wybierz Kształt Świetlny LED z Listy (18 Wektorowych Brył):'));
             const shGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
             LED_SHAPES_18.forEach(sh => {
@@ -5341,6 +6530,7 @@
 
             // 3. JAK KSZTAŁT MA ŚWIECIĆ (6 FIZYCZNYCH STYLÓW + KOLOR + RDZEŃ + 10 SUWAKÓW OPTYKI + ANIMACJA FLOW)
             const glCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
+            glCard.id = 'fx-target-layers-gl';
             glCard.appendChild(el('div', 'text-xs font-bold text-emerald-300', '💡 B. Jak Kształt Ma Świecić (Styl Klosza, Poświata, Wypełnienie i Animacja):'));
 
             const gsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
@@ -6134,9 +7324,23 @@
 
             // Świecący Kontur Obwodowy 360° w Szczelinie CAD z Ptaszkiem WŁ / WYŁ
             const rimBox = el('div', 'subcard p-2.5 space-y-2 border border-amber-500/30 mt-1');
+            rimBox.id = 'fx-target-rimGlow';
             const rimSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
             const rcRow = el('div', 'flex flex-wrap items-center gap-1.5');
-            rimBox.appendChild(makeFxCheckHeader('⚡ Świecący Kontur Obwodowy 360° w Szczelinie (Styl Foto #1 / #2)', 'rimGlow', () => [rcRow]));
+            const rimTopRow = el('div', 'flex items-center gap-1.5');
+            const rimHdrBtn = makeFxCheckHeader('⚡ Świecący Kontur Obwodowy 360° w Szczelinie (Styl Foto #1 / #2)', 'rimGlow', () => [rcRow]);
+            rimHdrBtn.classList.add('flex-1');
+            const bBackLed = el('button', 'chk-edit-btn !py-2 !px-2.5 shrink-0', '↩ 💡 LED');
+            bBackLed.type = 'button';
+            bBackLed.title = 'Wróć do tablicy Ptaszków LED';
+            bBackLed.addEventListener('click', () => {
+              ui.tab = 2;
+              document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 2));
+              buildActiveTab();
+              document.getElementById('workspace').scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            rimTopRow.append(rimHdrBtn, bBackLed);
+            rimBox.appendChild(rimTopRow);
 
             rimSliders.append(
               makeSlider({ label: 'Moc Konturu 360°', min: 0, max: 160, step: 4, hi: true, get: () => num(st.frame.rimGlow, 0), set: v => { st.frame.rimGlow = v; if (v > 0) st.frame.rimGlowOn = true; }, unit: '%' }),
@@ -6205,17 +7409,30 @@
             }
           };
 
-          const tsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+          const tsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
           TEXT_STYLES_8.forEach(ts => {
             const b = el('button', 'pill-btn', esc(ts.name)); b.type = 'button';
             b.addEventListener('click', () => {
+              if (ts.catalogRef) {
+                const catP = LETTER_CATALOG_STYLES_30.find(x => x.id === ts.catalogRef);
+                if (catP) { applyLetterCatalogPreset(st, catP); st.typo.presetId = ts.id; syncUI(); schedulePreview(); return; }
+              }
               if (ts.hero === 'MENU') { applyHero3dWord('MENU', 86, 7, 115, false); syncUI(); schedulePreview(); return; }
               if (ts.hero === 'START') { applyHero3dWord('START', 80, 6, 113, false); syncUI(); schedulePreview(); return; }
+              st.typo.catalogStyleId = '';
               st.typo.presetId = ts.id; st.typo.on = ts.on; st.typo.style = ts.st;
               st.typo.align = ts.al; st.typo.fontId = ts.f1; st.typo.color = ts.c1;
               if (ts.metal) st.typo.metalId = ts.metal;
-              if (ts.st === 'cnc3d' && st.typo.s1 < 44 && !st.typo.l2.trim()) st.typo.s1 = 76;
-              if (ts.st !== 'cnc3d' && ts.id !== 'counter' && st.typo.s1 > 52 && st.typo.l2.trim().length > 0) {
+              if (ts.id === 'puffyCake') {
+                st.typo.cakeMulti = true;
+                if (st.typo.s1 < 52) st.typo.s1 = 68;
+                st.typo.tracking = 2.5;
+              } else if (ts.id === 'balloonGold' || ts.id === 'royalGoldD') {
+                if (st.typo.s1 < 48) st.typo.s1 = 66;
+                st.typo.tracking = 3;
+              } else if (ts.st === 'cnc3d' && st.typo.s1 < 44 && !st.typo.l2.trim()) {
+                st.typo.s1 = 76;
+              } else if (ts.st !== 'cnc3d' && ts.id !== 'counter' && st.typo.s1 > 52 && st.typo.l2.trim().length > 0) {
                 st.typo.s1 = 27; st.typo.tracking = 0; st.typo.scaleX = 100; st.typo.uppercase = false;
               }
               if (ts.bdg && !st.typo.badge) st.typo.badge = '100%';
@@ -6345,24 +7562,592 @@
           );
           cncBox.appendChild(cncSliders);
 
+          // Dodatkowe opcje dla stylów Balon / CAKE / Królewskie Złoto 3D (Wzory Foto #1, #2, #3)
+          const balloonBox = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/40 mt-2');
+          balloonBox.appendChild(el('div', 'text-xs font-bold text-[#f3dfc0]', '🍬 Parametry Stylów Balonowych 3D (Złoty Balon „A” / Puszysty „CAKE” / Królewskie „D”):'));
+          const balStyleBtns = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+          [
+            { id: 'balloonGold', lbl: '🟡 Złoty Balon 3D („A”)', fn: 'fredoka',  col: '#f5d77f' },
+            { id: 'puffyCake',   lbl: '🍬 Puszysty „CAKE” 3D',   fn: 'dynapuff', col: '#f3aec8' },
+            { id: 'royalGoldD',  lbl: '👑 Królewskie Złoto („D”)',fn: 'playfair', col: '#facc15' }
+          ].forEach(bs => {
+            const b = el('button', 'pill-btn !text-[11px]', esc(bs.lbl)); b.type = 'button';
+            b.addEventListener('click', () => {
+              st.typo.on = true; st.typo.style = bs.id; st.typo.presetId = bs.id;
+              st.typo.fontId = bs.fn; st.typo.color = bs.col;
+              if (bs.id === 'puffyCake') st.typo.cakeMulti = true;
+              if (st.typo.s1 < 48) st.typo.s1 = 66;
+              syncUI(); schedulePreview();
+            });
+            onSync(() => b.classList.toggle('gold-on', st.typo.style === bs.id));
+            balStyleBtns.appendChild(b);
+          });
+          balloonBox.appendChild(balStyleBtns);
+
+          balloonBox.appendChild(makeCheckTile(
+            '🌈 Wielokolorowy Pastel „CAKE” (Każda litera w innym pastelowym kolorze)',
+            () => Boolean(st.typo.cakeMulti) && st.typo.style === 'puffyCake',
+            val => { st.typo.on = true; st.typo.style = 'puffyCake'; st.typo.presetId = 'puffyCake'; st.typo.cakeMulti = Boolean(val); },
+            () => (st.typo.style === 'puffyCake' && st.typo.cakeMulti) ? 'PASTEL' : '1 KOLOR'
+          ));
+
+          const balSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          balSliders.append(
+            makeSlider({
+              label: 'Grubość Obwódki / Rantu Balonu 3D', min: 35, max: 200, step: 5, hi: true,
+              get: () => num(st.typo.balloonRim, 100),
+              set: v => { st.typo.on = true; if (!['balloonGold','puffyCake','royalGoldD'].includes(st.typo.style)) st.typo.style = 'balloonGold'; st.typo.balloonRim = v; },
+              unit: '%'
+            }),
+            makeSlider({
+              label: 'Wypukły Połysk Kopuły 3D (Gloss)', min: 0, max: 180, step: 5, hi: true,
+              get: () => num(st.typo.domeGloss, 100),
+              set: v => { st.typo.on = true; if (!['balloonGold','puffyCake','royalGoldD'].includes(st.typo.style)) st.typo.style = 'balloonGold'; st.typo.domeGloss = v; },
+              unit: '%'
+            })
+          );
+          balloonBox.appendChild(balSliders);
+          cncBox.appendChild(balloonBox);
+
           const bSub3d = el('button', 'pill-btn w-full !py-1.5 !text-[11px]'); bSub3d.type = 'button';
           bSub3d.addEventListener('click', () => { st.typo.apply3dSub = !st.typo.apply3dSub; syncUI(); schedulePreview(); });
           onSync(() => {
-            bSub3d.textContent = st.typo.apply3dSub ? '✓ Pełny Metal 3D również na 2. linii (Podtytule): WŁ' : 'Podtytuł (Linia 2): Lekki płaski metal (czytelny dla małych SN)';
+            bSub3d.textContent = st.typo.apply3dSub ? '✓ Pełny Styl 3D również na 2. linii (Podtytule): WŁ' : 'Podtytuł (Linia 2): Czytelny lekki metal (dla małych SN)';
             bSub3d.classList.toggle('on', Boolean(st.typo.apply3dSub));
           });
           cncBox.appendChild(bSub3d);
           body.appendChild(cncBox);
 
-          const fnRow = el('div', 'grid grid-cols-2 sm:grid-cols-6 gap-1.5');
-          FONTS_10.forEach(fn => {
-            const b = el('button', 'pill-btn truncate', esc(fn.name)); b.type = 'button';
-            b.style.fontFamily = fn.fam;
-            b.addEventListener('click', () => { st.typo.on = true; st.typo.fontId = fn.id; syncUI(); schedulePreview(); });
-            onSync(() => b.classList.toggle('on', st.typo.fontId === fn.id));
-            fnRow.appendChild(b);
+          // =========================================================================
+          // ROZWIJANY KATALOG LITER I CZCIONEK (30 GOTOWYCH STYLÓW LITER + 61 CZCIONEK)
+          // =========================================================================
+          const fontCatalogBox = el('div', 'font-cat-wrap');
+          const fcHead = el('div', 'font-cat-head');
+          const fcLeft = el('div', 'flex items-center gap-2 min-w-0 flex-1');
+          fcLeft.appendChild(el('span', 'text-[11px] font-extrabold text-emerald-300 shrink-0', '🔤 Katalog Liter:'));
+          const fcCurName = el('span', 'text-sm font-bold text-white truncate');
+          const fcCurTag  = el('span', 'chk-meta hidden sm:inline-block');
+          fcLeft.append(fcCurName, fcCurTag);
+
+          const fcRight = el('div', 'flex items-center gap-1 shrink-0');
+          const stepCatalogItem = delta => {
+            st.typo.on = true;
+            const filt = ui.fontCatFilter || 'styles_all';
+            if (filt === 'styles_all' || filt === 'st_texglow' || filt === 'st_cleanui') {
+              const pool = filt === 'styles_all' ? LETTER_CATALOG_STYLES_30 : LETTER_CATALOG_STYLES_30.filter(x => x.grp === filt);
+              const curIdx = Math.max(0, pool.findIndex(x => x.id === st.typo.catalogStyleId));
+              const nextP = pool[(curIdx + delta + pool.length) % pool.length];
+              applyLetterCatalogPreset(st, nextP);
+            } else {
+              const pool = filt === 'all' ? FONTS_10 : FONTS_10.filter(x => x.cat === filt);
+              const arr = pool.length ? pool : FONTS_10;
+              const curIdx = Math.max(0, arr.findIndex(x => x.id === st.typo.fontId));
+              const nextF = arr[(curIdx + delta + arr.length) % arr.length];
+              st.typo.fontId = nextF.id;
+            }
+            syncUI(); schedulePreview();
+          };
+          const bFnPrev = el('button', 'px-2 py-1 rounded-lg text-xs font-bold bg-[#141e2e] border border-white/15 text-slate-200 cursor-pointer', '◀');
+          bFnPrev.type = 'button';
+          bFnPrev.title = 'Poprzedni wzór z aktywnej kategorii katalogu';
+          bFnPrev.addEventListener('click', e => { e.stopPropagation(); stepCatalogItem(-1); });
+
+          const bFnNext = el('button', 'px-2 py-1 rounded-lg text-xs font-bold bg-[#141e2e] border border-white/15 text-slate-200 cursor-pointer', '▶');
+          bFnNext.type = 'button';
+          bFnNext.title = 'Następny wzór z aktywnej kategorii katalogu';
+          bFnNext.addEventListener('click', e => { e.stopPropagation(); stepCatalogItem(1); });
+
+          const bFnToggle = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 cursor-pointer');
+          bFnToggle.type = 'button';
+          fcRight.append(bFnPrev, bFnNext, bFnToggle);
+          fcHead.append(fcLeft, fcRight);
+
+          const fcPanel = el('div', 'font-cat-panel space-y-2');
+
+          // Wyszukiwarka czcionek i stylów liter (16px = zero auto-zoomu na iOS!)
+          const srchRow = el('div', 'flex items-center gap-1.5');
+          const srchInp = document.createElement('input');
+          srchInp.type = 'text';
+          srchInp.placeholder = '🔍 Szukaj liter lub czcionki (np. Inox, iOS, Złoto, Lato, Karbon, SN)...';
+          srchInp.className = 'flex-1 bg-[#0e1522] border border-white/15 rounded-lg px-2.5 py-1 text-white outline-none';
+          srchInp.value = ui.fontSearch || '';
+          const bClrSrch = el('button', 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300 cursor-pointer', '✕');
+          bClrSrch.type = 'button';
+          srchInp.addEventListener('input', () => { ui.fontSearch = srchInp.value; syncUI(); });
+          bClrSrch.addEventListener('click', () => { ui.fontSearch = ''; srchInp.value = ''; syncUI(); });
+          onSync(() => { bClrSrch.style.display = (ui.fontSearch || '').trim() ? 'inline-flex' : 'none'; });
+          srchRow.append(srchInp, bClrSrch);
+          fcPanel.appendChild(srchRow);
+
+          // Pasek kategorii katalogu (Gotowe Litery z Teksturą+Poświatą / Zwykłe Litery UI / 61 Czcionek)
+          const catBar = el('div', 'flex flex-wrap gap-1');
+          FONT_CATEGORIES_6.forEach(cat => {
+            const cb = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold border cursor-pointer transition-all', esc(cat.lbl));
+            cb.type = 'button';
+            cb.addEventListener('click', () => {
+              ui.fontCatFilter = cat.id;
+              syncUI();
+            });
+            onSync(() => {
+              const act = (ui.fontCatFilter || 'styles_all') === cat.id;
+              const isPresetTab = cat.id.startsWith('st');
+              cb.style.background  = act ? (isPresetTab ? 'rgba(212, 180, 131, 0.26)' : 'rgba(16, 185, 120, 0.24)') : '#0e1522';
+              cb.style.borderColor = act ? (isPresetTab ? '#f3dfc0' : '#34d399') : '#1e2b3e';
+              cb.style.color       = act ? '#ffffff' : '#94a3b8';
+            });
+            catBar.appendChild(cb);
           });
-          body.appendChild(fnRow);
+          fcPanel.appendChild(catBar);
+
+          // Przewijana lista: 30 Gotowych Stylów Liter (Tekstura+Poświata oraz Zwykłe UI) + 61 Samych Czcionek
+          const fcScroll = el('div', 'font-cat-scroll');
+          const fcGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+
+          const divTexGlow = el('div', 'cat-sec-div gold', '✨ Czytelne Litery z Nałożoną Teksturą i Poświatą (1-Klik = Font + Tekstura + Światło):');
+          fcGrid.appendChild(divTexGlow);
+
+          const buildPresetCard = (ps, idxNum) => {
+            const foObj = FONTS_10.find(x => x.id === ps.fontId) || FONTS_10[0];
+            const isTex = ps.grp === 'st_texglow';
+            const card = el('button', 'font-opt-card' + (isTex ? ' is-tex-card' : ''));
+            card.type = 'button';
+
+            const topMeta = el('div', 'w-full flex items-center justify-between gap-1.5');
+            topMeta.append(
+              el('span', 'text-[10.5px] font-bold text-slate-200 truncate', idxNum + '. ' + esc(ps.name)),
+              el('span', 'text-[9.5px] mono px-1.5 py-0.5 rounded shrink-0 ' + (isTex ? 'bg-amber-500/20 text-[#fde68a]' : 'bg-emerald-500/15 text-emerald-200'), esc(ps.tag))
+            );
+
+            const sampleEl = el('div', 'text-[18px] leading-tight truncate w-full py-0.5');
+            sampleEl.style.fontFamily = foObj.fam;
+            sampleEl.style.fontWeight = String(foObj.fixedW || ps.weight || 700);
+            sampleEl.style.color = ps.color || '#ffffff';
+
+            const subEl = el('div', 'text-[9.5px] text-slate-400 truncate w-full', esc(ps.sub));
+            card.append(topMeta, sampleEl, subEl);
+
+            card.addEventListener('click', () => {
+              applyLetterCatalogPreset(st, ps);
+              syncUI(); schedulePreview();
+              toast((isTex ? '✨ Styl liter: ' : '📱 Czysty UI: ') + ps.name);
+            });
+
+            onSync(() => {
+              const q = (ui.fontSearch || '').trim().toLowerCase();
+              const filt = ui.fontCatFilter || 'styles_all';
+              let vis = false;
+              if (q) {
+                vis = ps.name.toLowerCase().includes(q) || ps.sub.toLowerCase().includes(q) || ps.tag.toLowerCase().includes(q) || foObj.name.toLowerCase().includes(q);
+              } else {
+                vis = (filt === 'styles_all' || filt === ps.grp);
+              }
+              card.style.display = vis ? 'flex' : 'none';
+              card.classList.toggle('is-sel', st.typo.catalogStyleId === ps.id);
+
+              const rawPreview = (st.typo.l1 || '').trim() || 'Spin Win • SPW-01';
+              sampleEl.textContent = st.typo.uppercase ? rawPreview.toUpperCase() : rawPreview;
+              if (ps.glowOn) {
+                const gCol = ps.glowMode === 'led' ? st.led.hex : (ps.glowHex || '#38bdf8');
+                sampleEl.style.textShadow = '0 0 10px ' + gCol + ', 0 2px 4px rgba(0,0,0,0.85)';
+              } else if (ps.shadOn) {
+                sampleEl.style.textShadow = '0 2px 4px rgba(0,0,0,0.72)';
+              } else {
+                sampleEl.style.textShadow = 'none';
+              }
+            });
+            return card;
+          };
+
+          const texPresets = LETTER_CATALOG_STYLES_30.filter(x => x.grp === 'st_texglow');
+          const uiPresets  = LETTER_CATALOG_STYLES_30.filter(x => x.grp === 'st_cleanui');
+          texPresets.forEach((ps, idx) => fcGrid.appendChild(buildPresetCard(ps, idx + 1)));
+
+          const divCleanUi = el('div', 'cat-sec-div', '📱 Zwykłe, Maksymalnie Czytelne Litery Aplikacji UI (Czysty Tekst bez Poświat i Tekstur):');
+          fcGrid.appendChild(divCleanUi);
+          uiPresets.forEach((ps, idx) => fcGrid.appendChild(buildPresetCard(ps, idx + 1)));
+
+          const divFonts61 = el('div', 'cat-sec-div', '🔤 Katalog Samych Kroju Czcionek (61 Fontów — zmienia sam krój, zachowuje Twoje efekty):');
+          fcGrid.appendChild(divFonts61);
+
+          FONTS_10.forEach((fn, fIdx) => {
+            const card = el('button', 'font-opt-card');
+            card.type = 'button';
+            const topMeta = el('div', 'w-full flex items-center justify-between gap-1.5');
+            topMeta.append(
+              el('span', 'text-[10.5px] font-bold text-slate-300 truncate', (fIdx + 1) + '. ' + esc(fn.name)),
+              el('span', 'text-[9.5px] mono px-1.5 py-0.5 rounded bg-white/5 text-[#e5cfa9] shrink-0', esc(fn.tag || ''))
+            );
+            const sampleEl = el('div', 'text-[18px] leading-tight text-white truncate w-full pt-0.5');
+            sampleEl.style.fontFamily = fn.fam;
+            sampleEl.style.fontWeight = String(fn.fixedW || 700);
+            card.append(topMeta, sampleEl);
+
+            card.addEventListener('click', () => {
+              st.typo.on = true;
+              st.typo.fontId = fn.id;
+              st.typo.catalogStyleId = '';
+              if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+              syncUI(); schedulePreview();
+            });
+            onSync(() => {
+              const q = (ui.fontSearch || '').trim().toLowerCase();
+              const filt = ui.fontCatFilter || 'styles_all';
+              let vis = false;
+              if (q) {
+                vis = fn.name.toLowerCase().includes(q) || (fn.tag || '').toLowerCase().includes(q) || fn.id.toLowerCase().includes(q);
+              } else if (!filt.startsWith('st')) {
+                vis = (filt === 'all' || filt === fn.cat);
+              }
+              card.style.display = vis ? 'flex' : 'none';
+              card.classList.toggle('is-sel', !st.typo.catalogStyleId && st.typo.fontId === fn.id);
+              const rawPreview = (st.typo.l1 || '').trim() || 'Spin Win • SPW-01';
+              sampleEl.textContent = st.typo.uppercase ? rawPreview.toUpperCase() : rawPreview;
+            });
+            fcGrid.appendChild(card);
+          });
+
+          onSync(() => {
+            const q = (ui.fontSearch || '').trim();
+            const filt = ui.fontCatFilter || 'styles_all';
+            divTexGlow.style.display = (!q && (filt === 'styles_all' || filt === 'st_texglow')) ? 'block' : (q ? 'block' : 'none');
+            divCleanUi.style.display = (!q && (filt === 'styles_all' || filt === 'st_cleanui')) ? 'block' : (q ? 'block' : 'none');
+            divFonts61.style.display = (!q && !filt.startsWith('st')) ? 'block' : (q ? 'block' : 'none');
+          });
+
+          fcScroll.appendChild(fcGrid);
+          fcPanel.appendChild(fcScroll);
+
+          fcHead.addEventListener('click', () => {
+            ui.fontCatalogOpen = !ui.fontCatalogOpen;
+            syncUI();
+            setTimeout(updateScrollRail, 80);
+          });
+          onSync(() => {
+            const curF = FONTS_10.find(x => x.id === st.typo.fontId) || FONTS_10[0];
+            const curPreset = st.typo.catalogStyleId ? LETTER_CATALOG_STYLES_30.find(x => x.id === st.typo.catalogStyleId) : null;
+            fcCurName.textContent = curPreset ? curPreset.name : curF.name;
+            fcCurName.style.fontFamily = curF.fam;
+            fcCurName.style.fontWeight = String(curF.fixedW || 700);
+            const fxCount = (st.typo.fxTexOn ? 1 : 0) + (st.typo.fxGlowOn ? 1 : 0) + (st.typo.fxShadowOn ? 1 : 0) + (st.typo.fxBacklightOn ? 1 : 0);
+            fcCurTag.textContent = curPreset ? curPreset.tag : (fxCount > 0 ? (curF.tag + ' • ' + fxCount + ' FX') : (curF.tag || 'Czysty'));
+            fcPanel.style.display = ui.fontCatalogOpen ? 'block' : 'none';
+            bFnToggle.textContent = ui.fontCatalogOpen ? '▲ Zwiń' : '▾ Katalog (91)';
+          });
+          fontCatalogBox.append(fcHead, fcPanel);
+          body.appendChild(fontCatalogBox);
+
+          // =========================================================================
+          // SZYBKI PASEK 4 EFEKTÓW LITER: TEKSTURA, POŚWIATA, CIEŃ, PODŚWIETLENIE
+          // =========================================================================
+          const jumpToTypoFx = targetId => {
+            ui.subTab.t5_s1 = 'lightfx';
+            syncUI();
+            scrollAndFlashTargets([targetId]);
+          };
+
+          const typoFxQuickCard = el('div', 'subcard p-2 space-y-1.5 border border-emerald-500/35');
+          const tfxTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+          tfxTop.appendChild(el('span', 'text-[11px] font-extrabold text-emerald-300', '✨ Tekstura i Światło na Literach (Działa z każdą czcionką):'));
+          const tfxQuickBtns = el('div', 'flex items-center gap-1');
+
+          const bPlainUi = el('button', 'px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-700/60 text-slate-100 border border-white/15 cursor-pointer', '🧼 Zwykłe Czyste UI');
+          bPlainUi.type = 'button';
+          bPlainUi.addEventListener('click', () => {
+            st.typo.on = true;
+            st.typo.style = 'solid';
+            st.typo.presetId = 'ios';
+            st.typo.catalogStyleId = '';
+            Object.assign(st.typo, { fxTexOn: false, fxGlowOn: false, fxShadowOn: false, fxBacklightOn: false });
+            syncUI(); schedulePreview();
+            toast('Ustawiono czyste, zwykłe litery aplikacyjne (bez tekstur i poświat)');
+          });
+
+          const bAllFx = el('button', 'px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 cursor-pointer', '⚡ Tekstura + Poświata');
+          bAllFx.type = 'button';
+          bAllFx.addEventListener('click', () => {
+            st.typo.on = true;
+            st.typo.fxTexOn = true; if (!st.typo.fxTexId || st.typo.fxTexId === 'none') st.typo.fxTexId = 'inoxFine'; if (!st.typo.fxTexOp) st.typo.fxTexOp = 80;
+            st.typo.fxGlowOn = true; if (!st.typo.fxGlowPwr) st.typo.fxGlowPwr = 95;
+            st.typo.fxShadowOn = true; if (!st.typo.fxShadowOp) st.typo.fxShadowOp = 80;
+            syncUI(); schedulePreview();
+            toast('Nałożono Teksturę + Poświatę + Cień na wybraną czcionkę!');
+          });
+          tfxQuickBtns.append(bPlainUi, bAllFx);
+          tfxTop.appendChild(tfxQuickBtns);
+          typoFxQuickCard.appendChild(tfxTop);
+
+          const tfxGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+          tfxGrid.append(
+            makeCheckTile(
+              '🔩 Tekstura Liter',
+              () => Boolean(st.typo.fxTexOn && st.typo.fxTexId !== 'none' && num(st.typo.fxTexOp, 0) > 0),
+              val => {
+                st.typo.on = true; st.typo.fxTexOn = Boolean(val);
+                if (val) {
+                  if (!st.typo.fxTexId || st.typo.fxTexId === 'none') st.typo.fxTexId = 'inoxFine';
+                  if (num(st.typo.fxTexOp, 0) <= 0) st.typo.fxTexOp = 80;
+                }
+              },
+              () => (st.typo.fxTexOn && st.typo.fxTexId !== 'none' && num(st.typo.fxTexOp, 0) > 0) ? (Math.round(st.typo.fxTexOp) + '%') : 'WYŁ',
+              { gridCard: true, editLabel: '✎ Edytuj', onEdit: () => jumpToTypoFx('typo-fx-tex-card') }
+            ),
+            makeCheckTile(
+              '🌟 Poświata Liter',
+              () => Boolean(st.typo.fxGlowOn && num(st.typo.fxGlowPwr, 0) > 0),
+              val => { st.typo.on = true; st.typo.fxGlowOn = Boolean(val); if (val && num(st.typo.fxGlowPwr, 0) <= 0) st.typo.fxGlowPwr = 95; },
+              () => (st.typo.fxGlowOn && num(st.typo.fxGlowPwr, 0) > 0) ? (Math.round(st.typo.fxGlowPwr) + '%') : 'WYŁ',
+              { gridCard: true, editLabel: '✎ Edytuj', onEdit: () => jumpToTypoFx('typo-fx-glow-card') }
+            ),
+            makeCheckTile(
+              '🌑 Cień 3D',
+              () => Boolean(st.typo.fxShadowOn && num(st.typo.fxShadowOp, 0) > 0),
+              val => { st.typo.on = true; st.typo.fxShadowOn = Boolean(val); if (val && num(st.typo.fxShadowOp, 0) <= 0) st.typo.fxShadowOp = 78; },
+              () => (st.typo.fxShadowOn && num(st.typo.fxShadowOp, 0) > 0) ? (Math.round(st.typo.fxShadowOp) + '%') : 'WYŁ',
+              { gridCard: true, editLabel: '✎ Edytuj', onEdit: () => jumpToTypoFx('typo-fx-shadow-card') }
+            ),
+            makeCheckTile(
+              '💡 Podświetlenie',
+              () => Boolean(st.typo.fxBacklightOn && num(st.typo.fxBacklightPwr, 0) > 0),
+              val => { st.typo.on = true; st.typo.fxBacklightOn = Boolean(val); if (val && num(st.typo.fxBacklightPwr, 0) <= 0) st.typo.fxBacklightPwr = 105; },
+              () => (st.typo.fxBacklightOn && num(st.typo.fxBacklightPwr, 0) > 0) ? (Math.round(st.typo.fxBacklightPwr) + '%') : 'WYŁ',
+              { gridCard: true, editLabel: '✎ Edytuj', onEdit: () => jumpToTypoFx('typo-fx-backlight-card') }
+            )
+          );
+          typoFxQuickCard.appendChild(tfxGrid);
+          body.appendChild(typoFxQuickCard);
+
+          // =========================================================================
+          // PEŁNY PANEL EDYCJI: TEKSTURA LITER + POŚWIATA + CIEŃ + PODŚWIETLENIE
+          // =========================================================================
+          const fxMasterWrap = el('div', 'space-y-2.5');
+
+          // KARTA T: 🔩 TEKSTURA NAŁOŻONA NA LITERY
+          const texLtrCard = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/45');
+          texLtrCard.id = 'typo-fx-tex-card';
+          texLtrCard.appendChild(makeCheckTile(
+            '🔩 T. Tekstura Nałożona na Litery (Szlif Stali, Złoto, Karbon, Linie LED, Szron)',
+            () => Boolean(st.typo.fxTexOn && st.typo.fxTexId !== 'none' && num(st.typo.fxTexOp, 0) > 0),
+            val => {
+              st.typo.on = true; st.typo.fxTexOn = Boolean(val);
+              if (val) {
+                if (!st.typo.fxTexId || st.typo.fxTexId === 'none') st.typo.fxTexId = 'inoxFine';
+                if (num(st.typo.fxTexOp, 0) <= 0) st.typo.fxTexOp = 80;
+              }
+            },
+            () => (st.typo.fxTexOn && st.typo.fxTexId !== 'none') ? (Math.round(num(st.typo.fxTexOp, 80)) + '%') : 'WYŁ'
+          ));
+
+          const texLtrGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+          TYPO_TEXTURES_10.forEach(tt => {
+            const b = el('button', 'pill-btn !text-[10.5px] !text-left', '<div class="font-bold text-white truncate">' + esc(tt.name) + '</div><div class="text-[9.5px] text-slate-400 truncate">' + esc(tt.sub) + '</div>');
+            b.type = 'button';
+            b.addEventListener('click', () => {
+              st.typo.on = true;
+              st.typo.catalogStyleId = '';
+              if (tt.id === 'none') {
+                st.typo.fxTexOn = false;
+              } else {
+                st.typo.fxTexOn = true;
+                st.typo.fxTexId = tt.id;
+                if (num(st.typo.fxTexOp, 0) <= 0) st.typo.fxTexOp = 80;
+              }
+              syncUI(); schedulePreview();
+            });
+            onSync(() => {
+              const act = tt.id === 'none' ? !st.typo.fxTexOn : (st.typo.fxTexOn && st.typo.fxTexId === tt.id);
+              b.classList.toggle('gold-on', act);
+            });
+            texLtrGrid.appendChild(b);
+          });
+          texLtrCard.appendChild(texLtrGrid);
+
+          const texLtrSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          texLtrSliders.append(
+            makeSlider({
+              label: 'Moc / Widoczność Tekstury na Literach', min: 0, max: 100, step: 2, hi: true,
+              get: () => num(st.typo.fxTexOp, 80),
+              set: v => { st.typo.on = true; st.typo.fxTexOp = v; if (v > 0) { st.typo.fxTexOn = true; if (st.typo.fxTexId === 'none') st.typo.fxTexId = 'inoxFine'; } },
+              unit: '%'
+            }),
+            makeSlider({
+              label: 'Ostry Rant Czytelności Liter (Kontur HD)', min: 0, max: 100, step: 4, hi: true,
+              get: () => num(st.typo.fxTexRim, 56),
+              set: v => { st.typo.on = true; st.typo.fxTexOn = true; st.typo.fxTexRim = v; },
+              unit: '%'
+            }),
+            makeSlider({
+              label: 'Skala Detalu Tekstury Liter', min: 40, max: 220, step: 5,
+              get: () => num(st.typo.fxTexScale, 100),
+              set: v => { st.typo.on = true; st.typo.fxTexOn = true; st.typo.fxTexScale = v; },
+              unit: '%'
+            }),
+            makeSlider({
+              label: 'Kąt Obrotu Szlifu / Tekstury Liter', min: 0, max: 180, step: 5,
+              get: () => num(st.typo.fxTexRot, 0),
+              set: v => { st.typo.on = true; st.typo.fxTexOn = true; st.typo.fxTexRot = v; },
+              unit: '°'
+            })
+          );
+          texLtrCard.appendChild(texLtrSliders);
+          fxMasterWrap.appendChild(texLtrCard);
+
+          // Szybkie Presety Efektów Świetlnych Tekstu
+          const fxPreBox = el('div', 'subcard p-2.5 space-y-1.5 border border-emerald-500/30');
+          fxPreBox.appendChild(el('div', 'text-[11px] font-bold text-emerald-300', '⚡ Gotowe Presety Oświetlenia Czcionki (1-Klik):'));
+          const fxPreRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+          [
+            { lbl: '🔥 Neon + Backlight LED', fn: () => {
+              st.typo.on = true;
+              Object.assign(st.typo, { fxGlowOn: true, fxGlowPwr: 110, fxGlowBlur: 12, fxGlowSpread: 3.5, fxGlowColorMode: 'led', fxShadowOn: true, fxShadowOp: 82, fxShadowBlur: 7, fxShadowX: 0, fxShadowY: 5, fxBacklightOn: true, fxBacklightMode: 'full', fxBacklightPwr: 115, fxBacklightBlur: 24, fxBacklightColorMode: 'led' });
+            }},
+            { lbl: '👑 Złota Aura + Głęboki Cień', fn: () => {
+              st.typo.on = true;
+              Object.assign(st.typo, { fxGlowOn: true, fxGlowPwr: 95, fxGlowBlur: 10, fxGlowSpread: 2.8, fxGlowColorMode: 'gold', fxShadowOn: true, fxShadowOp: 88, fxShadowBlur: 8, fxShadowX: 0, fxShadowY: 6.5, fxBacklightOn: true, fxBacklightMode: 'plateWash', fxBacklightPwr: 95, fxBacklightBlur: 26, fxBacklightColorMode: 'gold' });
+            }},
+            { lbl: '🌑 Czysty Cień Studyjny 3D', fn: () => {
+              st.typo.on = true;
+              Object.assign(st.typo, { fxGlowOn: false, fxBacklightOn: false, fxShadowOn: true, fxShadowOp: 84, fxShadowBlur: 7.5, fxShadowX: -2, fxShadowY: 6.5, fxShadowSpread: 2.2 });
+            }},
+            { lbl: '↺ Wyłącz Efekty Czcionki', fn: () => {
+              Object.assign(st.typo, { fxGlowOn: false, fxShadowOn: false, fxBacklightOn: false });
+            }}
+          ].forEach(fp => {
+            const b = el('button', 'pill-btn !text-[10.5px]', esc(fp.lbl)); b.type = 'button';
+            b.addEventListener('click', () => { fp.fn(); syncUI(); schedulePreview(); });
+            fxPreRow.appendChild(b);
+          });
+          fxPreBox.appendChild(fxPreRow);
+          fxPreBox.appendChild(makeCheckTile(
+            '✓ Nakładaj Poświatę, Cień i Podświetlenie także na 2. linię (Podtytuł / SN)',
+            () => st.typo.fxSubOn !== false,
+            val => { st.typo.fxSubOn = Boolean(val); }
+          ));
+          fxMasterWrap.appendChild(fxPreBox);
+
+          // KARTA A: 🌟 POŚWIATA CZCIONKI (GLOW)
+          const glwCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
+          glwCard.id = 'typo-fx-glow-card';
+          glwCard.appendChild(makeCheckTile(
+            '🌟 A. Poświata Czcionki (Neonowa Aura Wokół Liter)',
+            () => Boolean(st.typo.fxGlowOn && num(st.typo.fxGlowPwr, 0) > 0),
+            val => { st.typo.on = true; st.typo.fxGlowOn = Boolean(val); if (val && num(st.typo.fxGlowPwr, 0) <= 0) st.typo.fxGlowPwr = 95; },
+            () => st.typo.fxGlowOn ? (Math.round(num(st.typo.fxGlowPwr, 95)) + '%') : 'WYŁ'
+          ));
+          const glwColRow = el('div', 'flex flex-wrap items-center gap-1.5');
+          [
+            { id: 'led',   lbl: '🔗 Sync z LED' },
+            { id: 'font',  lbl: '🎨 Kolor Czcionki' },
+            { id: 'gold',  lbl: '👑 Złota Poświata' },
+            { id: 'xenon', lbl: '❄️ Biały Xenon' }
+          ].forEach(cm => {
+            const b = el('button', 'pill-btn !text-[10.5px]', esc(cm.lbl)); b.type = 'button';
+            b.addEventListener('click', () => { st.typo.on = true; st.typo.fxGlowOn = true; st.typo.fxGlowColorMode = cm.id; syncUI(); schedulePreview(); });
+            onSync(() => b.classList.toggle('on', st.typo.fxGlowOn && (st.typo.fxGlowColorMode || 'led') === cm.id));
+            glwColRow.appendChild(b);
+          });
+          glwColRow.appendChild(makeColorChip('Własna Poświata', () => st.typo.fxGlowHex || st.led.hex, hx => {
+            st.typo.on = true; st.typo.fxGlowOn = true; st.typo.fxGlowColorMode = 'custom'; st.typo.fxGlowHex = hx;
+          }, () => st.typo.fxGlowOn && st.typo.fxGlowColorMode === 'custom'));
+          glwCard.appendChild(glwColRow);
+
+          const glwSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+          glwSliders.append(
+            makeSlider({ label: 'Moc Poświaty', min: 0, max: 180, step: 5, hi: true, get: () => num(st.typo.fxGlowPwr, 95), set: v => { st.typo.on = true; st.typo.fxGlowPwr = v; if (v > 0) st.typo.fxGlowOn = true; }, unit: '%' }),
+            makeSlider({ label: 'Rozmycie Poświaty (Blur)', min: 1, max: 42, step: 1, hi: true, get: () => num(st.typo.fxGlowBlur, 11), set: v => { st.typo.on = true; st.typo.fxGlowOn = true; st.typo.fxGlowBlur = v; }, unit: ' px' }),
+            makeSlider({ label: 'Grubość / Zasięg Aury', min: 0, max: 18, step: 0.5, get: () => num(st.typo.fxGlowSpread, 3.5), set: v => { st.typo.on = true; st.typo.fxGlowOn = true; st.typo.fxGlowSpread = v; }, unit: ' px' })
+          );
+          glwCard.appendChild(glwSliders);
+          glwCard.appendChild(makeCheckTile(
+            '🌊 Pulsuj poświatą synchronicznie z oddechem głównej Diody LED',
+            () => st.typo.fxGlowPulse !== false,
+            val => { st.typo.fxGlowPulse = Boolean(val); }
+          ));
+          fxMasterWrap.appendChild(glwCard);
+
+          // KARTA B: 🌑 CIEŃ CZCIONKI (DROP SHADOW 3D)
+          const shdCard = el('div', 'subcard p-2.5 space-y-2 border border-slate-500/40');
+          shdCard.id = 'typo-fx-shadow-card';
+          shdCard.appendChild(makeCheckTile(
+            '🌑 B. Cień Czcionki 3D (Miękki Cień Rzucany na Blaszkę)',
+            () => Boolean(st.typo.fxShadowOn && num(st.typo.fxShadowOp, 0) > 0),
+            val => { st.typo.on = true; st.typo.fxShadowOn = Boolean(val); if (val && num(st.typo.fxShadowOp, 0) <= 0) st.typo.fxShadowOp = 78; },
+            () => st.typo.fxShadowOn ? (Math.round(num(st.typo.fxShadowOp, 78)) + '%') : 'WYŁ'
+          ));
+          const shdSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          shdSliders.append(
+            makeSlider({ label: 'Moc / Krycie Cienia', min: 0, max: 100, step: 2, hi: true, get: () => num(st.typo.fxShadowOp, 78), set: v => { st.typo.on = true; st.typo.fxShadowOp = v; if (v > 0) st.typo.fxShadowOn = true; }, unit: '%' }),
+            makeSlider({ label: 'Miękkość Rozmycia Cienia', min: 0, max: 32, step: 0.5, hi: true, get: () => num(st.typo.fxShadowBlur, 6.5), set: v => { st.typo.on = true; st.typo.fxShadowOn = true; st.typo.fxShadowBlur = v; }, unit: ' px' }),
+            makeSlider({ label: 'Kierunek Cienia X (Lewo/Prawo)', min: -30, max: 30, step: 0.5, get: () => num(st.typo.fxShadowX, 0), set: v => { st.typo.on = true; st.typo.fxShadowOn = true; st.typo.fxShadowX = v; }, unit: ' px' }),
+            makeSlider({ label: 'Głębokość Cienia Y (Góra/Dół)', min: -25, max: 35, step: 0.5, get: () => num(st.typo.fxShadowY, 5.5), set: v => { st.typo.on = true; st.typo.fxShadowOn = true; st.typo.fxShadowY = v; }, unit: ' px' }),
+            makeSlider({ label: 'Rozlanie / Grubość Cienia', min: 0, max: 16, step: 0.5, get: () => num(st.typo.fxShadowSpread, 1.8), set: v => { st.typo.on = true; st.typo.fxShadowOn = true; st.typo.fxShadowSpread = v; }, unit: ' px' })
+          );
+          shdCard.appendChild(shdSliders);
+          const shdColRow = el('div', 'flex flex-wrap items-center gap-2');
+          shdColRow.append(
+            makeColorChip('Kolor Cienia', () => st.typo.fxShadowHex || '#000000', hx => { st.typo.on = true; st.typo.fxShadowOn = true; st.typo.fxShadowHex = hx; }),
+            (() => {
+              const b = el('button', 'pill-btn !py-1.5 !px-3 !text-[10.5px]', '↺ Głęboka Czerń (#000)');
+              b.type = 'button';
+              b.addEventListener('click', () => { st.typo.fxShadowHex = '#000000'; syncUI(); schedulePreview(); });
+              return b;
+            })()
+          );
+          shdCard.appendChild(shdColRow);
+          fxMasterWrap.appendChild(shdCard);
+
+          // KARTA C: 💡 PODŚWIETLENIE CZCIONKI (BACKLIGHT LED POD LITERAMI NA STALI)
+          const bklCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-500/40');
+          bklCard.id = 'typo-fx-backlight-card';
+          bklCard.appendChild(makeCheckTile(
+            '💡 C. Podświetlenie Czcionki (Backlight LED pod Napisem na Stali)',
+            () => Boolean(st.typo.fxBacklightOn && num(st.typo.fxBacklightPwr, 0) > 0),
+            val => { st.typo.on = true; st.typo.fxBacklightOn = Boolean(val); if (val && num(st.typo.fxBacklightPwr, 0) <= 0) st.typo.fxBacklightPwr = 105; },
+            () => st.typo.fxBacklightOn ? (Math.round(num(st.typo.fxBacklightPwr, 105)) + '%') : 'WYŁ'
+          ));
+          const bklModeGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+          [
+            { id: 'full',       lbl: '🔥 Pełny Backlight 3D' },
+            { id: 'plateWash',  lbl: '🌅 Łuna na Stali' },
+            { id: 'rimBack',    lbl: '⚡ Tylny Kontur LED' },
+            { id: 'bottomRamp', lbl: '🔦 Dolna Rampa LED' }
+          ].forEach(bm => {
+            const b = el('button', 'pill-btn !text-[10.5px]', esc(bm.lbl)); b.type = 'button';
+            b.addEventListener('click', () => { st.typo.on = true; st.typo.fxBacklightOn = true; st.typo.fxBacklightMode = bm.id; syncUI(); schedulePreview(); });
+            onSync(() => b.classList.toggle('gold-on', st.typo.fxBacklightOn && (st.typo.fxBacklightMode || 'full') === bm.id));
+            bklModeGrid.appendChild(b);
+          });
+          bklCard.appendChild(bklModeGrid);
+
+          const bklColRow = el('div', 'flex flex-wrap items-center gap-1.5');
+          [
+            { id: 'led',  lbl: '🔗 Sync z LED' },
+            { id: 'font', lbl: '🎨 Kolor Czcionki' },
+            { id: 'gold', lbl: '👑 Ciepłe Złoto' },
+            { id: 'ice',  lbl: '❄️ Zimny Lód' }
+          ].forEach(cm => {
+            const b = el('button', 'pill-btn !text-[10.5px]', esc(cm.lbl)); b.type = 'button';
+            b.addEventListener('click', () => { st.typo.on = true; st.typo.fxBacklightOn = true; st.typo.fxBacklightColorMode = cm.id; syncUI(); schedulePreview(); });
+            onSync(() => b.classList.toggle('on', st.typo.fxBacklightOn && (st.typo.fxBacklightColorMode || 'led') === cm.id));
+            bklColRow.appendChild(b);
+          });
+          bklColRow.appendChild(makeColorChip('Własny Backlight', () => st.typo.fxBacklightHex || st.led.hex, hx => {
+            st.typo.on = true; st.typo.fxBacklightOn = true; st.typo.fxBacklightColorMode = 'custom'; st.typo.fxBacklightHex = hx;
+          }, () => st.typo.fxBacklightOn && st.typo.fxBacklightColorMode === 'custom'));
+          bklCard.appendChild(bklColRow);
+
+          const bklSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+          bklSliders.append(
+            makeSlider({ label: 'Moc Podświetlenia pod Literami', min: 0, max: 180, step: 5, hi: true, get: () => num(st.typo.fxBacklightPwr, 105), set: v => { st.typo.on = true; st.typo.fxBacklightPwr = v; if (v > 0) st.typo.fxBacklightOn = true; }, unit: '%' }),
+            makeSlider({ label: 'Zasięg / Rozmycie Łuny na Stali', min: 4, max: 52, step: 1, hi: true, get: () => num(st.typo.fxBacklightBlur, 22), set: v => { st.typo.on = true; st.typo.fxBacklightOn = true; st.typo.fxBacklightBlur = v; }, unit: ' px' })
+          );
+          bklCard.appendChild(bklSliders);
+          bklCard.appendChild(makeCheckTile(
+            '🌊 Oddychaj podświetleniem razem z główną Diodą LED',
+            () => st.typo.fxBacklightPulse !== false,
+            val => { st.typo.fxBacklightPulse = Boolean(val); }
+          ));
+          fxMasterWrap.appendChild(bklCard);
+          body.appendChild(fxMasterWrap);
 
           const alRow = el('div', 'flex flex-wrap items-center gap-1.5');
           const bShow = el('button', 'pill-btn'); bShow.type = 'button';
@@ -6385,7 +8170,7 @@
           });
           alRow.appendChild(bCaps);
 
-          [600, 700, 800].forEach(wVal => {
+          [500, 600, 700, 800].forEach(wVal => {
             const b = el('button', 'pill-btn !px-2', 'W' + wVal); b.type = 'button';
             b.addEventListener('click', () => { st.typo.on = true; st.typo.weight = wVal; syncUI(); schedulePreview(); });
             onSync(() => b.classList.toggle('gold-on', num(st.typo.weight, 700) === wVal));
@@ -6396,7 +8181,8 @@
             st.typo.on = true;
             st.typo.color = hx;
             if (st.typo.style === 'cnc3d') st.typo.metalId = 'custom';
-            else st.typo.style = 'solid';
+            else if (st.typo.style === 'puffyCake') st.typo.cakeMulti = false;
+            else if (!['balloonGold', 'royalGoldD'].includes(st.typo.style)) st.typo.style = 'solid';
           }));
           body.appendChild(alRow);
 
@@ -6411,13 +8197,16 @@
           );
           body.appendChild(tySliders);
 
-          // Pola wpisywania tekstu i szybkie przełączniki zawsze pod ręką na samej górze + pod-zakładki
+          // Pola wpisywania tekstu, Katalog Rozwijany 35 Czcionek oraz Ptaszki Poświaty/Cienia/Podświetlenia zawsze na górze!
           body.insertBefore(inpRow, tsGrid);
           body.insertBefore(alRow, tsGrid);
+          body.insertBefore(fontCatalogBox, tsGrid);
+          body.insertBefore(typoFxQuickCard, tsGrid);
           body.insertBefore(makeSubTabBar('t5_s1', [
-            { id: 'presets', lbl: '⚡ Wzorce i Automaty', nodes: [tsGrid, heroBox, chWrap] },
-            { id: 'cnc3d',   lbl: '🔩 3D Metal CNC',      nodes: [cncBox] },
-            { id: 'font',    lbl: '🔤 Font i Wymiary',    nodes: [fnRow, tySliders] }
+            { id: 'presets', lbl: '⚡ Wzorce i 3D Foto', nodes: [tsGrid, heroBox, chWrap] },
+            { id: 'lightfx', lbl: '✨ Tekstura / Poświata / Cień', nodes: [fxMasterWrap] },
+            { id: 'cnc3d',   lbl: '🔩 3D Metal i Balon', nodes: [cncBox] },
+            { id: 'font',    lbl: '📐 Wymiary i Pozycja', nodes: [tySliders] }
           ]), tsGrid);
         }));
 
