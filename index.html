@@ -173,6 +173,7 @@
 <body>
   <!-- Ukryty Canvas do generowania 9 proceduralnych tekstur stali, karbonu i siatki Hex -->
   <canvas id="tex-cv" width="256" height="128" class="hidden"></canvas>
+  <canvas id="opt-cv" width="640" height="360" class="hidden"></canvas>
   <input id="tex-file-in" type="file" accept="image/*,.svg" class="hidden" />
   <input id="svg-file-in" type="file" accept=".svg,image/svg+xml" class="hidden" />
   <input id="json-file-in" type="file" accept=".json,application/json" class="hidden" />
@@ -410,6 +411,25 @@
         { id: 'pill',    name: 'Kapsuła / Pigułka',       w: 540, h: 224, r: 112,chamfer: false }
       ];
 
+      const SHAPES_EXTRA_8 = [
+        { id: 'vertCard',   name: 'Pionowy Automat (320×430)', w: 320, h: 430, r: 40, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
+        { id: 'slimHud',    name: 'Belka Licznika (620×168)',  w: 620, h: 168, r: 30, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: false },
+        { id: 'octTag',     name: 'Ośmiokąt Arcade (540×270)', w: 540, h: 270, r: 56, chamfer: true,  cornerStyle: 'chamfer', cornerMask: 'all', chamferPct: 92, indepCorners: false },
+        { id: 'vipScoop',   name: 'Bilet VIP Wklęsły',         w: 560, h: 257, r: 38, chamfer: false, cornerStyle: 'scoop',   cornerMask: 'all', chamferPct: 82, indepCorners: false },
+        { id: 'arcadeStep', name: 'Stopień Arcade 90°',        w: 560, h: 264, r: 36, chamfer: false, cornerStyle: 'step',    cornerMask: 'all', chamferPct: 82, indepCorners: false },
+        { id: 'asymLeaf',   name: 'Karta Ukośna UI (↖↘)',      w: 560, h: 257, r: 42, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: true, rTL: 92, rTR: 20, rBR: 92, rBL: 20 },
+        { id: 'domeTop',    name: 'Kopuła Marquee (Góra)',     w: 560, h: 276, r: 46, chamfer: false, cornerStyle: 'round',   cornerMask: 'all', chamferPct: 78, indepCorners: true, rTL: 112, rTR: 112, rBR: 24, rBL: 24 },
+        { id: 'hudHybrid',  name: 'HUD Faza Góra / Łuk Dół',   w: 560, h: 260, r: 46, chamfer: false, cornerStyle: 'chamfer', cornerMask: 'top', chamferPct: 88, indepCorners: true, rTL: 54, rTR: 54, rBR: 34, rBL: 34 }
+      ];
+
+      const EXPORT_MODES_5 = [
+        { id: 'ultra', name: '⚡ Ultra Lekki (~30–55 KB)',    maxPx: 384,  qual: 68, sub: 'Maks. 384 px • 68% — idealny do list z wieloma automatami' },
+        { id: 'light', name: '✨ Lekki HD (~50–95 KB)',       maxPx: 640,  qual: 80, sub: 'Maks. 640 px • 80% — ostrość Retina iPhone bez wagi 2 MB' },
+        { id: 'hq',    name: '💎 Wysoka Jakość (~110–190 KB)',maxPx: 1024, qual: 88, sub: 'Maks. 1024 px • 88% — pod duże powiększenia i detale' },
+        { id: 'notex', name: '📐 Czysty Wektor (~15–45 KB)',  maxPx: 0,    qual: 80, sub: 'Bez bitmapy zdjęcia — czyste wektory, gradienty i refleksy' },
+        { id: 'orig',  name: '🗄 Oryginał 1:1 (Bez kompresji)',maxPx: 9999, qual: 100,sub: 'Zachowuje surowy Base64 1:1 dokładnie jak w starszej wersji' }
+      ];
+
       const FONTS_10 = [
         { id: 'inter',      name: 'Inter / iOS',    fam: "'Inter', sans-serif",         gp: 'Inter:wght@400..800' },
         { id: 'montserrat', name: 'Montserrat',     fam: "'Montserrat', sans-serif",    gp: 'Montserrat:wght@600..800' },
@@ -548,9 +568,9 @@
          4. GENERATOR 9 PROCEDURALNYCH TEKSTUR STALI / KARBONU / HEX (<canvas>)
          ========================================================================= */
       const texCache = {};
-      function getProceduralTextureUri(texId, darkPct) {
+      function getProceduralTextureUri(texId, darkPct, forceDraw) {
         const key = texId + '|' + Math.round(darkPct);
-        if (texCache[key]) return texCache[key];
+        if (!forceDraw && texCache[key]) return texCache[key];
         try {
           const cv = document.getElementById('tex-cv');
           const ctx = cv.getContext('2d');
@@ -650,6 +670,168 @@
       }
 
       /* =========================================================================
+         4B. SILNIK KOMPRESJI TEKSTUR DO LEKKIEGO EKSPORTU .SVG (< 100 KB ZAMIAST 2 MB)
+         ========================================================================= */
+      const imgObjCache = new Map();
+      const exportTexCache = new Map();
+      const procExportCache = {};
+
+      function fixDataUriMime(uri) {
+        if (!uri || typeof uri !== 'string' || !uri.startsWith('data:')) return uri || '';
+        const comma = uri.indexOf(',');
+        if (comma < 0) return uri;
+        const b64 = uri.slice(comma + 1, comma + 24).trim();
+        let realMime = '';
+        if (b64.startsWith('iVBOR')) realMime = 'image/png';
+        else if (b64.startsWith('/9j/')) realMime = 'image/jpeg';
+        else if (b64.startsWith('UklGR')) realMime = 'image/webp';
+        else if (b64.startsWith('R0lGOD')) realMime = 'image/gif';
+        if (!realMime) return uri;
+        const head = uri.slice(0, comma);
+        if (head.includes(realMime)) return uri;
+        return 'data:' + realMime + ';base64,' + uri.slice(comma + 1);
+      }
+
+      function formatBytesKb(bytes) {
+        const kb = num(bytes, 0) / 1024;
+        if (kb >= 1024) return (kb / 1024).toFixed(2) + ' MB (' + Math.round(kb) + ' KB)';
+        return (kb >= 100 ? Math.round(kb) : kb.toFixed(1)) + ' KB';
+      }
+
+      function preloadCustomImage(rawUri) {
+        const uri = fixDataUriMime(rawUri);
+        if (!uri || !uri.startsWith('data:image/')) return Promise.resolve(null);
+        const hit = imgObjCache.get(uri);
+        if (hit && hit.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
+        return new Promise(resolve => {
+          const im = new Image();
+          im.onload = () => {
+            imgObjCache.set(uri, im);
+            if (imgObjCache.size > 24) {
+              const firstKey = imgObjCache.keys().next().value;
+              if (firstKey !== uri) imgObjCache.delete(firstKey);
+            }
+            if (typeof syncUI === 'function') syncUI();
+            resolve(im);
+          };
+          im.onerror = () => resolve(null);
+          im.src = uri;
+        });
+      }
+
+      function getActiveExportParams(opts) {
+        const mode = (opts && opts.exportModeOv) || ui.exportMode || 'light';
+        if (mode === 'orig' || mode === 'notex') return { mode, maxPx: 9999, qual: 100 };
+        if (mode === 'custom') {
+          return { mode: 'custom', maxPx: clamp(ui.exportMaxPx || 640, 192, 1600), qual: clamp(ui.exportQual || 80, 35, 96) };
+        }
+        const preset = EXPORT_MODES_5.find(x => x.id === mode) || EXPORT_MODES_5[1];
+        return { mode: preset.id, maxPx: preset.maxPx, qual: preset.qual };
+      }
+
+      function getOptimizedProceduralTexSync(texId, darkPct, qualPct) {
+        const q = clamp(Math.max(74, qualPct || 80), 40, 96);
+        const key = texId + '|' + Math.round(darkPct) + '|' + Math.round(q);
+        if (procExportCache[key]) return procExportCache[key];
+        try {
+          const pngUri = getProceduralTextureUri(texId, darkPct, true);
+          const cv = document.getElementById('tex-cv');
+          const qf = q / 100;
+          let best = cv.toDataURL('image/jpeg', qf);
+          try {
+            const wp = cv.toDataURL('image/webp', qf);
+            if (wp.startsWith('data:image/webp') && wp.length < best.length) best = wp;
+          } catch (e) {}
+          if (pngUri && pngUri.length < best.length) best = pngUri;
+          procExportCache[key] = best;
+          return best;
+        } catch (e) {
+          return getProceduralTextureUri(texId, darkPct);
+        }
+      }
+
+      function getOptimizedCustomTexSync(rawUri, maxPx, qualPct, bgHex) {
+        const cleanUri = fixDataUriMime(rawUri);
+        if (!cleanUri || !cleanUri.startsWith('data:image/')) return cleanUri;
+        if (cleanUri.startsWith('data:image/svg+xml') && cleanUri.length < 140000) return cleanUri;
+        const im = imgObjCache.get(cleanUri);
+        if (!im || !im.complete || !im.naturalWidth) return cleanUri;
+
+        const mPx = clamp(maxPx || 640, 160, 2048);
+        const q = clamp(qualPct || 80, 30, 98);
+        const cKey = cleanUri.length + ':' + cleanUri.slice(-36) + '|' + mPx + '|' + q + '|' + (bgHex || '');
+        if (exportTexCache.has(cKey)) return exportTexCache.get(cKey);
+
+        try {
+          const nw = im.naturalWidth, nh = im.naturalHeight;
+          const scale = Math.max(nw, nh) > mPx ? (mPx / Math.max(nw, nh)) : 1;
+          const tw = Math.max(16, Math.round(nw * scale));
+          const th = Math.max(16, Math.round(nh * scale));
+
+          const cv = document.getElementById('opt-cv');
+          cv.width = tw; cv.height = th;
+          const ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.clearRect(0, 0, tw, th);
+          ctx.imageSmoothingEnabled = true;
+          try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
+          ctx.drawImage(im, 0, 0, tw, th);
+
+          // Sprawdzenie kanału przezroczystości Alpha
+          let hasAlpha = false;
+          try {
+            const px = ctx.getImageData(0, 0, tw, th).data;
+            const stride = Math.max(4, Math.floor(px.length / 1600) * 4);
+            for (let i = 3; i < px.length; i += stride) {
+              if (px[i] < 250) { hasAlpha = true; break; }
+            }
+          } catch (e) {}
+
+          const qf = q / 100;
+          let best = cleanUri;
+
+          if (!hasAlpha) {
+            const jpg = cv.toDataURL('image/jpeg', qf);
+            if (jpg.length < best.length) best = jpg;
+            try {
+              const wp = cv.toDataURL('image/webp', qf);
+              if (wp.startsWith('data:image/webp') && wp.length < best.length) best = wp;
+            } catch (e) {}
+          } else {
+            let gotAlphaWebp = false;
+            try {
+              const wp = cv.toDataURL('image/webp', qf);
+              if (wp.startsWith('data:image/webp')) {
+                gotAlphaWebp = true;
+                if (wp.length < best.length) best = wp;
+              }
+            } catch (e) {}
+            if (!gotAlphaWebp) {
+              const png = cv.toDataURL('image/png');
+              if (png.length <= 165000 && png.length < best.length) {
+                best = png;
+              } else {
+                ctx.globalCompositeOperation = 'destination-over';
+                ctx.fillStyle = bgHex || '#1b1e1f';
+                ctx.fillRect(0, 0, tw, th);
+                ctx.globalCompositeOperation = 'source-over';
+                const jpgFlat = cv.toDataURL('image/jpeg', qf);
+                if (jpgFlat.length < best.length) best = jpgFlat;
+              }
+            }
+          }
+
+          if (exportTexCache.size > 36) {
+            const fk = exportTexCache.keys().next().value;
+            exportTexCache.delete(fk);
+          }
+          exportTexCache.set(cKey, best);
+          return best;
+        } catch (e) {
+          return cleanUri;
+        }
+      }
+
+      /* =========================================================================
          5. STAN APLIKACJI I POMOCNIKI PRESETÓW
          ========================================================================= */
       function setLedHex(s, hex) {
@@ -684,7 +866,11 @@
         const s = {
           factoryId: 'f01',
           applySampleTextOnTemplate: false,
-          shape: { id: 'spinwin', w: 560, h: 257, r: 42, chamfer45: false },
+          shape: {
+            id: 'spinwin', w: 560, h: 257, r: 42, chamfer45: false,
+            cornerStyle: 'round', cornerMask: 'all', chamferPct: 78,
+            indepCorners: false, rTL: 42, rTR: 42, rBR: 42, rBL: 42
+          },
           ring360: false,
           ringH: 11,
           sideSync: 'single', // 'single' | 'pairs' | 'all'
@@ -787,6 +973,10 @@
         },
         tightExport: false,
         exportWithText: true,
+        exportMode: 'light',
+        exportMaxPx: 640,
+        exportQual: 80,
+        exportKeepMeta: true,
         saveName: 'Mój Szablon Butelkowy #1'
       };
 
@@ -831,8 +1021,136 @@
         });
       }
 
-      function boxOutlinePath(w, h, r, ins, chamfer45) {
+      function isAdvancedShape(sh) {
+        if (!sh) return false;
+        if (sh.indepCorners) return true;
+        const cs = sh.cornerStyle || (sh.chamfer45 ? 'chamfer' : 'round');
+        const cm = sh.cornerMask || 'all';
+        const cp = num(sh.chamferPct, 78);
+        if (cs === 'scoop' || cs === 'step') return true;
+        if (cs === 'chamfer' && (cm !== 'all' || Math.abs(cp - 78) > 0.5)) return true;
+        return false;
+      }
+
+      function cornerActiveInMask(ci, mask) {
+        if (mask === 'top')    return ci === 0 || ci === 1;
+        if (mask === 'bottom') return ci === 2 || ci === 3;
+        if (mask === 'diag1')  return ci === 0 || ci === 2;
+        if (mask === 'diag2')  return ci === 1 || ci === 3;
+        return true;
+      }
+
+      // Oblicza dokładne równoległe odsunięcie CAD dla 4 narożników [0:TL, 1:TR, 2:BR, 3:BL]
+      function calcCornersAtInset(wFull, hFull, baseR, totalIns, sh, expandSp) {
+        const sp = num(expandSp, 0);
+        const I = Math.max(0, num(totalIns, 0));
+        const wi = Math.max(20, wFull - 2 * I), hi = Math.max(20, hFull - 2 * I);
+        const baseStyle = (sh && sh.cornerStyle) ? sh.cornerStyle : ((sh && sh.chamfer45) ? 'chamfer' : 'round');
+        const mask = (sh && sh.cornerMask) || 'all';
+        const chK = clamp(sh ? num(sh.chamferPct, 78) : 78, 35, 155) / 100;
+        const rArr = (sh && sh.indepCorners)
+          ? [num(sh.rTL, baseR), num(sh.rTR, baseR), num(sh.rBR, baseR), num(sh.rBL, baseR)]
+          : [baseR, baseR, baseR, baseR];
+
+        const raw = [0, 1, 2, 3].map(ci => {
+          const R0 = Math.max(2, rArr[ci] + sp - sp); // baseR w wywołaniu cienia już zawiera +sp gdy wFull=W+2*sp
+          const rEff = (sh && sh.indepCorners) ? Math.max(2, rArr[ci] + sp) : Math.max(2, baseR);
+          const stC = cornerActiveInMask(ci, mask) ? baseStyle : 'round';
+          if (stC === 'chamfer') {
+            const c0 = clamp(rEff * chK, 6, Math.min(wFull, hFull) * 0.44);
+            const cCh = Math.max(1.8, c0 - 0.5858 * I);
+            const rf = Math.min(cCh * 0.32, Math.max(1.2, 4.6 - I * 0.16));
+            return { style: 'chamfer', span: cCh + rf, rf, rArc: 0, sDep: 0, r1: 0, r2: 0 };
+          }
+          if (stC === 'scoop') {
+            const rs = clamp(rEff * chK, 6, Math.min(wFull, hFull) * 0.42);
+            const rArc = rs + I;
+            const span = Math.max(2.0, Math.sqrt(Math.max(0, rArc * rArc - I * I)) - I);
+            return { style: 'scoop', span, rArc, rf: 0, sDep: 0, r1: 0, r2: 0 };
+          }
+          if (stC === 'step') {
+            const s0 = clamp(rEff * chK * 0.82, 6, Math.min(wFull, hFull) * 0.38);
+            const r1 = Math.min(s0 * 0.24, Math.max(1.1, 3.5 - I * 0.12));
+            const r2 = Math.min(s0 * 0.40, 1.8 + I * 0.42);
+            return { style: 'step', span: s0 + r1, sDep: s0, r1, r2, rf: 0, rArc: 0 };
+          }
+          const rc = Math.max(1.5, rEff - I);
+          return { style: 'round', span: rc, rArc: rc, rf: 0, sDep: 0, r1: 0, r2: 0 };
+        });
+
+        const k = Math.min(
+          1,
+          (wi - 3) / Math.max(1, raw[0].span + raw[1].span),
+          (hi - 3) / Math.max(1, raw[1].span + raw[2].span),
+          (wi - 3) / Math.max(1, raw[2].span + raw[3].span),
+          (hi - 3) / Math.max(1, raw[3].span + raw[0].span)
+        );
+        const ks = Math.max(0.05, k);
+        return raw.map(c => ({
+          style: c.style,
+          span: Math.max(1.2, c.span * ks),
+          rArc: Math.max(1.2, c.style === 'scoop' ? Math.max(c.rArc, c.span * ks * 0.78) : c.rArc * ks),
+          rf: c.rf * ks,
+          sDep: c.sDep * ks,
+          r1: c.r1 * ks,
+          r2: c.r2 * ks
+        }));
+      }
+
+      function emitCornerTransition(cObj, pE, V, pNext) {
+        const cc = Math.max(1e-3, cObj.span);
+        if (cObj.style === 'round') {
+          return 'A ' + f2(cc) + ' ' + f2(cc) + ' 0 0 1 ' + f2(pNext.x) + ' ' + f2(pNext.y);
+        }
+        if (cObj.style === 'scoop') {
+          return 'A ' + f2(cObj.rArc) + ' ' + f2(cObj.rArc) + ' 0 0 0 ' + f2(pNext.x) + ' ' + f2(pNext.y);
+        }
+        const u1x = (V.x - pE.x) / cc, u1y = (V.y - pE.y) / cc;
+        const u2x = (pNext.x - V.x) / cc, u2y = (pNext.y - V.y) / cc;
+
+        if (cObj.style === 'chamfer') {
+          const rf = Math.min(cc * 0.35, Math.max(0.8, cObj.rf));
+          const vAx = pE.x + u1x * rf, vAy = pE.y + u1y * rf;
+          const vBx = pNext.x - u2x * rf, vBy = pNext.y - u2y * rf;
+          const dx = vBx - vAx, dy = vBy - vAy, chL = Math.hypot(dx, dy) || 1;
+          const rfCh = Math.min(rf, chL * 0.42);
+          const tx = dx / chL, ty = dy / chL;
+          return 'Q ' + f2(vAx) + ' ' + f2(vAy) + ' ' + f2(vAx + tx * rfCh) + ' ' + f2(vAy + ty * rfCh) +
+                 ' L ' + f2(vBx - tx * rfCh) + ' ' + f2(vBy - ty * rfCh) +
+                 ' Q ' + f2(vBx) + ' ' + f2(vBy) + ' ' + f2(pNext.x) + ' ' + f2(pNext.y);
+        }
+
+        // 'step' — Stopień Arcade CNC 90° z mikro-zaokrągleniem frezu
+        const r1 = Math.min(cc * 0.28, Math.max(0.8, cObj.r1));
+        const sDep = Math.max(1.2, cc - r1);
+        const r2 = Math.min(sDep * 0.44, Math.max(0.8, cObj.r2));
+        const vAx = V.x - u1x * sDep, vAy = V.y - u1y * sDep;
+        const vBx = V.x + u2x * sDep, vBy = V.y + u2y * sDep;
+        const mX = V.x - u1x * sDep + u2x * sDep, mY = V.y - u1y * sDep + u2y * sDep;
+        return 'Q ' + f2(vAx) + ' ' + f2(vAy) + ' ' + f2(vAx + u2x * r1) + ' ' + f2(vAy + u2y * r1) +
+               ' L ' + f2(mX - u2x * r2) + ' ' + f2(mY - u2y * r2) +
+               ' Q ' + f2(mX) + ' ' + f2(mY) + ' ' + f2(mX + u1x * r2) + ' ' + f2(mY + u1y * r2) +
+               ' L ' + f2(vBx - u1x * r1) + ' ' + f2(vBy - u1y * r1) +
+               ' Q ' + f2(vBx) + ' ' + f2(vBy) + ' ' + f2(pNext.x) + ' ' + f2(pNext.y);
+      }
+
+      function boxOutlinePath(w, h, r, ins, chamfer45, shCfg, expandSp) {
         const wi = Math.max(20, w - 2 * ins), hi = Math.max(20, h - 2 * ins);
+        if (shCfg && isAdvancedShape(shCfg)) {
+          const cs = calcCornersAtInset(w, h, r, ins, shCfg, expandSp || 0);
+          const x0 = CX - wi * 0.5, x1 = CX + wi * 0.5, y0 = CY - hi * 0.5, y1 = CY + hi * 0.5;
+          const V = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+          const pS0 = { x: x0 + cs[0].span, y: y0 };
+          const pE0 = { x: x1 - cs[1].span, y: y0 }, pS1 = { x: x1, y: y0 + cs[1].span };
+          const pE1 = { x: x1, y: y1 - cs[2].span }, pS2 = { x: x1 - cs[2].span, y: y1 };
+          const pE2 = { x: x0 + cs[3].span, y: y1 }, pS3 = { x: x0, y: y1 - cs[3].span };
+          const pE3 = { x: x0, y: y0 + cs[0].span };
+          return 'M ' + f2(pS0.x) + ' ' + f2(pS0.y) +
+            ' L ' + f2(pE0.x) + ' ' + f2(pE0.y) + ' ' + emitCornerTransition(cs[1], pE0, V[1], pS1) +
+            ' L ' + f2(pE1.x) + ' ' + f2(pE1.y) + ' ' + emitCornerTransition(cs[2], pE1, V[2], pS2) +
+            ' L ' + f2(pE2.x) + ' ' + f2(pE2.y) + ' ' + emitCornerTransition(cs[3], pE2, V[3], pS3) +
+            ' L ' + f2(pE3.x) + ' ' + f2(pE3.y) + ' ' + emitCornerTransition(cs[0], pE3, V[0], pS0) + ' Z';
+        }
         if (chamfer45) {
           const cut = clamp(r * 0.78, 10, Math.min(w, h) * 0.36);
           return roundPolyQ(insetOctPts(w, h, cut, ins), Math.max(2.2, 5.5 - ins * 0.2));
@@ -931,10 +1249,12 @@
         const insPlate     = insGroove + (colW > 0.2 ? 1.2 : 0);
         const maxPlateDelta = insPlate - insCollarOut;
 
+        const advShape = isAdvancedShape(SH);
         const bw = Math.max(36, W - 2 * insCollarOut), bh = Math.max(36, H - 2 * insCollarOut);
         const cornerClear = isChamfer
           ? clamp(R * 0.78 - insCollarOut * 0.58, 4, Math.min(bw, bh) * 0.42)
           : clamp(R - insCollarOut, 2, Math.min(bw, bh) * 0.48);
+        const collarCorners = advShape ? calcCornersAtInset(W, H, R, insCollarOut, SH, 0) : null;
 
         let dCollarOut = '', dGroove = '', dPlate = '';
         let pBox = { x: CX - (W * 0.5 - insPlate), y: CY - (H * 0.5 - insPlate), w: Math.max(32, W - 2 * insPlate), h: Math.max(32, H - 2 * insPlate) };
@@ -943,13 +1263,13 @@
 
         if (design.ring360) {
           const rH = clamp(design.ringH || 11, 5, 22);
-          ringOutD = boxOutlinePath(W, H, R, insCollarOut, isChamfer);
-          ringInD  = boxOutlinePath(W, H, R, insCollarOut + rH, isChamfer);
-          ringMidD = boxOutlinePath(W, H, R, insCollarOut + rH * 0.5, isChamfer);
+          ringOutD = boxOutlinePath(W, H, R, insCollarOut, isChamfer, SH);
+          ringInD  = boxOutlinePath(W, H, R, insCollarOut + rH, isChamfer, SH);
+          ringMidD = boxOutlinePath(W, H, R, insCollarOut + rH * 0.5, isChamfer, SH);
           const push = rH + gap;
-          dCollarOut = boxOutlinePath(W, H, R, insCollarOut + push, isChamfer);
-          dGroove    = boxOutlinePath(W, H, R, insGroove + push, isChamfer);
-          dPlate     = boxOutlinePath(W, H, R, insPlate + push, isChamfer);
+          dCollarOut = boxOutlinePath(W, H, R, insCollarOut + push, isChamfer, SH);
+          dGroove    = boxOutlinePath(W, H, R, insGroove + push, isChamfer, SH);
+          dPlate     = boxOutlinePath(W, H, R, insPlate + push, isChamfer, SH);
           pBox = { x: CX - (W * 0.5 - (insPlate + push)), y: CY - (H * 0.5 - (insPlate + push)), w: Math.max(30, W - 2 * (insPlate + push)), h: Math.max(30, H - 2 * (insPlate + push)) };
         } else {
           // 4 NIEZALEŻNE BOKI LED
@@ -961,7 +1281,7 @@
           ];
           const edgeRecs = { top: [], right: [], bottom: [], left: [] };
 
-          edgeConfigs.forEach(ec => {
+          edgeConfigs.forEach((ec, ecIdx) => {
             const scfg = design.sides[ec.key];
             if (!scfg || !scfg.on) return;
             const count = clamp(Math.round(scfg.count || 1), 1, 3);
@@ -973,8 +1293,10 @@
             const gMoat   = Math.max(2.3, gap * 0.92);
             const dFloorBase = Math.max(gap + 1.5, dLedIn + gMoat);
 
-            const straightStart = gap + cornerClear + 4;
-            const straightEnd   = ec.fSpan - (gap + cornerClear + 4);
+            const cClearStart = advShape ? collarCorners[ecIdx].span : cornerClear;
+            const cClearEnd   = advShape ? collarCorners[(ecIdx + 1) % 4].span : cornerClear;
+            const straightStart = gap + cClearStart + 4;
+            const straightEnd   = ec.fSpan - (gap + cClearEnd + 4);
             const availTotal    = straightEnd - straightStart;
             if (availTotal < 26) return;
 
@@ -1023,11 +1345,17 @@
             const cCut = isChamfer
               ? clamp(R * 0.78 - (fW + vEdge) * 0.58, 3, Math.min(bw, bh) * 0.42)
               : clamp(cornerClear - dIn, 1.8, Math.min(bw - 2 * dIn, bh - 2 * dIn) * 0.48);
+            const advCs = advShape ? calcCornersAtInset(W, H, R, fW + vEdge, SH, 0) : null;
 
             edgeConfigs.forEach((ec, ei) => {
-              const uS = vEdge + cCut, uE = ec.fSpan - (vEdge + cCut);
+              const cStart = advShape ? advCs[ei].span : cCut;
+              const cEndObj = advShape ? advCs[(ei + 1) % 4] : null;
+              const cEnd = advShape ? cEndObj.span : cCut;
+              const uS = vEdge + cStart, uE = ec.fSpan - (vEdge + cEnd);
               const pS = mapUV(ec.key, uS, vEdge);
-              cmds.push((ei === 0 ? 'M ' : 'L ') + f2(pS.x) + ' ' + f2(pS.y));
+              if (!advShape || ei === 0) {
+                cmds.push((ei === 0 ? 'M ' : 'L ') + f2(pS.x) + ' ' + f2(pS.y));
+              }
 
               edgeRecs[ec.key].forEach(rc => {
                 const vFl = rc.dFloorBase + dIn;
@@ -1060,10 +1388,16 @@
 
               const pE = mapUV(ec.key, uE, vEdge);
               const nextEc = edgeConfigs[(ei + 1) % 4];
-              const pNext = mapUV(nextEc.key, vEdge + cCut, vEdge);
+              const pNext = mapUV(nextEc.key, vEdge + cEnd, vEdge);
               cmds.push('L ' + f2(pE.x) + ' ' + f2(pE.y));
-              if (isChamfer) cmds.push('L ' + f2(pNext.x) + ' ' + f2(pNext.y));
-              else cmds.push('A ' + f2(cCut) + ' ' + f2(cCut) + ' 0 0 1 ' + f2(pNext.x) + ' ' + f2(pNext.y));
+              if (advShape) {
+                const vCorner = mapUV(ec.key, ec.fSpan - vEdge, vEdge);
+                cmds.push(emitCornerTransition(cEndObj, pE, vCorner, pNext));
+              } else if (isChamfer) {
+                cmds.push('L ' + f2(pNext.x) + ' ' + f2(pNext.y));
+              } else {
+                cmds.push('A ' + f2(cCut) + ' ' + f2(cCut) + ' 0 0 1 ' + f2(pNext.x) + ' ' + f2(pNext.y));
+              }
             });
             cmds.push('Z');
             return cmds.join(' ');
@@ -1074,11 +1408,11 @@
           dPlate     = buildNotchedPath(maxPlateDelta);
         }
 
-        const dOuter0   = boxOutlinePath(W, H, R, 0, isChamfer);
-        const dRimIn    = boxOutlinePath(W, H, R, 1.35, isChamfer);
-        const dMidRidge = boxOutlinePath(W, H, R, fW * 0.5, isChamfer);
-        const dSlopeOut = boxOutlinePath(W, H, R, Math.max(2.2, fW - 2.6), isChamfer);
-        const dFrameIn  = boxOutlinePath(W, H, R, fW, isChamfer);
+        const dOuter0   = boxOutlinePath(W, H, R, 0, isChamfer, SH);
+        const dRimIn    = boxOutlinePath(W, H, R, 1.35, isChamfer, SH);
+        const dMidRidge = boxOutlinePath(W, H, R, fW * 0.5, isChamfer, SH);
+        const dSlopeOut = boxOutlinePath(W, H, R, Math.max(2.2, fW - 2.6), isChamfer, SH);
+        const dFrameIn  = boxOutlinePath(W, H, R, fW, isChamfer, SH);
 
         const defs = [];
         let haloXml = '', moatXml = '', rimCatchXml = '', wallBounceXml = '', flashlightXml = '', frameBurnXml = '', ledXml = '';
@@ -1336,11 +1670,11 @@
           bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="1.5" opacity="0.92" d="' + dMidRidge + '"/>';
         } else if (F.bevelId === 'ugroove') {
           bevelXml = '<path fill="none" stroke="#080a0d" stroke-width="' + f2(Math.max(1.8, fW * 0.32)) + '" opacity="0.74" d="' + dMidRidge + '"/>' +
-                     '<path fill="none" stroke="' + cHi + '" stroke-width="0.8" opacity="0.72" d="' + boxOutlinePath(W, H, R, fW * 0.32, isChamfer) + '"/>';
+                     '<path fill="none" stroke="' + cHi + '" stroke-width="0.8" opacity="0.72" d="' + boxOutlinePath(W, H, R, fW * 0.32, isChamfer, SH) + '"/>';
         } else if (F.bevelId === 'ipChr' || F.bevelId === 'roller') {
-          bevelXml = '<path fill="none" stroke="#ffffff" stroke-width="' + f2(Math.max(1.3, fW * 0.25)) + '" opacity="' + (F.bevelId === 'ipChr' ? '0.64' : '0.38') + '" d="' + boxOutlinePath(W, H, R, fW * 0.36, isChamfer) + '"/>';
+          bevelXml = '<path fill="none" stroke="#ffffff" stroke-width="' + f2(Math.max(1.3, fW * 0.25)) + '" opacity="' + (F.bevelId === 'ipChr' ? '0.64' : '0.38') + '" d="' + boxOutlinePath(W, H, R, fW * 0.36, isChamfer, SH) + '"/>';
         } else if (F.bevelId === 'ipTit') {
-          bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="0.95" opacity="0.78" d="' + boxOutlinePath(W, H, R, 1.8, isChamfer) + '"/>';
+          bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="0.95" opacity="0.78" d="' + boxOutlinePath(W, H, R, 1.8, isChamfer, SH) + '"/>';
         }
 
         // Kąt padania światła na ramkę
@@ -1348,12 +1682,26 @@
         const lx1 = f2(50 - Math.cos(lRad) * 45) + '%', ly1 = f2(50 - Math.sin(lRad) * 45) + '%';
         const lx2 = f2(50 + Math.cos(lRad) * 45) + '%', ly2 = f2(50 + Math.sin(lRad) * 45) + '%';
 
-        // TEKSTURA STALI (9 GOTOWYCH LUB WŁASNE ZDJĘCIE UŻYTKOWNIKA!)
-        const texUri = S.customUri ? S.customUri : getProceduralTextureUri(S.texId, S.dark);
+        // TEKSTURA STALI (9 GOTOWYCH LUB WŁASNE ZDJĘCIE UŻYTKOWNIKA + LEKKI EKSPORT .SVG!)
+        const basePlateCol = mix('#545857', '#0b0d0e', clamp(S.dark, 0, 92) / 100);
+        let texUri = '';
+        if (opts.isExport) {
+          const ep = getActiveExportParams(opts);
+          if (ep.mode === 'notex') {
+            texUri = '';
+          } else if (ep.mode === 'orig') {
+            texUri = S.customUri ? fixDataUriMime(S.customUri) : getProceduralTextureUri(S.texId, S.dark);
+          } else if (S.customUri) {
+            texUri = opts.optimizedTexUri || getOptimizedCustomTexSync(S.customUri, ep.maxPx, ep.qual, basePlateCol);
+          } else {
+            texUri = getOptimizedProceduralTexSync(S.texId, S.dark, ep.qual);
+          }
+        } else {
+          texUri = S.customUri ? fixDataUriMime(S.customUri) : getProceduralTextureUri(S.texId, S.dark);
+        }
         const tScale = clamp(S.texScale || 100, 40, 240) / 100;
         const patW = f2(256 * tScale), patH = f2(128 * tScale);
         const patTr = num(S.texRot, 0) !== 0 ? ' patternTransform="rotate(' + f2(S.texRot) + ' ' + CX + ' ' + CY + ')"' : '';
-        const basePlateCol = mix('#545857', '#0b0d0e', clamp(S.dark, 0, 92) / 100);
         const pvdCol = S.pvdAuto ? mix('#072119', rawLed, 0.62) : (S.pvdHex || '#0c3828');
         const vigOp = f2(clamp((S.vignette ?? 38) / 100, 0, 0.85));
 
@@ -1420,18 +1768,25 @@
         if (!tight) {
           [11, 7.5, 4.5, 2].forEach((sp, si) => {
             const opS = [0.045, 0.08, 0.13, 0.20][si];
-            dropShadowXml += '<path fill="#000000" opacity="' + opS + '" transform="translate(0,' + f2(1.5 + sp * 0.28) + ')" d="' + boxOutlinePath(W + sp * 2, H + sp * 2, R + sp, 0, isChamfer) + '"/>';
+            dropShadowXml += '<path fill="#000000" opacity="' + opS + '" transform="translate(0,' + f2(1.5 + sp * 0.28) + ')" d="' + boxOutlinePath(W + sp * 2, H + sp * 2, R + sp, 0, isChamfer, SH, sp) + '"/>';
           });
         }
 
         const padH = tight ? 0 : Math.max(20, haloBlurR + 12);
         const vb = opts.customVb || (f2(ox0 - padH) + ' ' + f2(oy0 - padH) + ' ' + f2(W + padH * 2) + ' ' + f2(H + padH * 2));
 
-        // Zapis stanu wewnątrz eksportowanego pliku .SVG (do ponownej edycji!)
+        // Zapis stanu wewnątrz eksportowanego pliku .SVG (bez duplikowania ciężkiego Base64!)
         let metaDesc = '';
-        if (opts.isExport) {
+        const keepMeta = opts.keepMetaOv !== undefined ? opts.keepMetaOv : ui.exportKeepMeta;
+        if (opts.isExport && keepMeta) {
           const stCopy = clone(design);
-          if (stCopy.steel.customUri && stCopy.steel.customUri.length > 180000) stCopy.steel.customUri = '';
+          if (stCopy.steel.customUri) {
+            if (texUri && S.texOp > 0) {
+              stCopy.steel.customUri = '__FROM_SVG_PATTERN__';
+            } else if (stCopy.steel.customUri.length > 180000) {
+              stCopy.steel.customUri = '';
+            }
+          }
           metaDesc = '\n  <desc id="spinwin-v15-state">' + esc(JSON.stringify(stCopy)) + '</desc>';
         }
 
@@ -1457,7 +1812,7 @@
 
           '<!-- Ramka Zewnętrzna CNC -->' +
           '<path fill-rule="evenodd" fill="#25231f" d="' + dOuter0 + ' ' + dFrameIn + '"/>' +
-          '<path fill-rule="evenodd" fill="url(#' + id('gfr-rim') + ')" d="' + boxOutlinePath(W, H, R, 0.7, isChamfer) + ' ' + dFrameIn + '"/>' +
+          '<path fill-rule="evenodd" fill="url(#' + id('gfr-rim') + ')" d="' + boxOutlinePath(W, H, R, 0.7, isChamfer, SH) + ' ' + dFrameIn + '"/>' +
           '<path fill-rule="evenodd" fill="url(#' + id('gfr-body') + ')" d="' + dRimIn + ' ' + dFrameIn + '"/>' +
           bevelXml +
           '<path fill-rule="evenodd" fill="url(#' + id('gfr-slope') + ')" d="' + dSlopeOut + ' ' + dFrameIn + '"/>' +
@@ -1999,6 +2354,46 @@
             upRow.appendChild(bClr);
             body.appendChild(upRow);
 
+            const texInfoRow = el('div', 'subcard p-2 flex flex-wrap items-center justify-between gap-2');
+            const texInfoTxt = el('span', 'text-[11px] text-emerald-300 font-semibold truncate');
+            const bSlimMem = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 cursor-pointer shrink-0', '⚡ Odchudź też w pamięci (do Auto-Zapisu)');
+            bSlimMem.type = 'button';
+            bSlimMem.addEventListener('click', () => {
+              if (!st.steel.customUri) return;
+              preloadCustomImage(st.steel.customUri).then(() => {
+                const ep = getActiveExportParams({});
+                const mPx = ep.mode === 'orig' || ep.mode === 'notex' ? 640 : ep.maxPx;
+                const q = ep.mode === 'orig' || ep.mode === 'notex' ? 80 : ep.qual;
+                const bg = mix('#545857', '#0b0d0e', clamp(st.steel.dark, 0, 92) / 100);
+                const slim = getOptimizedCustomTexSync(st.steel.customUri, mPx, q, bg);
+                if (slim && slim.length < st.steel.customUri.length) {
+                  const beforeKb = formatBytesKb(st.steel.customUri.length);
+                  st.steel.customUri = slim;
+                  preloadCustomImage(slim);
+                  syncUI(); schedulePreview();
+                  toast('Odchudzono teksturę: ' + beforeKb + ' ➔ ' + formatBytesKb(slim.length));
+                } else {
+                  toast('Tekstura jest już maksymalnie zoptymalizowana');
+                }
+              });
+            });
+            onSync(() => {
+              if (!st.steel.customUri) {
+                texInfoRow.style.display = 'none';
+              } else {
+                texInfoRow.style.display = 'flex';
+                const rawLen = st.steel.customUri.length;
+                const ep = getActiveExportParams({});
+                const bg = mix('#545857', '#0b0d0e', clamp(st.steel.dark, 0, 92) / 100);
+                const optUri = (ep.mode === 'orig') ? st.steel.customUri : (ep.mode === 'notex' ? '' : getOptimizedCustomTexSync(st.steel.customUri, ep.maxPx, ep.qual, bg));
+                const nm = st.steel.customName || 'Własna tekstura';
+                texInfoTxt.textContent = '🖼 ' + nm + ' • Pamięć: ' + formatBytesKb(rawLen) + ' ➔ Eksport .SVG: ~' + formatBytesKb(optUri.length + 18500);
+                bSlimMem.style.display = rawLen > 140000 ? 'inline-flex' : 'none';
+              }
+            });
+            texInfoRow.append(texInfoTxt, bSlimMem);
+            body.appendChild(texInfoRow);
+
             const texGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
             TEXTURES_9.forEach(tx => {
               const b = el('button', 'p-2 rounded-xl border text-left cursor-pointer transition-all');
@@ -2191,15 +2586,23 @@
             SHAPES_7.forEach(sh => {
               const b = el('button', 'pill-btn', esc(sh.name)); b.type = 'button';
               b.addEventListener('click', () => {
-                st.shape = { id: sh.id, w: sh.w, h: sh.h, r: sh.r, chamfer45: sh.chamfer };
+                st.shape = {
+                  id: sh.id, w: sh.w, h: sh.h, r: sh.r, chamfer45: sh.chamfer,
+                  cornerStyle: sh.chamfer ? 'chamfer' : 'round', cornerMask: 'all', chamferPct: 78,
+                  indepCorners: false, rTL: sh.r, rTR: sh.r, rBR: sh.r, rBL: sh.r
+                };
                 syncUI(); schedulePreview();
               });
               onSync(() => b.classList.toggle('on', st.shape.id === sh.id));
               shGrid.appendChild(b);
             });
             const chBtn = el('button', 'pill-btn', 'Ścięte Narożniki 45°'); chBtn.type = 'button';
-            chBtn.addEventListener('click', () => { st.shape.chamfer45 = !st.shape.chamfer45; syncUI(); schedulePreview(); });
-            onSync(() => chBtn.classList.toggle('gold-on', st.shape.chamfer45));
+            chBtn.addEventListener('click', () => {
+              st.shape.chamfer45 = !st.shape.chamfer45;
+              st.shape.cornerStyle = st.shape.chamfer45 ? 'chamfer' : 'round';
+              syncUI(); schedulePreview();
+            });
+            onSync(() => chBtn.classList.toggle('gold-on', st.shape.chamfer45 || st.shape.cornerStyle === 'chamfer'));
             shGrid.appendChild(chBtn);
             body.appendChild(shGrid);
 
@@ -2207,9 +2610,135 @@
             slGrid.append(
               makeSlider({ label: 'Szerokość W', min: 220, max: 640, step: 2, hi: true, get: () => st.shape.w, set: v => { st.shape.id = 'custom'; st.shape.w = v; }, unit: ' px' }),
               makeSlider({ label: 'Wysokość H', min: 160, max: 480, step: 2, hi: true, get: () => st.shape.h, set: v => { st.shape.id = 'custom'; st.shape.h = v; }, unit: ' px' }),
-              makeSlider({ label: 'Promień Zaokrąglenia R', min: 8, max: 180, step: 1, get: () => st.shape.r, set: v => st.shape.r = v, unit: ' px' })
+              makeSlider({
+                label: 'Promień Zaokrąglenia R', min: 8, max: 180, step: 1,
+                get: () => st.shape.r,
+                set: v => {
+                  st.shape.r = v;
+                  if (!st.shape.indepCorners) { st.shape.rTL = v; st.shape.rTR = v; st.shape.rBR = v; st.shape.rBL = v; }
+                },
+                unit: ' px'
+              })
             );
             body.appendChild(slGrid);
+
+            // DODATKOWE BRYŁY SPECJALNE CNC I PROFILOWANIE NAROŻNIKÓW (100% KOMPATYBILNE Z 4 BOKAMI LED)
+            const advBox = el('div', 'subcard p-2.5 space-y-2 mt-1');
+            advBox.appendChild(el('div', 'text-[11px] text-emerald-300 font-bold', 'Dodatkowe Bryły CNC i Kreator Narożników / Asymetrii:'));
+
+            const exGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            SHAPES_EXTRA_8.forEach(sh => {
+              const b = el('button', 'pill-btn !text-[10.5px]', esc(sh.name)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.shape = {
+                  id: sh.id, w: sh.w, h: sh.h, r: sh.r, chamfer45: Boolean(sh.chamfer),
+                  cornerStyle: sh.cornerStyle || 'round',
+                  cornerMask: sh.cornerMask || 'all',
+                  chamferPct: sh.chamferPct || 78,
+                  indepCorners: Boolean(sh.indepCorners),
+                  rTL: sh.rTL !== undefined ? sh.rTL : sh.r,
+                  rTR: sh.rTR !== undefined ? sh.rTR : sh.r,
+                  rBR: sh.rBR !== undefined ? sh.rBR : sh.r,
+                  rBL: sh.rBL !== undefined ? sh.rBL : sh.r
+                };
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('on', st.shape.id === sh.id));
+              exGrid.appendChild(b);
+            });
+            advBox.appendChild(exGrid);
+
+            advBox.appendChild(el('div', 'text-[10.5px] text-slate-300 font-semibold pt-0.5', 'Styl Frezowania Narożników CNC:'));
+            const csGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+            [
+              { id: 'round',   lbl: '◠ Łuk Okrągły' },
+              { id: 'chamfer', lbl: '⟋ Faza CNC 45°' },
+              { id: 'scoop',   lbl: '◡ Wklęsły Frez VIP' },
+              { id: 'step',    lbl: '▛ Stopień Arcade 90°' }
+            ].forEach(cs => {
+              const b = el('button', 'pill-btn', esc(cs.lbl)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.shape.id = 'custom';
+                st.shape.cornerStyle = cs.id;
+                st.shape.chamfer45 = (cs.id === 'chamfer' && (st.shape.cornerMask || 'all') === 'all');
+                syncUI(); schedulePreview();
+              });
+              onSync(() => {
+                const cur = st.shape.cornerStyle || (st.shape.chamfer45 ? 'chamfer' : 'round');
+                b.classList.toggle('on', cur === cs.id);
+              });
+              csGrid.appendChild(b);
+            });
+            advBox.appendChild(csGrid);
+
+            const maskWrap = el('div', 'space-y-2');
+            const cmGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+            [
+              { id: 'all',    lbl: 'Wszystkie 4 Rogi' },
+              { id: 'top',    lbl: 'Tylko Góra (↖↗)' },
+              { id: 'bottom', lbl: 'Tylko Dół (↙↘)' },
+              { id: 'diag1',  lbl: 'Przekątna (↖↘)' },
+              { id: 'diag2',  lbl: 'Przekątna (↗↙)' }
+            ].forEach(cm => {
+              const b = el('button', 'pill-btn !text-[10.5px]', esc(cm.lbl)); b.type = 'button';
+              b.addEventListener('click', () => {
+                st.shape.id = 'custom';
+                st.shape.cornerMask = cm.id;
+                if ((st.shape.cornerStyle || 'round') === 'round') st.shape.cornerStyle = 'chamfer';
+                st.shape.chamfer45 = (st.shape.cornerStyle === 'chamfer' && cm.id === 'all');
+                syncUI(); schedulePreview();
+              });
+              onSync(() => b.classList.toggle('gold-on', (st.shape.cornerMask || 'all') === cm.id));
+              cmGrid.appendChild(b);
+            });
+            maskWrap.appendChild(cmGrid);
+            maskWrap.appendChild(makeSlider({
+              label: 'Głębokość Fazy 45° / Wycięcia Narożnika', min: 40, max: 150, step: 2,
+              get: () => num(st.shape.chamferPct, 78),
+              set: v => { st.shape.id = 'custom'; st.shape.chamferPct = v; },
+              unit: '%'
+            }));
+            onSync(() => {
+              const cur = st.shape.cornerStyle || (st.shape.chamfer45 ? 'chamfer' : 'round');
+              maskWrap.style.display = cur !== 'round' ? 'block' : 'none';
+            });
+            advBox.appendChild(maskWrap);
+
+            // Osobna regulacja każdego z 4 narożników (Asymetria R)
+            const asymToggleRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-0.5');
+            const bIndep = el('button', 'pill-btn flex-1'); bIndep.type = 'button';
+            bIndep.addEventListener('click', () => {
+              st.shape.indepCorners = !st.shape.indepCorners;
+              if (st.shape.indepCorners) {
+                ['rTL', 'rTR', 'rBR', 'rBL'].forEach(k => { if (!st.shape[k]) st.shape[k] = st.shape.r; });
+              }
+              syncUI(); schedulePreview();
+            });
+            onSync(() => {
+              bIndep.textContent = st.shape.indepCorners ? '✓ Osobne Promienie 4 Narożników: WŁ' : '🔓 Osobne Promienie 4 Narożników (Asymetria)';
+              bIndep.classList.toggle('gold-on', Boolean(st.shape.indepCorners));
+            });
+            asymToggleRow.appendChild(bIndep);
+
+            const bEqR = el('button', 'pill-btn !text-[10.5px]', 'Wyrównaj 4×R'); bEqR.type = 'button';
+            bEqR.addEventListener('click', () => {
+              st.shape.rTL = st.shape.rTR = st.shape.rBR = st.shape.rBL = st.shape.r;
+              syncUI(); schedulePreview();
+            });
+            onSync(() => { bEqR.style.display = st.shape.indepCorners ? 'inline-flex' : 'none'; });
+            asymToggleRow.appendChild(bEqR);
+            advBox.appendChild(asymToggleRow);
+
+            const c4Box = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+            c4Box.append(
+              makeSlider({ label: '↖ Narożnik Góra-Lewo (TL)', min: 2, max: 180, step: 1, get: () => num(st.shape.rTL, st.shape.r), set: v => { st.shape.id = 'custom'; st.shape.indepCorners = true; st.shape.rTL = v; }, unit: ' px' }),
+              makeSlider({ label: '↗ Narożnik Góra-Prawo (TR)', min: 2, max: 180, step: 1, get: () => num(st.shape.rTR, st.shape.r), set: v => { st.shape.id = 'custom'; st.shape.indepCorners = true; st.shape.rTR = v; }, unit: ' px' }),
+              makeSlider({ label: '↙ Narożnik Dół-Lewo (BL)', min: 2, max: 180, step: 1, get: () => num(st.shape.rBL, st.shape.r), set: v => { st.shape.id = 'custom'; st.shape.indepCorners = true; st.shape.rBL = v; }, unit: ' px' }),
+              makeSlider({ label: '↘ Narożnik Dół-Prawo (BR)', min: 2, max: 180, step: 1, get: () => num(st.shape.rBR, st.shape.r), set: v => { st.shape.id = 'custom'; st.shape.indepCorners = true; st.shape.rBR = v; }, unit: ' px' })
+            );
+            onSync(() => { c4Box.style.display = st.shape.indepCorners ? 'grid' : 'none'; });
+            advBox.appendChild(c4Box);
+            body.appendChild(advBox);
           }));
 
           host.appendChild(makeAccordion('t4_s2', '2. Szerokość Ramki, 6 Fazowań iPhone/CNC i Kolory', () => st.frame.w + ' px', body => {
@@ -2379,7 +2908,82 @@
           body.appendChild(tySliders);
         }));
 
-        host.appendChild(makeAccordion('t5_s2', '2. Pobieranie Plików .SVG i Pakiet 6 Kolorów', () => '.SVG', body => {
+        host.appendChild(makeAccordion('t5_s2', '2. Pobieranie Plików .SVG i Pakiet 6 Kolorów', () => {
+          const ep = getActiveExportParams({});
+          return ep.mode === 'orig' ? '.SVG 1:1' : 'Lekki .SVG';
+        }, body => {
+          // PANEL LEKKIEGO EKSPORTU .SVG (REDUKCJA Z 2 MB DO ~50–95 KB!)
+          const slimCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
+          const slimHead = el('div', 'flex flex-wrap items-center justify-between gap-2');
+          slimHead.appendChild(el('span', 'text-xs font-bold text-emerald-300', '⚡ Optymalizacja Wagi Pliku .SVG (Lekki Eksport):'));
+          const weightBadge = el('span', 'mono text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-[#f3dfc0] border border-emerald-500/30');
+          slimHead.appendChild(weightBadge);
+          slimCard.appendChild(slimHead);
+
+          const modeSubTxt = el('div', 'text-[10.5px] text-slate-400');
+          const modeGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+          EXPORT_MODES_5.forEach(em => {
+            const b = el('button', 'pill-btn !text-[11px]', esc(em.name)); b.type = 'button';
+            b.addEventListener('click', () => {
+              ui.exportMode = em.id;
+              if (em.id === 'ultra' || em.id === 'light' || em.id === 'hq') {
+                ui.exportMaxPx = em.maxPx;
+                ui.exportQual = em.qual;
+              }
+              syncUI();
+            });
+            onSync(() => b.classList.toggle('on', ui.exportMode === em.id));
+            modeGrid.appendChild(b);
+          });
+
+          const bMeta = el('button', 'pill-btn !text-[11px]'); bMeta.type = 'button';
+          bMeta.addEventListener('click', () => { ui.exportKeepMeta = !ui.exportKeepMeta; syncUI(); });
+          onSync(() => {
+            bMeta.textContent = ui.exportKeepMeta ? '✓ Edytowalny .SVG (<desc> ~1.8 KB)' : 'Czysty Produkcyjny (Bez <desc>)';
+            bMeta.classList.toggle('gold-on', ui.exportKeepMeta);
+          });
+          modeGrid.appendChild(bMeta);
+          slimCard.appendChild(modeGrid);
+          slimCard.appendChild(modeSubTxt);
+
+          const customSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5');
+          customSliders.append(
+            makeSlider({
+              label: 'Maks. Rozmiar Tekstury w .SVG', min: 192, max: 1600, step: 32, hi: true,
+              get: () => ui.exportMaxPx,
+              set: v => { ui.exportMode = 'custom'; ui.exportMaxPx = v; },
+              unit: ' px'
+            }),
+            makeSlider({
+              label: 'Jakość Kompresji Tekstury (JPEG/WebP)', min: 35, max: 96, step: 2, hi: true,
+              get: () => ui.exportQual,
+              set: v => { ui.exportMode = 'custom'; ui.exportQual = v; },
+              unit: '%'
+            })
+          );
+          slimCard.appendChild(customSliders);
+
+          onSync(() => {
+            const ep = getActiveExportParams({});
+            const found = EXPORT_MODES_5.find(x => x.id === ep.mode);
+            modeSubTxt.textContent = found
+              ? found.sub
+              : ('Tryb własny: maks. ' + ep.maxPx + ' px • jakość ' + ep.qual + '% — pełna ostrość wektorów ramki i LED.');
+            customSliders.style.display = (ep.mode === 'orig' || ep.mode === 'notex') ? 'none' : 'grid';
+
+            const curSvg = compileSvg(st, { uid: 'sw15', isExport: true });
+            const curLen = new Blob([curSvg]).size;
+            if (st.steel.customUri && ep.mode !== 'orig') {
+              const origSvg = compileSvg(st, { uid: 'sw15', isExport: true, exportModeOv: 'orig' });
+              const origLen = new Blob([origSvg]).size;
+              const savedPct = origLen > curLen ? Math.round((1 - curLen / origLen) * 100) : 0;
+              weightBadge.textContent = 'Waga: ~' + formatBytesKb(curLen) + (savedPct > 5 ? ' (zamiast ' + formatBytesKb(origLen) + ' • −' + savedPct + '%)' : '');
+            } else {
+              weightBadge.textContent = 'Waga pliku: ~' + formatBytesKb(curLen);
+            }
+          });
+          body.appendChild(slimCard);
+
           const optRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
           const bHalo = el('button', 'pill-btn'); bHalo.type = 'button';
           bHalo.addEventListener('click', () => { ui.tightExport = !ui.tightExport; syncUI(); });
@@ -2545,9 +3149,19 @@
               const bD = el('button', 'px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 text-sky-200 cursor-pointer', '⬇ .SVG');
               bD.type = 'button';
               bD.addEventListener('click', () => {
-                const svg = compileSvg(mergeState(ut.data), { uid: 'exp', isExport: true });
-                const slug = ut.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'szablon';
-                downloadFile(slug + '.svg', svg, 'image/svg+xml;charset=utf-8');
+                const dState = mergeState(ut.data);
+                const runDl = () => {
+                  const svg = compileSvg(dState, { uid: 'exp', isExport: true });
+                  const slug = ut.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'szablon';
+                  const bytes = new Blob([svg]).size;
+                  downloadFile(slug + '.svg', svg, 'image/svg+xml;charset=utf-8');
+                  toast('Pobrano ' + slug + '.svg (' + formatBytesKb(bytes) + ')');
+                };
+                if (dState.steel.customUri && ui.exportMode !== 'orig' && ui.exportMode !== 'notex') {
+                  preloadCustomImage(dState.steel.customUri).then(runDl);
+                } else {
+                  runDl();
+                }
               });
 
               const bX = el('button', 'px-2 py-1 rounded-lg text-[11px] bg-rose-500/20 text-rose-300 cursor-pointer', '✕');
@@ -2576,6 +3190,16 @@
         ['shape', 'led', 'pulse', 'steel', 'frame', 'typo'].forEach(k => {
           if (raw[k]) Object.assign(base[k], clone(raw[k]));
         });
+        if (raw.shape && !raw.shape.cornerStyle) {
+          base.shape.cornerStyle = base.shape.chamfer45 ? 'chamfer' : 'round';
+        }
+        if (raw.shape && !raw.shape.indepCorners) {
+          base.shape.rTL = base.shape.rTR = base.shape.rBR = base.shape.rBL = base.shape.r;
+        }
+        if (base.steel.customUri) {
+          base.steel.customUri = fixDataUriMime(base.steel.customUri);
+          preloadCustomImage(base.steel.customUri);
+        }
         if (raw.sides) {
           ['top', 'bottom', 'left', 'right'].forEach(sk => {
             if (raw.sides[sk]) Object.assign(base.sides[sk], clone(raw.sides[sk]));
@@ -2595,7 +3219,15 @@
           const raw = safeGet(STORAGE_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) { userTemplates = arr; return; }
+            if (Array.isArray(arr)) {
+              userTemplates = arr;
+              arr.forEach(u => {
+                if (u && u.data && u.data.steel && u.data.steel.customUri) {
+                  preloadCustomImage(u.data.steel.customUri);
+                }
+              });
+              return;
+            }
           }
         } catch (e) {}
         userTemplates = [];
@@ -2635,19 +3267,29 @@
       }
 
       function downloadSvgVariant(slugSuffix, hexOv, pwrOv) {
-        const code = compileSvg(st, { uid: 'sw15', isExport: true, hexOv, powerOv: pwrOv });
-        const baseSlug = (st.typo.on && st.typo.l1 ? st.typo.l1 : 'spin-win-v15').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
-        const fname = baseSlug + (slugSuffix ? '-' + slugSuffix : '') + '.svg';
-        downloadFile(fname, code, 'image/svg+xml;charset=utf-8');
-        toast('Pobrano ' + fname);
+        const finishDl = () => {
+          const code = compileSvg(st, { uid: 'sw15', isExport: true, hexOv, powerOv: pwrOv });
+          const baseSlug = (st.typo.on && st.typo.l1 ? st.typo.l1 : 'spin-win-v15').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
+          const fname = baseSlug + (slugSuffix ? '-' + slugSuffix : '') + '.svg';
+          const bytes = new Blob([code]).size;
+          downloadFile(fname, code, 'image/svg+xml;charset=utf-8');
+          toast('Pobrano ' + fname + ' (' + formatBytesKb(bytes) + ')');
+        };
+        const cleanU = st.steel.customUri ? fixDataUriMime(st.steel.customUri) : '';
+        if (cleanU && ui.exportMode !== 'orig' && ui.exportMode !== 'notex' && !imgObjCache.has(cleanU)) {
+          preloadCustomImage(cleanU).then(finishDl);
+        } else {
+          finishDl();
+        }
       }
 
       function copyCurrentSvg() {
         const code = compileSvg(st, { uid: 'sw15', isExport: true });
+        const bytes = new Blob([code]).size;
         const ta = document.createElement('textarea');
         ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); toast('Skopiowano kod .SVG do schowka!'); } catch (e) {}
+        try { document.execCommand('copy'); toast('Skopiowano .SVG (' + formatBytesKb(bytes) + ') do schowka!'); } catch (e) {}
         document.body.removeChild(ta);
       }
 
@@ -2693,9 +3335,11 @@
         if (!f) return;
         const rd = new FileReader();
         rd.onload = e => {
-          st.steel.customUri = String(e.target.result || '');
+          const cleanUri = fixDataUriMime(String(e.target.result || ''));
+          st.steel.customUri = cleanUri;
           st.steel.customName = f.name;
           if (st.steel.texOp < 30) st.steel.texOp = 85;
+          preloadCustomImage(cleanUri).then(() => { syncUI(); });
           syncUI();
           schedulePreview();
           toast('Wgrano teksturę: ' + f.name);
@@ -2704,7 +3348,7 @@
         ev.target.value = '';
       });
 
-      // Wczytywanie wyeksportowanego wcześniej pliku .SVG z powrotem do edycji
+      // Wczytywanie wyeksportowanego wcześniej pliku .SVG z powrotem do edycji (odzyskuje też tekstury z plików 2 MB!)
       document.getElementById('svg-file-in').addEventListener('change', ev => {
         const f = ev.target.files && ev.target.files[0];
         if (!f) return;
@@ -2714,7 +3358,17 @@
             const doc = new DOMParser().parseFromString(String(e.target.result || ''), 'image/svg+xml');
             const desc = doc.querySelector('desc#spinwin-v15-state') || doc.querySelector('desc#spinwin-state');
             if (desc && desc.textContent) {
-              st = mergeState(JSON.parse(desc.textContent));
+              const rawState = JSON.parse(desc.textContent);
+              const patImg = doc.querySelector('pattern[id$="-ptex"] image, pattern image');
+              const patHref = patImg ? (patImg.getAttribute('href') || patImg.getAttribute('xlink:href') || '') : '';
+              if (rawState && rawState.steel) {
+                if (rawState.steel.customUri === '__FROM_SVG_PATTERN__') {
+                  rawState.steel.customUri = patHref || '';
+                } else if (!rawState.steel.customUri && patHref && (patHref.length > 180000 || (rawState.steel.customName && !patHref.startsWith('data:image/png')))) {
+                  rawState.steel.customUri = patHref;
+                }
+              }
+              st = mergeState(rawState);
               ui.saveName = f.name.replace(/\.svg$/i, '');
               buildActiveTab();
               renderStage();
