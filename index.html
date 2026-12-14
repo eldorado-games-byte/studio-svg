@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v28 (Tekstura Stali 4K #15 + Realistyczna Ramka CNC + Podłużna Poświata LED)</title>
+<title>Spin Win — Studio SVG v29 (Fotorealistyczny Metal CNC + Retina 3x Stal Szczotkowana + Kontaktowy Cień 3D)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1156,7 +1156,7 @@ Object.assign(s.steel, { customUri: '', customName: '', texRot: 0, alpha: 100, p
 const PHOTO_TEMPLATES_8 = [
 {
 id: 'p12', name: 'Foto #7A: Szampan-Inox CNC 100% (Tło + Cień 3D)',
-sub: '560×248 • Realistyczna ramka CNC • HD szlif i podłużna poświata', dot: '#f59e0b',
+sub: '560×248 • Precyzyjny metal CNC • Retina 3x stal i cień kontaktowy', dot: '#f59e0b',
 apply: s => {
 prepPhotoShape(s, 'fotoDouble6', 560, 248, 36, 41.8, 15.8);
 s.sides.top.angle = 45; s.sides.top.gapAdj = 0.2;
@@ -1166,23 +1166,23 @@ power: 130, wallBounce: 134, hotSize: 48, hotPower: 138, hotTint: 'gold',
 halo: 74, haloBlur: 15, diffuser: 'glassBevel', ribsOp: 92, darkEnds: 70,
 flashlightMode: 'horizBar', flashlightPower: 68, flashlightDepth: 34, plateBlur: 14, plateWidthPct: 126, plateCore: 96,
 frameBurnZone: 'led', frameBurn: 74,
-frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 68, frameSpread: 34, frameBlur: 6, frameInnerRim: 124, frameOuterRim: 84, frameTintMode: 'gold'
+frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 64, frameSpread: 34, frameBlur: 6, frameInnerRim: 120, frameOuterRim: 80, frameTintMode: 'gold'
 });
 applyFramePreset(s, 'champ30', 'cncDouble');
 Object.assign(s.frame, {
-w: 11.2, outerBevelW: 2.3, outerRidgeW: 1.05, contrast: 126, lightAng: 158,
-cHi: '#fffdf7', cMid: '#b5a898', cLo: '#2c241b',
-gap: 6.4, ledMoatGap: 3.2, gapMode: 'custom', gapHex: '#0b0905',
+w: 11.4, outerBevelW: 2.2, outerRidgeW: 0.95, contrast: 128, lightAng: 156,
+cHi: '#fffdf7', cMid: '#b5a898', cLo: '#261e15',
+gap: 4.6, ledMoatGap: 2.8, gapMode: 'custom', gapHex: '#0b0905',
 innerOn: true, innerStyle: 'doubleBevel',
-collarW: 4.3, innerGrooveW: 1.45, innerBevel2W: 1.85, innerSplitPct: 68,
-innerContrast: 126, innerLightAng: 156, innerColorMode: 'custom',
-inHi: '#faf4e8', inMid: '#b5a999', inLo: '#2b2218', inGrooveHex: '#150f07',
-rimGlow: 0, plateRimHi: 58,
-dropShadowOn: true, dropShadowPwr: 142, dropShadowBlur: 16, dropShadowY: 8.5, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'black',
-outerPillow: 0, outerInnerShadow: 58
+collarW: 3.9, innerGrooveW: 1.25, innerBevel2W: 1.65, innerSplitPct: 68,
+innerContrast: 128, innerLightAng: 156, innerColorMode: 'custom',
+inHi: '#faf4e8', inMid: '#b5a999', inLo: '#261e15', inGrooveHex: '#120d06',
+rimGlow: 0, plateRimHi: 52,
+dropShadowOn: true, dropShadowPwr: 155, dropShadowBlur: 18, dropShadowY: 10, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black',
+outerPillow: 0, outerInnerShadow: 62
 });
 Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#484846', lumAdjust: 0, vignette: 44, bgInSvg: false });
-Object.assign(s.steel, { texId: 'cncStudio7', texOp: 100, texScale: 100, dark: 16, vignette: 30 });
+Object.assign(s.steel, { texId: 'cncStudio7', texOp: 100, texScale: 100, dark: 14, vignette: 26 });
 applyReflexPreset(s, 'matte');
 s.reflex.slots[0] = { on: true, shape: 'soft', op: 18, ang: 132, x: -28, y: -22, w: 54, sh: 12 };
 s.typo.on = false; s.typo.presetId = 'none';
@@ -1190,7 +1190,7 @@ s.typo.on = false; s.typo.presetId = 'none';
 },
 {
 id: 'p13', name: 'Foto #7B: Ciemny Grafit CNC 100% (Tło + Cień 3D)',
-sub: '560×248 • Ciemny metal CNC • HD szlif i podłużna poświata', dot: '#ea580c',
+sub: '560×248 • Ciemny metal CNC • Retina 3x stal i cień kontaktowy', dot: '#ea580c',
 apply: s => {
 prepPhotoShape(s, 'fotoDouble6', 560, 248, 36, 41.8, 15.8);
 s.sides.top.angle = 45; s.sides.top.gapAdj = 0.2;
@@ -1200,23 +1200,23 @@ power: 130, wallBounce: 132, hotSize: 48, hotPower: 138, hotTint: 'gold',
 halo: 68, haloBlur: 15, diffuser: 'glassBevel', ribsOp: 92, darkEnds: 72,
 flashlightMode: 'horizBar', flashlightPower: 64, flashlightDepth: 34, plateBlur: 14, plateWidthPct: 126, plateCore: 96,
 frameBurnZone: 'led', frameBurn: 68,
-frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 62, frameSpread: 32, frameBlur: 6, frameInnerRim: 118, frameOuterRim: 78, frameTintMode: 'gold'
+frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 58, frameSpread: 32, frameBlur: 6, frameInnerRim: 115, frameOuterRim: 74, frameTintMode: 'gold'
 });
 applyFramePreset(s, 'gun', 'cncDouble');
 Object.assign(s.frame, {
-w: 11.2, outerBevelW: 2.3, outerRidgeW: 1.05, contrast: 124, lightAng: 158,
-cHi: '#ebe9e4', cMid: '#726b63', cLo: '#161411',
-gap: 6.4, ledMoatGap: 3.2, gapMode: 'custom', gapHex: '#030302',
+w: 11.4, outerBevelW: 2.2, outerRidgeW: 0.95, contrast: 126, lightAng: 156,
+cHi: '#ebe9e4', cMid: '#726b63', cLo: '#14120f',
+gap: 4.6, ledMoatGap: 2.8, gapMode: 'custom', gapHex: '#030302',
 innerOn: true, innerStyle: 'doubleBevel',
-collarW: 4.3, innerGrooveW: 1.45, innerBevel2W: 1.85, innerSplitPct: 68,
-innerContrast: 124, innerLightAng: 156, innerColorMode: 'custom',
-inHi: '#dcdad5', inMid: '#686662', inLo: '#161411', inGrooveHex: '#0a0907',
-rimGlow: 0, plateRimHi: 50,
-dropShadowOn: true, dropShadowPwr: 145, dropShadowBlur: 16, dropShadowY: 8.5, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'black',
-outerPillow: 0, outerInnerShadow: 64
+collarW: 3.9, innerGrooveW: 1.25, innerBevel2W: 1.65, innerSplitPct: 68,
+innerContrast: 126, innerLightAng: 156, innerColorMode: 'custom',
+inHi: '#dcdad5', inMid: '#686662', inLo: '#14120f', inGrooveHex: '#090806',
+rimGlow: 0, plateRimHi: 46,
+dropShadowOn: true, dropShadowPwr: 158, dropShadowBlur: 18, dropShadowY: 10, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black',
+outerPillow: 0, outerInnerShadow: 68
 });
 Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#484846', lumAdjust: 0, vignette: 44, bgInSvg: false });
-Object.assign(s.steel, { texId: 'cncStudio7', texOp: 100, texScale: 100, dark: 66, vignette: 34 });
+Object.assign(s.steel, { texId: 'cncStudio7', texOp: 100, texScale: 100, dark: 65, vignette: 30 });
 applyReflexPreset(s, 'matte');
 s.reflex.slots[0] = { on: true, shape: 'soft', op: 12, ang: 132, x: -28, y: -22, w: 50, sh: 12 };
 s.typo.on = false; s.typo.presetId = 'none';
@@ -1418,8 +1418,10 @@ const key = texId + '|' + Math.round(darkPct);
 if (!forceDraw && texCache[key]) return texCache[key];
 try {
 const cv = document.getElementById('tex-cv');
-const isHdBrush = (texId === 'inoxcnc5' || texId === 'champInox6' || texId === 'cncStudio7');
-const W = isHdBrush ? 512 : 256, H = isHdBrush ? 256 : 128;
+const isRetina4k = (texId === 'cncStudio7');
+const isHdBrush = (texId === 'inoxcnc5' || texId === 'champInox6');
+const W = isRetina4k ? 1024 : (isHdBrush ? 512 : 256);
+const H = isRetina4k ? 512 : (isHdBrush ? 256 : 128);
 if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
 const ctx = cv.getContext('2d');
 const dk = clamp(darkPct, 0, 95) / 100;
@@ -1432,52 +1434,45 @@ ctx.fillStyle = bg;
 ctx.fillRect(0, 0, W, H);
 let seed = 150030;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-if (texId === 'cncStudio7') {
-// 100% seamless 512x256 HD anisotropic brushed CNC stainless steel
-const cHiT = '#c2b4a4';
-const cLoT = '#353330';
+if (isRetina4k) {
+// 1024x512 Retina 3x ultra-crisp brushed stainless steel (every filament 1px razor-sharp at 2.6x-4x zoom)
+const cHiT = '#c4b6a6';
+const cLoT = '#373532';
 ctx.fillStyle = mix(cHiT, cLoT, dk * 0.88);
 ctx.fillRect(0, 0, W, H);
-const twoPiH = (Math.PI * 2) / H;
-const ampK = clamp(1.16 - dk * 0.30, 0.72, 1.22);
-// 1. Seamless periodic brushed grain rows with paired specular ridge + micro-trough
+const ampK = clamp(1.18 - dk * 0.28, 0.76, 1.24);
+// 1. High-frequency row-by-row micro-striations (pure 1px sharp, zero blurry low-freq waves)
 for (let y = 0; y < H; y++) {
-const p = y * twoPiH;
-const macroBand = Math.sin(p * 3) * 0.018 + Math.cos(p * 7 + 0.8) * 0.014 + Math.sin(p * 19 + 2.1) * 0.012;
-const microRidges = Math.sin(p * 48) * 0.024 + Math.cos(p * 83 + 1.3) * 0.020;
-const d = ((rnd() - 0.49) * 0.135 + macroBand + microRidges) * ampK;
+const d = (rnd() - 0.49) * 0.145 * ampK;
 if (d > 0) {
-  ctx.fillStyle = 'rgba(255,251,244,' + clamp(d, 0, 0.25).toFixed(3) + ')';
+  ctx.fillStyle = 'rgba(255,252,246,' + clamp(d, 0, 0.24).toFixed(3) + ')';
   ctx.fillRect(0, y, W, 1);
-  // Subtle dark micro-trough directly underneath bright brush ridge (3D relief)
-  ctx.fillStyle = 'rgba(10,8,5,' + clamp(d * 0.38, 0, 0.09).toFixed(3) + ')';
-  ctx.fillRect(0, (y + 1) % H, W, 1);
 } else {
-  ctx.fillStyle = 'rgba(8,6,4,' + clamp(-d * 1.15, 0, 0.27).toFixed(3) + ')';
+  ctx.fillStyle = 'rgba(8,6,4,' + clamp(-d * 1.15, 0, 0.26).toFixed(3) + ')';
   ctx.fillRect(0, y, W, 1);
 }
 }
-// 2. Long overlapping directional CNC brush hairlines (wrapped seamlessly in X)
-for (let i = 0; i < 7200; i++) {
+// 2. 18,000 razor-sharp 1px directional CNC brush filaments (short-to-long overlapping streaks)
+for (let i = 0; i < 18000; i++) {
 const y = Math.floor(rnd() * H);
-const len = 55 + rnd() * 360;
+const len = 18 + rnd() * 240;
 const x = Math.floor(rnd() * W);
-const a = (0.020 + rnd() * 0.054) * ampK;
+const a = (0.028 + rnd() * 0.068) * ampK;
 const isLight = rnd() > 0.46;
 ctx.fillStyle = isLight
-  ? 'rgba(255,253,246,' + a.toFixed(3) + ')'
-  : 'rgba(6,5,3,' + (a * 1.10).toFixed(3) + ')';
+  ? 'rgba(255,253,247,' + a.toFixed(3) + ')'
+  : 'rgba(6,5,3,' + (a * 1.12).toFixed(3) + ')';
 ctx.fillRect(x, y, len, 1);
 if (x + len > W) ctx.fillRect(x - W, y, len, 1);
 }
-// 3. Fine metallic micro-glint speckles along brush grooves (photorealistic sheen)
-for (let i = 0; i < 3600; i++) {
+// 3. Crisp 1px metallic micro-glints along individual brush grooves
+for (let i = 0; i < 6500; i++) {
 const x = Math.floor(rnd() * W), y = Math.floor(rnd() * H);
-const wDot = 2 + Math.floor(rnd() * 9);
-const aG = (0.035 + rnd() * 0.075) * ampK;
-ctx.fillStyle = rnd() > 0.35
-  ? 'rgba(255,252,245,' + aG.toFixed(3) + ')'
-  : 'rgba(5,4,2,' + (aG * 0.9).toFixed(3) + ')';
+const wDot = 2 + Math.floor(rnd() * 14);
+const aG = (0.045 + rnd() * 0.095) * ampK;
+ctx.fillStyle = rnd() > 0.36
+  ? 'rgba(255,253,248,' + aG.toFixed(3) + ')'
+  : 'rgba(5,4,2,' + (aG * 0.92).toFixed(3) + ')';
 ctx.fillRect(x, y, wDot, 1);
 if (x + wDot > W) ctx.fillRect(x - W, y, wDot, 1);
 }
@@ -3666,35 +3661,39 @@ const lx1 = f2(50 - Math.cos(lRad) * 45) + '%', ly1 = f2(50 - Math.sin(lRad) * 4
 const lx2 = f2(50 + Math.cos(lRad) * 45) + '%', ly2 = f2(50 + Math.sin(lRad) * 45) + '%';
 let bevelXml = '';
 if (F.bevelId === 'cncDouble') {
-const gCr0 = id('gfr-cr0'), gCr1 = id('gfr-cr1'), gCr2 = id('gfr-cr2'), gOutCh = id('gfr-och');
-const dOuterLip = boxOutlinePath(W, H, R, 1.05, isChamfer, SH);
-const dCrestOut = boxOutlinePath(W, H, R, Math.max(1.8, obW + 0.55), isChamfer, SH);
-const dCrestIn = boxOutlinePath(W, H, R, Math.max(obW + 1.4, fW - 1.15), isChamfer, SH);
+const gCrOut = id('gfr-cro'), gCrIn = id('gfr-cri'), gOutSlp = id('gfr-osl'), gInSlp = id('gfr-isl');
+const dOutCrest = boxOutlinePath(W, H, R, Math.max(0.9, obW * 0.52), isChamfer, SH);
+const dDeckOut = boxOutlinePath(W, H, R, Math.max(1.8, obW * 1.15), isChamfer, SH);
+const dInCrest = boxOutlinePath(W, H, R, Math.max(obW + 1.4, fW - obW * 0.95), isChamfer, SH);
 defs.push(
-'<linearGradient id="' + gOutCh + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
-'<stop offset="0%" stop-color="' + mix(cLo, cMid, 0.24) + '"/>' +
-'<stop offset="48%" stop-color="' + mix(cLo, '#080705', 0.42) + '"/>' +
-'<stop offset="100%" stop-color="' + mix(cLo, '#030201', 0.68) + '"/></linearGradient>' +
-'<linearGradient id="' + gCr0 + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
-'<stop offset="0%" stop-color="' + mix(cHi, '#ffffff', 0.72) + '"/>' +
-'<stop offset="45%" stop-color="' + cHi + '"/>' +
-'<stop offset="100%" stop-color="' + mix(cMid, cHi, 0.38) + '"/></linearGradient>' +
-'<linearGradient id="' + gCr1 + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
-'<stop offset="0%" stop-color="' + mix(cHi, '#ffffff', 0.65) + '"/>' +
-'<stop offset="42%" stop-color="' + cHi + '"/>' +
-'<stop offset="80%" stop-color="' + mix(cMid, cHi, 0.42) + '"/>' +
-'<stop offset="100%" stop-color="' + mix(cMid, cLo, 0.28) + '"/></linearGradient>' +
-'<linearGradient id="' + gCr2 + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+// Outer sloped bevel: bright on top-left (0..45%), smoothly darkening to deep bronze-charcoal at bottom-right (100%)
+'<linearGradient id="' + gOutSlp + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
 '<stop offset="0%" stop-color="' + mix(cHi, '#ffffff', 0.45) + '"/>' +
-'<stop offset="50%" stop-color="' + mix(cMid, cHi, 0.52) + '"/>' +
-'<stop offset="100%" stop-color="' + mix(cHi, cMid, 0.30) + '"/></linearGradient>'
+'<stop offset="42%" stop-color="' + cMid + '"/>' +
+'<stop offset="76%" stop-color="' + mix(cLo, '#0c0906', 0.35) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cLo, '#040302', 0.68) + '"/></linearGradient>' +
+// Outer crest highlight: bright on top-left, fading to dark on bottom-right so bottom edge sinks into contact shadow
+'<linearGradient id="' + gCrOut + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cHi, '#ffffff', 0.78) + '"/>' +
+'<stop offset="38%" stop-color="' + cHi + '"/>' +
+'<stop offset="68%" stop-color="' + mix(cMid, cLo, 0.48) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cLo, '#060503', 0.65) + '"/></linearGradient>' +
+// Inner chamfer slope of outer frame dropping into the black channel
+'<linearGradient id="' + gInSlp + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cMid, cLo, 0.38) + '"/>' +
+'<stop offset="55%" stop-color="' + mix(cLo, '#070503', 0.55) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cHi, cMid, 0.25) + '"/></linearGradient>' +
+// Inner crest of outer frame (faces up/inward, catches crisp highlight on top, left AND bottom!)
+'<linearGradient id="' + gCrIn + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cHi, '#ffffff', 0.55) + '"/>' +
+'<stop offset="48%" stop-color="' + cHi + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cHi, '#ffffff', 0.62) + '"/></linearGradient>'
 );
 bevelXml =
-'<path fill-rule="evenodd" fill="url(#' + gOutCh + ')" d="' + dOuterLip + ' ' + dCrestOut + '"/>' +
-'<path fill="none" stroke="#16120d" stroke-opacity="0.88" stroke-width="0.95" d="' + boxOutlinePath(W, H, R, 0.45, isChamfer, SH) + '"/>' +
-'<path fill="none" stroke="url(#' + gCr0 + ')" stroke-width="' + f2(Math.max(0.85, rdW * 0.92)) + '" opacity="0.96" d="' + dOuterLip + '"/>' +
-'<path fill="none" stroke="url(#' + gCr1 + ')" stroke-width="' + f2(Math.max(0.85, rdW * 0.94)) + '" opacity="0.96" d="' + dCrestOut + '"/>' +
-'<path fill="none" stroke="url(#' + gCr2 + ')" stroke-width="' + f2(Math.max(0.8, rdW * 0.86)) + '" opacity="0.90" d="' + dCrestIn + '"/>';
+'<path fill-rule="evenodd" fill="url(#' + gOutSlp + ')" d="' + dOuter0 + ' ' + dDeckOut + '"/>' +
+'<path fill="none" stroke="url(#' + gCrOut + ')" stroke-width="' + f2(Math.max(0.85, rdW)) + '" opacity="0.96" d="' + dOutCrest + '"/>' +
+'<path fill-rule="evenodd" fill="url(#' + gInSlp + ')" d="' + dInCrest + ' ' + dFrameIn + '"/>' +
+'<path fill="none" stroke="url(#' + gCrIn + ')" stroke-width="' + f2(Math.max(0.95, rdW * 1.05)) + '" opacity="0.96" d="' + dInCrest + '"/>';
 } else if (F.bevelId === 'vcut') {
 bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="' + f2(rdW * 1.35) + '" opacity="0.92" d="' + dMidRidge + '"/>';
 } else if (F.bevelId === 'ugroove') {
@@ -3792,11 +3791,9 @@ defs.push(
 '<stop offset="0%" stop-color="' + (isChamp6 ? '#fffaf0' : '#ffffff') + '" stop-opacity="' + (isChamp6 ? '0.26' : '0.15') + '"/>' +
 '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
 );
-// Recessed inner cavity AO shadow where the brushed plate meets the inner CNC frame (as seen in Foto #7A/#7B)
 const cavityAoXml = isSt7
   ? ('<g clip-path="url(#' + id('cplate') + ')">' +
-     '<path fill="none" stroke="#0b0907" stroke-opacity="0.34" stroke-width="8.5" stroke-linejoin="round" d="' + dPlate + '"/>' +
-     '<path fill="none" stroke="#070503" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round" d="' + dPlate + '"/>' +
+     '<path fill="none" stroke="#090705" stroke-opacity="0.72" stroke-width="1.35" stroke-linejoin="round" d="' + dPlate + '"/>' +
      '</g>')
   : '';
 plateShadeXml = '<path fill="url(#' + gPsD + ')" d="' + dPlate + '"/><path fill="url(#' + gPsAn + ')" d="' + dPlate + '"/><path fill="url(#' + gPsR + ')" d="' + dPlate + '"/>' + cavityAoXml;
@@ -3845,8 +3842,10 @@ texUri = getOptimizedProceduralTexSync(S.texId, S.dark, ep.qual);
 texUri = S.customUri ? fixDataUriMime(S.customUri) : getProceduralTextureUri(S.texId, S.dark);
 }
 const tScale = clamp(S.texScale || 100, 40, 240) / 100;
-const isHdPat = !S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champInox6' || S.texId === 'cncStudio7');
-const patW = f2((isHdPat ? 512 : 256) * tScale), patH = f2((isHdPat ? 256 : 128) * tScale);
+const isRetinaPat = !S.customUri && S.texId === 'cncStudio7';
+const isHdPat = !S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champInox6');
+const patW = f2((isRetinaPat ? 320 : (isHdPat ? 512 : 256)) * tScale);
+const patH = f2((isRetinaPat ? 160 : (isHdPat ? 256 : 128)) * tScale);
 const patTr = num(S.texRot, 0) !== 0 ? ' patternTransform="rotate(' + f2(S.texRot) + ' ' + CX + ' ' + CY + ')"' : '';
 const pvdCol = S.pvdAuto ? mix('#072119', rawLed, 0.62) : (S.pvdHex || '#0c3828');
 const vigOp = f2(clamp((S.vignette ?? 38) / 100, 0, 0.85));
@@ -4531,17 +4530,19 @@ let dropShadowXml = '';
 if (dsOn && dsPwrK > 0.01) {
   const shCol = bdInfo.shadowHex;
   const dShMain = boxOutlinePath(Math.max(40, W + dsSpread * 2), Math.max(40, H + dsSpread * 2), Math.max(4, R + dsSpread), 0, isChamfer, SH, dsSpread);
-  const dShContact = boxOutlinePath(W + 1.5, H + 1.5, R + 0.75, 0, isChamfer, SH, 0.75);
-  let shBody =
-    '<path fill="' + shCol + '" opacity="' + f2(clamp(0.42 * dsPwrK, 0, 0.92)) + '" transform="translate(' + f2(dsX * 0.35) + ',' + f2(Math.max(1, dsY * 0.32)) + ')" d="' + dShContact + '"/>' +
-    '<path fill="' + shCol + '" opacity="' + f2(clamp(0.68 * dsPwrK, 0, 0.98)) + '" transform="translate(' + f2(dsX) + ',' + f2(dsY) + ')" d="' + dShMain + '"/>';
+  const dShContact = boxOutlinePath(W + 1.0, H + 1.0, R + 0.5, 0, isChamfer, SH, 0.5);
+  let castBody = '<path fill="' + shCol + '" opacity="' + f2(clamp(0.62 * dsPwrK, 0, 0.96)) + '" transform="translate(' + f2(dsX) + ',' + f2(dsY) + ')" d="' + dShMain + '"/>';
+  let contactBody = '<path fill="' + shCol + '" opacity="' + f2(clamp(0.68 * dsPwrK, 0, 0.98)) + '" transform="translate(' + f2(dsX * 0.30) + ',' + f2(dsY * 0.36) + ')" d="' + dShContact + '"/>';
   if (dsBlur > 0.5) {
     const fDsId = id('fds-shd');
+    const fDsCId = id('fdsc-shd');
     const dsPad = Math.round(Math.abs(dsSpread) + dsBlur * 2.4 + Math.max(Math.abs(dsX), Math.abs(dsY)) + 34);
-    defs.push('<filter id="' + fDsId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(dsBlur * 0.54) + '"/></filter>');
-    shBody = '<g filter="url(#' + fDsId + ')">' + shBody + '</g>';
+    defs.push('<filter id="' + fDsId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(dsBlur * 0.58) + '"/></filter>');
+    defs.push('<filter id="' + fDsCId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(Math.max(1.8, dsBlur * 0.22)) + '"/></filter>');
+    castBody = '<g filter="url(#' + fDsId + ')">' + castBody + '</g>';
+    contactBody = '<g filter="url(#' + fDsCId + ')">' + contactBody + '</g>';
   }
-  dropShadowXml = shBody;
+  dropShadowXml = castBody + contactBody;
 }
 let outerFrame3dXml = '';
 const pilK = clamp(num(F.outerPillow, 0) / 100, 0, 1.4);
@@ -4902,7 +4903,6 @@ haloXml +
 '<path fill-rule="evenodd" fill="url(#' + id('gfr-body') + ')" d="' + dRimIn + ' ' + dFrameIn + '"/>' +
 bevelXml +
 '<path fill-rule="evenodd" fill="url(#' + id('gfr-slope') + ')" d="' + dSlopeOut + ' ' + dFrameIn + '"/>' +
-((!S.customUri && S.texId === 'cncStudio7' && texUri) ? '<path fill-rule="evenodd" fill="url(#' + id('ptex') + ')" opacity="0.22" d="' + dOuter0 + ' ' + dFrameIn + '"/>' : '') +
 outerFrame3dXml +
 frameBurnXml +
 frameOpticsXml +
