@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v31 (Wyłącznik i Suwak Połysku Studyjnego 4K + Szablon Nadzieja + Przezroczysta Maska CNC)</title>
+<title>Spin Win — Studio SVG v32 (Wzorzec Foto #8 Stealth Anoda 3D + Faza Poduszkowa Tafli + Dopalenie Konturu 360°)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -565,7 +565,8 @@ const TEXTURES_9 = [
 { id: 'matteSlate', name: '12. Satynowy Antracyt Mat', sub: 'Gładka anoda studyjna (Foto #2/#3)' },
 { id: 'inoxcnc5', name: '13. Inox Satynowy CNC (#5)',sub: 'Chłodno-neutralny szlif stali (Foto #5)' },
 { id: 'champInox6', name: '14. Szampan / Grafit (#6)', sub: 'Kierunkowy szlif studyjny (Foto #6A/#6B)' },
-{ id: 'cncStudio7', name: '15. Stal Szczotkowana 4K (#7)', sub: 'Ultra-realistyczny szlif CNC + mikro-połysk (Foto #7A/#7B)' }
+{ id: 'cncStudio7', name: '15. Stal Szczotkowana 4K (#7)', sub: 'Ultra-realistyczny szlif CNC + mikro-połysk (Foto #7A/#7B)' },
+{ id: 'stealthAnode8', name: '16. Czarny Mat Anodowany 4K (#8)', sub: 'Ultra-drobna czarna anoda studyjna (Foto #8)' }
 ];
 const PVD_MASKS_10 = [
 { id: 'none', name: 'Brak (Czysta Stal)', hex: '#2b2e2d', op: 0 },
@@ -645,6 +646,7 @@ const FRAME_METALS_7 = [
 const BEVELS_6 = [
 { id: 'cnc30', name: 'Szampański CNC #30' },
 { id: 'cncDouble', name: 'Podwójny Rant CNC (#5/#6)' },
+{ id: 'stealthAnode', name: 'Stealth Anoda 3D (#8)' },
 { id: 'ipTit', name: 'iPhone Tytan (Kontur)' },
 { id: 'ipChr', name: 'iPhone Stal (Chrom)' },
 { id: 'roller', name: 'Półokrągły Wałek 3D' },
@@ -661,6 +663,7 @@ const SHAPES_7 = [
 { id: 'pill', name: 'Kapsuła / Pigułka', w: 540, h: 224, r: 112,chamfer: false }
 ];
 const SHAPES_EXTRA_8 = [
+{ id: 'fotoStealth8', name: 'Panel Stealth 3D #8 (560×264 R39.5)', w: 560, h: 264, r: 39.5, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
 { id: 'szablonNadzieja', name: 'Szablon Nadzieja 4K (562×274)', w: 562, h: 274, r: 41.5, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
 { id: 'fotoDouble5', name: 'Panel Foto #5 (560×257 R43)',w: 560, h: 257, r: 43, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
 { id: 'fotoDouble6', name: 'Panel Foto #6 (560×270 R40)',w: 560, h: 270, r: 40, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
@@ -1037,6 +1040,11 @@ groove: '#101318', wall: '#07080a', glint: '#e6f0ff'
 { id: 'custom', name: 'Własny Kolor 3D (iOS)', custom: true }
 ];
 const FACTORY_TEMPLATES_14 = [
+{ id: 'f_stealth8', name: 'Foto #8: Stealth Anoda 3D + Kontur 360°', sub: '560×264 • Czarna Anoda 4K • Faza Poduszkowa 3D i Bursztyn 360°', dot: '#f27808', useOwnShape: true,
+apply: s => {
+const p = PHOTO_TEMPLATES_8.find(x => x.id === 'p14');
+if (p) p.apply(s);
+}},
 { id: 'f_nadzieja', name: 'Szablon Nadzieja (CNC 4K + Maska)', sub: 'Ramka CNC 4K • Rant V-Groove • Maska Szlifu i Bursztyn LED', dot: '#e88408', useOwnShape: true,
 apply: s => {
 const p = PHOTO_TEMPLATES_8.find(x => x.id === 'nadzieja');
@@ -1372,6 +1380,54 @@ return out;
 }
 const PHOTO_TEMPLATES_8 = [
 {
+id: 'p14', name: 'Foto #8: Stealth Anoda 3D + Bursztyn 360°',
+sub: '560×264 • Czarna Anoda 4K • Faza Poduszkowa 3D i Przydymiony Klosz LED', dot: '#f27808',
+apply: s => {
+prepPhotoShape(s, 'fotoStealth8', 560, 264, 39.5, 37.2, 12.4);
+s.sides.top.angle = 50; s.sides.top.gapAdj = 3.6;
+setLedHex(s, '#f27808');
+Object.assign(s.led, {
+power: 124, wallBounce: 118, hotSize: 34, hotPower: 134, hotTint: 'gold',
+halo: 24, haloBlur: 22, diffuser: 'stealthBevel8', ribsOp: 88, darkEnds: 86,
+flashlightMode: 'mist', flashlightPower: 32, flashlightDepth: 34, flashlightSpread: 18, plateBlur: 20, plateWidthPct: 106, plateCore: 66,
+plateEdgeOn: false, plateEdgeGlow: 0, plateEdgeSpread: 32,
+frameBurnZone: 'led', frameBurn: 58,
+frameGlowOn: true, frameLightMode: 'innerRim', frameGlow: 58, frameSpread: 25, frameBlur: 8, frameInnerRim: 126, frameOuterRim: 24, frameTintMode: 'led'
+});
+applyFramePreset(s, 'blackAn', 'stealthAnode');
+Object.assign(s.frame, {
+w: 12.8, outerBevelW: 2.1, outerRidgeW: 1.05, contrast: 100, lightAng: 180,
+cHi: '#9e9e9d', cMid: '#2b2b2c', cLo: '#151516',
+gap: 5.6, ledMoatGap: 8.4, gapMode: 'custom', gapHex: '#020202',
+innerOn: true, innerStyle: 'cushion3d',
+collarW: 4.4, innerGrooveW: 0, innerBevel2W: 0, innerSplitPct: 66,
+innerContrast: 108, innerLightAng: 180, innerColorMode: 'custom',
+inHi: '#a8a9ab', inMid: '#48494b', inLo: '#141416', inGrooveHex: '#050506',
+rimGlowOn: true, rimPulseSync: true, rimGlow: 128, rimWidth: 1.32, rimColorMode: 'led', rimHex: '#f57e14',
+rimLedBoost: 122,
+plateCushionOn: true, plateCushionPwr: 110, plateCushionW: 2.2, plateCushionLed: 118,
+plateRimHi: 0,
+dropShadowOn: true, dropShadowPwr: 164, dropShadowBlur: 20, dropShadowY: 11, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black', dropShadowHex: '#000000',
+outerPillow: 16, outerInnerShadow: 58
+});
+Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#232425', lumAdjust: 0, vignette: 42, bgInSvg: true });
+Object.assign(s.steel, { texId: 'stealthAnode8', texOp: 96, texScale: 100, dark: 68, vignette: 18 });
+if (!(typeof ui !== 'undefined' && ui.keepPlateShade)) {
+Object.assign(s.steel, { plateShadeOn: true, plateShadeOp: 100, plateShadeMode: 'full', plateShadePos: 50 });
+}
+applyReflexPreset(s, 'matte');
+s.typo.on = false; s.typo.presetId = 'none';
+}
+},
+{
+id: 'p15', name: 'Foto #8 + 3D: Stealth Anoda 3D + SPIN WIN',
+sub: '560×264 • Czarna Anoda 4K + Bursztyn 360° + Metal 3D CNC', dot: '#f59e0b',
+apply: s => {
+PHOTO_TEMPLATES_8.find(x => x.id === 'p14').apply(s);
+Object.assign(s.typo, { on: true, presetId: 'cnc3d', style: 'cnc3d', metalId: 'copper30', fontId: 'montserrat', align: 'center', l1: 'SPIN WIN', l2: '', badge: '', s1: 58, tracking: 5.5, scaleX: 110, weight: 700, uppercase: true, ox: 0, oy: 10, bevelW: 100, depth3d: 105, shadow3d: 115, ledReflect: 92, glintPower: 95, sheenAng: 128 });
+}
+},
+{
 id: 'nadzieja', name: 'Szablon Nadzieja: Ramka CNC 4K + Moduł LED',
 sub: '562×274 • Maska Stali CNC na Ramkach • Rant V-Groove i Bursztyn LED', dot: '#e88408',
 apply: s => {
@@ -1686,8 +1742,9 @@ try {
 const cv = document.getElementById('tex-cv');
 const isRetina4k = (texId === 'cncStudio7');
 const isHdBrush = (texId === 'inoxcnc5' || texId === 'champInox6');
-const W = isRetina4k ? 1024 : (isHdBrush ? 512 : 256);
-const H = isRetina4k ? 512 : (isHdBrush ? 256 : 128);
+const isHdAnode = (texId === 'stealthAnode8');
+const W = isRetina4k ? 1024 : ((isHdBrush || isHdAnode) ? 512 : 256);
+const H = isRetina4k ? 512 : ((isHdBrush || isHdAnode) ? 256 : 128);
 if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
 const ctx = cv.getContext('2d');
 const dk = clamp(darkPct, 0, 95) / 100;
@@ -1817,6 +1874,20 @@ const x = Math.floor(rnd() * W), y = Math.floor(rnd() * H);
 ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,252,245,0.024)' : 'rgba(0,0,0,0.032)';
 ctx.fillRect(x, y, 1.25, 1.25);
 }
+} else if (texId === 'stealthAnode8') {
+const baseHex8 = mix('#646466', '#141416', dk * 0.92);
+const bRgb = hexToRgb(baseHex8);
+const imgD8 = ctx.createImageData(W, H);
+const dt8 = imgD8.data;
+for (let i = 0, n = W * H * 4; i < n; i += 4) {
+const g1 = (rnd() + rnd() - 1) * 3.2;
+const spk = rnd() > 0.93 ? (rnd() - 0.45) * 4.2 : 0;
+dt8[i] = clamp(Math.round(bRgb.r + g1 + spk), 4, 245);
+dt8[i + 1] = clamp(Math.round(bRgb.g + g1 + spk), 4, 245);
+dt8[i + 2] = clamp(Math.round(bRgb.b + g1 + spk * 1.03), 4, 248);
+dt8[i + 3] = 255;
+}
+ctx.putImageData(imgD8, 0, 0);
 } else if (texId === 'smokedGl') {
 } else if (texId === 'carbon') {
 const cell = 16;
@@ -2280,6 +2351,11 @@ s.frame.outerPillow = 0;
 s.frame.outerInnerShadow = 0;
 s.frame.innerGroove2W = 1.1;
 s.frame.innerBevel3W = 1.5;
+s.frame.rimLedBoost = 0;
+s.frame.plateCushionOn = false;
+s.frame.plateCushionPwr = 0;
+s.frame.plateCushionW = 2.2;
+s.frame.plateCushionLed = 0;
 if (s.brushMask && !(typeof ui !== 'undefined' && ui.keepBrushMask)) s.brushMask.masterOn = false;
 if (s.stageBg) {
   Object.assign(s.stageBg, { presetId: 'default', mode: 'stage', hex: '#1c1e22', lumAdjust: 0, vignette: 36, bgInSvg: false });
@@ -2751,7 +2827,12 @@ dropShadowSpread: 1,
 dropShadowColorMode: 'black',
 dropShadowHex: '#000000',
 outerPillow: 0,
-outerInnerShadow: 0
+outerInnerShadow: 0,
+rimLedBoost: 0,
+plateCushionOn: false,
+plateCushionPwr: 0,
+plateCushionW: 2.2,
+plateCushionLed: 0
 },
 stageBg: {
 presetId: 'default',
@@ -3178,7 +3259,7 @@ const fW = clamp(F.w, 4, 28), gap = clamp(F.gap, 0.5, 24);
 const innerActive = F.innerOn !== false;
 const inStyle = F.innerStyle || 'classic30';
 const colW = innerActive ? clamp(F.collarW, 0, 20) : 0;
-const inGrooveW = (!innerActive || colW <= 0.15) ? 0 : (
+const inGrooveW = (!innerActive || colW <= 0.15 || inStyle === 'cushion3d') ? 0 : (
 inStyle === 'classic30' ? (colW > 0.2 ? 1.2 : 0) : clamp(num(F.innerGrooveW, 1.4), 0.2, 6)
 );
 const inBevel2W = (!innerActive || colW <= 0.15 || (inStyle !== 'doubleBevel' && inStyle !== 'stepped3d' && inStyle !== 'tripleBevel'))
@@ -3432,7 +3513,7 @@ const dMidRidge = boxOutlinePath(W, H, R, fW * 0.5, isChamfer, SH);
 const dSlopeOut = boxOutlinePath(W, H, R, Math.max(1.4, fW - obW), isChamfer, SH);
 const dFrameIn = boxOutlinePath(W, H, R, fW, isChamfer, SH);
 const defs = [];
-let haloXml = '', outerHaloXml = '', moatXml = '', rimCatchXml = '', wallBounceXml = '', flashlightRawXml = '', plateEdgeXml = '', frameBurnXml = '', frameOpticsXml = '', ledXml = '';
+let haloXml = '', outerHaloXml = '', moatXml = '', rimCatchXml = '', wallBounceXml = '', flashlightRawXml = '', plateEdgeXml = '', frameBurnXml = '', frameOpticsXml = '', ledXml = '', rimBoostSoftXml = '', rimBoostLineXml = '', cushionLedXml = '';
 const BM = design.brushMask || {};
 const bmMaster = Boolean(BM.masterOn);
 const bmPatMap = {};
@@ -3735,7 +3816,7 @@ const grpO = '<g transform="translate(' + f2(sg.ox) + ',' + f2(sg.oy) + ') rotat
 const grpC = '</g>';
 if (sHaloK > 0.01) {
 const ghId = id('gh' + k);
-const isHorizElong = (L.flashlightMode === 'horizBar' || L.diffuser === 'glassBevel');
+const isHorizElong = (L.flashlightMode === 'horizBar' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8');
 const rx = isHorizElong ? (sg.hwOut * 1.56 + haloBlurR * 0.65) : (sg.hwOut * 1.32 + haloBlurR * 0.5);
 const ry = isHorizElong ? (8 + haloBlurR * 0.58) : (12 + haloBlurR * 1.15);
 const cyH = isHorizElong ? (-fW * 0.78) : (-fW * 0.6);
@@ -3798,6 +3879,64 @@ wallBounceXml += grpO +
 '<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(2.2, colW * 0.88)) + '" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsBody + '/>' +
 '<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsPeak + '/>' +
 secondCrestBounce +
+grpC;
+}
+const rBoostK = (F.rimGlowOn !== false && num(F.rimGlow, 0) > 0) ? (clamp(num(F.rimLedBoost, 0) / 100, 0, 1.8) * sPwrK) : 0;
+if (rBoostK > 0.01) {
+const rwB = clamp(num(F.rimWidth, 1.35), 0.6, 3.2);
+const vRB0 = gap, vRB1 = sg.dFloorBase, depRB = Math.max(1.2, vRB1 - vRB0);
+const wShRB = sg.gMoat * Math.hypot(1, sg.cotA);
+const hwRBT = sg.hwOut + wShRB - (vRB0 - sg.dLedOut) * sg.cotA;
+const hwRBB = Math.max(2.2, hwRBT - depRB * sg.cotA);
+const ru0 = sg.uCenter - hwRBT - 14, ru1 = sg.uCenter - hwRBT, ru2 = sg.uCenter - hwRBB;
+const ru3 = sg.uCenter + hwRBB, ru4 = sg.uCenter + hwRBT, ru5 = sg.uCenter + hwRBT + 14;
+const rbPath = 'M ' + f2(ru0) + ' ' + f2(vRB0) + ' L ' + f2(ru1) + ' ' + f2(vRB0) + ' L ' + f2(ru2) + ' ' + f2(vRB1) + ' L ' + f2(ru3) + ' ' + f2(vRB1) + ' L ' + f2(ru4) + ' ' + f2(vRB0) + ' L ' + f2(ru5) + ' ' + f2(vRB0);
+const gRbL = id('grbl' + k), gRbM = id('grbm' + k);
+defs.push(
+'<linearGradient id="' + gRbL + '" gradientUnits="userSpaceOnUse" x1="' + f2(ru0) + '" y1="0" x2="' + f2(ru5) + '" y2="0">' +
+'<stop offset="0%" stop-color="' + sLed + '" stop-opacity="0"/>' +
+'<stop offset="16%" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.55 * rBoostK, 0, 0.95)) + '"/>' +
+'<stop offset="50%" stop-color="' + sp.cHotCenter + '" stop-opacity="' + f2(clamp(0.98 * rBoostK, 0, 1)) + '"/>' +
+'<stop offset="84%" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.55 * rBoostK, 0, 0.95)) + '"/>' +
+'<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></linearGradient>' +
+'<radialGradient id="' + gRbM + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(sg.hwOut * 1.15) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2((sg.dLedIn + sg.dFloorBase) * 0.5) + ') scale(1,' + f2(Math.max(6, sg.gMoat * 1.65) / Math.max(12, sg.hwOut * 1.15)) + ')">' +
+'<stop offset="0%" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.46 * rBoostK, 0, 0.88)) + '"/>' +
+'<stop offset="55%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.24 * rBoostK, 0, 0.58)) + '"/>' +
+'<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>'
+);
+rimBoostSoftXml += grpO +
+'<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2((sg.dLedIn + sg.dFloorBase) * 0.5) + '" rx="' + f2(sg.hwOut * 1.15) + '" ry="' + f2(Math.max(6, sg.gMoat * 1.65)) + '" fill="url(#' + gRbM + ')"' + clsPeak + '/>' +
+'<path fill="none" stroke="url(#' + gRbL + ')" stroke-width="' + f2(rwB * 3.4) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + f2(clamp(0.44 * rBoostK, 0, 0.85)) + '" d="' + rbPath + '"' + clsPeak + '/>' +
+grpC;
+rimBoostLineXml += grpO +
+'<path fill="none" stroke="url(#' + gRbL + ')" stroke-width="' + f2(rwB * 1.08) + '" stroke-linecap="round" stroke-linejoin="round" d="' + rbPath + '"' + clsPeak + '/>' +
+grpC;
+}
+const cushActive = Boolean(F.plateCushionOn && num(F.plateCushionPwr, 0) > 0) || inStyle === 'cushion3d';
+const cushLedK = cushActive ? (clamp(num(F.plateCushionLed, 100) / 100, 0, 1.8) * sPwrK) : 0;
+if (cushLedK > 0.01) {
+const cW = clamp(num(F.plateCushionW, 2.2), 0.5, 6.0);
+const dOffC = maxPlateDelta + cW * 0.25;
+const vCT = gap + dOffC, vCB = sg.dFloorBase + dOffC, depC = Math.max(1.2, vCB - vCT);
+const wShC = (sg.gMoat + dOffC) * Math.hypot(1, sg.cotA);
+const hwCT = sg.hwOut + wShC - (vCT - sg.dLedOut) * sg.cotA;
+const hwCB = Math.max(2.2, hwCT - depC * sg.cotA);
+const cu0 = sg.uCenter - hwCT - 10, cu1 = sg.uCenter - hwCT, cu2 = sg.uCenter - hwCB;
+const cu3 = sg.uCenter + hwCB, cu4 = sg.uCenter + hwCT, cu5 = sg.uCenter + hwCT + 10;
+const cPath = 'M ' + f2(cu0) + ' ' + f2(vCT) + ' L ' + f2(cu1) + ' ' + f2(vCT) + ' L ' + f2(cu2) + ' ' + f2(vCB) + ' L ' + f2(cu3) + ' ' + f2(vCB) + ' L ' + f2(cu4) + ' ' + f2(vCT) + ' L ' + f2(cu5) + ' ' + f2(vCT);
+const gCuL = id('gcul' + k);
+const cWarmCrest = mix('#b6b6b8', sp.cHotCenter, 0.62);
+const cWarmEdge = mix('#78787a', sLed, 0.48);
+defs.push(
+'<linearGradient id="' + gCuL + '" gradientUnits="userSpaceOnUse" x1="' + f2(cu0) + '" y1="0" x2="' + f2(cu5) + '" y2="0">' +
+'<stop offset="0%" stop-color="' + cWarmEdge + '" stop-opacity="0"/>' +
+'<stop offset="16%" stop-color="' + cWarmEdge + '" stop-opacity="' + f2(clamp(0.38 * cushLedK, 0, 0.82)) + '"/>' +
+'<stop offset="50%" stop-color="' + cWarmCrest + '" stop-opacity="' + f2(clamp(0.86 * cushLedK, 0, 0.98)) + '"/>' +
+'<stop offset="84%" stop-color="' + cWarmEdge + '" stop-opacity="' + f2(clamp(0.38 * cushLedK, 0, 0.82)) + '"/>' +
+'<stop offset="100%" stop-color="' + cWarmEdge + '" stop-opacity="0"/></linearGradient>'
+);
+cushionLedXml += grpO +
+'<path fill="none" stroke="url(#' + gCuL + ')" stroke-width="' + f2(cW * 1.15) + '" stroke-linecap="round" stroke-linejoin="round" d="' + cPath + '"' + clsBody + '/>' +
 grpC;
 }
 if (beamEnabled && L.flashlightMode !== 'none' && L.flashlightMode !== 'plateRim' && L.flashlightPower > 0 && sPwrK > 0.02) {
@@ -3939,7 +4078,7 @@ defs.push('<linearGradient id="' + gBd + '" gradientUnits="userSpaceOnUse" x1="'
 defs.push('<linearGradient id="' + gCh + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cChEdge + '"/><stop offset="28%" stop-color="' + cChMid + '"/><stop offset="50%" stop-color="' + (sHotOn ? sp.cHotCenter : sp.cBodyPeak) + '"/><stop offset="72%" stop-color="' + cChMid + '"/><stop offset="100%" stop-color="' + cChEdge + '"/></linearGradient>');
 let hotXml = '';
 if (sHotOn) {
-const isTubeBar = (L.diffuser === 'glassBevel' || L.flashlightMode === 'horizBar');
+const isTubeBar = (L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8' || L.flashlightMode === 'horizBar');
 const hRx = Math.max(7, sg.hwOut * (clamp(L.hotSize, 4, 85) / 100) * (isTubeBar ? 1.46 : 1.16));
 const hRy = Math.max(2.2, sg.ledH * (L.diffuser === 'laser' ? 0.24 : (isTubeBar ? 0.36 : 0.48)));
 const hCy = sg.dLedOut + sg.ledH * 0.52;
@@ -3951,7 +4090,7 @@ defs.push('<radialGradient id="' + gHt + '" gradientUnits="userSpaceOnUse" cx="0
 '<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>');
 hotXml = '<g clip-path="url(#' + cLn + ')"><ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(hCy) + '" rx="' + f2(hRx) + '" ry="' + f2(hRy) + '" fill="url(#' + gHt + ')"' + clsPeak + '/></g>';
 }
-const ribsK = (L.diffuser === 'oled' || L.diffuser === 'glassBevel') ? 0 : clamp((L.diffuser === 'ribs' ? Math.max(85, L.ribsOp) : L.ribsOp) / 100, 0, 1);
+const ribsK = (L.diffuser === 'oled' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8') ? 0 : clamp((L.diffuser === 'ribs' ? Math.max(85, L.ribsOp) : L.ribsOp) / 100, 0, 1);
 let diffuserXml = '';
 if (L.diffuser === 'glassBevel') {
 const gGb = id('ggb' + k), gRimB = id('grimb' + k);
@@ -3980,6 +4119,47 @@ diffuserXml =
 '<path fill="none" stroke="#1a0700" stroke-opacity="0.62" stroke-width="1.35" d="' + dGlassIn + '"/>' +
 '<path fill="none" stroke="url(#' + gRimB + ')" stroke-width="1.05" opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + clsBody + '/>' +
 '<line x1="' + f2(sg.uCenter - topSpecHw) + '" y1="' + f2(topSpecY) + '" x2="' + f2(sg.uCenter + topSpecHw) + '" y2="' + f2(topSpecY) + '" stroke="#ffffff" stroke-opacity="0.34" stroke-width="0.7" stroke-linecap="round"/>';
+} else if (L.diffuser === 'stealthBevel8') {
+const gSb8 = id('gsb8_' + k), gSb8V = id('gsb8v_' + k), gRim8 = id('grim8_' + k);
+const dGlassIn8 = mkTrap(clamp(sg.ledH * 0.175, 1.4, 2.85), 1.15);
+const dkE = clamp(L.darkEnds, 0, 100) / 100;
+const cEndSmk = mix(sLed, '#120f0c', clamp(0.50 + dkE * 0.44, 0.35, 0.94));
+const cShlSmk = mix(sLed, '#2b0f04', clamp(0.24 + dkE * 0.56, 0.18, 0.84));
+const cMidGlow = mix(sLed, sp.cHotMid, 0.16);
+defs.push(
+'<linearGradient id="' + gSb8 + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0">' +
+'<stop offset="0%" stop-color="' + cEndSmk + '"/>' +
+'<stop offset="14%" stop-color="' + cShlSmk + '"/>' +
+'<stop offset="28%" stop-color="' + mix(sLed, '#4a1402', dkE * 0.42) + '"/>' +
+'<stop offset="39%" stop-color="' + cMidGlow + '"/>' +
+'<stop offset="46%" stop-color="' + sp.cHotMid + '"/>' +
+'<stop offset="50%" stop-color="' + sp.cHotCenter + '"/>' +
+'<stop offset="54%" stop-color="' + sp.cHotMid + '"/>' +
+'<stop offset="61%" stop-color="' + cMidGlow + '"/>' +
+'<stop offset="72%" stop-color="' + mix(sLed, '#4a1402', dkE * 0.42) + '"/>' +
+'<stop offset="86%" stop-color="' + cShlSmk + '"/>' +
+'<stop offset="100%" stop-color="' + cEndSmk + '"/></linearGradient>' +
+'<linearGradient id="' + gSb8V + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+'<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>' +
+'<stop offset="26%" stop-color="#000000" stop-opacity="0.10"/>' +
+'<stop offset="52%" stop-color="#ffffff" stop-opacity="0.10"/>' +
+'<stop offset="80%" stop-color="#000000" stop-opacity="0.14"/>' +
+'<stop offset="100%" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>' +
+'<linearGradient id="' + gRim8 + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0">' +
+'<stop offset="0%" stop-color="' + mix(sLed, '#5c382c', 0.68) + '"/>' +
+'<stop offset="12%" stop-color="' + mix(sLed, '#a86850', 0.56) + '"/>' +
+'<stop offset="28%" stop-color="' + mix(sLed, '#ffd094', 0.46) + '"/>' +
+'<stop offset="50%" stop-color="' + sp.cHotCenter + '"/>' +
+'<stop offset="72%" stop-color="' + mix(sLed, '#ffd094', 0.46) + '"/>' +
+'<stop offset="88%" stop-color="' + mix(sLed, '#a86850', 0.56) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(sLed, '#5c382c', 0.68) + '"/></linearGradient>'
+);
+diffuserXml =
+'<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.46 * sPwrK, 0, 0.85)) + '" d="' + dOuter + '"' + clsBody + '/>' +
+'<path fill="url(#' + gSb8 + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + clsBody + '/>' +
+'<path fill="url(#' + gSb8V + ')" d="' + dGlassIn8 + '"/>' +
+'<path fill="none" stroke="#120501" stroke-opacity="0.72" stroke-width="1.65" stroke-linejoin="round" d="' + dGlassIn8 + '"/>' +
+'<path fill="none" stroke="url(#' + gRim8 + ')" stroke-width="1.08" stroke-linejoin="round" opacity="' + f2(clamp(0.96 * sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + clsBody + '/>';
 } else if (L.diffuser === 'laser') {
 const ly = sg.dLedOut + sg.ledH * 0.5;
 const lw = Math.max(4, sg.hwOut - sg.ledH * 0.5 * sg.cotA - 3);
@@ -4105,6 +4285,41 @@ bevelXml =
 '<path fill="none" stroke="url(#' + gCrOut + ')" stroke-width="' + f2(Math.max(0.85, rdW)) + '" opacity="0.96" d="' + dOutCrest + '"/>' +
 '<path fill-rule="evenodd" fill="url(#' + gInSlp + ')" d="' + dInCrest + ' ' + dFrameIn + '"/>' +
 '<path fill="none" stroke="url(#' + gCrIn + ')" stroke-width="' + f2(Math.max(0.95, rdW * 1.05)) + '" opacity="0.96" d="' + dInCrest + '"/>';
+} else if (F.bevelId === 'stealthAnode') {
+const gStOutS = id('gfr-stos'), gStDeck = id('gfr-stdk'), gStCrO = id('gfr-stco'), gStInS = id('gfr-stis'), gStCrI = id('gfr-stci');
+const dOutCrestS = boxOutlinePath(W, H, R, Math.max(0.85, obW * 0.52), isChamfer, SH);
+const dDeckOutS = boxOutlinePath(W, H, R, Math.max(1.7, obW * 1.12), isChamfer, SH);
+const dInCrestS = boxOutlinePath(W, H, R, Math.max(obW + 1.4, fW - obW * 0.92), isChamfer, SH);
+defs.push(
+'<linearGradient id="' + gStOutS + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cMid, cHi, 0.36) + '"/>' +
+'<stop offset="44%" stop-color="' + mix(cMid, cLo, 0.42) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cLo, '#040405', 0.70) + '"/></linearGradient>' +
+'<linearGradient id="' + gStDeck + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cMid, cHi, 0.24) + '"/>' +
+'<stop offset="48%" stop-color="' + cMid + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cMid, cLo, 0.62) + '"/></linearGradient>' +
+'<linearGradient id="' + gStCrO + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + cHi + '"/>' +
+'<stop offset="24%" stop-color="' + mix(cHi, cMid, 0.46) + '"/>' +
+'<stop offset="56%" stop-color="' + mix(cMid, cLo, 0.25) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cLo, '#050506', 0.62) + '"/></linearGradient>' +
+'<linearGradient id="' + gStInS + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cLo, '#050506', 0.58) + '"/>' +
+'<stop offset="66%" stop-color="' + mix(cLo, '#060607', 0.46) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cMid, cHi, 0.30) + '"/></linearGradient>' +
+'<linearGradient id="' + gStCrI + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '">' +
+'<stop offset="0%" stop-color="' + mix(cMid, cHi, 0.24) + '"/>' +
+'<stop offset="54%" stop-color="' + mix(cMid, cHi, 0.22) + '"/>' +
+'<stop offset="86%" stop-color="' + mix(cMid, cHi, 0.52) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(cHi, cMid, 0.22) + '"/></linearGradient>'
+);
+bevelXml =
+'<path fill-rule="evenodd" fill="url(#' + gStOutS + ')" d="' + dOuter0 + ' ' + dDeckOutS + '"/>' +
+'<path fill-rule="evenodd" fill="url(#' + gStDeck + ')" d="' + dDeckOutS + ' ' + dInCrestS + '"/>' +
+'<path fill="none" stroke="url(#' + gStCrO + ')" stroke-width="' + f2(Math.max(0.85, rdW)) + '" opacity="0.96" d="' + dOutCrestS + '"/>' +
+'<path fill-rule="evenodd" fill="url(#' + gStInS + ')" d="' + dInCrestS + ' ' + dFrameIn + '"/>' +
+'<path fill="none" stroke="url(#' + gStCrI + ')" stroke-width="' + f2(Math.max(0.92, rdW * 1.02)) + '" opacity="0.96" d="' + dInCrestS + '"/>';
 } else if (F.bevelId === 'vcut') {
 bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="' + f2(rdW * 1.35) + '" opacity="0.92" d="' + dMidRidge + '"/>';
 } else if (F.bevelId === 'ugroove') {
@@ -4115,10 +4330,10 @@ bevelXml = '<path fill="none" stroke="#ffffff" stroke-width="' + f2(Math.max(1.2
 } else if (F.bevelId === 'ipTit') {
 bevelXml = '<path fill="none" stroke="' + cHi + '" stroke-width="' + f2(rdW * 0.9) + '" opacity="0.78" d="' + boxOutlinePath(W, H, R, clamp(obW * 0.72, 1.0, fW * 0.6), isChamfer, SH) + '"/>';
 }
-const baseHiHex = (S.texId === 'brightInox' || S.texId === 'inoxcnc5') ? '#a6a098' : ((S.texId === 'champInox6' || S.texId === 'cncStudio7') ? '#b6a899' : (S.texId === 'matteSlate' ? '#68655f' : '#545857'));
-const baseLoHex = (S.texId === 'brightInox' || S.texId === 'inoxcnc5' || S.texId === 'champInox6' || S.texId === 'cncStudio7') ? '#202122' : '#0b0d0e';
+const baseHiHex = (S.texId === 'brightInox' || S.texId === 'inoxcnc5') ? '#a6a098' : ((S.texId === 'champInox6' || S.texId === 'cncStudio7') ? '#b6a899' : (S.texId === 'stealthAnode8' ? '#626264' : (S.texId === 'matteSlate' ? '#68655f' : '#545857')));
+const baseLoHex = (S.texId === 'brightInox' || S.texId === 'inoxcnc5' || S.texId === 'champInox6' || S.texId === 'cncStudio7') ? '#202122' : (S.texId === 'stealthAnode8' ? '#141416' : '#0b0d0e');
 const basePlateCol = mix(baseHiHex, baseLoHex, clamp(S.dark, 0, 92) / 100);
-let rimGlowSoftXml = '', rimGlowLineXml = '', plateShadeXml = '', plateRimXml = '';
+let rimGlowSoftXml = '', rimGlowLineXml = '', plateShadeXml = '', plateRimXml = '', plateCushionXml = '';
 const rimPulseAct = F.rimPulseSync !== false;
 const rimClsBody = rimPulseAct ? clsBody : '';
 const rimClsPeak = rimPulseAct ? clsPeak : '';
@@ -4158,8 +4373,8 @@ rimPasses.forEach(rp => {
   rSoftAll += rp.clipSide ? '<g clip-path="url(#' + rp.clipSide + ')">' + sPart + '</g>' : sPart;
   rLineAll += rp.clipSide ? '<g clip-path="url(#' + rp.clipSide + ')">' + lPart + '</g>' : lPart;
 });
-rimGlowSoftXml = '<g clip-path="url(#' + id('cmoat') + ')">' + rSoftAll + '</g>';
-rimGlowLineXml = colW >= 0.6 ? rLineAll : ('<g clip-path="url(#' + id('cmoat') + ')">' + rLineAll + '</g>');
+rimGlowSoftXml = '<g clip-path="url(#' + id('cmoat') + ')">' + rSoftAll + rimBoostSoftXml + '</g>';
+rimGlowLineXml = (colW >= 0.6 ? rLineAll : ('<g clip-path="url(#' + id('cmoat') + ')">' + rLineAll + '</g>')) + rimBoostLineXml;
 }
 const psOn = S.plateShadeOn !== false && num(S.plateShadeOp, 100) > 0;
 const psK = psOn ? clamp(num(S.plateShadeOp, 100) / 100, 0, 1.6) : 0;
@@ -4236,6 +4451,48 @@ defs.push(
 '</linearGradient>'
 );
 plateShadeXml = '<path fill="url(#' + gPs + ')" d="' + dPlate + '"/>';
+} else if (!S.customUri && S.texId === 'stealthAnode8' && psK > 0.005) {
+const gPs8V = id('gps8-v'), gPs8D = id('gps8-d');
+defs.push(
+'<linearGradient id="' + gPs8V + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+'<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.145 * psK, 0, 0.65)) + '"/>' +
+'<stop offset="22%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.045 * psK, 0, 0.30)) + '"/>' +
+'<stop offset="52%" stop-color="#000000" stop-opacity="0"/>' +
+'<stop offset="82%" stop-color="#000000" stop-opacity="' + f2(clamp(0.16 * psK, 0, 0.65)) + '"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.28 * psK, 0, 0.82)) + '"/></linearGradient>' +
+'<radialGradient id="' + gPs8D + '" cx="' + f2(psMode === 'diagOnly' ? 50 : psPos) + '%" cy="14%" r="72%">' +
+'<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.055 * psK, 0, 0.35)) + '"/>' +
+'<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+);
+plateShadeXml = '<path fill="url(#' + gPs8V + ')" d="' + dPlate + '"/>' +
+(psMode === 'diagOnly' ? '' : '<path fill="url(#' + gPs8D + ')" d="' + dPlate + '"/>');
+}
+const usePlateCush = Boolean(F.plateCushionOn && num(F.plateCushionPwr, 0) > 0) || (innerActive && inStyle === 'cushion3d');
+const pCushK = usePlateCush ? clamp(num(F.plateCushionPwr, inStyle === 'cushion3d' ? 110 : 0) / 100, 0, 1.8) : 0;
+if (pCushK > 0.01) {
+const cW = clamp(num(F.plateCushionW, 2.2), 0.5, 6.0);
+const fCuId = id('fpl-cush');
+const gCuTop = id('gpl-cutop'), gCuBot = id('gpl-cubot');
+const hiCushCol = (F.innerColorMode === 'custom' && F.inHi) ? F.inHi : '#a8a9ab';
+defs.push(
+'<filter id="' + fCuId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 20) + '" y="' + f2(oy0 - 20) + '" width="' + f2(W + 40) + '" height="' + f2(H + 40) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(clamp(cW * 0.48, 0.45, 3.2)) + '"/></filter>' +
+'<linearGradient id="' + gCuTop + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+'<stop offset="0%" stop-color="' + hiCushCol + '" stop-opacity="' + f2(clamp(0.88 * pCushK, 0, 1)) + '"/>' +
+'<stop offset="16%" stop-color="' + hiCushCol + '" stop-opacity="' + f2(clamp(0.44 * pCushK, 0, 0.85)) + '"/>' +
+'<stop offset="32%" stop-color="' + hiCushCol + '" stop-opacity="0"/>' +
+'<stop offset="100%" stop-color="' + hiCushCol + '" stop-opacity="0"/></linearGradient>' +
+'<linearGradient id="' + gCuBot + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+'<stop offset="0%" stop-color="#000000" stop-opacity="0"/>' +
+'<stop offset="34%" stop-color="#000000" stop-opacity="' + f2(clamp(0.22 * pCushK, 0, 0.65)) + '"/>' +
+'<stop offset="80%" stop-color="#000000" stop-opacity="' + f2(clamp(0.56 * pCushK, 0, 0.90)) + '"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.84 * pCushK, 0, 0.98)) + '"/></linearGradient>'
+);
+plateCushionXml =
+'<g filter="url(#' + fCuId + ')">' +
+'<path fill="none" stroke="url(#' + gCuBot + ')" stroke-width="' + f2(cW * 2.4) + '" stroke-linejoin="round" d="' + dPlate + '"/>' +
+'<path fill="none" stroke="url(#' + gCuTop + ')" stroke-width="' + f2(cW * 1.35) + '" stroke-linejoin="round" d="' + dPlate + '"/>' +
+cushionLedXml +
+'</g>';
 }
 const pRimK = clamp(num(F.plateRimHi, 0) / 100, 0, 1.4);
 if (pRimK > 0.01) {
@@ -4270,7 +4527,7 @@ texUri = S.customUri ? fixDataUriMime(S.customUri) : getProceduralTextureUri(S.t
 }
 const tScale = clamp(S.texScale || 100, 40, 240) / 100;
 const isRetinaPat = !S.customUri && S.texId === 'cncStudio7';
-const isHdPat = !S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champInox6');
+const isHdPat = !S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champInox6' || S.texId === 'stealthAnode8');
 const patW = f2((isRetinaPat ? 320 : (isHdPat ? 512 : 256)) * tScale);
 const patH = f2((isRetinaPat ? 160 : (isHdPat ? 256 : 128)) * tScale);
 const patTr = num(S.texRot, 0) !== 0 ? ' patternTransform="rotate(' + f2(S.texRot) + ' ' + CX + ' ' + CY + ')"' : '';
@@ -5264,7 +5521,27 @@ defs.push(
 '<stop offset="45%" stop-color="' + icHi + '"/>' +
 '<stop offset="100%" stop-color="' + mix(icHi, icMid, 0.25) + '"/></linearGradient>'
 );
-if (inStyle === 'singleChamfer') {
+if (inStyle === 'cushion3d') {
+const gInCush = id('gin-cush'), gInCushCr = id('gin-cushcr');
+defs.push(
+'<linearGradient id="' + gInCush + '" x1="' + ix1 + '" y1="' + iy1 + '" x2="' + ix2 + '" y2="' + iy2 + '">' +
+'<stop offset="0%" stop-color="' + icMid + '"/>' +
+'<stop offset="20%" stop-color="' + mix(icMid, icLo, 0.62) + '"/>' +
+'<stop offset="52%" stop-color="' + icLo + '"/>' +
+'<stop offset="88%" stop-color="' + mix(icLo, icGrv, 0.55) + '"/>' +
+'<stop offset="100%" stop-color="' + icGrv + '"/></linearGradient>' +
+'<linearGradient id="' + gInCushCr + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+'<stop offset="0%" stop-color="' + icHi + '" stop-opacity="0.72"/>' +
+'<stop offset="18%" stop-color="' + icHi + '" stop-opacity="0.24"/>' +
+'<stop offset="32%" stop-color="' + icHi + '" stop-opacity="0"/>' +
+'<stop offset="100%" stop-color="' + icHi + '" stop-opacity="0"/></linearGradient>'
+);
+innerFrameXml =
+'<path fill-rule="evenodd" fill="url(#' + gInCush + ')" d="' + dCollarOut + ' ' + dPlate + '"/>' +
+emitBrushMaskXml(dCollarOut + ' ' + dPlate, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1cu') +
+'<path fill="none" stroke="url(#' + gInCushCr + ')" stroke-width="1.05" stroke-linejoin="round" d="' + dPlate + '"/>' +
+'<path fill="none" stroke="#050506" stroke-opacity="0.76" stroke-width="0.8" d="' + dCollarOut + '"/>';
+} else if (inStyle === 'singleChamfer') {
 const dChCrest = innerPathAt(Math.max(0.3, colW - 0.55));
 innerFrameXml =
 '<path fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' +
@@ -5372,11 +5649,12 @@ plateShadeXml +
 (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlate + '"/>' : '') +
 emitBrushMaskXml(dPlate, false, BM.plateOn, BM.plateOp, BM.plateAngMode, 'plt') +
 '<g clip-path="url(#' + id('cplate') + ')">' +
+plateCushionXml +
 reflexXml +
 flashlightXml +
 plateEdgeXml +
 '</g>' +
-'<path fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.7" d="' + dPlate + '"/>' +
+(pCushK > 0.25 ? '' : '<path fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.7" d="' + dPlate + '"/>') +
 plateRimXml +
 '</g>' +
 ledLayersUnderXml +
@@ -5416,7 +5694,9 @@ rimWidth: s.frame ? num(s.frame.rimWidth, 1.35) : 1.35,
 rimColorMode: s.frame ? (s.frame.rimColorMode || 'led') : 'led',
 rimHex: s.frame ? (s.frame.rimHex || '#ff6e0e') : '#ff6e0e',
 plateRimHi: s.frame ? num(s.frame.plateRimHi, 0) : 0,
-plateRimSyncLed: s.frame ? Boolean(s.frame.plateRimSyncLed) : false
+plateRimSyncLed: s.frame ? Boolean(s.frame.plateRimSyncLed) : false,
+rimLedBoost: s.frame ? num(s.frame.rimLedBoost, 0) : 0,
+plateCushionLed: s.frame ? num(s.frame.plateCushionLed, 0) : 0
 }
 };
 }
@@ -6792,12 +7072,13 @@ makeSlider({ label: 'Kąt Ścięcia Wnęki', min: 30, max: 62, step: 1, get: () 
 makeSlider({ label: 'Ilość Segmentów na Boku', min: 1, max: 3, step: 1, get: () => st.sides[st.activeSide].count, set: v => setSideProp('count', Math.round(v)), unit: ' szt.' })
 );
 body.appendChild(sGrid);
-const dfHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', '6 Profili Dyfuzora Klosza:');
+const dfHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', '7 Profili Dyfuzora Klosza:');
 body.appendChild(dfHdr);
-const dRow = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+const dRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
 [
 { id: 'akryl30', lbl: 'Klosz Akrylowy #30' },
 { id: 'glassBevel', lbl: 'Fazowany Klosz (#5/#6)' },
+{ id: 'stealthBevel8', lbl: 'Przydymiony 3D (#8)' },
 { id: 'oled', lbl: 'Gładki OLED' },
 { id: 'laser', lbl: 'Żarnik Laser' },
 { id: 'ring', lbl: 'Tunel Ring' },
@@ -8288,7 +8569,7 @@ body.appendChild(jumpShadowBtn);
 host.appendChild(makeAccordion('t4_s3', '3. Podwójna / Potrójna Ramka Wewnętrzna z Faską — Wymiary i Kolory', () => {
 if (st.frame.innerOn === false || num(st.frame.collarW, 0) <= 0.15) return 'WYŁ';
 const stI = st.frame.innerStyle || 'classic30';
-const tot = num(st.frame.collarW, 3.6) + (stI === 'classic30' ? 1.2 : (num(st.frame.innerGrooveW, 1.4) + ((stI === 'doubleBevel' || stI === 'stepped3d' || stI === 'tripleBevel') ? num(st.frame.innerBevel2W, 1.8) : 0) + (stI === 'tripleBevel' ? (num(st.frame.innerGroove2W, 1.1) + num(st.frame.innerBevel3W, 1.5)) : 0)));
+const tot = num(st.frame.collarW, 3.6) + (stI === 'cushion3d' ? 0 : (stI === 'classic30' ? 1.2 : (num(st.frame.innerGrooveW, 1.4) + ((stI === 'doubleBevel' || stI === 'stepped3d' || stI === 'tripleBevel') ? num(st.frame.innerBevel2W, 1.8) : 0) + (stI === 'tripleBevel' ? (num(st.frame.innerGroove2W, 1.1) + num(st.frame.innerBevel3W, 1.5)) : 0))));
 return f2(tot) + ' px';
 }, body => {
 const ensureInnerVisible = () => {
@@ -8305,8 +8586,9 @@ if (val && num(st.frame.collarW, 0) <= 0.15) st.frame.collarW = 4.2;
 () => (st.frame.innerOn !== false && num(st.frame.collarW, 0) > 0.15) ? 'WŁ' : 'WYŁ'
 ));
 body.appendChild(el('div', 'text-[11px] font-bold text-emerald-300 pt-0.5', 'Budowa i Styl Fazowania Ramki Wewnętrznej:'));
-const stGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+const stGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
 [
+{ id: 'cushion3d', lbl: '🛋 Poduszka 3D Stealth (#8)' },
 { id: 'doubleBevel', lbl: '✨ Podwójna z Faską (#5/#6)' },
 { id: 'tripleBevel', lbl: '👑 Potrójna z Faską (3× CNC)' },
 { id: 'stepped3d', lbl: '▤ Schodkowa Kaskada 3D' },
@@ -8319,6 +8601,7 @@ ensureInnerVisible();
 st.frame.innerStyle = is.id;
 if ((is.id === 'doubleBevel' || is.id === 'stepped3d' || is.id === 'tripleBevel') && num(st.frame.innerBevel2W, 0) < 0.4) st.frame.innerBevel2W = 1.8;
 if (is.id === 'tripleBevel' && num(st.frame.innerBevel3W, 0) < 0.4) st.frame.innerBevel3W = 1.5;
+if (is.id === 'cushion3d') { st.frame.plateCushionOn = true; if (num(st.frame.plateCushionPwr, 0) < 10) st.frame.plateCushionPwr = 110; if (num(st.frame.plateCushionLed, 0) < 10) st.frame.plateCushionLed = 118; }
 syncUI(); schedulePreview();
 });
 onSync(() => b.classList.toggle('on', st.frame.innerOn !== false && (st.frame.innerStyle || 'classic30') === is.id));
@@ -8375,6 +8658,29 @@ unit: '%'
 })
 );
 body.appendChild(inSliders);
+const cushCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/40');
+cushCard.appendChild(makeCheckTile(
+'🛋 Wypukła Faza Poduszkowa 3D Brzegu Tafli (Miękki Rant + Odblask Wnęki LED)',
+() => Boolean(st.frame.plateCushionOn && num(st.frame.plateCushionPwr, 0) > 0) || st.frame.innerStyle === 'cushion3d',
+val => {
+st.frame.plateCushionOn = Boolean(val);
+if (val) {
+if (num(st.frame.plateCushionPwr, 0) <= 0) st.frame.plateCushionPwr = 110;
+if (num(st.frame.plateCushionLed, 0) <= 0) st.frame.plateCushionLed = 118;
+} else if (st.frame.innerStyle === 'cushion3d') {
+st.frame.innerStyle = 'classic30';
+}
+},
+() => (Boolean(st.frame.plateCushionOn && num(st.frame.plateCushionPwr, 0) > 0) || st.frame.innerStyle === 'cushion3d') ? (Math.round(num(st.frame.plateCushionPwr, 110)) + '%') : 'WYŁ'
+));
+const cushSl = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+cushSl.append(
+makeSlider({ label: 'Moc Fazy Poduszkowej 3D', min: 0, max: 160, step: 4, hi: true, get: () => num(st.frame.plateCushionPwr, st.frame.innerStyle === 'cushion3d' ? 110 : 0), set: v => { st.frame.plateCushionPwr = v; st.frame.plateCushionOn = v > 0; }, unit: '%' }),
+makeSlider({ label: 'Miękkość / Szerokość Poduszki', min: 0.5, max: 6.0, step: 0.1, get: () => num(st.frame.plateCushionW, 2.2), set: v => { st.frame.plateCushionW = v; st.frame.plateCushionOn = true; if (!st.frame.plateCushionPwr) st.frame.plateCushionPwr = 110; }, unit: ' px' }),
+makeSlider({ label: 'Odblask LED na Poduszce Wnęki', min: 0, max: 160, step: 4, hi: true, get: () => num(st.frame.plateCushionLed, 118), set: v => { st.frame.plateCushionLed = v; st.frame.plateCushionOn = true; if (!st.frame.plateCushionPwr) st.frame.plateCushionPwr = 110; }, unit: '%' })
+);
+cushCard.appendChild(cushSl);
+body.appendChild(cushCard);
 const colCard = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/35');
 colCard.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0]', '🎨 Kolor i Metal Podwójnej Ramki Wewnętrznej:'));
 const cmRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
@@ -8492,7 +8798,7 @@ st.frame.gapMode = 'custom'; st.frame.gapHex = hx;
 body.appendChild(gmRow);
 const rimBox = el('div', 'subcard p-2.5 space-y-2 border border-amber-500/30 mt-1');
 rimBox.id = 'fx-target-rimGlow';
-const rimSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+const rimSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
 const rcRow = el('div', 'flex flex-wrap items-center gap-1.5');
 const rimTopRow = el('div', 'flex items-center gap-1.5');
 const rimHdrBtn = makeFxCheckHeader('⚡ Świecący Kontur Obwodowy 360° w Szczelinie (Styl Foto #1 / #2)', 'rimGlow', () => [rcRow]);
@@ -8511,6 +8817,7 @@ rimBox.appendChild(rimTopRow);
 rimSliders.append(
 makeSlider({ label: 'Moc Konturu 360°', min: 0, max: 160, step: 4, hi: true, get: () => num(st.frame.rimGlow, 0), set: v => { st.frame.rimGlow = v; if (v > 0) st.frame.rimGlowOn = true; }, unit: '%' }),
 makeSlider({ label: 'Grubość Nitki 360°', min: 0.6, max: 3.0, step: 0.05, get: () => num(st.frame.rimWidth, 1.35), set: v => { st.frame.rimWidth = v; st.frame.rimGlowOn = true; }, unit: ' px' }),
+makeSlider({ label: 'Dopalenie Konturu 360° przy LED', min: 0, max: 160, step: 4, hi: true, get: () => num(st.frame.rimLedBoost, 0), set: v => { st.frame.rimLedBoost = v; if (v > 0) { st.frame.rimGlowOn = true; if (!st.frame.rimGlow) st.frame.rimGlow = 120; } }, unit: '%' }),
 makeSlider({ label: 'Metaliczny Rant Płyty', min: 0, max: 100, step: 4, get: () => num(st.frame.plateRimHi, 0), set: v => st.frame.plateRimHi = v, unit: '%' })
 );
 rimBox.appendChild(rimSliders);
@@ -10578,9 +10885,9 @@ ev.target.value = '';
 });
 loadPersistedTemplates();
 loadUserBgs();
-st.factoryId = 'nadzieja';
+st.factoryId = 'p14';
 PHOTO_TEMPLATES_8[0].apply(st);
-ui.saveName = 'Szablon Nadzieja';
+ui.saveName = 'Foto #8 Stealth Anoda 3D';
 initLedHistoryBaseline();
 buildActiveTab();
 renderStage();
