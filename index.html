@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v30 (Szablon Nadzieja 4K + Przezroczysta Maska Stali Szczotkowanej CNC + Potrójna Ramka)</title>
+<title>Spin Win — Studio SVG v31 (Wyłącznik i Suwak Połysku Studyjnego 4K + Szablon Nadzieja + Przezroczysta Maska CNC)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1159,6 +1159,9 @@ setSingleTopSide(s, topW, topH);
 s.sides.top.angle = 45;
 setPulsePreset(s, 'calm30');
 Object.assign(s.steel, { customUri: '', customName: '', texRot: 0, alpha: 100, pvdId: 'none', pvdOp: 0, pvdAuto: false });
+if (!(typeof ui !== 'undefined' && ui.keepPlateShade)) {
+Object.assign(s.steel, { plateShadeOn: true, plateShadeOp: 100, plateShadeMode: 'full', plateShadePos: 22 });
+}
 }
 const BRUSH_MASK_STYLES_6 = [
 { id: 'satinSheen4k', name: '1. Delikatna Satyna 4K + Poświata', sub: 'Subtelne przezroczyste mikro-włókna Retina bez tła' },
@@ -2685,6 +2688,10 @@ texRot: 0,
 dark: 56,
 alpha: 100,
 vignette: 38,
+plateShadeOn: true,
+plateShadeOp: 100,
+plateShadeMode: 'full',
+plateShadePos: 22,
 pvdId: 'none',
 pvdHex: '#0c3828',
 pvdOp: 0,
@@ -2861,6 +2868,7 @@ fontSearch: '',
 photoKeepShape: false,
 photoKeepTypo: false,
 keepBrushMask: false,
+keepPlateShade: false,
 openSec: {
 1: ['t1_s0'],
 2: ['t2_s1'],
@@ -4153,62 +4161,78 @@ rimPasses.forEach(rp => {
 rimGlowSoftXml = '<g clip-path="url(#' + id('cmoat') + ')">' + rSoftAll + '</g>';
 rimGlowLineXml = colW >= 0.6 ? rLineAll : ('<g clip-path="url(#' + id('cmoat') + ')">' + rLineAll + '</g>');
 }
-if (!S.customUri && S.texId === 'brightInox') {
+const psOn = S.plateShadeOn !== false && num(S.plateShadeOp, 100) > 0;
+const psK = psOn ? clamp(num(S.plateShadeOp, 100) / 100, 0, 1.6) : 0;
+const psMode = S.plateShadeMode || 'full';
+const psPos = clamp(num(S.plateShadePos, 22), 8, 92);
+if (!S.customUri && S.texId === 'brightInox' && psK > 0.005) {
 const gPsH = id('gpsinox-h'), gPsV = id('gpsinox-v');
 defs.push(
 '<linearGradient id="' + gPsH + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
-'<stop offset="0%" stop-color="#000000" stop-opacity="0.24"/>' +
-'<stop offset="28%" stop-color="#000000" stop-opacity="0.06"/>' +
-'<stop offset="56%" stop-color="#ffffff" stop-opacity="0.28"/>' +
-'<stop offset="80%" stop-color="#ffffff" stop-opacity="0.06"/>' +
-'<stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>' +
+'<stop offset="0%" stop-color="#000000" stop-opacity="' + f2(clamp(0.24 * psK, 0, 0.85)) + '"/>' +
+'<stop offset="28%" stop-color="#000000" stop-opacity="' + f2(clamp(0.06 * psK, 0, 0.45)) + '"/>' +
+'<stop offset="56%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.28 * psK, 0, 0.85)) + '"/>' +
+'<stop offset="80%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.06 * psK, 0, 0.45)) + '"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.18 * psK, 0, 0.75)) + '"/>' +
 '</linearGradient>' +
 '<linearGradient id="' + gPsV + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
-'<stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>' +
+'<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.14 * psK, 0, 0.65)) + '"/>' +
 '<stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>' +
-'<stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.18 * psK, 0, 0.75)) + '"/>' +
 '</linearGradient>'
 );
-plateShadeXml = '<path fill="url(#' + gPsH + ')" d="' + dPlate + '"/><path fill="url(#' + gPsV + ')" d="' + dPlate + '"/>';
+plateShadeXml = (psMode === 'diagOnly' ? '' : '<path fill="url(#' + gPsH + ')" d="' + dPlate + '"/>') +
+'<path fill="url(#' + gPsV + ')" d="' + dPlate + '"/>';
 } else if (!S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champInox6' || S.texId === 'cncStudio7')) {
-const gPsD = id('gps-diag'), gPsAn = id('gps-aniso'), gPsR = id('gps-rad');
 const isChamp6 = (S.texId === 'champInox6' || S.texId === 'cncStudio7');
 const isSt7 = S.texId === 'cncStudio7';
-const hiOp = isChamp6 ? f2(clamp((isSt7 ? 0.48 : 0.46) - S.dark * 0.0024, 0.18, 0.50)) : '0.26';
-const shOp = isChamp6 ? (isSt7 ? '0.44' : '0.42') : '0.32';
-const bandOp = isChamp6 ? f2(clamp((isSt7 ? 0.30 : 0.28) - S.dark * 0.0014, 0.10, 0.32)) : '0.16';
-defs.push(
-'<linearGradient id="' + gPsD + '" x1="6%" y1="4%" x2="95%" y2="96%">' +
-'<stop offset="0%" stop-color="' + (isChamp6 ? '#fff9ef' : '#ffffff') + '" stop-opacity="' + hiOp + '"/>' +
-'<stop offset="34%" stop-color="#ffffff" stop-opacity="0.05"/>' +
-'<stop offset="68%" stop-color="#000000" stop-opacity="0.10"/>' +
-'<stop offset="100%" stop-color="#000000" stop-opacity="' + shOp + '"/></linearGradient>' +
-'<linearGradient id="' + gPsAn + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
-'<stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>' +
-'<stop offset="10%" stop-color="#ffffff" stop-opacity="0.04"/>' +
-'<stop offset="22%" stop-color="' + (isChamp6 ? '#fffaf0' : '#ffffff') + '" stop-opacity="' + bandOp + '"/>' +
-'<stop offset="36%" stop-color="#ffffff" stop-opacity="0.02"/>' +
-'<stop offset="72%" stop-color="#000000" stop-opacity="0.06"/>' +
-'<stop offset="100%" stop-color="#000000" stop-opacity="0.22"/></linearGradient>' +
-'<radialGradient id="' + gPsR + '" cx="22%" cy="18%" r="64%">' +
-'<stop offset="0%" stop-color="' + (isChamp6 ? '#fffaf0' : '#ffffff') + '" stop-opacity="' + (isChamp6 ? '0.26' : '0.15') + '"/>' +
-'<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
-);
 const cavityAoXml = isSt7
   ? ('<g clip-path="url(#' + id('cplate') + ')">' +
      '<path fill="none" stroke="#090705" stroke-opacity="0.72" stroke-width="1.35" stroke-linejoin="round" d="' + dPlate + '"/>' +
      '</g>')
   : '';
-plateShadeXml = '<path fill="url(#' + gPsD + ')" d="' + dPlate + '"/><path fill="url(#' + gPsAn + ')" d="' + dPlate + '"/><path fill="url(#' + gPsR + ')" d="' + dPlate + '"/>' + cavityAoXml;
-} else if (!S.customUri && (S.texId === 'knurlCnc' || S.texId === 'matteSlate')) {
+if (psK > 0.005) {
+const gPsD = id('gps-diag'), gPsAn = id('gps-aniso'), gPsR = id('gps-rad');
+const hiOpBase = isChamp6 ? clamp((isSt7 ? 0.48 : 0.46) - S.dark * 0.0024, 0.18, 0.50) : 0.26;
+const shOpBase = isChamp6 ? (isSt7 ? 0.44 : 0.42) : 0.32;
+const bandOpBase = isChamp6 ? clamp((isSt7 ? 0.30 : 0.28) - S.dark * 0.0014, 0.10, 0.32) : 0.16;
+const radOpBase = isChamp6 ? 0.26 : 0.15;
+const pPre = f2(clamp(psPos - 12, 2, 88));
+const pPeak = f2(psPos);
+const pPost = f2(clamp(psPos + 14, 12, 95));
+const pTail = f2(clamp(psPos + 50, 24, 98));
+defs.push(
+'<linearGradient id="' + gPsD + '" x1="6%" y1="4%" x2="95%" y2="96%">' +
+'<stop offset="0%" stop-color="' + (isChamp6 ? '#fff9ef' : '#ffffff') + '" stop-opacity="' + f2(clamp(hiOpBase * psK, 0, 0.90)) + '"/>' +
+'<stop offset="34%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.05 * psK, 0, 0.35)) + '"/>' +
+'<stop offset="68%" stop-color="#000000" stop-opacity="' + f2(clamp(0.10 * psK, 0, 0.45)) + '"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(shOpBase * psK, 0, 0.88)) + '"/></linearGradient>' +
+'<linearGradient id="' + gPsAn + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+'<stop offset="0%" stop-color="#000000" stop-opacity="' + f2(clamp(0.16 * psK, 0, 0.65)) + '"/>' +
+'<stop offset="' + pPre + '%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.04 * psK, 0, 0.30)) + '"/>' +
+'<stop offset="' + pPeak + '%" stop-color="' + (isChamp6 ? '#fffaf0' : '#ffffff') + '" stop-opacity="' + f2(clamp(bandOpBase * psK, 0, 0.85)) + '"/>' +
+'<stop offset="' + pPost + '%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.02 * psK, 0, 0.25)) + '"/>' +
+'<stop offset="' + pTail + '%" stop-color="#000000" stop-opacity="' + f2(clamp(0.06 * psK, 0, 0.35)) + '"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.22 * psK, 0, 0.75)) + '"/></linearGradient>' +
+'<radialGradient id="' + gPsR + '" cx="' + pPeak + '%" cy="18%" r="64%">' +
+'<stop offset="0%" stop-color="' + (isChamp6 ? '#fffaf0' : '#ffffff') + '" stop-opacity="' + f2(clamp(radOpBase * psK, 0, 0.85)) + '"/>' +
+'<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+);
+plateShadeXml = '<path fill="url(#' + gPsD + ')" d="' + dPlate + '"/>' +
+(psMode === 'diagOnly' ? '' : ('<path fill="url(#' + gPsAn + ')" d="' + dPlate + '"/><path fill="url(#' + gPsR + ')" d="' + dPlate + '"/>')) +
+cavityAoXml;
+} else {
+plateShadeXml = cavityAoXml;
+}
+} else if (!S.customUri && (S.texId === 'knurlCnc' || S.texId === 'matteSlate') && psK > 0.005) {
 const gPs = id('gpshade');
-const topOp = S.texId === 'knurlCnc' ? '0.15' : '0.12';
-const botOp = S.texId === 'knurlCnc' ? '0.28' : '0.26';
+const topOp = (S.texId === 'knurlCnc' ? 0.15 : 0.12) * psK;
+const botOp = (S.texId === 'knurlCnc' ? 0.28 : 0.26) * psK;
 defs.push(
 '<linearGradient id="' + gPs + '" x1="18%" y1="0%" x2="82%" y2="100%">' +
-'<stop offset="0%" stop-color="#ffffff" stop-opacity="' + topOp + '"/>' +
+'<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(topOp, 0, 0.85)) + '"/>' +
 '<stop offset="46%" stop-color="#ffffff" stop-opacity="0"/>' +
-'<stop offset="100%" stop-color="#000000" stop-opacity="' + botOp + '"/>' +
+'<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(botOp, 0, 0.88)) + '"/>' +
 '</linearGradient>'
 );
 plateShadeXml = '<path fill="url(#' + gPs + ')" d="' + dPlate + '"/>';
@@ -6393,10 +6417,10 @@ const TAB_SECTIONS_META = {
 { id: 't2_s4', short: '★ 4. +Kształty' }
 ],
 3: [
-{ id: 't3_s1', short: '🔩 1. Tekstury' },
-{ id: 't3_s4', short: '✨ 2. Maska CNC' },
-{ id: 't3_s2', short: '🎨 3. Maski PVD' },
-{ id: 't3_s3', short: '💎 4. Refleksy' }
+{ id: 't3_s1', short: '🔩 1.Stal' },
+{ id: 't3_s4', short: '✨ 2.Maska' },
+{ id: 't3_s2', short: '🎨 3.PVD' },
+{ id: 't3_s3', short: '💎 4.Refleksy' }
 ],
 4: [
 { id: 't4_s1', short: '📐 1. Kształt' },
@@ -7589,6 +7613,110 @@ b.style.background = act ? '#132723' : '#0b1018';
 texGrid.appendChild(b);
 });
 body.appendChild(texGrid);
+const psCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/45 mt-1');
+const psHeadRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+psHeadRow.appendChild(el('span', 'text-xs font-extrabold text-[#f3dfc0]', '💡 Sztywny Połysk Studyjny Tekstur 4K / Inox (Smuga 22% z lewej):'));
+const bFlatAll = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 cursor-pointer', '🧼 Czysta Równa Stal 0% (Wyłącz Połysk + Refleksy)');
+bFlatAll.type = 'button';
+bFlatAll.addEventListener('click', () => {
+st.steel.plateShadeOn = false;
+st.steel.plateShadeOp = 0;
+applyReflexPreset(st, 'matte');
+syncUI(); schedulePreview();
+toast('Wyłączono sztywny połysk 4K oraz refleksy szkła (100% równa stal)');
+});
+psHeadRow.appendChild(bFlatAll);
+psCard.appendChild(psHeadRow);
+
+const psChecksGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+psChecksGrid.append(
+makeCheckTile(
+'✨ Połysk Studyjny Tekstur 4K / Inox (plateShade)',
+() => st.steel.plateShadeOn !== false && num(st.steel.plateShadeOp, 100) > 0,
+val => {
+st.steel.plateShadeOn = Boolean(val);
+if (val && num(st.steel.plateShadeOp, 0) <= 0) st.steel.plateShadeOp = 100;
+},
+() => (st.steel.plateShadeOn !== false && num(st.steel.plateShadeOp, 100) > 0) ? ('WŁ • ' + Math.round(num(st.steel.plateShadeOp, 100)) + '%') : 'WYŁ (0%)'
+),
+makeCheckTile(
+'💎 Refleksy Szkła na Tafli (Warstwy R1–R3)',
+() => st.reflex.slots.some(x => x && x.on && num(x.op, 0) > 0),
+val => {
+if (!val) {
+applyReflexPreset(st, 'matte');
+} else {
+applyReflexPreset(st, 'orig30');
+}
+},
+() => {
+const c = st.reflex.slots.filter(x => x && x.on && num(x.op, 0) > 0).length;
+return c > 0 ? (c + ' akt.') : 'WYŁ (0%)';
+},
+{ editLabel: '✎ Refleksy', onEdit: () => jumpToSection('t3_s3') }
+)
+);
+psCard.appendChild(psChecksGrid);
+
+const psModeRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+[
+{ id: 'full', lbl: '🌟 Pełny Studyjny (Skos + Pas 22%)' },
+{ id: 'diagOnly', lbl: '📐 Tylko Łagodny Skos (Bez Pasa 22%)' },
+{ id: 'off', lbl: '✕ Całkowicie Wyłączony (0%)' }
+].forEach(md => {
+const b = el('button', 'pill-btn !text-[10.5px]', esc(md.lbl));
+b.type = 'button';
+b.addEventListener('click', () => {
+if (md.id === 'off') {
+st.steel.plateShadeOn = false;
+} else {
+st.steel.plateShadeOn = true;
+st.steel.plateShadeMode = md.id;
+if (num(st.steel.plateShadeOp, 0) <= 0) st.steel.plateShadeOp = 100;
+}
+syncUI(); schedulePreview();
+});
+onSync(() => {
+const isOn = st.steel.plateShadeOn !== false && num(st.steel.plateShadeOp, 100) > 0;
+const act = md.id === 'off' ? !isOn : (isOn && (st.steel.plateShadeMode || 'full') === md.id);
+b.classList.toggle('gold-on', act);
+});
+psModeRow.appendChild(b);
+});
+psCard.appendChild(psModeRow);
+
+const psSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+psSliders.append(
+makeSlider({
+label: 'Moc Połysku Studyjnego Tekstur 4K', min: 0, max: 160, step: 2, hi: true,
+get: () => st.steel.plateShadeOn === false ? 0 : num(st.steel.plateShadeOp, 100),
+set: v => {
+st.steel.plateShadeOp = v;
+st.steel.plateShadeOn = v > 0;
+},
+format: v => v <= 0 ? '0% (Wyłączony)' : v + '%'
+}),
+makeSlider({
+label: 'Pozycja Pasa Połysku 4K (Lewo ➔ Prawo)', min: 8, max: 92, step: 2,
+get: () => num(st.steel.plateShadePos, 22),
+set: v => {
+st.steel.plateShadePos = v;
+st.steel.plateShadeOn = true;
+st.steel.plateShadeMode = 'full';
+if (num(st.steel.plateShadeOp, 0) <= 0) st.steel.plateShadeOp = 100;
+},
+unit: '%'
+})
+);
+psCard.appendChild(psSliders);
+
+psCard.appendChild(makeCheckTile(
+'🔒 Pamiętaj moje ustawienie Połysku 4K przy przełączaniu szablonów Foto',
+() => Boolean(ui.keepPlateShade),
+val => { ui.keepPlateShade = Boolean(val); },
+() => ui.keepPlateShade ? 'ZABLOK.' : 'AUTO'
+));
+body.appendChild(psCard);
 const stSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1');
 stSliders.append(
 makeSlider({ label: 'Intensywność / Krycie Tekstury', min: 0, max: 100, step: 2, hi: true, get: () => st.steel.texOp, set: v => st.steel.texOp = v, unit: '%' }),
@@ -9844,12 +9972,14 @@ card.addEventListener('click', () => {
 const keepShape = clone(st.shape);
 const keepTypo = clone(st.typo);
 const keepBm = st.brushMask ? clone(st.brushMask) : null;
+const keepPs = { on: st.steel.plateShadeOn, op: st.steel.plateShadeOp, mode: st.steel.plateShadeMode, pos: st.steel.plateShadePos };
 st.factoryId = pt.id;
 resetLedOptics3(st);
 pt.apply(st);
 if (ui.photoKeepShape) st.shape = keepShape;
 if (ui.photoKeepTypo) st.typo = keepTypo;
 if (ui.keepBrushMask && keepBm) st.brushMask = keepBm;
+if (ui.keepPlateShade) { st.steel.plateShadeOn = keepPs.on; st.steel.plateShadeOp = keepPs.op; st.steel.plateShadeMode = keepPs.mode; st.steel.plateShadePos = keepPs.pos; }
 syncUI();
 schedulePreview();
 toast('Załadowano wzorzec 1:1: ' + pt.name);
