@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v32 (Wzorzec Foto #8 Stealth Anoda 3D + Faza Poduszkowa Tafli + Dopalenie Konturu 360°)</title>
+<title>Spin Win — Studio SVG (Foto #8 Stealth Anoda 3D + Synchronizacja 1:1 Wszystkich Diód LED / SN / 360°)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -482,7 +482,7 @@ color: #fde68a;
 <script>
 (function () {
 'use strict';
-const APP_T0 = performance.now();
+let APP_T0 = performance.now();
 const STORAGE_KEY = 'sw_v15_user_templates';
 const MEM_STORE = {};
 function safeGet(k) {
@@ -1410,7 +1410,7 @@ plateRimHi: 0,
 dropShadowOn: true, dropShadowPwr: 164, dropShadowBlur: 20, dropShadowY: 11, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black', dropShadowHex: '#000000',
 outerPillow: 16, outerInnerShadow: 58
 });
-Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#232425', lumAdjust: 0, vignette: 42, bgInSvg: true });
+Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#232425', lumAdjust: 0, vignette: 42, bgInSvg: false });
 Object.assign(s.steel, { texId: 'stealthAnode8', texOp: 96, texScale: 100, dark: 68, vignette: 18 });
 if (!(typeof ui !== 'undefined' && ui.keepPlateShade)) {
 Object.assign(s.steel, { plateShadeOn: true, plateShadeOp: 100, plateShadeMode: 'full', plateShadePos: 50 });
@@ -1455,7 +1455,7 @@ rimGlow: 0, plateRimHi: 44,
 dropShadowOn: true, dropShadowPwr: 148, dropShadowBlur: 18, dropShadowY: 10, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'custom', dropShadowHex: '#11120e',
 outerPillow: 18, outerInnerShadow: 60
 });
-Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#807f7a', lumAdjust: 0, vignette: 36, bgInSvg: true });
+Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#807f7a', lumAdjust: 0, vignette: 36, bgInSvg: false });
 Object.assign(s.steel, { texId: 'cncStudio7', texOp: 100, texScale: 100, dark: 32, vignette: 24 });
 if (s.brushMask) {
 Object.assign(s.brushMask, {
@@ -2305,10 +2305,11 @@ s.led.h = hsl.h; s.led.s = hsl.s; s.led.l = hsl.l;
 function setPulsePreset(s, pid) {
 const p = PULSE_PRESETS_6.find(x => x.id === pid) || PULSE_PRESETS_6[0];
 const prevLast = (s.pulse && s.pulse._lastPulseMode) || 'sine';
+const prevPhase = (s.pulse && s.pulse.phaseMode) || 'sync';
 s.pulse = {
 pulseOn: p.mode !== 'static',
 _lastPulseMode: p.mode !== 'static' ? p.mode : prevLast,
-id: p.id, mode: p.mode, hz: p.hz, minGlow: p.minGlow
+id: p.id, mode: p.mode, hz: p.hz, minGlow: p.minGlow, phaseMode: prevPhase
 };
 }
 function resetSideColors(s) {
@@ -2476,7 +2477,8 @@ const LED_FX_ITEMS_12 = [
 { key: 'plateEdge', lbl: '⭕ Rant Wewn. Blaszki' },
 { key: 'outerGlow', lbl: '🌟 Poświata Zewnętrzna' },
 { key: 'rimGlow', lbl: '⚡ Kontur 360° Szczeliny' },
-{ key: 'layers', lbl: '★ Dodatkowe Kształty LED' }
+{ key: 'layers', lbl: '★ Dodatkowe Kształty LED' },
+{ key: 'snDot', lbl: '🟢 Diodka przy SN' }
 ];
 function isLedFxOn(s, key) {
 const L = s.led, P = s.pulse, F = s.frame;
@@ -2492,6 +2494,7 @@ if (key === 'plateEdge') return L.plateEdgeOn !== false && num(L.plateEdgeGlow, 
 if (key === 'outerGlow') return L.outerGlowOn !== false && num(L.outerGlow, 0) > 0;
 if (key === 'rimGlow') return F.rimGlowOn !== false && num(F.rimGlow, 0) > 0;
 if (key === 'layers') return Boolean(s.ledLayers && s.ledLayers.masterOn !== false && Array.isArray(s.ledLayers.items) && s.ledLayers.items.some(x => x && x.on));
+if (key === 'snDot') return Boolean(s.typo && s.typo.snDotOn && (s.typo.on || s.typo.snDotAlways !== false));
 return false;
 }
 function getLedFxMetaText(s, key) {
@@ -2510,6 +2513,10 @@ if (key === 'plateEdge') return Math.round(num(L.plateEdgeGlow, 84)) + '%';
 if (key === 'outerGlow') return Math.round(num(L.outerGlow, 100)) + '%';
 if (key === 'rimGlow') return Math.round(num(F.rimGlow, 110)) + '%';
 if (key === 'layers') return s.ledLayers.items.filter(x => x && x.on).length + ' szt.';
+if (key === 'snDot') {
+const bm = (s.typo && s.typo.snDotBlinkMode) || 'sync';
+return bm === 'sync' ? 'SYNC' : (bm === 'static' ? 'STAŁA' : (bm === 'heartbeat' ? '2×BŁYSK' : (bm === 'blink' ? 'MIGA' : 'PULS')));
+}
 return 'WŁ';
 }
 function setLedFxOn(s, key, nextOn) {
@@ -2578,6 +2585,14 @@ s.ledLayers.items.push(createLedLayer({ name: 'Ramka Neon', shapeId: 'innerFrame
 s.ledLayers.activeIdx = 0;
 } else if (!s.ledLayers.items.some(x => x && x.on)) {
 s.ledLayers.items.forEach(x => { if (x) x.on = true; });
+}
+}
+} else if (key === 'snDot') {
+if (s.typo) {
+s.typo.snDotOn = Boolean(nextOn);
+if (nextOn) {
+if (s.typo.snDotAlways === false) s.typo.on = true;
+if (!String(s.typo.l2 || '').trim()) s.typo.l2 = 'SN: SPW-01';
 }
 }
 }
@@ -2662,10 +2677,10 @@ ringH: 11,
 sideSync: 'single', 
 activeSide: 'top',
 sides: {
-top: { on: true, wPct: 44, hPx: 13.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, useHex: false, hex: '#1cb892', pwrPct: 100 },
-bottom: { on: false, wPct: 44, hPx: 13.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, useHex: false, hex: '#f08c18', pwrPct: 100 },
-left: { on: false, wPct: 58, hPx: 12.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, useHex: false, hex: '#247bf0', pwrPct: 100 },
-right: { on: false, wPct: 58, hPx: 12.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, useHex: false, hex: '#e02850', pwrPct: 100 }
+top: { on: true, wPct: 44, hPx: 13.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, gapPct: 6, useHex: false, hex: '#1cb892', pwrPct: 100 },
+bottom: { on: false, wPct: 44, hPx: 13.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, gapPct: 6, useHex: false, hex: '#f08c18', pwrPct: 100 },
+left: { on: false, wPct: 58, hPx: 12.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, gapPct: 6, useHex: false, hex: '#247bf0', pwrPct: 100 },
+right: { on: false, wPct: 58, hPx: 12.5, offsetPct: 0, gapAdj: 0, angle: 45, count: 1, gapPct: 6, useHex: false, hex: '#e02850', pwrPct: 100 }
 },
 ledLayers: {
 masterOn: true,
@@ -2694,6 +2709,8 @@ haloBlur: 18,
 diffuser: 'akryl30', 
 ribsOp: 90,
 darkEnds: 64,
+smdCells: 0,
+hideOffHousing: false,
 flashlightMode: 'none', 
 flashlightPower: 32,
 flashlightDepth: 48,
@@ -2721,7 +2738,7 @@ outerBlur: 24,
 outerColorMode: 'led', 
 outerHex: '#1cb892'
 },
-pulse: { pulseOn: true, _lastPulseMode: 'sine', id: 'calm30', mode: 'sine', hz: 0.31, minGlow: 45 },
+pulse: { pulseOn: true, _lastPulseMode: 'sine', id: 'calm30', mode: 'sine', hz: 0.31, minGlow: 45, phaseMode: 'sync' },
 brushMask: {
 masterOn: false,
 presetId: 'cncFramesSubtle',
@@ -2904,6 +2921,7 @@ align2: 'sync',
 ox2: 0,
 oy2: 4,
 snDotOn: false,
+snDotAlways: true,
 snDotSide: 'left', 
 snDotSize: 5.6, 
 snDotGap: 6.5, 
@@ -2913,7 +2931,7 @@ snDotHex: '#22c55e',
 snDotGlowOn: true,
 snDotGlowPwr: 110, 
 snDotGlowSpread: 11, 
-snDotBlinkMode: 'blink', 
+snDotBlinkMode: 'sync', 
 snDotBlinkHz: 0.90, 
 snDotBlinkMin: 14 
 }
@@ -3269,7 +3287,9 @@ const inGroove2W = (!innerActive || colW <= 0.15 || inStyle !== 'tripleBevel' ||
 const inBevel3W = (!innerActive || colW <= 0.15 || inStyle !== 'tripleBevel')
 ? 0 : clamp(num(F.innerBevel3W, 1.5), 0, 12);
 const rawLed = opts.hexOv || L.hex || '#1cb892';
-const pwrK = clamp((opts.powerOv !== undefined ? opts.powerOv : L.power) / 100, 0, 1.9);
+const mainLedActive = L.mainOn !== false;
+const rawPwrK = clamp((opts.powerOv !== undefined ? opts.powerOv : L.power) / 100, 0, 1.9);
+const pwrK = mainLedActive ? rawPwrK : 0;
 const darkEndK = clamp(L.darkEnds, 0, 100) / 100;
 const isMint30 = L.hotTint === 'mint30';
 const isGoldTint = L.hotTint === 'gold';
@@ -3327,19 +3347,24 @@ else if (F.gapMode === 'custom') gapColor = F.gapHex || '#07090b';
 let animStyle = '';
 const hz = clamp(P.hz, 0.2, 3.5);
 const period = 1 / hz;
-const isAnim = !opts.noAnim && P.pulseOn !== false && P.mode !== 'static' && P.minGlow < 99 && pwrK > 0.01;
+const hasSyncLayers = Boolean(design.ledLayers && design.ledLayers.masterOn !== false && Array.isArray(design.ledLayers.items) && design.ledLayers.items.some(x => x && x.on && (x.animMode || 'sync') === 'sync'));
+const hasSyncSnDot = Boolean(T && T.snDotOn && (T.on || T.snDotAlways !== false) && (T.snDotBlinkMode || 'sync') === 'sync');
+const hasSyncTypoFx = Boolean(T && T.on && ((T.fxGlowOn && num(T.fxGlowPwr, 0) > 0 && T.fxGlowPulse !== false) || (T.fxBacklightOn && num(T.fxBacklightPwr, 0) > 0 && T.fxBacklightPulse !== false)));
+const hasAnyGlowForAnim = pwrK > 0.01 || (F.rimGlowOn !== false && num(F.rimGlow, 0) > 0) || (F.plateRimSyncLed && num(F.plateRimHi, 0) > 0) || hasSyncLayers || hasSyncSnDot || hasSyncTypoFx;
+const isAnim = !opts.noAnim && P.pulseOn !== false && P.mode !== 'static' && P.minGlow < 99 && hasAnyGlowForAnim;
 const clsBody = isAnim ? ' class="' + id('ab') + '"' : '';
 const clsPeak = isAnim ? ' class="' + id('ap') + '"' : '';
+let animEaseMain = 'cubic-bezier(0.45, 0.05, 0.55, 0.95)';
 if (isAnim) {
 const flB = f2(clamp(P.minGlow / 100, 0.04, 0.94));
 const flP = f2(clamp((P.minGlow / 100) * 0.52, 0.02, 0.88));
 const delay = -(((performance.now() - APP_T0) / 1000) % period).toFixed(3) + 's';
-let kfB = '', kfP = '', ease = 'cubic-bezier(0.45, 0.05, 0.55, 0.95)';
+let kfB = '', kfP = '';
 if (P.mode === 'double') {
 kfB = '0%,100%{opacity:' + flB + '}32%{opacity:0.94}52%{opacity:' + f2((Number(flB) + 0.94) * 0.5) + '}76%{opacity:1}';
 kfP = '0%,100%{opacity:' + flP + '}32%{opacity:0.90}52%{opacity:' + f2((Number(flP) + 0.90) * 0.48) + '}76%{opacity:1}';
 } else if (P.mode === 'even') {
-ease = 'ease-in-out';
+animEaseMain = 'ease-in-out';
 kfB = '0%,100%{opacity:' + flB + '}45%,55%{opacity:1}';
 kfP = '0%,100%{opacity:' + flP + '}45%,55%{opacity:1}';
 } else {
@@ -3347,8 +3372,8 @@ kfB = '0%,100%{opacity:' + flB + '}50%{opacity:1}';
 kfP = '0%,100%{opacity:' + flP + '}50%{opacity:1}';
 }
 animStyle = '@keyframes ' + id('kfb') + '{' + kfB + '}@keyframes ' + id('kfp') + '{' + kfP + '}' +
-'.' + id('ab') + '{animation:' + id('kfb') + ' ' + period.toFixed(2) + 's ' + ease + ' ' + delay + ' infinite;}' +
-'.' + id('ap') + '{animation:' + id('kfp') + ' ' + period.toFixed(2) + 's ' + ease + ' ' + delay + ' infinite;}';
+'.' + id('ab') + '{animation:' + id('kfb') + ' ' + period.toFixed(2) + 's ' + animEaseMain + ' ' + delay + ' infinite;}' +
+'.' + id('ap') + '{animation:' + id('kfp') + ' ' + period.toFixed(2) + 's ' + animEaseMain + ' ' + delay + ' infinite;}';
 }
 const fx0 = CX - (W * 0.5 - fW), fx1 = CX + (W * 0.5 - fW);
 const fy0 = CY - (H * 0.5 - fW), fy1 = CY + (H * 0.5 - fW);
@@ -3367,7 +3392,7 @@ let dCollarOut = '', dGroove = '', dPlate = '';
 let pBox = { x: CX - (W * 0.5 - insPlate), y: CY - (H * 0.5 - insPlate), w: Math.max(32, W - 2 * insPlate), h: Math.max(32, H - 2 * insPlate) };
 let ringOutD = '', ringInD = '', ringMidD = '';
 const stripGroups = [];
-if (design.ring360) {
+if (design.ring360 && !(!mainLedActive && L.hideOffHousing)) {
 const rH = clamp(design.ringH || 11, 5, 22);
 ringOutD = boxOutlinePath(W, H, R, insCollarOut, isChamfer, SH);
 ringInD = boxOutlinePath(W, H, R, insCollarOut + rH, isChamfer, SH);
@@ -3387,8 +3412,8 @@ const edgeConfigs = [
 const edgeRecs = { top: [], right: [], bottom: [], left: [] };
 edgeConfigs.forEach((ec, ecIdx) => {
 const scfg = design.sides[ec.key];
-if (!scfg || !scfg.on) return;
-const count = clamp(Math.round(scfg.count || 1), 1, 3);
+if (!scfg || !scfg.on || (!mainLedActive && L.hideOffHousing)) return;
+const count = clamp(Math.round(scfg.count || 1), 1, 5);
 const ledH = clamp(scfg.hPx, 4, Math.min(26, ec.maxDepth));
 const cotA = 1 / Math.tan((clamp(scfg.angle || 45, 30, 62) * Math.PI) / 180);
 const dLedOut = clamp(gap + num(scfg.gapAdj, 0), 1.5, gap + 12);
@@ -3401,7 +3426,8 @@ const straightStart = gap + cClearStart + 4;
 const straightEnd = ec.fSpan - (gap + cClearEnd + 4);
 const availTotal = straightEnd - straightStart;
 if (availTotal < 26) return;
-const interGap = count > 1 ? clamp(availTotal * 0.05, 6, 15) : 0;
+const gapRatio = clamp(num(scfg.gapPct, 6), 2, 26) / 100;
+const interGap = count > 1 ? clamp(availTotal * gapRatio, 4, 46) : 0;
 const slotMax = (availTotal - interGap * (count - 1)) / count;
 if (slotMax < 16) return;
 const desiredW = ec.bSpan * (clamp(scfg.wPct, 15, 82) / 100);
@@ -3499,7 +3525,7 @@ var notchedBuilderFn = buildNotchedPath;
 }
 const innerPathAt = dIn => {
 const dClamped = clamp(dIn, 0, maxPlateDelta);
-if (design.ring360) {
+if (design.ring360 && !(!mainLedActive && L.hideOffHousing)) {
 const rH = clamp(design.ringH || 11, 5, 22);
 return boxOutlinePath(W, H, R, insCollarOut + rH + gap + dClamped, isChamfer, SH);
 }
@@ -3789,7 +3815,7 @@ defs.push('<filter id="' + fOutId + '" filterUnits="userSpaceOnUse" x="' + f2(ox
 defs.push('<clipPath id="' + id('cout-ext') + '"><path fill-rule="evenodd" clip-rule="evenodd" d="M ' + f2(ox0 - fPad - 40) + ' ' + f2(oy0 - fPad - 40) + ' H ' + f2(ox0 + W + fPad + 40) + ' V ' + f2(oy0 + H + fPad + 40) + ' H ' + f2(ox0 - fPad - 40) + ' Z ' + dOuter0 + '"/></clipPath>');
 outerHaloXml = '<g clip-path="url(#' + id('cout-ext') + ')"' + clsPeak + '><g filter="url(#' + fOutId + ')">' + outInner + '</g></g>';
 }
-if (design.ring360) {
+if (design.ring360 && !(!mainLedActive && L.hideOffHousing)) {
 if (haloK > 0.01) {
 const gh = id('gh360');
 defs.push('<radialGradient id="' + gh + '" cx="50%" cy="50%" r="55%"><stop offset="72%" stop-color="' + rawLed + '" stop-opacity="' + f2(clamp(0.36 * haloK, 0, 0.85)) + '"/><stop offset="90%" stop-color="' + cHotMid + '" stop-opacity="' + f2(clamp(0.14 * haloK, 0, 0.45)) + '"/><stop offset="100%" stop-color="' + rawLed + '" stop-opacity="0"/></radialGradient>');
@@ -3805,10 +3831,44 @@ if (wallK > 0.01) {
 wallBounceXml = '<path fill="none" stroke="' + cBodyPeak + '" stroke-opacity="' + f2(clamp(0.58 * wallK, 0, 0.96)) + '" stroke-width="1.4" d="' + dCollarOut + '"' + clsPeak + '/>';
 }
 } else {
+const mkNotchArcSeg = (uC, hwT, hwB, vT, vB, ext) => {
+const dep = Math.max(1.2, vB - vT);
+const u1 = uC - hwT, u4 = uC + hwT;
+const u2 = Math.min(uC - 1.2, uC - hwB), u3 = Math.max(uC + 1.2, uC + hwB);
+const ft = Math.min(3.4, dep * 0.35, Math.max(1.0, ext * 0.85));
+const fb = Math.min(4.0, dep * 0.38, Math.max(1.0, (u3 - u2) * 0.38));
+const slL = Math.hypot(u2 - u1, dep) || 1;
+const sux = (u2 - u1) / slL, svy = dep / slL;
+return 'M ' + f2(u1 - ext) + ' ' + f2(vT) +
+' L ' + f2(u1 - ft) + ' ' + f2(vT) + ' Q ' + f2(u1) + ' ' + f2(vT) + ' ' + f2(u1 + sux * ft) + ' ' + f2(vT + svy * ft) +
+' L ' + f2(u2 - sux * fb) + ' ' + f2(vB - svy * fb) + ' Q ' + f2(u2) + ' ' + f2(vB) + ' ' + f2(u2 + fb) + ' ' + f2(vB) +
+' L ' + f2(u3 - fb) + ' ' + f2(vB) + ' Q ' + f2(u3) + ' ' + f2(vB) + ' ' + f2(u3 + sux * fb) + ' ' + f2(vB - svy * fb) +
+' L ' + f2(u4 - sux * ft) + ' ' + f2(vT + svy * ft) + ' Q ' + f2(u4) + ' ' + f2(vT) + ' ' + f2(u4 + ft) + ' ' + f2(vT) +
+' L ' + f2(u4 + ext) + ' ' + f2(vT);
+};
+const uniqStripSides = [];
+stripGroups.forEach(x => { if (!uniqStripSides.includes(x.side)) uniqStripSides.push(x.side); });
 stripGroups.forEach(sg => {
 const k = sg.idx;
 const sp = getSidePalette(sg.side);
 const sLed = sp.hex, sPwrK = sp.pwrK;
+let sClsBody = clsBody, sClsPeak = clsPeak;
+const phMode = P.phaseMode || 'sync';
+if (isAnim && phMode !== 'sync' && stripGroups.length > 1) {
+let phFrac = 0;
+if (phMode === 'alt') {
+phFrac = uniqStripSides.length > 1 ? ((sg.side === 'bottom' || sg.side === 'right') ? 0.5 : 0) : ((k % 2) * 0.5);
+} else if (phMode === 'chase') {
+phFrac = k / stripGroups.length;
+}
+if (phFrac > 0.001) {
+const dShifted = -((((performance.now() - APP_T0) / 1000) + phFrac * period) % period).toFixed(3) + 's';
+const cbK = id('ab' + k), cpK = id('ap' + k);
+animStyle += '.' + cbK + '{animation:' + id('kfb') + ' ' + period.toFixed(2) + 's ' + animEaseMain + ' ' + dShifted + ' infinite;}.' + cpK + '{animation:' + id('kfp') + ' ' + period.toFixed(2) + 's ' + animEaseMain + ' ' + dShifted + ' infinite;}';
+sClsBody = ' class="' + cbK + '"';
+sClsPeak = ' class="' + cpK + '"';
+}
+}
 const sWallK = wallEnabled ? (clamp(L.wallBounce / 100, 0, 1.8) * sPwrK) : 0;
 const sHaloK = haloEnabled ? (clamp(L.halo / 100, 0, 1.8) * sPwrK) : 0;
 const sHotOn = hotEnabled && L.hotSize > 0 && L.hotPower > 0 && sPwrK > 0.02;
@@ -3816,7 +3876,7 @@ const grpO = '<g transform="translate(' + f2(sg.ox) + ',' + f2(sg.oy) + ') rotat
 const grpC = '</g>';
 if (sHaloK > 0.01) {
 const ghId = id('gh' + k);
-const isHorizElong = (L.flashlightMode === 'horizBar' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8');
+const isHorizElong = (L.flashlightMode === 'horizBar' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8' || L.diffuser === 'smdMatrix');
 const rx = isHorizElong ? (sg.hwOut * 1.56 + haloBlurR * 0.65) : (sg.hwOut * 1.32 + haloBlurR * 0.5);
 const ry = isHorizElong ? (8 + haloBlurR * 0.58) : (12 + haloBlurR * 1.15);
 const cyH = isHorizElong ? (-fW * 0.78) : (-fW * 0.6);
@@ -3824,27 +3884,26 @@ defs.push('<radialGradient id="' + ghId + '" gradientUnits="userSpaceOnUse" cx="
 '<stop offset="0%" stop-color="' + mix(sLed, sp.isMint ? '#c4fff0' : sp.cHotCenter, 0.44) + '" stop-opacity="' + f2(clamp(0.54 * sHaloK, 0, 0.94)) + '"/>' +
 '<stop offset="48%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.24 * sHaloK, 0, 0.64)) + '"/>' +
 '<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>');
-haloXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(cyH) + '" rx="' + f2(rx) + '" ry="' + f2(ry) + '" fill="url(#' + ghId + ')"' + clsPeak + '/>' + grpC;
+haloXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(cyH) + '" rx="' + f2(rx) + '" ry="' + f2(ry) + '" fill="url(#' + ghId + ')"' + sClsPeak + '/>' + grpC;
 }
 if (sWallK > 0.01) {
 const mId = id('gm' + k);
 const mRx = sg.hwOut * 1.25, mRy = sg.ledH * 2.2, mCy = sg.dLedOut + sg.ledH * 0.45;
 defs.push('<radialGradient id="' + mId + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(mRx) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2(mCy) + ') scale(1,' + f2(mRy / mRx) + ')">' +
 '<stop offset="0%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.34 * sWallK, 0, 0.78)) + '"/><stop offset="62%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.11 * sWallK, 0, 0.35)) + '"/><stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>');
-moatXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(mCy) + '" rx="' + f2(mRx) + '" ry="' + f2(mRy) + '" fill="url(#' + mId + ')"' + clsBody + '/>' + grpC;
+moatXml += grpO + '<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(mCy) + '" rx="' + f2(mRx) + '" ry="' + f2(mRy) + '" fill="url(#' + mId + ')"' + sClsBody + '/>' + grpC;
 const grId = id('grim' + k), rSp = sg.hwOut * 1.18;
 defs.push('<linearGradient id="' + grId + '" gradientUnits="userSpaceOnUse" x1="' + f2(sg.uCenter - rSp) + '" y1="0" x2="' + f2(sg.uCenter + rSp) + '" y2="0">' +
 '<stop offset="0%" stop-color="' + sLed + '" stop-opacity="0"/><stop offset="22%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.45 * sWallK, 0, 0.92)) + '"/>' +
 '<stop offset="50%" stop-color="' + (sHotOn ? sp.cHotMid : sp.cBodyPeak) + '" stop-opacity="' + f2(clamp(0.92 * sWallK, 0, 1)) + '"/>' +
 '<stop offset="78%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.45 * sWallK, 0, 0.92)) + '"/><stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></linearGradient>');
-rimCatchXml += grpO + '<line x1="' + f2(sg.uCenter - rSp) + '" y1="-0.35" x2="' + f2(sg.uCenter + rSp) + '" y2="-0.35" stroke="url(#' + grId + ')" stroke-width="1.65" stroke-linecap="round"' + clsPeak + '/>' + grpC;
+rimCatchXml += grpO + '<line x1="' + f2(sg.uCenter - rSp) + '" y1="-0.35" x2="' + f2(sg.uCenter + rSp) + '" y2="-0.35" stroke="url(#' + grId + ')" stroke-width="1.65" stroke-linecap="round"' + sClsPeak + '/>' + grpC;
 const vWT = gap + 0.55, vWB = sg.dFloorBase + 0.55, depW = Math.max(1.2, vWB - vWT);
 const wSh = (sg.gMoat + 0.55) * Math.hypot(1, sg.cotA);
 const hwWT = sg.hwOut + wSh - (vWT - sg.dLedOut) * sg.cotA;
 const hwWB = Math.max(2.2, hwWT - depW * sg.cotA);
-const wu0 = sg.uCenter - hwWT - 8, wu1 = sg.uCenter - hwWT, wu2 = sg.uCenter - hwWB;
-const wu3 = sg.uCenter + hwWB, wu4 = sg.uCenter + hwWT, wu5 = sg.uCenter + hwWT + 8;
-const wPath = 'M ' + f2(wu0) + ' ' + f2(vWT) + ' L ' + f2(wu1) + ' ' + f2(vWT) + ' L ' + f2(wu2) + ' ' + f2(vWB) + ' L ' + f2(wu3) + ' ' + f2(vWB) + ' L ' + f2(wu4) + ' ' + f2(vWT) + ' L ' + f2(wu5) + ' ' + f2(vWT);
+const wu0 = sg.uCenter - hwWT - 8, wu5 = sg.uCenter + hwWT + 8;
+const wPath = mkNotchArcSeg(sg.uCenter, hwWT, hwWB, vWT, vWB, 8);
 const gwS = id('gws' + k), gwC = id('gwc' + k);
 defs.push('<linearGradient id="' + gwS + '" gradientUnits="userSpaceOnUse" x1="' + f2(wu0) + '" y1="0" x2="' + f2(wu5) + '" y2="0"><stop offset="0%" stop-color="' + sLed + '" stop-opacity="0"/><stop offset="14%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.30 * sWallK, 0, 0.75)) + '"/><stop offset="50%" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.58 * sWallK, 0, 0.96)) + '"/><stop offset="86%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.30 * sWallK, 0, 0.75)) + '"/><stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></linearGradient>');
 defs.push('<linearGradient id="' + gwC + '" gradientUnits="userSpaceOnUse" x1="' + f2(wu0) + '" y1="0" x2="' + f2(wu5) + '" y2="0"><stop offset="0%" stop-color="' + sLed + '" stop-opacity="0"/><stop offset="12%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.44 * sWallK, 0, 0.9)) + '"/><stop offset="50%" stop-color="' + (sHotOn ? sp.cHotCenter : sp.cBodyPeak) + '" stop-opacity="' + f2(clamp(0.96 * sWallK, 0, 1)) + '"/><stop offset="88%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.44 * sWallK, 0, 0.9)) + '"/><stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></linearGradient>');
@@ -3855,29 +3914,25 @@ const vWT2 = gap + d2Off, vWB2 = sg.dFloorBase + d2Off, depW2 = Math.max(1.2, vW
 const wSh2 = (sg.gMoat + d2Off) * Math.hypot(1, sg.cotA);
 const hwWT2 = sg.hwOut + wSh2 - (vWT2 - sg.dLedOut) * sg.cotA;
 const hwWB2 = Math.max(2.2, hwWT2 - depW2 * sg.cotA);
-const wPath2 = 'M ' + f2(sg.uCenter - hwWT2 - 6) + ' ' + f2(vWT2) + ' L ' + f2(sg.uCenter - hwWT2) + ' ' + f2(vWT2) +
-' L ' + f2(sg.uCenter - hwWB2) + ' ' + f2(vWB2) + ' L ' + f2(sg.uCenter + hwWB2) + ' ' + f2(vWB2) +
-' L ' + f2(sg.uCenter + hwWT2) + ' ' + f2(vWT2) + ' L ' + f2(sg.uCenter + hwWT2 + 6) + ' ' + f2(vWT2);
+const wPath2 = mkNotchArcSeg(sg.uCenter, hwWT2, hwWB2, vWT2, vWB2, 6);
 secondCrestBounce =
-'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(1.6, inBevel2W * 0.95)) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" d="' + wPath2 + '"' + clsBody + '/>' +
-'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity="0.84" d="' + wPath2 + '"' + clsPeak + '/>';
+'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(1.6, inBevel2W * 0.95)) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" d="' + wPath2 + '"' + sClsBody + '/>' +
+'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity="0.84" d="' + wPath2 + '"' + sClsPeak + '/>';
 if (inStyle === 'tripleBevel' && inBevel3W > 0.25) {
 const d3Off = colW + inGrooveW + inBevel2W + inGroove2W + inBevel3W * 0.36;
 const vWT3 = gap + d3Off, vWB3 = sg.dFloorBase + d3Off, depW3 = Math.max(1.2, vWB3 - vWT3);
 const wSh3 = (sg.gMoat + d3Off) * Math.hypot(1, sg.cotA);
 const hwWT3 = sg.hwOut + wSh3 - (vWT3 - sg.dLedOut) * sg.cotA;
 const hwWB3 = Math.max(2.2, hwWT3 - depW3 * sg.cotA);
-const wPath3 = 'M ' + f2(sg.uCenter - hwWT3 - 5) + ' ' + f2(vWT3) + ' L ' + f2(sg.uCenter - hwWT3) + ' ' + f2(vWT3) +
-' L ' + f2(sg.uCenter - hwWB3) + ' ' + f2(vWB3) + ' L ' + f2(sg.uCenter + hwWB3) + ' ' + f2(vWB3) +
-' L ' + f2(sg.uCenter + hwWT3) + ' ' + f2(vWT3) + ' L ' + f2(sg.uCenter + hwWT3 + 5) + ' ' + f2(vWT3);
+const wPath3 = mkNotchArcSeg(sg.uCenter, hwWT3, hwWB3, vWT3, vWB3, 5);
 secondCrestBounce +=
-'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(1.3, inBevel3W * 0.90)) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" d="' + wPath3 + '"' + clsBody + '/>' +
-'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" d="' + wPath3 + '"' + clsPeak + '/>';
+'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(1.3, inBevel3W * 0.90)) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" d="' + wPath3 + '"' + sClsBody + '/>' +
+'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" d="' + wPath3 + '"' + sClsPeak + '/>';
 }
 }
 wallBounceXml += grpO +
-'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(2.2, colW * 0.88)) + '" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsBody + '/>' +
-'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsPeak + '/>' +
+'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(2.2, colW * 0.88)) + '" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + sClsBody + '/>' +
+'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + sClsPeak + '/>' +
 secondCrestBounce +
 grpC;
 }
@@ -3888,9 +3943,8 @@ const vRB0 = gap, vRB1 = sg.dFloorBase, depRB = Math.max(1.2, vRB1 - vRB0);
 const wShRB = sg.gMoat * Math.hypot(1, sg.cotA);
 const hwRBT = sg.hwOut + wShRB - (vRB0 - sg.dLedOut) * sg.cotA;
 const hwRBB = Math.max(2.2, hwRBT - depRB * sg.cotA);
-const ru0 = sg.uCenter - hwRBT - 14, ru1 = sg.uCenter - hwRBT, ru2 = sg.uCenter - hwRBB;
-const ru3 = sg.uCenter + hwRBB, ru4 = sg.uCenter + hwRBT, ru5 = sg.uCenter + hwRBT + 14;
-const rbPath = 'M ' + f2(ru0) + ' ' + f2(vRB0) + ' L ' + f2(ru1) + ' ' + f2(vRB0) + ' L ' + f2(ru2) + ' ' + f2(vRB1) + ' L ' + f2(ru3) + ' ' + f2(vRB1) + ' L ' + f2(ru4) + ' ' + f2(vRB0) + ' L ' + f2(ru5) + ' ' + f2(vRB0);
+const ru0 = sg.uCenter - hwRBT - 14, ru5 = sg.uCenter + hwRBT + 14;
+const rbPath = mkNotchArcSeg(sg.uCenter, hwRBT, hwRBB, vRB0, vRB1, 14);
 const gRbL = id('grbl' + k), gRbM = id('grbm' + k);
 defs.push(
 '<linearGradient id="' + gRbL + '" gradientUnits="userSpaceOnUse" x1="' + f2(ru0) + '" y1="0" x2="' + f2(ru5) + '" y2="0">' +
@@ -3905,11 +3959,11 @@ defs.push(
 '<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>'
 );
 rimBoostSoftXml += grpO +
-'<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2((sg.dLedIn + sg.dFloorBase) * 0.5) + '" rx="' + f2(sg.hwOut * 1.15) + '" ry="' + f2(Math.max(6, sg.gMoat * 1.65)) + '" fill="url(#' + gRbM + ')"' + clsPeak + '/>' +
-'<path fill="none" stroke="url(#' + gRbL + ')" stroke-width="' + f2(rwB * 3.4) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + f2(clamp(0.44 * rBoostK, 0, 0.85)) + '" d="' + rbPath + '"' + clsPeak + '/>' +
+'<ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2((sg.dLedIn + sg.dFloorBase) * 0.5) + '" rx="' + f2(sg.hwOut * 1.15) + '" ry="' + f2(Math.max(6, sg.gMoat * 1.65)) + '" fill="url(#' + gRbM + ')"' + sClsPeak + '/>' +
+'<path fill="none" stroke="url(#' + gRbL + ')" stroke-width="' + f2(rwB * 3.4) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + f2(clamp(0.44 * rBoostK, 0, 0.85)) + '" d="' + rbPath + '"' + sClsPeak + '/>' +
 grpC;
 rimBoostLineXml += grpO +
-'<path fill="none" stroke="url(#' + gRbL + ')" stroke-width="' + f2(rwB * 1.08) + '" stroke-linecap="round" stroke-linejoin="round" d="' + rbPath + '"' + clsPeak + '/>' +
+'<path fill="none" stroke="url(#' + gRbL + ')" stroke-width="' + f2(rwB * 1.08) + '" stroke-linecap="round" stroke-linejoin="round" d="' + rbPath + '"' + sClsPeak + '/>' +
 grpC;
 }
 const cushActive = Boolean(F.plateCushionOn && num(F.plateCushionPwr, 0) > 0) || inStyle === 'cushion3d';
@@ -3921,9 +3975,8 @@ const vCT = gap + dOffC, vCB = sg.dFloorBase + dOffC, depC = Math.max(1.2, vCB -
 const wShC = (sg.gMoat + dOffC) * Math.hypot(1, sg.cotA);
 const hwCT = sg.hwOut + wShC - (vCT - sg.dLedOut) * sg.cotA;
 const hwCB = Math.max(2.2, hwCT - depC * sg.cotA);
-const cu0 = sg.uCenter - hwCT - 10, cu1 = sg.uCenter - hwCT, cu2 = sg.uCenter - hwCB;
-const cu3 = sg.uCenter + hwCB, cu4 = sg.uCenter + hwCT, cu5 = sg.uCenter + hwCT + 10;
-const cPath = 'M ' + f2(cu0) + ' ' + f2(vCT) + ' L ' + f2(cu1) + ' ' + f2(vCT) + ' L ' + f2(cu2) + ' ' + f2(vCB) + ' L ' + f2(cu3) + ' ' + f2(vCB) + ' L ' + f2(cu4) + ' ' + f2(vCT) + ' L ' + f2(cu5) + ' ' + f2(vCT);
+const cu0 = sg.uCenter - hwCT - 10, cu5 = sg.uCenter + hwCT + 10;
+const cPath = mkNotchArcSeg(sg.uCenter, hwCT, hwCB, vCT, vCB, 10);
 const gCuL = id('gcul' + k);
 const cWarmCrest = mix('#b6b6b8', sp.cHotCenter, 0.62);
 const cWarmEdge = mix('#78787a', sLed, 0.48);
@@ -3936,7 +3989,7 @@ defs.push(
 '<stop offset="100%" stop-color="' + cWarmEdge + '" stop-opacity="0"/></linearGradient>'
 );
 cushionLedXml += grpO +
-'<path fill="none" stroke="url(#' + gCuL + ')" stroke-width="' + f2(cW * 1.15) + '" stroke-linecap="round" stroke-linejoin="round" d="' + cPath + '"' + clsBody + '/>' +
+'<path fill="none" stroke="url(#' + gCuL + ')" stroke-width="' + f2(cW * 1.15) + '" stroke-linecap="round" stroke-linejoin="round" d="' + cPath + '"' + sClsBody + '/>' +
 grpC;
 }
 if (beamEnabled && L.flashlightMode !== 'none' && L.flashlightMode !== 'plateRim' && L.flashlightPower > 0 && sPwrK > 0.02) {
@@ -4088,9 +4141,9 @@ defs.push('<radialGradient id="' + gHt + '" gradientUnits="userSpaceOnUse" cx="0
 '<stop offset="' + (isTubeBar ? '48%' : '36%') + '" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.76 * hOp, 0, 0.98)) + '"/>' +
 '<stop offset="78%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.28 * hOp, 0, 0.58)) + '"/>' +
 '<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>');
-hotXml = '<g clip-path="url(#' + cLn + ')"><ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(hCy) + '" rx="' + f2(hRx) + '" ry="' + f2(hRy) + '" fill="url(#' + gHt + ')"' + clsPeak + '/></g>';
+hotXml = '<g clip-path="url(#' + cLn + ')"><ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(hCy) + '" rx="' + f2(hRx) + '" ry="' + f2(hRy) + '" fill="url(#' + gHt + ')"' + sClsPeak + '/></g>';
 }
-const ribsK = (L.diffuser === 'oled' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8') ? 0 : clamp((L.diffuser === 'ribs' ? Math.max(85, L.ribsOp) : L.ribsOp) / 100, 0, 1);
+const ribsK = (L.diffuser === 'oled' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8' || L.diffuser === 'smdMatrix') ? 0 : clamp((L.diffuser === 'ribs' ? Math.max(85, L.ribsOp) : L.ribsOp) / 100, 0, 1);
 let diffuserXml = '';
 if (L.diffuser === 'glassBevel') {
 const gGb = id('ggb' + k), gRimB = id('grimb' + k);
@@ -4114,10 +4167,10 @@ defs.push('<linearGradient id="' + gRimB + '" gradientUnits="userSpaceOnUse" x1=
 const topSpecY = sg.dLedOut + clamp(sg.ledH * 0.22, 1.8, 3.4);
 const topSpecHw = Math.max(4, sg.hwOut - (topSpecY - sg.dLedOut) * sg.cotA - 3.2);
 diffuserXml =
-'<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.76 * sPwrK, 0, 0.96)) + '" d="' + dOuter + '"' + clsBody + '/>' +
-'<path fill="url(#' + gGb + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + clsBody + '/>' +
+'<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.76 * sPwrK, 0, 0.96)) + '" d="' + dOuter + '"' + sClsBody + '/>' +
+'<path fill="url(#' + gGb + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + sClsBody + '/>' +
 '<path fill="none" stroke="#1a0700" stroke-opacity="0.62" stroke-width="1.35" d="' + dGlassIn + '"/>' +
-'<path fill="none" stroke="url(#' + gRimB + ')" stroke-width="1.05" opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + clsBody + '/>' +
+'<path fill="none" stroke="url(#' + gRimB + ')" stroke-width="1.05" opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + sClsBody + '/>' +
 '<line x1="' + f2(sg.uCenter - topSpecHw) + '" y1="' + f2(topSpecY) + '" x2="' + f2(sg.uCenter + topSpecHw) + '" y2="' + f2(topSpecY) + '" stroke="#ffffff" stroke-opacity="0.34" stroke-width="0.7" stroke-linecap="round"/>';
 } else if (L.diffuser === 'stealthBevel8') {
 const gSb8 = id('gsb8_' + k), gSb8V = id('gsb8v_' + k), gRim8 = id('grim8_' + k);
@@ -4155,21 +4208,61 @@ defs.push(
 '<stop offset="100%" stop-color="' + mix(sLed, '#5c382c', 0.68) + '"/></linearGradient>'
 );
 diffuserXml =
-'<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.46 * sPwrK, 0, 0.85)) + '" d="' + dOuter + '"' + clsBody + '/>' +
-'<path fill="url(#' + gSb8 + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + clsBody + '/>' +
-'<path fill="url(#' + gSb8V + ')" d="' + dGlassIn8 + '"/>' +
+'<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.46 * sPwrK, 0, 0.85)) + '" d="' + dOuter + '"' + sClsBody + '/>' +
+'<path fill="url(#' + gSb8 + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + sClsBody + '/>' +
+'<path fill="url(#' + gSb8V + ')" d="' + dGlassIn8 + '"' + sClsBody + '/>' +
 '<path fill="none" stroke="#120501" stroke-opacity="0.72" stroke-width="1.65" stroke-linejoin="round" d="' + dGlassIn8 + '"/>' +
-'<path fill="none" stroke="url(#' + gRim8 + ')" stroke-width="1.08" stroke-linejoin="round" opacity="' + f2(clamp(0.96 * sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + clsBody + '/>';
+'<path fill="none" stroke="url(#' + gRim8 + ')" stroke-width="1.08" stroke-linejoin="round" opacity="' + f2(clamp(0.96 * sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + sClsBody + '/>';
 } else if (L.diffuser === 'laser') {
 const ly = sg.dLedOut + sg.ledH * 0.5;
 const lw = Math.max(4, sg.hwOut - sg.ledH * 0.5 * sg.cotA - 3);
-diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.45 * sPwrK, 0, 0.8)) + '" d="' + dOuter + '"' + clsBody + '/>' +
-'<line x1="' + f2(sg.uCenter - lw) + '" y1="' + f2(ly) + '" x2="' + f2(sg.uCenter + lw) + '" y2="' + f2(ly) + '" stroke="' + sp.cHotCenter + '" stroke-opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" stroke-width="' + f2(Math.max(1.6, sg.ledH * 0.22)) + '" stroke-linecap="round"' + clsPeak + '/>';
+diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.45 * sPwrK, 0, 0.8)) + '" d="' + dOuter + '"' + sClsBody + '/>' +
+'<line x1="' + f2(sg.uCenter - lw) + '" y1="' + f2(ly) + '" x2="' + f2(sg.uCenter + lw) + '" y2="' + f2(ly) + '" stroke="' + sp.cHotCenter + '" stroke-opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" stroke-width="' + f2(Math.max(1.6, sg.ledH * 0.22)) + '" stroke-linecap="round"' + sClsPeak + '/>';
 } else if (L.diffuser === 'ring') {
-diffuserXml = '<path fill-rule="evenodd" fill="url(#' + gBd + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dOuter + ' ' + dRingIn + '"' + clsBody + '/>' +
-'<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.9" d="' + dChamfer + '"' + clsPeak + '/>';
+diffuserXml = '<path fill-rule="evenodd" fill="url(#' + gBd + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dOuter + ' ' + dRingIn + '"' + sClsBody + '/>' +
+'<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.9" d="' + dChamfer + '"' + sClsPeak + '/>';
 } else {
-diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dOuter + '"' + clsBody + '/>';
+diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dOuter + '"' + sClsBody + '/>';
+}
+const nCells = L.diffuser === 'smdMatrix' ? Math.max(3, Math.round(num(L.smdCells, 0) || 7)) : Math.round(num(L.smdCells, 0));
+if (nCells >= 2) {
+const dCellIn = mkTrap(clamp(sg.ledH * 0.16, 1.3, 2.6), 1.1);
+const cInId = id('gcin' + k);
+defs.push('<clipPath id="' + cInId + '"><path d="' + dCellIn + '"/></clipPath>');
+const spanIn = Math.max(12, sg.hwOut * 1.84);
+const uStartC = sg.uCenter - spanIn * 0.5;
+const pitchC = spanIn / nCells;
+const gapW = clamp(pitchC * 0.18, 1.1, 3.6);
+const cellW = Math.max(1.8, pitchC - gapW);
+const cyCell = sg.dLedOut + sg.ledH * 0.51;
+const hCell = Math.max(2.6, sg.ledH * 0.56);
+const dkFactor = clamp(L.darkEnds, 0, 100) / 100;
+let smdXml = '';
+if (L.diffuser === 'smdMatrix') {
+smdXml += '<path fill="#0b0806" d="' + dOuter + '"/>';
+}
+for (let ci = 0; ci < nCells; ci++) {
+const cxCell = uStartC + (ci + 0.5) * pitchC;
+const distNorm = Math.abs(((ci + 0.5) / nCells) * 2 - 1);
+const edgeDim = 1 - dkFactor * 0.62 * Math.pow(distNorm, 1.45);
+const cellCol = distNorm < 0.28 ? mix(sLed, sp.cHotCenter, 0.55) : (distNorm < 0.62 ? mix(sLed, sp.cHotMid, 0.28) : mix(sLed, '#160803', dkFactor * 0.48));
+const coreCol = distNorm < 0.36 ? sp.cHotCenter : sp.cHotMid;
+if (L.diffuser === 'smdMatrix') {
+smdXml += '<rect x="' + f2(cxCell - cellW * 0.5) + '" y="' + f2(cyCell - hCell * 0.5) + '" width="' + f2(cellW) + '" height="' + f2(hCell) + '" rx="' + f2(Math.min(2.2, cellW * 0.32)) + '" fill="' + cellCol + '" opacity="' + f2(clamp(sPwrK * edgeDim, 0.08, 1)) + '"/>' +
+'<ellipse cx="' + f2(cxCell) + '" cy="' + f2(cyCell) + '" rx="' + f2(cellW * 0.30) + '" ry="' + f2(hCell * 0.28) + '" fill="' + coreCol + '" opacity="' + f2(clamp(0.92 * sPwrK * edgeDim, 0.05, 1)) + '"/>';
+}
+if (ci > 0) {
+const divX = uStartC + ci * pitchC;
+smdXml += '<line x1="' + f2(divX) + '" y1="' + f2(sg.dLedOut - 1) + '" x2="' + f2(divX) + '" y2="' + f2(sg.dLedIn + 1) + '" stroke="#070605" stroke-opacity="0.82" stroke-width="' + f2(gapW) + '"/>' +
+'<line x1="' + f2(divX + gapW * 0.45) + '" y1="' + f2(sg.dLedOut) + '" x2="' + f2(divX + gapW * 0.45) + '" y2="' + f2(sg.dLedIn) + '" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.5"/>';
+}
+}
+if (L.diffuser === 'smdMatrix') {
+diffuserXml = '<g clip-path="url(#' + cInId + ')"' + sClsBody + '>' + smdXml + '</g>' +
+'<path fill="none" stroke="' + mix(sLed, sp.cHotMid, 0.35) + '" stroke-opacity="' + f2(clamp(0.75 * sPwrK, 0.12, 0.95)) + '" stroke-width="0.95" d="' + dCellIn + '"' + sClsBody + '/>';
+} else {
+diffuserXml += '<g clip-path="url(#' + cInId + ')"' + sClsBody + '>' + smdXml + '</g>';
+}
 }
 let ribsLines = '';
 const cRibDark = sp.isMint ? '#02120d' : (sp.isGold ? '#1c0700' : mix(sLed, '#040608', 0.88));
@@ -4186,7 +4279,7 @@ ribsLines += '<line x1="' + f2(sg.uCenter - rHw) + '" y1="' + f2(rv) + '" x2="' 
 }
 }
 const faskaXml = (mainLedOn && ribsK > 0.05 && L.diffuser !== 'oled')
-? '<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.85" opacity="' + f2(clamp(0.88 * ribsK * sPwrK, 0, 1)) + '" d="' + dChamfer + '"' + clsBody + '/>'
+? '<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.85" opacity="' + f2(clamp(0.88 * ribsK * sPwrK, 0, 1)) + '" d="' + dChamfer + '"' + sClsBody + '/>'
 : '';
 ledXml += grpO +
 '<path fill="' + (sp.isMint ? '#030806' : '#050403') + '" d="' + dSeal + '"/>' +
@@ -4337,7 +4430,8 @@ let rimGlowSoftXml = '', rimGlowLineXml = '', plateShadeXml = '', plateRimXml = 
 const rimPulseAct = F.rimPulseSync !== false;
 const rimClsBody = rimPulseAct ? clsBody : '';
 const rimClsPeak = rimPulseAct ? clsPeak : '';
-const rimGlowK = (F.rimGlowOn !== false) ? (clamp(num(F.rimGlow, 0) / 100, 0, 1.8) * clamp(0.35 + pwrK * 0.65, 0.25, 1.45)) : 0;
+const effRimPwrK = opts.powerOv !== undefined ? rawPwrK : (rawPwrK > 0.01 ? rawPwrK : 1);
+const rimGlowK = (F.rimGlowOn !== false) ? (clamp(num(F.rimGlow, 0) / 100, 0, 1.8) * clamp(0.35 + effRimPwrK * 0.65, 0.25, 1.45)) : 0;
 if (rimGlowK > 0.01) {
 const isRimLedSync = (F.rimColorMode || 'led') === 'led';
 const rimBase = F.rimColorMode === 'custom' ? (F.rimHex || '#ff6e0e') : (F.rimColorMode === 'amber' ? '#ff6e0e' : rawLed);
@@ -4535,7 +4629,8 @@ const pvdCol = S.pvdAuto ? mix('#072119', rawLed, 0.62) : (S.pvdHex || '#0c3828'
 const vigOp = f2(clamp((S.vignette ?? 38) / 100, 0, 0.85));
 let typoXml = '', fontImport = '';
 const drawText = T.on && (!opts.isExport || ui.exportWithText);
-if (drawText) {
+const drawStandaloneDot = !drawText && Boolean(T.snDotOn && T.snDotAlways !== false);
+if (drawText || drawStandaloneDot) {
 const fo = FONTS_10.find(x => x.id === T.fontId) || FONTS_10[0];
 if (opts.isExport && fo.gp) fontImport = "@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');";
 const rawStr1 = String(opts.txtOv ? opts.txtOv.l1 : (T.l1 ?? ''));
@@ -4624,7 +4719,7 @@ else if (dcm === 'custom') dotCol = T.snDotHex || '#22c55e';
 const dotHot = mix(dotCol, '#ffffff', 0.72);
 const dotDeep = mix(dotCol, '#04090d', 0.44);
 const dotBase = mix(dotCol, '#060a0f', 0.80);
-const bMode = T.snDotBlinkMode || 'blink';
+const bMode = T.snDotBlinkMode || 'sync';
 let dotClsB = '', dotClsP = '';
 if (!opts.noAnim && bMode !== 'static') {
 if (bMode === 'sync') {
@@ -5199,7 +5294,7 @@ fxTexXml += '<g transform="' + gTrSub + '"><text x="' + xFix2 + '" y="0" text-an
 }
 }
 typoXml = '<g id="' + id('napisy') + '" clip-path="url(#' + id('cplate') + ')" pointer-events="none">' +
-fxBackXml + fxShadXml + fxGlowUnderXml + typoXml + fxTexXml + fxGlowOverXml + snDotXml + badgeXml +
+(drawStandaloneDot ? snDotXml : (fxBackXml + fxShadXml + fxGlowUnderXml + typoXml + fxTexXml + fxGlowOverXml + snDotXml + badgeXml)) +
 '</g>';
 }
 const tight = opts.forceTight || (ui.tightExport && opts.isExport);
@@ -5697,7 +5792,15 @@ plateRimHi: s.frame ? num(s.frame.plateRimHi, 0) : 0,
 plateRimSyncLed: s.frame ? Boolean(s.frame.plateRimSyncLed) : false,
 rimLedBoost: s.frame ? num(s.frame.rimLedBoost, 0) : 0,
 plateCushionLed: s.frame ? num(s.frame.plateCushionLed, 0) : 0
-}
+},
+typoSync: s.typo ? {
+snDotOn: Boolean(s.typo.snDotOn),
+snDotAlways: s.typo.snDotAlways !== false,
+snDotBlinkMode: s.typo.snDotBlinkMode || 'sync',
+snDotColorMode: s.typo.snDotColorMode || 'led',
+fxGlowPulse: s.typo.fxGlowPulse !== false,
+fxBacklightPulse: s.typo.fxBacklightPulse !== false
+} : null
 };
 }
 function applyLedSnapObj(s, snap) {
@@ -5718,6 +5821,9 @@ s.ledLayers = clone(snap.ledLayers);
 }
 if (snap.rim && s.frame) {
 Object.assign(s.frame, clone(snap.rim));
+}
+if (snap.typoSync && s.typo) {
+Object.assign(s.typo, clone(snap.typoSync));
 }
 }
 function initLedHistoryBaseline() {
@@ -6100,8 +6206,72 @@ frameGlow: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'frame', domIds: ['f
 plateEdge: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'plate', domIds: ['fx-target-plateEdge', 'fx-target-plateEdge-sp'], label: 'Rant Wewn. Blaszki' },
 outerGlow: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'outer', domIds: ['fx-target-outerGlow'], label: 'Poświata Zewnętrzna' },
 rimGlow: { tab: 4, sec: 't4_s4', subKey: '', subVal: '', domIds: ['fx-target-rimGlow'], label: 'Kontur 360° Szczeliny' },
-layers: { tab: 2, sec: 't2_s4', subKey: 't2_s4', subVal: 'shape', domIds: ['fx-target-layers', 'fx-target-layers-sh'], label: 'Dodatkowe Kształty LED' }
+layers: { tab: 2, sec: 't2_s4', subKey: 't2_s4', subVal: 'shape', domIds: ['fx-target-layers', 'fx-target-layers-sh'], label: 'Dodatkowe Kształty LED' },
+snDot: { tab: 5, sec: 't5_s1', subKey: 't5_s1', subVal: 'font', domIds: ['typo-sn-dot-card'], label: 'Diodka LED koło SN' }
 };
+function isAllPulseSynced(s) {
+if (!s) return false;
+if (!isLedFxOn(s, 'pulse')) return false;
+if ((s.pulse.phaseMode || 'sync') !== 'sync') return false;
+if (s.frame && s.frame.rimPulseSync === false) return false;
+if (s.typo && (s.typo.snDotBlinkMode || 'sync') !== 'sync') return false;
+if (s.typo && (s.typo.fxGlowPulse === false || s.typo.fxBacklightPulse === false)) return false;
+if (s.ledLayers && Array.isArray(s.ledLayers.items) && s.ledLayers.items.some(x => x && (x.animMode || 'sync') !== 'sync')) return false;
+return true;
+}
+function syncAllGlowingElements() {
+commitPendingLedScrub();
+st.factoryId = 'custom';
+st.pulse.pulseOn = true;
+if (st.pulse.mode === 'static') st.pulse.mode = st.pulse._lastPulseMode || 'sine';
+if (st.pulse.id === 'static') st.pulse.id = 'calm30';
+if (num(st.pulse.minGlow, 45) >= 99) st.pulse.minGlow = 45;
+st.pulse.phaseMode = 'sync';
+if (st.frame) {
+st.frame.rimPulseSync = true;
+}
+if (st.typo) {
+st.typo.snDotBlinkMode = 'sync';
+st.typo.fxGlowPulse = true;
+st.typo.fxBacklightPulse = true;
+}
+if (st.ledLayers && Array.isArray(st.ledLayers.items)) {
+st.ledLayers.items.forEach(ly => { if (ly) ly.animMode = 'sync'; });
+}
+APP_T0 = performance.now();
+recordLedHistoryStep();
+syncUI();
+renderStage();
+const perS = (1 / clamp(st.pulse.hz, 0.2, 3.5)).toFixed(1);
+toast('🔗 Zsynchronizowano 1:1 Puls wszystkich świecących elementów (' + perS + 's)');
+}
+function makeMasterSyncBtn(compact) {
+const btn = el('button', 'w-full py-2 px-3 rounded-xl text-xs font-extrabold border cursor-pointer flex items-center justify-center gap-2 transition-all');
+btn.type = 'button';
+btn.addEventListener('click', () => syncAllGlowingElements());
+onSync(() => {
+const synced = isAllPulseSynced(st);
+const perS = (1 / clamp(st.pulse.hz, 0.2, 3.5)).toFixed(1);
+if (synced) {
+btn.style.background = 'linear-gradient(180deg, rgba(16, 185, 120, 0.26) 0%, rgba(13, 42, 34, 0.94) 100%)';
+btn.style.borderColor = 'rgba(52, 211, 153, 0.85)';
+btn.style.color = '#ecfdf5';
+btn.style.boxShadow = '0 0 14px rgba(16, 185, 120, 0.18)';
+btn.textContent = compact
+? ('✓ Puls 1:1 Zsynchronizowany (' + perS + 's • Wyrównaj Fazę)')
+: ('✓ Wszystko Pulsuje Równo 1:1 (' + perS + 's) — Kliknij, aby Wyrównać Fazę');
+} else {
+btn.style.background = 'linear-gradient(180deg, rgba(245, 158, 11, 0.30) 0%, rgba(180, 83, 9, 0.24) 100%)';
+btn.style.borderColor = '#fbbf24';
+btn.style.color = '#fef3c7';
+btn.style.boxShadow = '0 0 16px rgba(245, 158, 11, 0.25)';
+btn.textContent = compact
+? '🔗 Synchronizuj Puls Wszystkiego 1:1'
+: '🔗 Synchronizuj Wszystko 1:1 (Równy Puls Wszystkich Świecących Elementów)';
+}
+});
+return btn;
+}
 function jumpToLedFxEditor(fxKey) {
 const cfg = FX_EDIT_TARGETS[fxKey];
 if (!cfg) return;
@@ -6210,7 +6380,7 @@ titleWrap.appendChild(el('span', 'text-xs font-extrabold text-emerald-300 trunca
 const cntBadge = el('span', 'mono text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-200 border border-emerald-500/30');
 onSync(() => {
 const actCnt = LED_FX_ITEMS_12.filter(it => isLedFxOn(st, it.key)).length;
-cntBadge.textContent = actCnt + '/12 WŁ';
+cntBadge.textContent = actCnt + '/' + LED_FX_ITEMS_12.length + ' WŁ';
 });
 titleWrap.appendChild(cntBadge);
 const qActions = el('div', 'flex items-center gap-1');
@@ -6218,7 +6388,7 @@ const bOnly30 = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-em
 bOnly30.type = 'button';
 bOnly30.addEventListener('click', () => {
 ['main', 'hot', 'wall', 'halo', 'pulse'].forEach(k => setLedFxOn(st, k, true));
-['beam', 'burn', 'frameGlow', 'plateEdge', 'outerGlow', 'rimGlow', 'layers'].forEach(k => setLedFxOn(st, k, false));
+['beam', 'burn', 'frameGlow', 'plateEdge', 'outerGlow', 'rimGlow', 'layers', 'snDot'].forEach(k => setLedFxOn(st, k, false));
 syncUI(); schedulePreview();
 toast('Zostawiono czystą bazę LED #30 (dodatki wyłączone)');
 });
@@ -6232,6 +6402,7 @@ toast('Wyłączono wszystkie elementy LED');
 qActions.append(bOnly30, bOffExtras);
 head.append(titleWrap, qActions);
 card.appendChild(head);
+card.appendChild(makeMasterSyncBtn(false));
 const grid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
 LED_FX_ITEMS_12.forEach(item => {
 grid.appendChild(makeCheckTile(
@@ -6517,7 +6688,7 @@ const BG_SHADOW_PRESETS_6 = [
   name: '🌑 Studio Grafit 3D (Foto)',
   sub: 'Grafit #1C1E22 + głęboki cień pod ramką',
   apply: s => {
-    Object.assign(s.stageBg, { presetId: 'studioGraphite3d', mode: 'graphite', lumAdjust: 0, vignette: 36 });
+    Object.assign(s.stageBg, { presetId: 'studioGraphite3d', mode: 'graphite', lumAdjust: 0, vignette: 36, bgInSvg: false });
     Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 118, dropShadowBlur: 18, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 2, dropShadowColorMode: 'black', outerPillow: 52, outerInnerShadow: 62 });
   }
 },
@@ -6526,7 +6697,7 @@ const BG_SHADOW_PRESETS_6 = [
   name: '🎨 Auto Ciemny pod Kolor LED',
   sub: 'Tło i cień same dopasowują się do koloru LED',
   apply: s => {
-    Object.assign(s.stageBg, { presetId: 'autoDarkLed', mode: 'autoDark', lumAdjust: 2, vignette: 40 });
+    Object.assign(s.stageBg, { presetId: 'autoDarkLed', mode: 'autoDark', lumAdjust: 2, vignette: 40, bgInSvg: false });
     Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 115, dropShadowBlur: 20, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 2, dropShadowColorMode: 'autoDark', outerPillow: 46, outerInnerShadow: 55 });
   }
 },
@@ -6535,7 +6706,7 @@ const BG_SHADOW_PRESETS_6 = [
   name: '☀️ Auto Jasny pod Kolor LED',
   sub: 'Jasne pastelowe tło + miękki cień bryły 3D',
   apply: s => {
-    Object.assign(s.stageBg, { presetId: 'autoLightLed', mode: 'autoLight', lumAdjust: 0, vignette: 34 });
+    Object.assign(s.stageBg, { presetId: 'autoLightLed', mode: 'autoLight', lumAdjust: 0, vignette: 34, bgInSvg: false });
     Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 88, dropShadowBlur: 18, dropShadowY: 8, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'autoDark', outerPillow: 38, outerInnerShadow: 45 });
   }
 },
@@ -6544,7 +6715,7 @@ const BG_SHADOW_PRESETS_6 = [
   name: '🔩 Auto Zgrany ze Stalą / PVD',
   sub: 'Tło dopasowane do koloru blaszki i ramki',
   apply: s => {
-    Object.assign(s.stageBg, { presetId: 'autoSteelMatch', mode: 'autoSteel', lumAdjust: 2, vignette: 38 });
+    Object.assign(s.stageBg, { presetId: 'autoSteelMatch', mode: 'autoSteel', lumAdjust: 2, vignette: 38, bgInSvg: false });
     Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 112, dropShadowBlur: 18, dropShadowY: 8, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black', outerPillow: 44, outerInnerShadow: 52 });
   }
 },
@@ -6553,7 +6724,7 @@ const BG_SHADOW_PRESETS_6 = [
   name: '💎 Jasne Foto + Kontrastowy Cień',
   sub: 'Biało-szare tło katalogowe + mocny cień',
   apply: s => {
-    Object.assign(s.stageBg, { presetId: 'lightContrast', mode: 'light', lumAdjust: 0, vignette: 30 });
+    Object.assign(s.stageBg, { presetId: 'lightContrast', mode: 'light', lumAdjust: 0, vignette: 30, bgInSvg: false });
     Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 95, dropShadowBlur: 18, dropShadowY: 9, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'black', outerPillow: 35, outerInnerShadow: 40 });
   }
 },
@@ -6562,7 +6733,7 @@ const BG_SHADOW_PRESETS_6 = [
   name: '⬛ Czerń OLED (Klasyczny #30)',
   sub: 'Głęboka czerń #05070A + subtelny cień',
   apply: s => {
-    Object.assign(s.stageBg, { presetId: 'oledBlack', mode: 'dark', lumAdjust: 0, vignette: 35 });
+    Object.assign(s.stageBg, { presetId: 'oledBlack', mode: 'dark', lumAdjust: 0, vignette: 35, bgInSvg: false });
     Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 55, dropShadowBlur: 14, dropShadowY: 7, dropShadowX: 0, dropShadowSpread: 1, dropShadowColorMode: 'black', outerPillow: 0, outerInnerShadow: 0 });
   }
 }
@@ -6861,6 +7032,7 @@ pHdr.id = 'fx-target-pulse';
 pGrid.id = 'fx-target-pulse-grid';
 pSliders.id = 'fx-target-pulse-sl';
 body.appendChild(pHdr);
+body.appendChild(makeMasterSyncBtn(true));
 PULSE_PRESETS_6.forEach(pp => {
 const b = el('button', 'pill-btn', esc(pp.name)); b.type = 'button';
 b.addEventListener('click', () => { setPulsePreset(st, pp.id); syncUI(); schedulePreview(); });
@@ -6868,6 +7040,24 @@ onSync(() => b.classList.toggle('on', (pp.mode === 'static' ? !isLedFxOn(st, 'pu
 pGrid.appendChild(b);
 });
 body.appendChild(pGrid);
+const phRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+[
+{ id: 'sync', lbl: '🔗 Diody Razem (Sync)' },
+{ id: 'alt', lbl: '⇄ Diody Naprzemiennie' },
+{ id: 'chase', lbl: '🔄 Fala Kolejno po Diodach' }
+].forEach(pm => {
+const b = el('button', 'pill-btn !text-[10.5px]', esc(pm.lbl)); b.type = 'button';
+b.addEventListener('click', () => { st.pulse.pulseOn = true; if (st.pulse.mode === 'static') st.pulse.mode = st.pulse._lastPulseMode || 'sine'; st.pulse.phaseMode = pm.id; syncUI(); schedulePreview(); });
+onSync(() => b.classList.toggle('gold-on', (st.pulse.phaseMode || 'sync') === pm.id));
+phRow.appendChild(b);
+});
+body.appendChild(phRow);
+body.appendChild(makeCheckTile(
+'🔌 Gdy Dioda Główna WYŁ: Ukryj Wnękę i Oprawę (Gładka Tafla pod sam Kontur 360°)',
+() => Boolean(st.led.hideOffHousing),
+val => { st.led.hideOffHousing = Boolean(val); },
+() => st.led.hideOffHousing ? 'GŁADKA TAFLA' : 'OPRAWA STANDBY'
+));
 pSliders.append(
 makeSlider({
 label: 'Prędkość / Częstotliwość', min: 0.20, max: 3.50, step: 0.05, hi: true,
@@ -7069,29 +7259,32 @@ set: v => { if (st.ring360) st.ringH = v; else setSideProp('hPx', v); }, unit: '
 makeSlider({ label: 'Przesunięcie wzdłuż Krawędzi', min: -40, max: 40, step: 1, get: () => st.sides[st.activeSide].offsetPct, set: v => setSideProp('offsetPct', v), unit: '%' }),
 makeSlider({ label: 'Korekta Odległości od Ramki (0 = 1:1)', min: -5, max: 12, step: 0.5, get: () => st.sides[st.activeSide].gapAdj, set: v => setSideProp('gapAdj', v), unit: ' px' }),
 makeSlider({ label: 'Kąt Ścięcia Wnęki', min: 30, max: 62, step: 1, get: () => st.sides[st.activeSide].angle, set: v => setSideProp('angle', v), unit: '°' }),
-makeSlider({ label: 'Ilość Segmentów na Boku', min: 1, max: 3, step: 1, get: () => st.sides[st.activeSide].count, set: v => setSideProp('count', Math.round(v)), unit: ' szt.' })
+makeSlider({ label: 'Ilość Diod / Wnęk na Boku', min: 1, max: 5, step: 1, hi: true, get: () => st.sides[st.activeSide].count, set: v => setSideProp('count', Math.round(v)), unit: ' szt.' }),
+makeSlider({ label: 'Rozstaw Między Diodami (gdy ≥2)', min: 2, max: 24, step: 1, get: () => num(st.sides[st.activeSide].gapPct, 6), set: v => setSideProp('gapPct', v), unit: '%' })
 );
 body.appendChild(sGrid);
-const dfHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', '7 Profili Dyfuzora Klosza:');
+const dfHdr = el('div', 'text-[11px] text-slate-300 font-bold pt-1', '8 Profili Dyfuzora Klosza i Matrycy Diod:');
 body.appendChild(dfHdr);
 const dRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
 [
 { id: 'akryl30', lbl: 'Klosz Akrylowy #30' },
 { id: 'glassBevel', lbl: 'Fazowany Klosz (#5/#6)' },
 { id: 'stealthBevel8', lbl: 'Przydymiony 3D (#8)' },
+{ id: 'smdMatrix', lbl: '••• Matryca Diod SMD' },
 { id: 'oled', lbl: 'Gładki OLED' },
 { id: 'laser', lbl: 'Żarnik Laser' },
 { id: 'ring', lbl: 'Tunel Ring' },
 { id: 'ribs', lbl: 'Gęste Prążki' }
 ].forEach(df => {
 const b = el('button', 'pill-btn', esc(df.lbl)); b.type = 'button';
-b.addEventListener('click', () => { st.led.diffuser = df.id; syncUI(); schedulePreview(); });
+b.addEventListener('click', () => { st.led.diffuser = df.id; if (df.id === 'smdMatrix' && num(st.led.smdCells, 0) < 2) st.led.smdCells = 7; syncUI(); schedulePreview(); });
 onSync(() => b.classList.toggle('on', st.led.diffuser === df.id));
 dRow.appendChild(b);
 });
 body.appendChild(dRow);
-const dfSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+const dfSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
 dfSliders.append(
+makeSlider({ label: 'Ogniwa / Koraliki Diod SMD w Kloszu', min: 0, max: 16, step: 1, hi: true, get: () => num(st.led.smdCells, 0), set: v => { st.led.smdCells = Math.round(v); }, format: v => v < 2 ? '0 (Jednolity)' : (v + ' diod SMD') }),
 makeSlider({ label: 'Mikro-Prążki i Faska Klosza', min: 0, max: 100, step: 4, get: () => st.led.ribsOp, set: v => st.led.ribsOp = v, unit: '%' }),
 makeSlider({ label: 'Przyciemnienie Końców 45°', min: 0, max: 100, step: 2, get: () => st.led.darkEnds, set: v => st.led.darkEnds = v, unit: '%' })
 );
@@ -8862,6 +9055,7 @@ rimSyncToggles.append(
   )
 );
 rimBox.appendChild(rimSyncToggles);
+rimBox.appendChild(makeMasterSyncBtn(true));
 body.appendChild(rimBox);
 }));
 
@@ -9577,14 +9771,14 @@ const snDotQuickTile = makeCheckTile(
 '🟢 Diodka przy SN',
 () => Boolean(st.typo.snDotOn),
 val => {
-st.typo.on = true;
 st.typo.snDotOn = Boolean(val);
+if (val && st.typo.snDotAlways === false) st.typo.on = true;
 if (val && !String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
 },
 () => {
 if (!st.typo.snDotOn) return 'WYŁ';
-const bm = st.typo.snDotBlinkMode || 'blink';
-return bm === 'static' ? 'STAŁA' : (bm === 'heartbeat' ? '2×BŁYSK' : (bm === 'blink' ? 'MIGA' : 'PULS'));
+const bm = st.typo.snDotBlinkMode || 'sync';
+return bm === 'sync' ? 'SYNC LED' : (bm === 'static' ? 'STAŁA' : (bm === 'heartbeat' ? '2×BŁYSK' : (bm === 'blink' ? 'MIGA' : 'PULS')));
 },
 { gridCard: true, editLabel: '✎ Edytuj', onEdit: jumpToSnDotEditor }
 );
@@ -9989,15 +10183,38 @@ tyPosWrap.appendChild(posL2Card);
 body.appendChild(tyPosWrap);
 const snDotCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/45');
 snDotCard.id = 'typo-sn-dot-card';
-snDotCard.appendChild(makeCheckTile(
+const ensureSnDotVis = () => {
+st.typo.snDotOn = true;
+if (st.typo.snDotAlways === false) st.typo.on = true;
+};
+const snDotTopRow = el('div', 'flex items-center gap-1.5');
+const snDotMainChk = makeCheckTile(
 '🟢 Diodka / Kropeczka LED koło Numeru SN (Poświata i Miganie)',
 () => Boolean(st.typo.snDotOn),
 val => {
-st.typo.on = true;
 st.typo.snDotOn = Boolean(val);
+if (val && st.typo.snDotAlways === false) st.typo.on = true;
 if (val && !String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
 },
 () => st.typo.snDotOn ? 'AKTYWNA' : 'WYŁ'
+);
+snDotMainChk.classList.add('flex-1');
+const bBackLedSn = el('button', 'chk-edit-btn !py-2 !px-2.5 shrink-0', '↩ 💡 LED');
+bBackLedSn.type = 'button';
+bBackLedSn.title = 'Wróć do tablicy Ptaszków LED';
+bBackLedSn.addEventListener('click', () => {
+ui.tab = 2;
+document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 2));
+buildActiveTab();
+document.getElementById('workspace').scrollTo({ top: 0, behavior: 'smooth' });
+});
+snDotTopRow.append(snDotMainChk, bBackLedSn);
+snDotCard.appendChild(snDotTopRow);
+snDotCard.appendChild(makeCheckTile(
+'📌 Świeć Diodką Kontrolną także na Czystej Bazie (gdy Napisy są WYŁ)',
+() => st.typo.snDotAlways !== false,
+val => { st.typo.snDotAlways = Boolean(val); },
+() => st.typo.snDotAlways !== false ? 'ZAWSZE WŁ' : 'TYLKO Z NAPISEM'
 ));
 const snDotSideRow = el('div', 'grid grid-cols-2 gap-1.5');
 [
@@ -10007,7 +10224,7 @@ const snDotSideRow = el('div', 'grid grid-cols-2 gap-1.5');
 const b = el('button', 'pill-btn !py-1.5 !text-[10.5px]', esc(sd.lbl));
 b.type = 'button';
 b.addEventListener('click', () => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotSide = sd.id;
+ensureSnDotVis(); st.typo.snDotSide = sd.id;
 syncUI(); schedulePreview();
 });
 onSync(() => b.classList.toggle('gold-on', st.typo.snDotOn && (st.typo.snDotSide || 'left') === sd.id));
@@ -10025,21 +10242,21 @@ const snDotColRow = el('div', 'flex flex-wrap items-center gap-1.5');
 const b = el('button', 'pill-btn !text-[10.5px]', esc(dc.lbl));
 b.type = 'button';
 b.addEventListener('click', () => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotColorMode = dc.id;
+ensureSnDotVis(); st.typo.snDotColorMode = dc.id;
 syncUI(); schedulePreview();
 });
 onSync(() => b.classList.toggle('on', st.typo.snDotOn && (st.typo.snDotColorMode || 'led') === dc.id));
 snDotColRow.appendChild(b);
 });
 snDotColRow.appendChild(makeColorChip('Własny Kolor', () => st.typo.snDotHex || '#22c55e', hx => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotColorMode = 'custom'; st.typo.snDotHex = hx;
+ensureSnDotVis(); st.typo.snDotColorMode = 'custom'; st.typo.snDotHex = hx;
 }, () => st.typo.snDotOn && st.typo.snDotColorMode === 'custom'));
 snDotCard.appendChild(snDotColRow);
 snDotCard.appendChild(makeCheckTile(
 '✨ Poświata Wokół Diodki SN (Halo LED na Stali)',
 () => Boolean(st.typo.snDotOn && st.typo.snDotGlowOn !== false && num(st.typo.snDotGlowPwr, 110) > 0),
 val => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotGlowOn = Boolean(val);
+ensureSnDotVis(); st.typo.snDotGlowOn = Boolean(val);
 if (val && num(st.typo.snDotGlowPwr, 0) <= 0) st.typo.snDotGlowPwr = 110;
 },
 () => (st.typo.snDotOn && st.typo.snDotGlowOn !== false) ? (Math.round(num(st.typo.snDotGlowPwr, 110)) + '%') : 'WYŁ'
@@ -10049,75 +10266,80 @@ snDotSliders.append(
 makeSlider({
 label: 'Średnica Kropeczki Diodki', min: 2.5, max: 18, step: 0.5, hi: true,
 get: () => num(st.typo.snDotSize, 5.6),
-set: v => { st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotSize = v; },
+set: v => { ensureSnDotVis(); st.typo.snDotSize = v; },
 unit: ' px'
 }),
 makeSlider({
 label: 'Moc Poświaty Diodki', min: 0, max: 200, step: 5, hi: true,
 get: () => num(st.typo.snDotGlowPwr, 110),
-set: v => { st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotGlowPwr = v; st.typo.snDotGlowOn = v > 0; },
+set: v => { ensureSnDotVis(); st.typo.snDotGlowPwr = v; st.typo.snDotGlowOn = v > 0; },
 unit: '%'
 }),
 makeSlider({
 label: 'Zasięg / Rozmycie Poświaty Diodki', min: 2, max: 32, step: 1,
 get: () => num(st.typo.snDotGlowSpread, 11),
-set: v => { st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotGlowOn = true; st.typo.snDotGlowSpread = v; },
+set: v => { ensureSnDotVis(); st.typo.snDotGlowOn = true; st.typo.snDotGlowSpread = v; },
 unit: ' px'
 }),
 makeSlider({
 label: 'Odstęp Diodki od Napisu SN (X)', min: -40, max: 70, step: 0.5,
 get: () => num(st.typo.snDotGap, 6.5),
-set: v => { st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotGap = v; },
+set: v => { ensureSnDotVis(); st.typo.snDotGap = v; },
 unit: ' px'
 }),
 makeSlider({
 label: 'Korekta Pionowa Diodki względem SN (Y)', min: -35, max: 35, step: 0.5,
 get: () => num(st.typo.snDotOy, 0),
-set: v => { st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotOy = v; },
+set: v => { ensureSnDotVis(); st.typo.snDotOy = v; },
 unit: ' px'
 })
 );
 snDotCard.appendChild(snDotSliders);
-snDotCard.appendChild(el('div', 'text-[11px] font-bold text-emerald-300 pt-0.5', '⚡ Tryb Migania / Pulsowania Diodki SN:'));
+snDotCard.appendChild(makeMasterSyncBtn(true));
+snDotCard.appendChild(el('div', 'text-[11px] font-bold text-emerald-300 pt-0.5', '⚡ Tryb Migania / Pulsowania Diodki SN (domyślnie Sync 1:1 z główną diodą LED):'));
 const snBlinkGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
 [
+{ id: 'sync', lbl: '🔗 Sync z Diodą LED' },
 { id: 'blink', lbl: '⚡ Miganie Kontrolki' },
 { id: 'heartbeat', lbl: '💓 Podwójny Błysk' },
-{ id: 'pulse', lbl: '🌊 Płynny Puls' },
-{ id: 'sync', lbl: '🔗 Sync z Diodą LED' },
+{ id: 'pulse', lbl: '🌊 Własny Puls' },
 { id: 'static', lbl: '⏹ Stałe Światło' }
 ].forEach(bm => {
 const b = el('button', 'pill-btn !text-[10.5px]', esc(bm.lbl));
 b.type = 'button';
 b.addEventListener('click', () => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotBlinkMode = bm.id;
+ensureSnDotVis(); st.typo.snDotBlinkMode = bm.id;
 syncUI(); schedulePreview();
 });
-onSync(() => b.classList.toggle('on', st.typo.snDotOn && (st.typo.snDotBlinkMode || 'blink') === bm.id));
+onSync(() => b.classList.toggle('on', (st.typo.snDotBlinkMode || 'sync') === bm.id));
 snBlinkGrid.appendChild(b);
 });
 snDotCard.appendChild(snBlinkGrid);
 const snBlinkSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
 snBlinkSliders.append(
 makeSlider({
-label: 'Prędkość Migania Diodki', min: 0.20, max: 4.00, step: 0.05, hi: true,
+label: 'Własna Prędkość Diodki (poza Sync)', min: 0.20, max: 4.00, step: 0.05, hi: true,
 get: () => num(st.typo.snDotBlinkHz, 0.90),
 set: v => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotBlinkHz = v;
-if (st.typo.snDotBlinkMode === 'static' || st.typo.snDotBlinkMode === 'sync') st.typo.snDotBlinkMode = 'blink';
+ensureSnDotVis(); st.typo.snDotBlinkHz = v;
+if (!st.typo.snDotBlinkMode || st.typo.snDotBlinkMode === 'static' || st.typo.snDotBlinkMode === 'sync') st.typo.snDotBlinkMode = 'blink';
 },
 format: v => Number(v).toFixed(2) + ' Hz (' + (1 / v).toFixed(1) + 's)'
 }),
 makeSlider({
-label: 'Minimalny Żar Diodki przy Przygasaniu', min: 0, max: 85, step: 2,
+label: 'Własny Minimalny Żar Diodki (poza Sync)', min: 0, max: 85, step: 2,
 get: () => num(st.typo.snDotBlinkMin, 14),
 set: v => {
-st.typo.on = true; st.typo.snDotOn = true; st.typo.snDotBlinkMin = v;
-if (st.typo.snDotBlinkMode === 'static' || st.typo.snDotBlinkMode === 'sync') st.typo.snDotBlinkMode = 'blink';
+ensureSnDotVis(); st.typo.snDotBlinkMin = v;
+if (!st.typo.snDotBlinkMode || st.typo.snDotBlinkMode === 'static' || st.typo.snDotBlinkMode === 'sync') st.typo.snDotBlinkMode = 'blink';
 },
 format: v => v === 0 ? '0% (Gaśnie całkowicie)' : v + '%'
 })
 );
+onSync(() => {
+const bmCur = st.typo.snDotBlinkMode || 'sync';
+snBlinkSliders.classList.toggle('fx-dimmed', bmCur === 'sync' || bmCur === 'static');
+});
 snDotCard.appendChild(snBlinkSliders);
 body.appendChild(snDotCard);
 body.insertBefore(inpRow, tsGrid);
@@ -10200,18 +10422,28 @@ weightBadge.textContent = 'Waga pliku: ~' + formatBytesKb(curLen);
 }
 });
 body.appendChild(slimCard);
-const optRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+const optRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
 const bHalo = el('button', 'pill-btn'); bHalo.type = 'button';
 bHalo.addEventListener('click', () => { ui.tightExport = !ui.tightExport; syncUI(); });
 const bTxt = el('button', 'pill-btn'); bTxt.type = 'button';
 bTxt.addEventListener('click', () => { ui.exportWithText = !ui.exportWithText; syncUI(); });
-onSync(() => {
-bHalo.textContent = ui.tightExport ? 'Kadr: Ciasny 0px Marginesu' : '✓ Kadr: Z Marginesem na Poświatę Halo';
-bHalo.classList.toggle('on', !ui.tightExport);
-bTxt.textContent = ui.exportWithText ? '✓ Eksportuj z Napisami' : 'Eksportuj Czystą Bazę (Bez Napisu)';
-bTxt.classList.toggle('gold-on', ui.exportWithText);
+const bBgExp = el('button', 'pill-btn'); bBgExp.type = 'button';
+bBgExp.addEventListener('click', () => {
+if (!st.stageBg) st.stageBg = { presetId: 'default', mode: 'stage', hex: '#1c1e22', lumAdjust: 0, vignette: 36, bgInSvg: false };
+st.stageBg.bgInSvg = !st.stageBg.bgInSvg;
+syncUI();
 });
-optRow.append(bHalo, bTxt);
+onSync(() => {
+bHalo.textContent = ui.tightExport ? 'Kadr: Ciasny 0px Marginesu' : '✓ Kadr: Z Marginesem na Halo';
+bHalo.classList.toggle('on', !ui.tightExport);
+bTxt.textContent = ui.exportWithText ? '✓ Eksportuj z Napisami' : 'Czysta Baza (Bez Napisu)';
+bTxt.classList.toggle('gold-on', ui.exportWithText);
+const hasBg = Boolean(st.stageBg && st.stageBg.bgInSvg);
+bBgExp.textContent = hasBg ? '🖼 Tło w .SVG: WŁ (Zapisuje Tło)' : '✓ Tło .SVG: Przezroczyste (WYŁ)';
+bBgExp.classList.toggle('on', !hasBg);
+bBgExp.classList.toggle('gold-on', hasBg);
+});
+optRow.append(bHalo, bTxt, bBgExp);
 body.appendChild(optRow);
 const mainBtns = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
 const bDl = el('button', 'py-3 rounded-xl text-xs font-bold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer', '⬇ Pobierz Gotowy Plik .SVG');
@@ -10448,9 +10680,13 @@ if (!raw || typeof raw !== 'object') return base;
 ['shape', 'led', 'pulse', 'steel', 'brushMask', 'frame', 'typo', 'stageBg'].forEach(k => {
 if (raw[k]) Object.assign(base[k], clone(raw[k]));
 });
+if (base.stageBg) base.stageBg.bgInSvg = false;
 if (raw.typo) {
 if (raw.typo.ox2 === undefined) base.typo.ox2 = num(raw.typo.ox, 0);
 if (raw.typo.oy2 === undefined) base.typo.oy2 = num(raw.typo.oy, 4);
+if (!raw.typo.snDotOn && (!raw.typo.snDotBlinkMode || raw.typo.snDotBlinkMode === 'blink')) {
+base.typo.snDotBlinkMode = 'sync';
+}
 }
 if (raw.shape && !raw.shape.cornerStyle) {
 base.shape.cornerStyle = base.shape.chamfer45 ? 'chamfer' : 'round';
