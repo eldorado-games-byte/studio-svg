@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v29 (Fotorealistyczny Metal CNC + Retina 3x Stal Szczotkowana + Kontaktowy Cień 3D)</title>
+<title>Spin Win — Studio SVG v30 (Szablon Nadzieja 4K + Przezroczysta Maska Stali Szczotkowanej CNC + Potrójna Ramka)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -424,9 +424,10 @@ color: #fde68a;
 <!-- Ukryty Canvas do generowania 9 proceduralnych tekstur stali, karbonu i siatki Hex -->
 <canvas id="tex-cv" width="256" height="128" class="hidden"></canvas>
 <canvas id="typo-tex-cv" width="128" height="64" class="hidden"></canvas>
+<canvas id="brush-mask-cv" width="640" height="256" class="hidden"></canvas>
 <canvas id="opt-cv" width="640" height="360" class="hidden"></canvas>
 <input id="tex-file-in" type="file" accept="image/*,.svg" class="hidden" />
-<input id="svg-file-in" type="file" accept=".svg,image/svg+xml" class="hidden" />
+<input id="svg-file-in" type="file" accept=".svg,.txt,image/svg+xml,text/plain" class="hidden" />
 <input id="json-file-in" type="file" accept=".json,application/json" class="hidden" />
 <!-- Powiadomienia Toast -->
 <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#121c2c] border border-[#d4b483]/80 text-white px-3.5 py-2 rounded-2xl shadow-2xl text-xs font-semibold flex items-center gap-2 max-w-[92vw]">
@@ -660,6 +661,7 @@ const SHAPES_7 = [
 { id: 'pill', name: 'Kapsuła / Pigułka', w: 540, h: 224, r: 112,chamfer: false }
 ];
 const SHAPES_EXTRA_8 = [
+{ id: 'szablonNadzieja', name: 'Szablon Nadzieja 4K (562×274)', w: 562, h: 274, r: 41.5, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
 { id: 'fotoDouble5', name: 'Panel Foto #5 (560×257 R43)',w: 560, h: 257, r: 43, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
 { id: 'fotoDouble6', name: 'Panel Foto #6 (560×270 R40)',w: 560, h: 270, r: 40, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
 { id: 'fotoBar', name: 'Belka Foto #1 (584×148)', w: 584, h: 148, r: 32, chamfer: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false },
@@ -1035,6 +1037,11 @@ groove: '#101318', wall: '#07080a', glint: '#e6f0ff'
 { id: 'custom', name: 'Własny Kolor 3D (iOS)', custom: true }
 ];
 const FACTORY_TEMPLATES_14 = [
+{ id: 'f_nadzieja', name: 'Szablon Nadzieja (CNC 4K + Maska)', sub: 'Ramka CNC 4K • Rant V-Groove • Maska Szlifu i Bursztyn LED', dot: '#e88408', useOwnShape: true,
+apply: s => {
+const p = PHOTO_TEMPLATES_8.find(x => x.id === 'nadzieja');
+if (p) p.apply(s);
+}},
 { id: 'f01', name: '#30 Oryginał Foto', sub: 'Turkus-Szmaragd • Ścianki 45°', dot: '#1cb892',
 apply: s => {
 setLedHex(s, '#1cb892'); Object.assign(s.led, { power: 108, wallBounce: 112, hotSize: 22, hotPower: 92, hotTint: 'mint30', halo: 88, diffuser: 'akryl30', darkEnds: 64, flashlightMode: 'none', frameBurn: 0 });
@@ -1153,7 +1160,263 @@ s.sides.top.angle = 45;
 setPulsePreset(s, 'calm30');
 Object.assign(s.steel, { customUri: '', customName: '', texRot: 0, alpha: 100, pvdId: 'none', pvdOp: 0, pvdAuto: false });
 }
+const BRUSH_MASK_STYLES_6 = [
+{ id: 'satinSheen4k', name: '1. Delikatna Satyna 4K + Poświata', sub: 'Subtelne przezroczyste mikro-włókna Retina bez tła' },
+{ id: 'pureGlint', name: '2. Same Świetliste Nitki (0% Cienia)', sub: 'Tylko jasna mgiełka rys i blask — zero przyciemnienia' },
+{ id: 'cncFineVec', name: '3. Wektorowy Mikro-Szlif CAD (0 KB)', sub: 'Czysto wektorowe linie szlifu CNC (styl Nadzieja 4K)' },
+{ id: 'deepBrush', name: '4. Wyraźny Szlif Maszynowy CNC', sub: 'Dłuższe, wyczuwalne rysy szczotkowanej stali' },
+{ id: 'crossHoned', name: '5. Honowany Mikro-Przeplot CNC', sub: 'Precyzyjny podwójny szlif krzyżowy ±4°' },
+{ id: 'radialSpin', name: '6. Jedwabisty Szlif Wielopasmowy', sub: 'Gładki satynowy połysk hi-fi z falą światła' }
+];
+const BRUSH_MASK_PRESETS_6 = [
+{
+id: 'cncFramesSubtle', name: '🔩 Wszystkie Ramki CNC (Satyna + Poświata)',
+apply: s => {
+Object.assign(s.brushMask, {
+masterOn: true, presetId: 'cncFramesSubtle', styleId: 'satinSheen4k', blendMode: 'normal',
+grainOp: 48, sheenOp: 36, glintBalance: 68, scale: 100, angle: 0, sheenAng: 128, sheenWidth: 46, sheenTint: 'champagne',
+outerOn: true, outerOp: 56, inner1On: true, inner1Op: 50, inner2On: true, inner2Op: 46, inner3On: true, inner3Op: 44,
+plateOn: false, ledBezelOn: false
+});
+}
+},
+{
+id: 'allElementsNatural', name: '✨ Komplet: Ramki CNC + Główna Tafla',
+apply: s => {
+Object.assign(s.brushMask, {
+masterOn: true, presetId: 'allElementsNatural', styleId: 'satinSheen4k', blendMode: 'normal',
+grainOp: 46, sheenOp: 38, glintBalance: 72, scale: 100, angle: 0, sheenAng: 128, sheenWidth: 48, sheenTint: 'champagne',
+outerOn: true, outerOp: 56, inner1On: true, inner1Op: 50, inner2On: true, inner2Op: 46, inner3On: true, inner3Op: 44,
+plateOn: true, plateOp: 36, ledBezelOn: true, ledBezelOp: 34
+});
+}
+},
+{
+id: 'pureLightSheen', name: '🌟 Tylko Świetlista Poświata (0% Cienia)',
+apply: s => {
+Object.assign(s.brushMask, {
+masterOn: true, presetId: 'pureLightSheen', styleId: 'pureGlint', blendMode: 'screen',
+grainOp: 44, sheenOp: 46, glintBalance: 100, scale: 100, angle: 0, sheenAng: 132, sheenWidth: 52, sheenTint: 'silver',
+outerOn: true, outerOp: 58, inner1On: true, inner1Op: 52, inner2On: true, inner2Op: 48, inner3On: true, inner3Op: 46,
+plateOn: true, plateOp: 38, ledBezelOn: false
+});
+}
+},
+{
+id: 'nadziejaCadVec', name: '📐 Wektorowy Szlif CAD 4K (Nadzieja)',
+apply: s => {
+Object.assign(s.brushMask, {
+masterOn: true, presetId: 'nadziejaCadVec', styleId: 'cncFineVec', blendMode: 'normal',
+grainOp: 62, sheenOp: 32, glintBalance: 64, scale: 100, angle: 0, sheenAng: 136, sheenWidth: 44, sheenTint: 'champagne',
+outerOn: true, outerOp: 66, inner1On: true, inner1Op: 58, inner2On: true, inner2Op: 48, inner3On: true, inner3Op: 46,
+plateOn: false, ledBezelOn: true, ledBezelOp: 38
+});
+}
+},
+{
+id: 'plateFileFinish', name: '🖼 Maska na Gotowy Plik Tafli + Ramki',
+apply: s => {
+Object.assign(s.brushMask, {
+masterOn: true, presetId: 'plateFileFinish', styleId: 'satinSheen4k', blendMode: 'soft-light',
+grainOp: 44, sheenOp: 44, glintBalance: 78, scale: 100, angle: 0, sheenAng: 128, sheenWidth: 54, sheenTint: 'silver',
+outerOn: true, outerOp: 46, inner1On: true, inner1Op: 44, inner2On: true, inner2Op: 42, inner3On: true, inner3Op: 40,
+plateOn: true, plateOp: 48, ledBezelOn: false
+});
+}
+},
+{
+id: 'off', name: '✕ Wyłącz Przezroczystą Maskę CNC',
+apply: s => { s.brushMask.masterOn = false; s.brushMask.presetId = 'off'; }
+}
+];
+const brushMaskCache = {};
+function getBrushMaskTextureUri(styleId, glintBalPct) {
+if (!styleId || styleId === 'cncFineVec') return '';
+const key = styleId + '|' + Math.round(num(glintBalPct, 68));
+if (brushMaskCache[key]) return brushMaskCache[key];
+try {
+const cv = document.getElementById('brush-mask-cv');
+if (!cv) return '';
+const W = 640, H = 256;
+if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+const ctx = cv.getContext('2d');
+ctx.clearRect(0, 0, W, H);
+let seed = 730419;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const bal = clamp(num(glintBalPct, 68), 0, 100) / 100;
+const isPure = styleId === 'pureGlint';
+const hiAmp = isPure ? 1.28 : clamp(0.42 + bal * 0.96, 0.24, 1.38);
+const loAmp = isPure ? 0 : clamp((1 - bal) * 1.15, 0, 1.15);
+const hiProb = isPure ? 1 : clamp(0.32 + bal * 0.66, 0.16, 0.99);
+const drawStreak = (x, y, len, h, col) => {
+const x0 = ((Math.floor(x) % W) + W) % W;
+const y0 = ((Math.floor(y) % H) + H) % H;
+const lCl = Math.min(W, Math.max(1, len));
+ctx.fillStyle = col;
+const w1 = Math.min(lCl, W - x0);
+ctx.fillRect(x0, y0, w1, h);
+if (lCl > w1) ctx.fillRect(0, y0, lCl - w1, h);
+};
+if (styleId === 'crossHoned') {
+ctx.lineWidth = 0.9;
+for (let i = 0; i < 3600; i++) {
+const x = rnd() * W, y = rnd() * H, len = 28 + rnd() * 150;
+const dy = (rnd() > 0.5 ? 1 : -1) * len * 0.068;
+const isHi = rnd() < hiProb;
+if (!isHi && loAmp <= 0.01) continue;
+const a = isHi ? clamp((0.032 + rnd() * 0.075) * hiAmp, 0, 0.28) : clamp((0.025 + rnd() * 0.065) * loAmp, 0, 0.24);
+ctx.strokeStyle = isHi ? ('rgba(255,253,248,' + a.toFixed(3) + ')') : ('rgba(9,8,6,' + a.toFixed(3) + ')');
+[-W, 0, W].forEach(ox => {
+if (x + ox + len < 0 || x + ox > W) return;
+ctx.beginPath(); ctx.moveTo(x + ox, y); ctx.lineTo(x + ox + len, y + dy); ctx.stroke();
+});
+}
+for (let i = 0; i < 2000; i++) {
+const aG = clamp((0.05 + rnd() * 0.10) * hiAmp, 0, 0.30);
+drawStreak(rnd() * W, rnd() * H, 4 + rnd() * 16, 1, 'rgba(255,254,250,' + aG.toFixed(3) + ')');
+}
+} else if (styleId === 'deepBrush') {
+for (let y = 0; y < H; y++) {
+if (rnd() > 0.64) continue;
+const isHi = rnd() < hiProb;
+if (!isHi && loAmp <= 0.01) continue;
+const a = isHi ? clamp((0.026 + rnd() * 0.052) * hiAmp, 0, 0.24) : clamp((0.024 + rnd() * 0.050) * loAmp, 0, 0.22);
+ctx.fillStyle = isHi ? ('rgba(255,253,247,' + a.toFixed(3) + ')') : ('rgba(8,7,5,' + a.toFixed(3) + ')');
+ctx.fillRect(0, y, W, 1);
+}
+for (let i = 0; i < 6800; i++) {
+const isHi = rnd() < hiProb;
+if (!isHi && loAmp <= 0.01) continue;
+const a = isHi ? clamp((0.045 + rnd() * 0.095) * hiAmp, 0, 0.32) : clamp((0.040 + rnd() * 0.088) * loAmp, 0, 0.28);
+const col = isHi ? ('rgba(255,253,248,' + a.toFixed(3) + ')') : ('rgba(7,6,4,' + a.toFixed(3) + ')');
+drawStreak(rnd() * W, rnd() * H, 40 + rnd() * 260, rnd() > 0.72 ? 1.25 : 1, col);
+}
+for (let i = 0; i < 2600; i++) {
+const aG = clamp((0.07 + rnd() * 0.14) * hiAmp, 0, 0.36);
+drawStreak(rnd() * W, rnd() * H, 4 + rnd() * 18, 1, 'rgba(255,254,250,' + aG.toFixed(3) + ')');
+}
+} else if (styleId === 'radialSpin') {
+for (let i = 0; i < 8800; i++) {
+const x = rnd() * W, y = rnd() * H, len = 18 + rnd() * 165;
+const wave = 0.45 + 0.55 * Math.sin((x / W) * Math.PI * 4);
+const isHi = rnd() < hiProb;
+if (!isHi && loAmp <= 0.01) continue;
+const a = isHi ? clamp((0.032 + rnd() * 0.085) * hiAmp * wave, 0, 0.30) : clamp((0.025 + rnd() * 0.065) * loAmp * (1.2 - wave * 0.5), 0, 0.24);
+const col = isHi ? ('rgba(255,254,249,' + a.toFixed(3) + ')') : ('rgba(9,8,6,' + a.toFixed(3) + ')');
+drawStreak(x, y, len, 1, col);
+}
+for (let i = 0; i < 2800; i++) {
+const x = rnd() * W;
+const wave = 0.5 + 0.5 * Math.sin((x / W) * Math.PI * 4);
+const aG = clamp((0.06 + rnd() * 0.13) * hiAmp * wave, 0, 0.34);
+drawStreak(x, rnd() * H, 3 + rnd() * 14, 1, 'rgba(255,255,252,' + aG.toFixed(3) + ')');
+}
+} else {
+for (let y = 0; y < H; y++) {
+if (rnd() > 0.58) continue;
+const isHi = rnd() < hiProb;
+if (!isHi && loAmp <= 0.01) continue;
+const a = isHi ? clamp((0.018 + rnd() * 0.036) * hiAmp, 0, 0.18) : clamp((0.016 + rnd() * 0.032) * loAmp, 0, 0.16);
+ctx.fillStyle = isHi ? ('rgba(255,253,248,' + a.toFixed(3) + ')') : ('rgba(9,8,6,' + a.toFixed(3) + ')');
+ctx.fillRect(0, y, W, 1);
+}
+for (let i = 0; i < 8600; i++) {
+const isHi = rnd() < hiProb;
+if (!isHi && loAmp <= 0.01) continue;
+const a = isHi ? clamp((0.030 + rnd() * 0.072) * hiAmp, 0, 0.26) : clamp((0.024 + rnd() * 0.058) * loAmp, 0, 0.22);
+const col = isHi ? ('rgba(255,253,248,' + a.toFixed(3) + ')') : ('rgba(8,7,5,' + a.toFixed(3) + ')');
+drawStreak(rnd() * W, rnd() * H, 18 + rnd() * 205, 1, col);
+}
+for (let i = 0; i < 3200; i++) {
+const aG = clamp((0.062 + rnd() * 0.125) * hiAmp, 0, 0.34);
+drawStreak(rnd() * W, rnd() * H, 3 + rnd() * 15, 1, 'rgba(255,254,250,' + aG.toFixed(3) + ')');
+}
+}
+const uri = cv.toDataURL('image/png');
+brushMaskCache[key] = uri;
+return uri;
+} catch (e) { return ''; }
+}
+function buildVectorBrushPatternInner(pW, pH, glintBalPct) {
+let seed = 410923;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const bal = clamp(num(glintBalPct, 68), 0, 100) / 100;
+const hiAmp = clamp(0.45 + bal * 0.95, 0.25, 1.40);
+const loAmp = clamp((1 - bal) * 1.15, 0, 1.15);
+let out = '';
+const rows = 24;
+for (let i = 0; i < rows; i++) {
+const y = f2(((i + 0.5) / rows) * pH);
+const isHi = (i % 2 === 0) || loAmp <= 0.02;
+const sw = f2((0.55 + rnd() * 0.65) * (pH / 64));
+const op = isHi ? f2(clamp((0.032 + rnd() * 0.045) * hiAmp, 0.01, 0.22)) : f2(clamp((0.028 + rnd() * 0.042) * loAmp, 0.01, 0.20));
+const col = isHi ? '#ffffff' : '#161412';
+out += '<line x1="0" y1="' + y + '" x2="' + f2(pW) + '" y2="' + y + '" stroke="' + col + '" stroke-width="' + sw + '" stroke-opacity="' + op + '"/>';
+}
+for (let j = 0; j < 44; j++) {
+const y = f2(rnd() * pH);
+const x = rnd() * pW;
+const len = (24 + rnd() * 150) * (pW / 512);
+const op = f2(clamp((0.065 + rnd() * 0.11) * hiAmp, 0.02, 0.30));
+const sw = f2((0.6 + rnd() * 0.5) * (pH / 64));
+const w1 = Math.min(len, pW - x);
+out += '<line x1="' + f2(x) + '" y1="' + y + '" x2="' + f2(x + w1) + '" y2="' + y + '" stroke="#fffdf7" stroke-width="' + sw + '" stroke-opacity="' + op + '"/>';
+if (len > w1) {
+out += '<line x1="0" y1="' + y + '" x2="' + f2(len - w1) + '" y2="' + y + '" stroke="#fffdf7" stroke-width="' + sw + '" stroke-opacity="' + op + '"/>';
+}
+}
+return out;
+}
 const PHOTO_TEMPLATES_8 = [
+{
+id: 'nadzieja', name: 'Szablon Nadzieja: Ramka CNC 4K + Moduł LED',
+sub: '562×274 • Maska Stali CNC na Ramkach • Rant V-Groove i Bursztyn LED', dot: '#e88408',
+apply: s => {
+prepPhotoShape(s, 'szablonNadzieja', 562, 274, 41.5, 42.4, 17.0);
+s.sides.top.angle = 45; s.sides.top.gapAdj = -0.9;
+setLedHex(s, '#e88408');
+Object.assign(s.led, {
+power: 128, wallBounce: 132, hotSize: 44, hotPower: 132, hotTint: 'gold',
+halo: 62, haloBlur: 18, diffuser: 'glassBevel', ribsOp: 92, darkEnds: 76,
+flashlightMode: 'aniso', flashlightPower: 66, flashlightDepth: 44, flashlightSpread: 18, plateBlur: 15, plateWidthPct: 92, plateCore: 92,
+plateEdgeOn: true, plateEdgeGlow: 24, plateEdgeSpread: 32,
+frameBurnZone: 'led', frameBurn: 68,
+frameGlowOn: true, frameLightMode: 'bothRims', frameGlow: 62, frameSpread: 34, frameBlur: 7, frameInnerRim: 122, frameOuterRim: 74, frameTintMode: 'gold'
+});
+applyFramePreset(s, 'champ30', 'cncDouble');
+Object.assign(s.frame, {
+w: 13.1, outerBevelW: 2.4, outerRidgeW: 1.05, contrast: 118, lightAng: 146,
+cHi: '#f7f6ef', cMid: '#8e8a80', cLo: '#26251f',
+gap: 7.1, ledMoatGap: 6.8, gapMode: 'custom', gapHex: '#080906',
+innerOn: true, innerStyle: 'doubleBevel',
+collarW: 4.1, innerGrooveW: 1.3, innerBevel2W: 0.6, innerSplitPct: 68,
+innerContrast: 116, innerLightAng: 146, innerColorMode: 'custom',
+inHi: '#ecece4', inMid: '#8c877e', inLo: '#35362f', inGrooveHex: '#13140e',
+rimGlow: 0, plateRimHi: 44,
+dropShadowOn: true, dropShadowPwr: 148, dropShadowBlur: 18, dropShadowY: 10, dropShadowX: 0, dropShadowSpread: 1.5, dropShadowColorMode: 'custom', dropShadowHex: '#11120e',
+outerPillow: 18, outerInnerShadow: 60
+});
+Object.assign(s.stageBg, { presetId: 'custom', mode: 'custom', hex: '#807f7a', lumAdjust: 0, vignette: 36, bgInSvg: true });
+Object.assign(s.steel, { texId: 'cncStudio7', texOp: 100, texScale: 100, dark: 32, vignette: 24 });
+if (s.brushMask) {
+Object.assign(s.brushMask, {
+masterOn: true, presetId: 'cncFramesSubtle', styleId: 'satinSheen4k', blendMode: 'normal',
+grainOp: 52, sheenOp: 34, glintBalance: 66, scale: 100, angle: 0, sheenAng: 132, sheenWidth: 46, sheenTint: 'champagne',
+outerOn: true, outerOp: 64, outerAngMode: 'sync',
+inner1On: true, inner1Op: 56, inner1AngMode: 'sync',
+inner2On: true, inner2Op: 46, inner2AngMode: 'sync',
+inner3On: true, inner3Op: 44, inner3AngMode: 'sync',
+plateOn: false, plateOp: 34, plateAngMode: 'sync',
+ledBezelOn: true, ledBezelOp: 36
+});
+}
+applyReflexPreset(s, 'matte');
+s.reflex.presetId = 'custom';
+s.reflex.slots[0] = { on: true, shape: 'soft', op: 22, ang: 132, x: -30, y: -28, w: 44, sh: 14 };
+s.reflex.slots[1] = { on: true, shape: 'band', op: 11, ang: 90, x: -38, y: 0, w: 24, sh: 18 };
+s.typo.on = false; s.typo.presetId = 'none';
+}
+},
 {
 id: 'p12', name: 'Foto #7A: Szampan-Inox CNC 100% (Tło + Cień 3D)',
 sub: '560×248 • Precyzyjny metal CNC • Retina 3x stal i cień kontaktowy', dot: '#f59e0b',
@@ -2012,6 +2275,9 @@ s.frame.dropShadowColorMode = 'black';
 s.frame.dropShadowHex = '#000000';
 s.frame.outerPillow = 0;
 s.frame.outerInnerShadow = 0;
+s.frame.innerGroove2W = 1.1;
+s.frame.innerBevel3W = 1.5;
+if (s.brushMask && !(typeof ui !== 'undefined' && ui.keepBrushMask)) s.brushMask.masterOn = false;
 if (s.stageBg) {
   Object.assign(s.stageBg, { presetId: 'default', mode: 'stage', hex: '#1c1e22', lumAdjust: 0, vignette: 36, bgInSvg: false });
 }
@@ -2377,6 +2643,38 @@ outerColorMode: 'led',
 outerHex: '#1cb892'
 },
 pulse: { pulseOn: true, _lastPulseMode: 'sine', id: 'calm30', mode: 'sine', hz: 0.31, minGlow: 45 },
+brushMask: {
+masterOn: false,
+presetId: 'cncFramesSubtle',
+styleId: 'satinSheen4k',
+blendMode: 'normal',
+grainOp: 48,
+sheenOp: 36,
+glintBalance: 68,
+scale: 100,
+angle: 0,
+sheenAng: 128,
+sheenWidth: 46,
+sheenTint: 'champagne',
+sheenHex: '#fff6e5',
+outerOn: true,
+outerOp: 56,
+outerAngMode: 'sync',
+inner1On: true,
+inner1Op: 50,
+inner1AngMode: 'sync',
+inner2On: true,
+inner2Op: 46,
+inner2AngMode: 'sync',
+inner3On: true,
+inner3Op: 44,
+inner3AngMode: 'sync',
+plateOn: false,
+plateOp: 36,
+plateAngMode: 'sync',
+ledBezelOn: false,
+ledBezelOp: 36
+},
 steel: {
 texId: 'steel30',
 customUri: '',
@@ -2417,6 +2715,8 @@ innerStyle: 'classic30',
 collarW: 3.6,
 innerGrooveW: 1.4,
 innerBevel2W: 1.8,
+innerGroove2W: 1.1,
+innerBevel3W: 1.5,
 innerSplitPct: 66,
 innerContrast: 110,
 innerLightAng: 140,
@@ -2560,6 +2860,7 @@ fontCatFilter: 'styles_all',
 fontSearch: '',
 photoKeepShape: false,
 photoKeepTypo: false,
+keepBrushMask: false,
 openSec: {
 1: ['t1_s0'],
 2: ['t2_s1'],
@@ -2872,8 +3173,12 @@ const colW = innerActive ? clamp(F.collarW, 0, 20) : 0;
 const inGrooveW = (!innerActive || colW <= 0.15) ? 0 : (
 inStyle === 'classic30' ? (colW > 0.2 ? 1.2 : 0) : clamp(num(F.innerGrooveW, 1.4), 0.2, 6)
 );
-const inBevel2W = (!innerActive || colW <= 0.15 || (inStyle !== 'doubleBevel' && inStyle !== 'stepped3d'))
+const inBevel2W = (!innerActive || colW <= 0.15 || (inStyle !== 'doubleBevel' && inStyle !== 'stepped3d' && inStyle !== 'tripleBevel'))
 ? 0 : clamp(num(F.innerBevel2W, 1.8), 0, 12);
+const inGroove2W = (!innerActive || colW <= 0.15 || inStyle !== 'tripleBevel' || num(F.innerBevel3W, 1.5) <= 0.15)
+? 0 : clamp(num(F.innerGroove2W, 1.1), 0.2, 6);
+const inBevel3W = (!innerActive || colW <= 0.15 || inStyle !== 'tripleBevel')
+? 0 : clamp(num(F.innerBevel3W, 1.5), 0, 12);
 const rawLed = opts.hexOv || L.hex || '#1cb892';
 const pwrK = clamp((opts.powerOv !== undefined ? opts.powerOv : L.power) / 100, 0, 1.9);
 const darkEndK = clamp(L.darkEnds, 0, 100) / 100;
@@ -2961,7 +3266,7 @@ const fy0 = CY - (H * 0.5 - fW), fy1 = CY + (H * 0.5 - fW);
 const fInW = Math.max(40, fx1 - fx0), fInH = Math.max(40, fy1 - fy0);
 const insCollarOut = fW + gap;
 const insGroove = insCollarOut + colW;
-const insPlate = insGroove + inGrooveW + inBevel2W;
+const insPlate = insGroove + inGrooveW + inBevel2W + inGroove2W + inBevel3W;
 const maxPlateDelta = insPlate - insCollarOut;
 const advShape = isAdvancedShape(SH);
 const bw = Math.max(36, W - 2 * insCollarOut), bh = Math.max(36, H - 2 * insCollarOut);
@@ -3120,6 +3425,89 @@ const dSlopeOut = boxOutlinePath(W, H, R, Math.max(1.4, fW - obW), isChamfer, SH
 const dFrameIn = boxOutlinePath(W, H, R, fW, isChamfer, SH);
 const defs = [];
 let haloXml = '', outerHaloXml = '', moatXml = '', rimCatchXml = '', wallBounceXml = '', flashlightRawXml = '', plateEdgeXml = '', frameBurnXml = '', frameOpticsXml = '', ledXml = '';
+const BM = design.brushMask || {};
+const bmMaster = Boolean(BM.masterOn);
+const bmPatMap = {};
+let bmSeq = 0;
+const getBmSheenHex = () => {
+const stT = BM.sheenTint || 'champagne';
+if (stT === 'silver') return '#f8fafc';
+if (stT === 'syncFrame') return mix(cHi, '#ffffff', 0.35);
+if (stT === 'syncLed') return mix('#ffffff', rawLed, 0.30);
+if (stT === 'custom') return BM.sheenHex || '#fff6e5';
+return '#fff7e8';
+};
+const resolveBmAng = mode => {
+if (mode === 'h0') return 0;
+if (mode === 'v90') return 90;
+if (mode === 'd45') return 45;
+if (mode === 'd135') return 135;
+return num(BM.angle, 0);
+};
+const getBmPatternId = angDeg => {
+const aKey = String(Math.round(angDeg));
+if (bmPatMap[aKey]) return bmPatMap[aKey];
+const pid = id('pbm-' + (++bmSeq));
+const epBm = opts.isExport ? getActiveExportParams(opts) : { mode: 'light' };
+const useVec = (BM.styleId === 'cncFineVec') || (epBm.mode === 'notex');
+const scBm = clamp(num(BM.scale, 100), 40, 240) / 100;
+const trBm = Math.abs(angDeg) > 0.2 ? ' patternTransform="rotate(' + f2(angDeg) + ' ' + CX + ' ' + CY + ')"' : '';
+if (useVec) {
+const pwV = 512 * scBm, phV = 64 * scBm;
+defs.push('<pattern id="' + pid + '" patternUnits="userSpaceOnUse" x="' + f2(ox0) + '" y="' + f2(oy0) + '" width="' + f2(pwV) + '" height="' + f2(phV) + '"' + trBm + '>' + buildVectorBrushPatternInner(pwV, phV, num(BM.glintBalance, 68)) + '</pattern>');
+} else {
+const uriBm = getBrushMaskTextureUri(BM.styleId || 'satinSheen4k', num(BM.glintBalance, 68));
+if (!uriBm) return '';
+const pwR = 280 * scBm, phR = 112 * scBm;
+defs.push('<pattern id="' + pid + '" patternUnits="userSpaceOnUse" x="' + f2(ox0) + '" y="' + f2(oy0) + '" width="' + f2(pwR) + '" height="' + f2(phR) + '"' + trBm + '><image href="' + uriBm + '" x="0" y="0" width="' + f2(pwR) + '" height="' + f2(phR) + '" preserveAspectRatio="none"/></pattern>');
+}
+bmPatMap[aKey] = pid;
+return pid;
+};
+const emitBrushMaskXml = (dPath, isEvenOdd, elemOn, elemOpPct, elemAngMode, tag) => {
+if (!bmMaster || !elemOn || !dPath) return '';
+const elK = clamp(num(elemOpPct, 50) / 100, 0, 1.5);
+if (elK <= 0.005) return '';
+const grK = clamp((num(BM.grainOp, 48) / 100) * elK * 1.42, 0, 1);
+const shK = clamp((num(BM.sheenOp, 36) / 100) * elK, 0, 1.35);
+if (grK <= 0.005 && shK <= 0.005) return '';
+const frA = isEvenOdd ? ' fill-rule="evenodd"' : '';
+const bmBlend = BM.blendMode && BM.blendMode !== 'normal' ? (' style="mix-blend-mode:' + esc(BM.blendMode) + '"') : '';
+const eAng = resolveBmAng(elemAngMode);
+let outBm = '';
+if (shK > 0.01) {
+const gShId = id('gbmsh-' + tag + '-' + (++bmSeq));
+const shCol = getBmSheenHex();
+const shAng = num(BM.sheenAng, 128) + (eAng - num(BM.angle, 0));
+const sRad = ((shAng - 90) * Math.PI) / 180;
+const spn = Math.hypot(W, H) * 0.54;
+const x1 = CX - Math.cos(sRad) * spn, y1 = CY - Math.sin(sRad) * spn;
+const x2 = CX + Math.cos(sRad) * spn, y2 = CY + Math.sin(sRad) * spn;
+const hw = clamp(num(BM.sheenWidth, 46), 12, 100) * 0.30;
+const pk1 = clamp(0.24 * shK, 0, 0.48);
+const pk2 = clamp(0.11 * shK, 0, 0.25);
+const c1 = 33;
+const s0 = clamp(c1 - hw, 1, 60), s1 = clamp(c1 - hw * 0.45, 3, 64), s2 = clamp(c1 + hw * 0.45, 8, 72), s3 = clamp(c1 + hw, 12, 78);
+defs.push(
+'<linearGradient id="' + gShId + '" gradientUnits="userSpaceOnUse" x1="' + f2(x1) + '" y1="' + f2(y1) + '" x2="' + f2(x2) + '" y2="' + f2(y2) + '">' +
+'<stop offset="' + f2(s0) + '%" stop-color="' + shCol + '" stop-opacity="0"/>' +
+'<stop offset="' + f2(s1) + '%" stop-color="' + shCol + '" stop-opacity="' + f2(pk1 * 0.52) + '"/>' +
+'<stop offset="' + f2(c1) + '%" stop-color="' + shCol + '" stop-opacity="' + f2(pk1) + '"/>' +
+'<stop offset="' + f2(s2) + '%" stop-color="' + shCol + '" stop-opacity="' + f2(pk1 * 0.52) + '"/>' +
+'<stop offset="' + f2(s3) + '%" stop-color="' + shCol + '" stop-opacity="0"/>' +
+'<stop offset="68%" stop-color="' + shCol + '" stop-opacity="0"/>' +
+'<stop offset="78%" stop-color="' + shCol + '" stop-opacity="' + f2(pk2) + '"/>' +
+'<stop offset="90%" stop-color="' + shCol + '" stop-opacity="0"/>' +
+'</linearGradient>'
+);
+outBm += '<path' + frA + ' fill="url(#' + gShId + ')"' + bmBlend + ' pointer-events="none" d="' + dPath + '"/>';
+}
+if (grK > 0.01) {
+const pid = getBmPatternId(eAng);
+if (pid) outBm += '<path' + frA + ' fill="url(#' + pid + ')" opacity="' + f2(grK) + '"' + bmBlend + ' pointer-events="none" d="' + dPath + '"/>';
+}
+return outBm;
+};
 const mainLedOn = L.mainOn !== false;
 const wallEnabled = L.wallOn !== false;
 const haloEnabled = L.haloOn !== false;
@@ -3321,6 +3709,7 @@ haloXml = '<ellipse cx="' + CX + '" cy="' + CY + '" rx="' + f2(W * 0.5 + haloBlu
 const gr = id('gr360');
 defs.push('<linearGradient id="' + gr + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + cBodyPeak + '"/><stop offset="50%" stop-color="' + rawLed + '"/><stop offset="100%" stop-color="' + cBodyPeak + '"/></linearGradient>');
 ledXml = '<path id="led-housing" fill-rule="evenodd" fill="' + cHousingDark + '" d="' + ringOutD + ' ' + ringInD + '"/>' +
+emitBrushMaskXml(ringOutD + ' ' + ringInD, true, BM.ledBezelOn, BM.ledBezelOp, 'sync', 'led360') +
 ((mainLedOn && pwrK > 0.01) ? '<path fill-rule="evenodd" fill="url(#' + gr + ')" opacity="' + f2(clamp(pwrK, 0, 1)) + '" d="' + ringOutD + ' ' + ringInD + '"' + clsBody + '/>' +
 (hotEnabled ? '<path fill="none" stroke="' + cHotCenter + '" stroke-opacity="' + f2(clamp(0.6 * pwrK, 0, 1)) + '" stroke-width="0.85" d="' + ringMidD + '"' + clsPeak + '/>' : '') : '');
 if (wallK > 0.01) {
@@ -3371,7 +3760,7 @@ const gwS = id('gws' + k), gwC = id('gwc' + k);
 defs.push('<linearGradient id="' + gwS + '" gradientUnits="userSpaceOnUse" x1="' + f2(wu0) + '" y1="0" x2="' + f2(wu5) + '" y2="0"><stop offset="0%" stop-color="' + sLed + '" stop-opacity="0"/><stop offset="14%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.30 * sWallK, 0, 0.75)) + '"/><stop offset="50%" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.58 * sWallK, 0, 0.96)) + '"/><stop offset="86%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.30 * sWallK, 0, 0.75)) + '"/><stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></linearGradient>');
 defs.push('<linearGradient id="' + gwC + '" gradientUnits="userSpaceOnUse" x1="' + f2(wu0) + '" y1="0" x2="' + f2(wu5) + '" y2="0"><stop offset="0%" stop-color="' + sLed + '" stop-opacity="0"/><stop offset="12%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.44 * sWallK, 0, 0.9)) + '"/><stop offset="50%" stop-color="' + (sHotOn ? sp.cHotCenter : sp.cBodyPeak) + '" stop-opacity="' + f2(clamp(0.96 * sWallK, 0, 1)) + '"/><stop offset="88%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.44 * sWallK, 0, 0.9)) + '"/><stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></linearGradient>');
 let secondCrestBounce = '';
-if (innerActive && (inStyle === 'doubleBevel' || inStyle === 'stepped3d') && inBevel2W > 0.25) {
+if (innerActive && (inStyle === 'doubleBevel' || inStyle === 'stepped3d' || inStyle === 'tripleBevel') && inBevel2W > 0.25) {
 const d2Off = colW + inGrooveW + inBevel2W * 0.36;
 const vWT2 = gap + d2Off, vWB2 = sg.dFloorBase + d2Off, depW2 = Math.max(1.2, vWB2 - vWT2);
 const wSh2 = (sg.gMoat + d2Off) * Math.hypot(1, sg.cotA);
@@ -3383,6 +3772,19 @@ const wPath2 = 'M ' + f2(sg.uCenter - hwWT2 - 6) + ' ' + f2(vWT2) + ' L ' + f2(s
 secondCrestBounce =
 '<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(1.6, inBevel2W * 0.95)) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" d="' + wPath2 + '"' + clsBody + '/>' +
 '<path fill="none" stroke="url(#' + gwC + ')" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity="0.84" d="' + wPath2 + '"' + clsPeak + '/>';
+if (inStyle === 'tripleBevel' && inBevel3W > 0.25) {
+const d3Off = colW + inGrooveW + inBevel2W + inGroove2W + inBevel3W * 0.36;
+const vWT3 = gap + d3Off, vWB3 = sg.dFloorBase + d3Off, depW3 = Math.max(1.2, vWB3 - vWT3);
+const wSh3 = (sg.gMoat + d3Off) * Math.hypot(1, sg.cotA);
+const hwWT3 = sg.hwOut + wSh3 - (vWT3 - sg.dLedOut) * sg.cotA;
+const hwWB3 = Math.max(2.2, hwWT3 - depW3 * sg.cotA);
+const wPath3 = 'M ' + f2(sg.uCenter - hwWT3 - 5) + ' ' + f2(vWT3) + ' L ' + f2(sg.uCenter - hwWT3) + ' ' + f2(vWT3) +
+' L ' + f2(sg.uCenter - hwWB3) + ' ' + f2(vWB3) + ' L ' + f2(sg.uCenter + hwWB3) + ' ' + f2(vWB3) +
+' L ' + f2(sg.uCenter + hwWT3) + ' ' + f2(vWT3) + ' L ' + f2(sg.uCenter + hwWT3 + 5) + ' ' + f2(vWT3);
+secondCrestBounce +=
+'<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(1.3, inBevel3W * 0.90)) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" d="' + wPath3 + '"' + clsBody + '/>' +
+'<path fill="none" stroke="url(#' + gwC + ')" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" d="' + wPath3 + '"' + clsPeak + '/>';
+}
 }
 wallBounceXml += grpO +
 '<path fill="none" stroke="url(#' + gwS + ')" stroke-width="' + f2(Math.max(2.2, colW * 0.88)) + '" stroke-linecap="round" stroke-linejoin="round" d="' + wPath + '"' + clsBody + '/>' +
@@ -3602,6 +4004,7 @@ ledXml += grpO +
 '<path fill="' + (sp.isMint ? '#030806' : '#050403') + '" d="' + dSeal + '"/>' +
 '<path id="led-housing-' + k + '" fill="url(#' + gSt + ')" d="' + dOuter + '"/>' +
 ((mainLedOn && sPwrK > 0.01) ? diffuserXml + hotXml : '') +
+emitBrushMaskXml(dOuter, false, BM.ledBezelOn, BM.ledBezelOp, 'sync', 'led' + k) +
 ribsLines + faskaXml +
 '<path fill="none" stroke="' + cOutStrk + '" stroke-width="0.7" d="' + dOuter + '"/>' +
 grpC;
@@ -4801,7 +5204,7 @@ const ledLayersOverFrameXml = ledLayersOverFrameRaw ? '<g pointer-events="none">
 let innerFrameXml = '';
 if (innerActive && colW > 0.2) {
 if (inStyle === 'classic30') {
-innerFrameXml = '<path fill-rule="evenodd" fill="url(#' + id('gcol') + ')" d="' + dCollarOut + ' ' + dGroove + '"/><path fill-rule="evenodd" fill="#0f1214" d="' + dGroove + ' ' + dPlate + '"/>';
+innerFrameXml = '<path fill-rule="evenodd" fill="url(#' + id('gcol') + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' + emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1c') + '<path fill-rule="evenodd" fill="#0f1214" d="' + dGroove + ' ' + dPlate + '"/>';
 } else {
 const inCtrK = clamp(num(F.innerContrast, 110) / 100, 0.25, 1.85);
 let bHi = F.cHi, bMid = F.cMid, bLo = F.cLo;
@@ -4841,6 +5244,7 @@ if (inStyle === 'singleChamfer') {
 const dChCrest = innerPathAt(Math.max(0.3, colW - 0.55));
 innerFrameXml =
 '<path fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' +
+emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1s') +
 '<path fill="none" stroke="#080807" stroke-opacity="0.72" stroke-width="0.9" d="' + dCollarOut + '"/>' +
 '<path fill="none" stroke="url(#' + gInCr1 + ')" stroke-width="1.15" d="' + dChCrest + '"/>' +
 (inGrooveW > 0.15 ? '<path fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dGroove + ' ' + dPlate + '"/>' : '');
@@ -4852,6 +5256,7 @@ const cr1W = clamp(colW * 0.25, 0.75, 1.55);
 innerFrameXml =
 '<path fill-rule="evenodd" fill="url(#' + gInSlp1 + ')" d="' + dCollarOut + ' ' + dSplit1 + '"/>' +
 '<path fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dSplit1 + ' ' + dGroove + '"/>' +
+emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1') +
 '<path fill="none" stroke="#070706" stroke-opacity="0.78" stroke-width="0.85" d="' + dCollarOut + '"/>' +
 '<path fill="none" stroke="url(#' + gInCr1 + ')" stroke-width="' + f2(cr1W) + '" opacity="0.95" d="' + (inStyle === 'stepped3d' ? innerPathAt(colW * 0.88) : dSplit1) + '"/>' +
 (inGrooveW > 0.15
@@ -4869,12 +5274,29 @@ defs.push(
 '<stop offset="55%" stop-color="' + mix(icHi, icMid, 0.30) + '"/>' +
 '<stop offset="100%" stop-color="' + icMid + '"/></linearGradient>'
 );
+const hasRing3 = (inStyle === 'tripleBevel' && inBevel3W > 0.15);
+const dBev2End = hasRing3 ? innerPathAt(colW + inGrooveW + inBevel2W) : dPlate;
 const dCr2 = innerPathAt(colW + inGrooveW + inBevel2W * 0.34);
 const cr2W = clamp(inBevel2W * 0.44, 0.7, 1.45);
 innerFrameXml +=
-'<path fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrvEnd + ' ' + dPlate + '"/>' +
+'<path fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrvEnd + ' ' + dBev2End + '"/>' +
+emitBrushMaskXml(dGrvEnd + ' ' + dBev2End, true, BM.inner2On, BM.inner2Op, BM.inner2AngMode, 'in2') +
 '<path fill="none" stroke="url(#' + gInCr2 + ')" stroke-width="' + f2(cr2W) + '" opacity="0.92" d="' + dCr2 + '"/>' +
+(!hasRing3 ? '<path fill="none" stroke="#0c0b09" stroke-opacity="0.58" stroke-width="0.75" d="' + dPlate + '"/>' : '');
+if (hasRing3) {
+const dGrv2End = innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W);
+const dCr3 = innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W + inBevel3W * 0.34);
+const cr3W = clamp(inBevel3W * 0.42, 0.65, 1.35);
+innerFrameXml +=
+(inGroove2W > 0.15
+? '<path fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dBev2End + ' ' + dGrv2End + '"/>' +
+'<path fill="none" stroke="#030302" stroke-opacity="0.82" stroke-width="' + f2(Math.min(1.0, inGroove2W * 0.65)) + '" d="' + innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W * 0.48) + '"/>'
+: '') +
+'<path fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrv2End + ' ' + dPlate + '"/>' +
+emitBrushMaskXml(dGrv2End + ' ' + dPlate, true, BM.inner3On, BM.inner3Op, BM.inner3AngMode, 'in3') +
+'<path fill="none" stroke="url(#' + gInCr2 + ')" stroke-width="' + f2(cr3W) + '" opacity="0.88" d="' + dCr3 + '"/>' +
 '<path fill="none" stroke="#0c0b09" stroke-opacity="0.58" stroke-width="0.75" d="' + dPlate + '"/>';
+}
 }
 }
 }
@@ -4904,6 +5326,7 @@ haloXml +
 bevelXml +
 '<path fill-rule="evenodd" fill="url(#' + id('gfr-slope') + ')" d="' + dSlopeOut + ' ' + dFrameIn + '"/>' +
 outerFrame3dXml +
+emitBrushMaskXml(dOuter0 + ' ' + dFrameIn, true, BM.outerOn, BM.outerOp, BM.outerAngMode, 'out') +
 frameBurnXml +
 frameOpticsXml +
 '<!-- Szczelina Obwodowa CAD + Odblask pod Rantem + Poświata Konturu 360° -->' +
@@ -4923,6 +5346,7 @@ wallBounceXml +
 plateShadeXml +
 (S.pvdOp > 0 ? '<path fill="' + pvdCol + '" opacity="' + pvdAlpha + '" style="mix-blend-mode:' + pvdBlendCss + '" d="' + dPlate + '"/>' : '') +
 (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlate + '"/>' : '') +
+emitBrushMaskXml(dPlate, false, BM.plateOn, BM.plateOp, BM.plateAngMode, 'plt') +
 '<g clip-path="url(#' + id('cplate') + ')">' +
 reflexXml +
 flashlightXml +
@@ -5970,8 +6394,9 @@ const TAB_SECTIONS_META = {
 ],
 3: [
 { id: 't3_s1', short: '🔩 1. Tekstury' },
-{ id: 't3_s2', short: '🎨 2. Maski PVD' },
-{ id: 't3_s3', short: '💎 3. Refleksy' }
+{ id: 't3_s4', short: '✨ 2. Maska CNC' },
+{ id: 't3_s2', short: '🎨 3. Maski PVD' },
+{ id: 't3_s3', short: '💎 4. Refleksy' }
 ],
 4: [
 { id: 't4_s1', short: '📐 1. Kształt' },
@@ -7174,8 +7599,195 @@ makeSlider({ label: 'Przezroczystość Tafli (Alpha Szkło)', min: 10, max: 100,
 makeSlider({ label: 'Winieta Wgłębienia 3D', min: 0, max: 100, step: 4, get: () => st.steel.vignette, set: v => st.steel.vignette = v, unit: '%' })
 );
 body.appendChild(stSliders);
+const jumpMaskFromPlate = el('button', 'pill-btn w-full !border-emerald-400/50 !text-emerald-200 !bg-emerald-500/15 mt-1', '✨ Nałóż Przezroczystą Maskę Stali Szczotkowanej i Poświatę na Elementy CNC / Gotowy Plik ➔');
+jumpMaskFromPlate.type = 'button';
+jumpMaskFromPlate.addEventListener('click', () => jumpToSection('t3_s4'));
+body.appendChild(jumpMaskFromPlate);
 }));
-host.appendChild(makeAccordion('t3_s2', '2. Kolorowe Maski PVD (Butelkowa Zieleń i inne) + Ramka = Stal', () => {
+host.appendChild(makeAccordion('t3_s4', '2. Przezroczysta Maska Stali Szczotkowanej CNC i Poświata (Na Poszczególne Elementy)', () => {
+const bm = st.brushMask || {};
+if (!bm.masterOn) return 'WYŁ';
+const cnt = [bm.outerOn, bm.inner1On, bm.inner2On, (st.frame.innerStyle === 'tripleBevel' && bm.inner3On), bm.plateOn, bm.ledBezelOn].filter(Boolean).length;
+return cnt + ' elem. WŁ';
+}, body => {
+if (!st.brushMask) st.brushMask = createDefaultState().brushMask;
+const bm = st.brushMask;
+const ensureMaster = () => { bm.masterOn = true; if (bm.presetId === 'off') bm.presetId = 'custom'; };
+
+const topMasterRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+topMasterRow.append(
+makeCheckTile(
+'✨ Włącz Przezroczystą Maskę Stali Szczotkowanej + Poświatę',
+() => Boolean(bm.masterOn),
+val => {
+bm.masterOn = Boolean(val);
+if (val && ![bm.outerOn, bm.inner1On, bm.inner2On, bm.inner3On, bm.plateOn, bm.ledBezelOn].some(Boolean)) {
+bm.outerOn = true; bm.inner1On = true; bm.inner2On = true;
+}
+},
+() => bm.masterOn ? ('AKTYWNA • ' + bm.grainOp + '%') : 'WYŁ'
+),
+makeCheckTile(
+'🔒 Zachowaj Maskę przy Zmianie Szablonu',
+() => Boolean(ui.keepBrushMask),
+val => { ui.keepBrushMask = Boolean(val); },
+() => ui.keepBrushMask ? 'ZABLOK.' : 'AUTO'
+)
+);
+body.appendChild(topMasterRow);
+
+const preCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/40');
+preCard.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0]', '⚡ Gotowe Wzorce Przezroczystej Maski Szlifu (1-Klik — nakładane na Twoje cieniowanie / gotowy plik):'));
+const preGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+BRUSH_MASK_PRESETS_6.forEach(pr => {
+const b = el('button', 'pill-btn !text-[11px]', esc(pr.name)); b.type = 'button';
+b.addEventListener('click', () => {
+pr.apply(st);
+syncUI(); schedulePreview();
+toast('Maska CNC: ' + pr.name);
+});
+onSync(() => b.classList.toggle('gold-on', (pr.id === 'off' ? !bm.masterOn : (bm.masterOn && bm.presetId === pr.id))));
+preGrid.appendChild(b);
+});
+preCard.appendChild(preGrid);
+body.appendChild(preCard);
+
+const elemCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/40');
+elemCard.appendChild(el('div', 'text-xs font-extrabold text-emerald-300', '☑️ Wybierz Poszczególne Elementy CNC (Osobne WŁ/WYŁ, Moc % i Kierunek Szlifu):'));
+const elemDefs = [
+{ keyOn: 'outerOn', keyOp: 'outerOp', keyAng: 'outerAngMode', lbl: '🖼 1. Ramka Zewnętrzna CNC (Grzbiet + Faski)' },
+{ keyOn: 'inner1On', keyOp: 'inner1Op', keyAng: 'inner1AngMode', lbl: '▣ 2. Ramka Wewnętrzna #1 (Główny Kołnierz / Rant)' },
+{ keyOn: 'inner2On', keyOp: 'inner2Op', keyAng: 'inner2AngMode', lbl: '◫ 3. Druga Faska Wewnętrzna (2. Pierścień Ramki)' },
+{ keyOn: 'inner3On', keyOp: 'inner3Op', keyAng: 'inner3AngMode', lbl: '👑 4. Trzecia Faska Wewnętrzna (Układ Potrójny 3× CNC)' },
+{ keyOn: 'plateOn', keyOp: 'plateOp', keyAng: 'plateAngMode', lbl: '🛡 5. Główna Tafla (Przezroczysta Maska na Gotowy Plik)' },
+{ keyOn: 'ledBezelOn', keyOp: 'ledBezelOp', keyAng: '', lbl: '💡 6. Oprawa CNC Modułu LED (45° / 360°)' }
+];
+const chkGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+elemDefs.forEach(ed => {
+chkGrid.appendChild(makeCheckTile(
+ed.lbl,
+() => Boolean(bm.masterOn && bm[ed.keyOn]),
+val => {
+bm[ed.keyOn] = Boolean(val);
+if (val) {
+ensureMaster();
+if (ed.keyOn === 'inner3On' && st.frame.innerStyle !== 'tripleBevel') {
+st.frame.innerOn = true; st.frame.innerStyle = 'tripleBevel';
+if (num(st.frame.innerBevel3W, 0) < 0.4) st.frame.innerBevel3W = 1.5;
+} else if (ed.keyOn === 'inner2On' && (st.frame.innerStyle === 'classic30' || st.frame.innerStyle === 'singleChamfer')) {
+st.frame.innerOn = true; st.frame.innerStyle = 'doubleBevel';
+if (num(st.frame.innerBevel2W, 0) < 0.4) st.frame.innerBevel2W = 1.8;
+}
+}
+},
+() => (bm.masterOn && bm[ed.keyOn]) ? (Math.round(num(bm[ed.keyOp], 50)) + '%') : 'WYŁ'
+));
+});
+elemCard.appendChild(chkGrid);
+
+const elemSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1');
+elemDefs.forEach(ed => {
+elemSliders.appendChild(makeSlider({
+label: ed.lbl.replace(/^[^\s]+\s/, 'Moc: '),
+min: 0, max: 140, step: 2,
+get: () => num(bm[ed.keyOp], 50),
+set: v => { bm[ed.keyOp] = v; if (v > 0) { bm[ed.keyOn] = true; ensureMaster(); } bm.presetId = 'custom'; },
+unit: '%'
+}));
+});
+elemCard.appendChild(elemSliders);
+
+const angPerElemBox = el('div', 'space-y-1.5 pt-1 border-t border-white/10');
+angPerElemBox.appendChild(el('div', 'text-[10.5px] font-bold text-slate-300', '🧭 Kierunek Szlifu na Poszczególnych Elementach (Sync lub Osobny Kąt):'));
+[
+{ k: 'outerAngMode', n: '1. Ramka Zewnętrzna' },
+{ k: 'inner1AngMode', n: '2. Ramka Wewnętrzna #1' },
+{ k: 'inner2AngMode', n: '3. Druga Faska Wewn.' },
+{ k: 'inner3AngMode', n: '4. Trzecia Faska (Potrójna)' },
+{ k: 'plateAngMode', n: '5. Główna Tafla Blaszki' }
+].forEach(ar => {
+const row = el('div', 'flex flex-wrap items-center justify-between gap-1');
+row.appendChild(el('span', 'text-[11px] text-slate-300 font-semibold', esc(ar.n + ':')));
+const pills = el('div', 'flex items-center gap-1');
+[['sync', 'Sync'], ['h0', '0° Poz.'], ['v90', '90° Pion'], ['d45', '45° Skos']].forEach(opt => {
+const pb = el('button', 'px-2 py-0.5 rounded-lg text-[10px] font-bold border cursor-pointer', esc(opt[1]));
+pb.type = 'button';
+pb.addEventListener('click', () => { ensureMaster(); bm[ar.k] = opt[0]; syncUI(); schedulePreview(); });
+onSync(() => {
+const act = (bm[ar.k] || 'sync') === opt[0];
+pb.style.borderColor = act ? '#34d399' : '#1e293b';
+pb.style.background = act ? 'rgba(16,185,120,0.22)' : '#0d131c';
+pb.style.color = act ? '#ecfdf5' : '#94a3b8';
+});
+pills.appendChild(pb);
+});
+row.appendChild(pills);
+angPerElemBox.appendChild(row);
+});
+elemCard.appendChild(angPerElemBox);
+body.appendChild(elemCard);
+
+const stCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-500/35');
+stCard.appendChild(el('div', 'text-xs font-bold text-sky-300', '🔬 Styl Przezroczystych Włókien, Tryb Przenikania i Lekka Poświata Stali:'));
+const stGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+BRUSH_MASK_STYLES_6.forEach(bs => {
+const b = el('button', 'p-2 rounded-xl border text-left cursor-pointer transition-all');
+b.type = 'button';
+b.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(bs.name) + '</div><div class="text-[10px] text-slate-400 truncate">' + esc(bs.sub) + '</div>';
+b.addEventListener('click', () => { ensureMaster(); bm.styleId = bs.id; bm.presetId = 'custom'; syncUI(); schedulePreview(); });
+onSync(() => {
+const act = bm.masterOn && (bm.styleId || 'satinSheen4k') === bs.id;
+b.style.borderColor = act ? '#34d399' : '#1b2636';
+b.style.background = act ? '#132723' : '#0b1018';
+});
+stGrid.appendChild(b);
+});
+stCard.appendChild(stGrid);
+
+const blendModeRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-0.5');
+[
+{ id: 'normal', lbl: 'Przenikanie: Naturalna Alpha (CAD)' },
+{ id: 'screen', lbl: 'Rozjaśnienie Screen (Tylko Światło)' },
+{ id: 'soft-light', lbl: 'Miękkie Światło (Wtopienie w Plik)' }
+].forEach(bmd => {
+const b = el('button', 'pill-btn !text-[10.5px]', esc(bmd.lbl)); b.type = 'button';
+b.addEventListener('click', () => { ensureMaster(); bm.blendMode = bmd.id; syncUI(); schedulePreview(); });
+onSync(() => b.classList.toggle('gold-on', (bm.blendMode || 'normal') === bmd.id));
+blendModeRow.appendChild(b);
+});
+stCard.appendChild(blendModeRow);
+
+const lookSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1');
+lookSliders.append(
+makeSlider({ label: 'Ogólna Moc Mikro-Rys Szlifu (Przezroczystość)', min: 0, max: 100, step: 2, hi: true, get: () => num(bm.grainOp, 48), set: v => { ensureMaster(); bm.grainOp = v; bm.presetId = 'custom'; }, unit: '%' }),
+makeSlider({ label: 'Lekka Poświata Stali Szczotkowanej (Blask)', min: 0, max: 100, step: 2, hi: true, get: () => num(bm.sheenOp, 36), set: v => { ensureMaster(); bm.sheenOp = v; bm.presetId = 'custom'; }, unit: '%' }),
+makeSlider({ label: 'Balans: Jasne Nitki (100% = Zero Cienia)', min: 0, max: 100, step: 2, hi: true, get: () => num(bm.glintBalance, 68), set: v => { ensureMaster(); bm.glintBalance = v; bm.presetId = 'custom'; }, format: v => v >= 99 ? '100% (0% Cienia)' : v + '% Jasnych' }),
+makeSlider({ label: 'Skala / Gęstość Włókien Szlifu', min: 40, max: 240, step: 5, get: () => num(bm.scale, 100), set: v => { ensureMaster(); bm.scale = v; }, unit: '%' }),
+makeSlider({ label: 'Bazowy Kąt Szczotkowania CNC', min: 0, max: 180, step: 5, get: () => num(bm.angle, 0), set: v => { ensureMaster(); bm.angle = v; }, unit: '°' }),
+makeSlider({ label: 'Kąt Ślizgu Lekkiej Poświaty Stali', min: 0, max: 360, step: 5, get: () => num(bm.sheenAng, 128), set: v => { ensureMaster(); bm.sheenAng = v; }, unit: '°' }),
+makeSlider({ label: 'Szerokość Pasma Lekkiej Poświaty', min: 15, max: 100, step: 2, get: () => num(bm.sheenWidth, 46), set: v => { ensureMaster(); bm.sheenWidth = v; }, unit: '%' })
+);
+stCard.appendChild(lookSliders);
+
+const shTintRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-1');
+[
+{ id: 'champagne', lbl: 'Poświata: Ciepły Szampan' },
+{ id: 'silver', lbl: 'Chłodny Srebrny Inox' },
+{ id: 'syncFrame', lbl: 'Auto: Pod Ramkę' },
+{ id: 'syncLed', lbl: 'Auto: Odblask LED' }
+].forEach(stT => {
+const b = el('button', 'pill-btn !text-[10.5px]', esc(stT.lbl)); b.type = 'button';
+b.addEventListener('click', () => { ensureMaster(); bm.sheenTint = stT.id; syncUI(); schedulePreview(); });
+onSync(() => b.classList.toggle('on', (bm.sheenTint || 'champagne') === stT.id));
+shTintRow.appendChild(b);
+});
+shTintRow.appendChild(makeColorChip('Własna Poświata', () => bm.sheenHex || '#fff6e5', hx => {
+ensureMaster(); bm.sheenTint = 'custom'; bm.sheenHex = hx;
+}, () => bm.sheenTint === 'custom'));
+stCard.appendChild(shTintRow);
+body.appendChild(stCard);
+}));
+host.appendChild(makeAccordion('t3_s2', '3. Kolorowe Maski PVD (Butelkowa Zieleń i inne) + Ramka = Stal', () => {
 return st.steel.pvdOp > 0 ? (st.steel.pvdOp + '%') : 'Brak';
 }, body => {
 const mGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
@@ -7229,7 +7841,7 @@ bAuto.classList.toggle('gold-on', st.frame.autoSync);
 syncRow.append(bSnap, bAuto);
 body.appendChild(syncRow);
 }));
-host.appendChild(makeAccordion('t3_s3', '3. Tablica Refleksów Szkła (3 Warstwy R1–R3)', () => {
+host.appendChild(makeAccordion('t3_s3', '4. Tablica Refleksów Szkła (3 Warstwy R1–R3)', () => {
 return st.reflex.slots.filter(x => x.on && x.op > 0).length + ' akt.';
 }, body => {
 const topR = el('div', 'flex items-center justify-between gap-2');
@@ -7510,15 +8122,45 @@ makeColorChip('Środek Ramki', () => st.frame.cMid, hx => { st.frame.matId = 'cu
 makeColorChip('Cień / Rant', () => st.frame.cLo, hx => { st.frame.matId = 'custom'; st.frame.autoSync = false; st.frame.cLo = hx; })
 );
 body.appendChild(cRow);
+const outMaskCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35 mt-1');
+outMaskCard.append(
+makeCheckTile(
+'🔩 Przezroczysta Maska Stali Szczotkowanej + Poświata na Ramce Zewn.',
+() => Boolean(st.brushMask && st.brushMask.masterOn && st.brushMask.outerOn),
+val => {
+if (!st.brushMask) st.brushMask = createDefaultState().brushMask;
+st.brushMask.outerOn = Boolean(val);
+if (val) st.brushMask.masterOn = true;
+},
+() => (st.brushMask && st.brushMask.masterOn && st.brushMask.outerOn) ? (Math.round(st.brushMask.outerOp) + '%') : 'WYŁ'
+),
+makeSlider({
+label: 'Moc Maski i Poświaty na Ramce Zewnętrznej', min: 0, max: 140, step: 2,
+get: () => num(st.brushMask && st.brushMask.outerOp, 56),
+set: v => { if (!st.brushMask) st.brushMask = createDefaultState().brushMask; st.brushMask.outerOp = v; if (v > 0) { st.brushMask.outerOn = true; st.brushMask.masterOn = true; } },
+unit: '%'
+})
+);
+const bJumpBm1 = el('button', 'pill-btn w-full !border-emerald-400/50 !text-emerald-200 !bg-emerald-500/15', '✨ Otwórz Pełny Mikser Przezroczystej Maski Stali CNC (Wszystkie Elementy) ➔');
+bJumpBm1.type = 'button';
+bJumpBm1.addEventListener('click', () => {
+ui.tab = 3;
+ui.openSec[3] = ui.focusMode ? ['t3_s4'] : Array.from(new Set([...(ui.openSec[3] || []), 't3_s4']));
+document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 3));
+buildActiveTab();
+scrollAndFlashTargets(['sec-t3_s4']);
+});
+outMaskCard.appendChild(bJumpBm1);
+body.appendChild(outMaskCard);
 const jumpShadowBtn = el('button', 'pill-btn w-full !border-amber-400/50 !text-[#fef3c7] !bg-amber-500/15 mt-1', '🌑 Cień pod Ramką Zewnętrzną i Automatyczne Tło pod Kolor ➔');
 jumpShadowBtn.type = 'button';
 jumpShadowBtn.addEventListener('click', () => jumpToSection('t4_s5'));
 body.appendChild(jumpShadowBtn);
 }));
-host.appendChild(makeAccordion('t4_s3', '3. Podwójna Ramka Wewnętrzna z Faską — Wymiary i Kolory', () => {
+host.appendChild(makeAccordion('t4_s3', '3. Podwójna / Potrójna Ramka Wewnętrzna z Faską — Wymiary i Kolory', () => {
 if (st.frame.innerOn === false || num(st.frame.collarW, 0) <= 0.15) return 'WYŁ';
 const stI = st.frame.innerStyle || 'classic30';
-const tot = num(st.frame.collarW, 3.6) + (stI === 'classic30' ? 1.2 : (num(st.frame.innerGrooveW, 1.4) + ((stI === 'doubleBevel' || stI === 'stepped3d') ? num(st.frame.innerBevel2W, 1.8) : 0)));
+const tot = num(st.frame.collarW, 3.6) + (stI === 'classic30' ? 1.2 : (num(st.frame.innerGrooveW, 1.4) + ((stI === 'doubleBevel' || stI === 'stepped3d' || stI === 'tripleBevel') ? num(st.frame.innerBevel2W, 1.8) : 0) + (stI === 'tripleBevel' ? (num(st.frame.innerGroove2W, 1.1) + num(st.frame.innerBevel3W, 1.5)) : 0)));
 return f2(tot) + ' px';
 }, body => {
 const ensureInnerVisible = () => {
@@ -7535,18 +8177,20 @@ if (val && num(st.frame.collarW, 0) <= 0.15) st.frame.collarW = 4.2;
 () => (st.frame.innerOn !== false && num(st.frame.collarW, 0) > 0.15) ? 'WŁ' : 'WYŁ'
 ));
 body.appendChild(el('div', 'text-[11px] font-bold text-emerald-300 pt-0.5', 'Budowa i Styl Fazowania Ramki Wewnętrznej:'));
-const stGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+const stGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
 [
 { id: 'doubleBevel', lbl: '✨ Podwójna z Faską (#5/#6)' },
+{ id: 'tripleBevel', lbl: '👑 Potrójna z Faską (3× CNC)' },
 { id: 'stepped3d', lbl: '▤ Schodkowa Kaskada 3D' },
 { id: 'singleChamfer', lbl: '⟋ Pojedyncza Faza 45°' },
 { id: 'classic30', lbl: '● Klasyczny Kołnierz #30' }
 ].forEach(is => {
-const b = el('button', 'pill-btn !text-[11px]', esc(is.lbl)); b.type = 'button';
+const b = el('button', 'pill-btn !text-[10.5px]', esc(is.lbl)); b.type = 'button';
 b.addEventListener('click', () => {
 ensureInnerVisible();
 st.frame.innerStyle = is.id;
-if ((is.id === 'doubleBevel' || is.id === 'stepped3d') && num(st.frame.innerBevel2W, 0) < 0.4) st.frame.innerBevel2W = 1.8;
+if ((is.id === 'doubleBevel' || is.id === 'stepped3d' || is.id === 'tripleBevel') && num(st.frame.innerBevel2W, 0) < 0.4) st.frame.innerBevel2W = 1.8;
+if (is.id === 'tripleBevel' && num(st.frame.innerBevel3W, 0) < 0.4) st.frame.innerBevel3W = 1.5;
 syncUI(); schedulePreview();
 });
 onSync(() => b.classList.toggle('on', st.frame.innerOn !== false && (st.frame.innerStyle || 'classic30') === is.id));
@@ -7574,7 +8218,7 @@ unit: ' px'
 makeSlider({
 label: 'Szerokość 2. Faski Wewnętrznej (przy Stali)', min: 0, max: 12, step: 0.2, hi: true,
 get: () => num(st.frame.innerBevel2W, 1.8),
-set: v => { ensureInnerVisible(); if (v > 0 && st.frame.innerStyle !== 'doubleBevel' && st.frame.innerStyle !== 'stepped3d') st.frame.innerStyle = 'doubleBevel'; st.frame.innerBevel2W = v; },
+set: v => { ensureInnerVisible(); if (v > 0 && st.frame.innerStyle !== 'doubleBevel' && st.frame.innerStyle !== 'stepped3d' && st.frame.innerStyle !== 'tripleBevel') st.frame.innerStyle = 'doubleBevel'; st.frame.innerBevel2W = v; },
 unit: ' px'
 }),
 makeSlider({
@@ -7644,6 +8288,50 @@ makeColorChip('Rowek CNC', () => st.frame.inGrooveHex || '#12100d', hx => { ensu
 );
 colCard.appendChild(icPickers);
 body.appendChild(colCard);
+const triCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/35');
+triCard.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0]', '👑 Dodatkowy 3. Pierścień Wewnętrzny (dla trybu Potrójna z Faską 3× CNC):'));
+const triSl = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+triSl.append(
+makeSlider({ label: 'Szerokość 2. Rowka V-Groove', min: 0.2, max: 5.0, step: 0.1, get: () => num(st.frame.innerGroove2W, 1.1), set: v => { ensureInnerVisible(); st.frame.innerStyle = 'tripleBevel'; st.frame.innerGroove2W = v; }, unit: ' px' }),
+makeSlider({ label: 'Szerokość 3. Faski Wewnętrznej (przy Stali)', min: 0, max: 10, step: 0.2, hi: true, get: () => num(st.frame.innerBevel3W, 1.5), set: v => { ensureInnerVisible(); if (v > 0) st.frame.innerStyle = 'tripleBevel'; st.frame.innerBevel3W = v; }, unit: ' px' })
+);
+triCard.appendChild(triSl);
+body.appendChild(triCard);
+
+const inMaskCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
+inMaskCard.appendChild(el('div', 'text-[11px] font-bold text-emerald-300', '🔩 Przezroczysta Maska Stali Szczotkowanej na Pierścieniach Wewnętrznych (1–3):'));
+const inMaskGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+[
+{ kOn: 'inner1On', kOp: 'inner1Op', lbl: '1. Ramka Wewn.' },
+{ kOn: 'inner2On', kOp: 'inner2Op', lbl: '2. Faska Wewn.' },
+{ kOn: 'inner3On', kOp: 'inner3Op', lbl: '3. Faska (Potrójna)' }
+].forEach(im => {
+inMaskGrid.appendChild(makeCheckTile(
+im.lbl,
+() => Boolean(st.brushMask && st.brushMask.masterOn && st.brushMask[im.kOn]),
+val => {
+if (!st.brushMask) st.brushMask = createDefaultState().brushMask;
+st.brushMask[im.kOn] = Boolean(val);
+if (val) {
+st.brushMask.masterOn = true;
+if (im.kOn === 'inner3On' && st.frame.innerStyle !== 'tripleBevel') { ensureInnerVisible(); st.frame.innerStyle = 'tripleBevel'; }
+}
+},
+() => (st.brushMask && st.brushMask.masterOn && st.brushMask[im.kOn]) ? (Math.round(st.brushMask[im.kOp]) + '%') : 'WYŁ'
+));
+});
+inMaskCard.appendChild(inMaskGrid);
+const bJumpBm2 = el('button', 'pill-btn w-full !border-emerald-400/50 !text-emerald-200 !bg-emerald-500/15', '✨ Reguluj Poświatę, Styl i Kierunek Maski Stali CNC ➔');
+bJumpBm2.type = 'button';
+bJumpBm2.addEventListener('click', () => {
+ui.tab = 3;
+ui.openSec[3] = ui.focusMode ? ['t3_s4'] : Array.from(new Set([...(ui.openSec[3] || []), 't3_s4']));
+document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 3));
+buildActiveTab();
+scrollAndFlashTargets(['sec-t3_s4']);
+});
+inMaskCard.appendChild(bJumpBm2);
+body.appendChild(inMaskCard);
 }));
 host.appendChild(makeAccordion('t4_s4', '4. Szczelina Obwodowa CAD 360° i Kontur', () => st.frame.gap + ' px', body => {
 const gSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
@@ -9155,11 +9843,13 @@ card.append(thumb, info);
 card.addEventListener('click', () => {
 const keepShape = clone(st.shape);
 const keepTypo = clone(st.typo);
+const keepBm = st.brushMask ? clone(st.brushMask) : null;
 st.factoryId = pt.id;
 resetLedOptics3(st);
 pt.apply(st);
 if (ui.photoKeepShape) st.shape = keepShape;
 if (ui.photoKeepTypo) st.typo = keepTypo;
+if (ui.keepBrushMask && keepBm) st.brushMask = keepBm;
 syncUI();
 schedulePreview();
 toast('Załadowano wzorzec 1:1: ' + pt.name);
@@ -9175,7 +9865,7 @@ body.appendChild(grid);
 });
 }
 function createTemplatesSection1() {
-return makeAccordion('t1_s1', '1. Gotowe Szablony Fabryczne (14 Stylów)', () => {
+return makeAccordion('t1_s1', '1. Gotowe Szablony Fabryczne (' + FACTORY_TEMPLATES_14.length + ' Stylów)', () => {
 const f = FACTORY_TEMPLATES_14.find(x => x.id === st.factoryId);
 return f ? f.name : 'Własny';
 }, body => {
@@ -9203,10 +9893,12 @@ card.addEventListener('click', () => {
 const keepTypo = clone(st.typo);
 const keepShape = clone(st.shape);
 const keepCustomTex = st.steel.customUri;
+const keepBm = st.brushMask ? clone(st.brushMask) : null;
 st.factoryId = ft.id;
 resetLedOptics3(st);
 ft.apply(st);
-st.shape = keepShape;
+if (!ft.useOwnShape) st.shape = keepShape;
+if (ui.keepBrushMask && keepBm) st.brushMask = keepBm;
 if (keepCustomTex) st.steel.customUri = keepCustomTex;
 if (!st.applySampleTextOnTemplate) st.typo = keepTypo;
 else { st.typo.on = true; st.typo.l1 = ft.name.replace(/^#30\s*/, ''); st.typo.l2 = 'SN: SPW-15'; }
@@ -9316,7 +10008,7 @@ body.appendChild(listWrap);
 function mergeState(raw) {
 const base = createDefaultState();
 if (!raw || typeof raw !== 'object') return base;
-['shape', 'led', 'pulse', 'steel', 'frame', 'typo', 'stageBg'].forEach(k => {
+['shape', 'led', 'pulse', 'steel', 'brushMask', 'frame', 'typo', 'stageBg'].forEach(k => {
 if (raw[k]) Object.assign(base[k], clone(raw[k]));
 });
 if (raw.typo) {
@@ -9689,7 +10381,7 @@ const doc = new DOMParser().parseFromString(String(e.target.result || ''), 'imag
 const desc = doc.querySelector('desc#spinwin-v15-state') || doc.querySelector('desc#spinwin-state');
 if (desc && desc.textContent) {
 const rawState = JSON.parse(desc.textContent);
-const patImg = doc.querySelector('pattern[id$="-ptex"] image, pattern image');
+const patImg = doc.querySelector('pattern[id$="-ptex"] image') || doc.querySelector('pattern:not([id*="-pbm-"]):not([id*="-ptypo"]) image');
 const patHref = patImg ? (patImg.getAttribute('href') || patImg.getAttribute('xlink:href') || '') : '';
 if (rawState && rawState.steel) {
 if (rawState.steel.customUri === '__FROM_SVG_PATTERN__') {
@@ -9706,6 +10398,20 @@ ui.saveName = refBaselineName;
 buildActiveTab();
 renderStage();
 toast('Wczytano .SVG (zablokowano po prawej w widoku 2 Kol.)!');
+} else if (doc.querySelector('#cnc-brushed-grain') || doc.querySelector('#led-amber-module')) {
+const pNad = PHOTO_TEMPLATES_8.find(x => x.id === 'nadzieja');
+if (pNad) {
+st = createDefaultState();
+st.factoryId = 'nadzieja';
+pNad.apply(st);
+refBaselineState = clone(st);
+refBaselineName = 'Szablon Nadzieja';
+initLedHistoryBaseline();
+ui.saveName = 'Szablon Nadzieja';
+buildActiveTab();
+renderStage();
+toast('Rozpoznano plik 4K CNC — załadowano Szablon Nadzieja do edycji!');
+}
 } else {
 toast('Plik .SVG nie zawiera zapisanych parametrów Studia');
 }
@@ -9742,9 +10448,13 @@ ev.target.value = '';
 });
 loadPersistedTemplates();
 loadUserBgs();
-FACTORY_TEMPLATES_14[0].apply(st);
+st.factoryId = 'nadzieja';
+PHOTO_TEMPLATES_8[0].apply(st);
+ui.saveName = 'Szablon Nadzieja';
 initLedHistoryBaseline();
 buildActiveTab();
 renderStage();
 })();
 </script>
+</body>
+</html>
