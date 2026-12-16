@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG (Foto #8 Stealth Anoda 3D + Synchronizacja 1:1 Wszystkich Diód LED / SN / 360°)</title>
+<title>Spin Win — Studio SVG (Foto #8 Stealth Anoda 3D + Edytor Koloru Gorącego Punktu LED + Sync 1:1)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2434,6 +2434,9 @@ Object.assign(s.led, {
 mainOn: true,
 wallOn: true,
 hotOn: true,
+hotCoreWhite: 50,
+hotOffsetX: 0,
+hotSyncBounce: true,
 haloOn: true,
 beamOn: true,
 burnOn: true,
@@ -2502,7 +2505,10 @@ const on = isLedFxOn(s, key);
 const L = s.led, P = s.pulse, F = s.frame;
 if (!on) return 'WYŁ';
 if (key === 'main') return Math.round(num(L.power, 108)) + '%';
-if (key === 'hot') return Math.round(num(L.hotSize, 22)) + '%';
+if (key === 'hot') {
+const tMap = { gold: 'ZŁOTY ', autoLed: 'AUTO ', xenon: 'BIEL ', warmCream: 'KREM ', led: 'LED ', mint30: '#30 ', custom: 'KOLOR ' };
+return (tMap[L.hotTint] || '') + Math.round(num(L.hotSize, 22)) + '%';
+}
 if (key === 'wall') return Math.round(num(L.wallBounce, 112)) + '%';
 if (key === 'halo') return Math.round(num(L.halo, 88)) + '%';
 if (key === 'pulse') return Number(num(P.hz, 0.31)).toFixed(2) + 'Hz';
@@ -2703,7 +2709,11 @@ power: 108,
 wallBounce: 112,
 hotSize: 22,
 hotPower: 92,
-hotTint: 'mint30', 
+hotTint: 'mint30',
+hotHex: '#fff4d6',
+hotCoreWhite: 50,
+hotOffsetX: 0,
+hotSyncBounce: true,
 halo: 88,
 haloBlur: 18,
 diffuser: 'akryl30', 
@@ -3266,6 +3276,46 @@ if (w > 0) return w + trkSum;
 } catch (e) {}
 return nChars * fontSizePx * 0.57 + trkSum;
 }
+function computeHotspotPalette(baseHex, L) {
+const tint = (L && L.hotTint) || 'mint30';
+const wm = clamp(num(L && L.hotCoreWhite, 50), 0, 100);
+let center = '#dffef6', mid = mix(baseHex, '#a8ffea', 0.56), peak = mix(baseHex, '#9effe6', 0.28), pureT = mix(baseHex, '#2dd4bf', 0.45);
+if (tint === 'led') {
+center = mix(baseHex, '#ffffff', 0.12); mid = baseHex; peak = mix(baseHex, '#ffffff', 0.14); pureT = baseHex;
+} else if (tint === 'gold') {
+center = '#fff6cc'; mid = mix(baseHex, '#fde047', 0.55); peak = mix(baseHex, '#ffe88a', 0.34); pureT = mix(baseHex, '#f59e0b', 0.55);
+} else if (tint === 'xenon') {
+center = '#ffffff'; mid = mix(baseHex, '#ffffff', 0.68); peak = mix(baseHex, '#ffffff', 0.34); pureT = baseHex;
+} else if (tint === 'autoLed') {
+center = mix(baseHex, '#ffffff', 0.78); mid = mix(baseHex, '#ffffff', 0.36); peak = mix(baseHex, '#ffffff', 0.34); pureT = baseHex;
+} else if (tint === 'warmCream') {
+center = '#fffaf2'; mid = mix(baseHex, '#ffd6ad', 0.52); peak = mix(baseHex, '#ffe6cc', 0.32); pureT = mix(baseHex, '#fb923c', 0.45);
+} else if (tint === 'custom') {
+const hc = (L && L.hotHex) || '#ffffff';
+center = mix(hc, '#ffffff', 0.34); mid = mix(baseHex, hc, 0.78); peak = mix(baseHex, hc, 0.44); pureT = hc;
+}
+if (wm > 50) {
+const ku = (wm - 50) / 50;
+center = mix(center, '#ffffff', ku * 0.94);
+mid = mix(mid, mix(baseHex, '#ffffff', 0.72), ku * 0.85);
+peak = mix(peak, mix(baseHex, '#ffffff', 0.48), ku * 0.75);
+} else if (wm < 50) {
+const kd = (50 - wm) / 50;
+center = mix(center, pureT, kd * 0.96);
+mid = mix(mid, mix(baseHex, pureT, 0.88), kd * 0.88);
+peak = mix(peak, mix(baseHex, pureT, 0.52), kd * 0.75);
+}
+const syncB = !L || L.hotSyncBounce !== false;
+return {
+lensCenter: center,
+lensMid: mid,
+peak,
+bounceCenter: syncB ? center : mix(baseHex, '#ffffff', 0.72),
+bounceMid: syncB ? mid : mix(baseHex, '#ffffff', 0.34),
+isMint: tint === 'mint30',
+isGold: tint === 'gold' && wm <= 82
+};
+}
 function compileSvg(design, opts = {}) {
 const uid = opts.uid || 'sw';
 const id = k => uid + '-' + k;
@@ -3291,16 +3341,15 @@ const mainLedActive = L.mainOn !== false;
 const rawPwrK = clamp((opts.powerOv !== undefined ? opts.powerOv : L.power) / 100, 0, 1.9);
 const pwrK = mainLedActive ? rawPwrK : 0;
 const darkEndK = clamp(L.darkEnds, 0, 100) / 100;
-const isMint30 = L.hotTint === 'mint30';
-const isGoldTint = L.hotTint === 'gold';
+const mainHotPal = computeHotspotPalette(rawLed, L);
+const isMint30 = mainHotPal.isMint;
+const isGoldTint = mainHotPal.isGold;
 const cHousingDark = isMint30 ? mix(rawLed, '#020b09', 0.86) : mix(rawLed, isGoldTint ? '#0c0401' : '#05070a', 0.86);
 const cTipEnd = isMint30 ? mix(rawLed, '#03130f', darkEndK * 0.92) : mix(rawLed, isGoldTint ? '#140500' : '#06080c', darkEndK * 0.93);
 const cBodyMid = isMint30 ? mix(rawLed, '#06382c', 0.22) : mix(rawLed, isGoldTint ? '#4a1300' : '#0d1117', 0.24);
-const cBodyPeak = isMint30 ? mix(rawLed, '#9effe6', 0.28) : mix(rawLed, isGoldTint ? '#ffe88a' : '#ffffff', 0.34);
-let cHotCenter = '#dffef6', cHotMid = mix(rawLed, '#a8ffea', 0.56);
-if (L.hotTint === 'led') { cHotCenter = mix(rawLed, '#ffffff', 0.12); cHotMid = rawLed; }
-else if (L.hotTint === 'gold') { cHotCenter = '#fff6cc'; cHotMid = mix(rawLed, '#fde047', 0.55); }
-else if (L.hotTint === 'xenon') { cHotCenter = '#ffffff'; cHotMid = mix(rawLed, '#ffffff', 0.68); }
+const cBodyPeak = mainHotPal.peak;
+const cLensHotCenter = mainHotPal.lensCenter, cLensHotMid = mainHotPal.lensMid;
+const cHotCenter = mainHotPal.bounceCenter, cHotMid = mainHotPal.bounceMid;
 const hasMultiSideHex = !opts.hexOv && !design.ring360 && ['top', 'right', 'bottom', 'left'].some(k => design.sides[k] && design.sides[k].on && design.sides[k].useHex);
 const getSidePalette = sk => {
 const scfg = (design.sides && design.sides[sk]) || {};
@@ -3309,21 +3358,18 @@ const sHex = useCustom ? scfg.hex : rawLed;
 const sPwrMul = clamp(num(scfg.pwrPct, 100) / 100, 0, 1.8);
 const sPwrK = clamp(pwrK * sPwrMul, 0, 2.2);
 const rgbS = hexToRgb(sHex);
-const sIsMint = isMint30 && (!useCustom || (rgbS.g >= rgbS.r * 0.85 && rgbS.g >= rgbS.b * 0.75));
-const sIsGold = (!sIsMint) && (isGoldTint || (useCustom && rgbS.r > rgbS.b * 1.45 && rgbS.r > 130));
+const sPal = computeHotspotPalette(sHex, L);
+const sIsMint = sPal.isMint && (!useCustom || (rgbS.g >= rgbS.r * 0.85 && rgbS.g >= rgbS.b * 0.75));
+const sIsGold = (!sIsMint) && sPal.isGold;
 const sHousingDark = sIsMint ? mix(sHex, '#020b09', 0.86) : mix(sHex, sIsGold ? '#0c0401' : '#05070a', 0.86);
 const sTipEnd = sIsMint ? mix(sHex, '#03130f', darkEndK * 0.92) : mix(sHex, sIsGold ? '#140500' : '#06080c', darkEndK * 0.93);
 const sBodyMid = sIsMint ? mix(sHex, '#06382c', 0.22) : mix(sHex, sIsGold ? '#4a1300' : '#0d1117', 0.24);
-const sBodyPeak = sIsMint ? mix(sHex, '#9effe6', 0.28) : mix(sHex, sIsGold ? '#ffe88a' : '#ffffff', 0.34);
-let sHotCenter = '#dffef6', sHotMid = mix(sHex, '#a8ffea', 0.56);
-if (L.hotTint === 'led') { sHotCenter = mix(sHex, '#ffffff', 0.12); sHotMid = sHex; }
-else if (sIsGold) { sHotCenter = '#fff6cc'; sHotMid = mix(sHex, '#fde047', 0.55); }
-else if (L.hotTint === 'xenon' || !sIsMint) { sHotCenter = '#ffffff'; sHotMid = mix(sHex, '#ffffff', 0.68); }
 return {
 hex: sHex, pwrK: sPwrK, pwrMul: sPwrMul,
 isMint: sIsMint, isGold: sIsGold,
-cHousingDark: sHousingDark, cTipEnd: sTipEnd, cBodyMid: sBodyMid, cBodyPeak: sBodyPeak,
-cHotCenter: sHotCenter, cHotMid: sHotMid
+cHousingDark: sHousingDark, cTipEnd: sTipEnd, cBodyMid: sBodyMid, cBodyPeak: sPal.peak,
+cHotCenter: sPal.bounceCenter, cHotMid: sPal.bounceMid,
+cLensHotCenter: sPal.lensCenter, cLensHotMid: sPal.lensMid
 };
 };
 const ctrK = clamp(F.contrast / 100, 0.2, 1.8);
@@ -3826,7 +3872,7 @@ defs.push('<linearGradient id="' + gr + '" x1="0%" y1="0%" x2="100%" y2="100%"><
 ledXml = '<path id="led-housing" fill-rule="evenodd" fill="' + cHousingDark + '" d="' + ringOutD + ' ' + ringInD + '"/>' +
 emitBrushMaskXml(ringOutD + ' ' + ringInD, true, BM.ledBezelOn, BM.ledBezelOp, 'sync', 'led360') +
 ((mainLedOn && pwrK > 0.01) ? '<path fill-rule="evenodd" fill="url(#' + gr + ')" opacity="' + f2(clamp(pwrK, 0, 1)) + '" d="' + ringOutD + ' ' + ringInD + '"' + clsBody + '/>' +
-(hotEnabled ? '<path fill="none" stroke="' + cHotCenter + '" stroke-opacity="' + f2(clamp(0.6 * pwrK, 0, 1)) + '" stroke-width="0.85" d="' + ringMidD + '"' + clsPeak + '/>' : '') : '');
+(hotOn ? '<path fill="none" stroke="' + cLensHotCenter + '" stroke-opacity="' + f2(clamp(0.6 * pwrK * clamp(L.hotPower / 100, 0, 1.35), 0, 1)) + '" stroke-width="0.85" d="' + ringMidD + '"' + clsPeak + '/>' : '') : '');
 if (wallK > 0.01) {
 wallBounceXml = '<path fill="none" stroke="' + cBodyPeak + '" stroke-opacity="' + f2(clamp(0.58 * wallK, 0, 0.96)) + '" stroke-width="1.4" d="' + dCollarOut + '"' + clsPeak + '/>';
 }
@@ -4127,69 +4173,85 @@ const cChEdge = sp.isMint ? mix(sLed, '#083b2d', 0.55) : mix(sLed, sp.isGold ? '
 const cChMid = sp.isMint ? mix(sLed, '#8cfce0', 0.35) : mix(sLed, sp.isGold ? '#ffe299' : '#e2f2ff', 0.35);
 defs.push('<clipPath id="' + cLn + '"><path d="' + dOuter + '"/></clipPath>');
 defs.push('<linearGradient id="' + gSt + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + sp.cHousingDark + '"/><stop offset="50%" stop-color="' + cStMid + '"/><stop offset="100%" stop-color="' + sp.cHousingDark + '"/></linearGradient>');
-defs.push('<linearGradient id="' + gBd + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + sp.cTipEnd + '"/><stop offset="15%" stop-color="' + sp.cBodyMid + '"/><stop offset="35%" stop-color="' + sLed + '"/><stop offset="50%" stop-color="' + sp.cBodyPeak + '"/><stop offset="65%" stop-color="' + sLed + '"/><stop offset="85%" stop-color="' + sp.cBodyMid + '"/><stop offset="100%" stop-color="' + sp.cTipEnd + '"/></linearGradient>');
-defs.push('<linearGradient id="' + gCh + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cChEdge + '"/><stop offset="28%" stop-color="' + cChMid + '"/><stop offset="50%" stop-color="' + (sHotOn ? sp.cHotCenter : sp.cBodyPeak) + '"/><stop offset="72%" stop-color="' + cChMid + '"/><stop offset="100%" stop-color="' + cChEdge + '"/></linearGradient>');
+const hotOffPct = clamp(num(L.hotOffsetX, 0), -70, 70);
+const pPeak = clamp(50 + hotOffPct * 0.34, 22, 78);
+const hotBlendK = sHotOn ? clamp(L.hotPower / 100, 0, 1) : 0;
+const lensCenterEff = mix(sLed, sp.cLensHotCenter, hotBlendK);
+const lensMidEff = mix(sLed, sp.cLensHotMid, hotBlendK);
+defs.push('<linearGradient id="' + gBd + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + sp.cTipEnd + '"/><stop offset="15%" stop-color="' + sp.cBodyMid + '"/><stop offset="' + f2(clamp(pPeak - 15, 16, 66)) + '%" stop-color="' + sLed + '"/><stop offset="' + f2(pPeak) + '%" stop-color="' + (sHotOn ? sp.cBodyPeak : sLed) + '"/><stop offset="' + f2(clamp(pPeak + 15, 34, 84)) + '%" stop-color="' + sLed + '"/><stop offset="85%" stop-color="' + sp.cBodyMid + '"/><stop offset="100%" stop-color="' + sp.cTipEnd + '"/></linearGradient>');
+defs.push('<linearGradient id="' + gCh + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0"><stop offset="0%" stop-color="' + cChEdge + '"/><stop offset="' + f2(clamp(pPeak - 22, 8, 66)) + '%" stop-color="' + cChMid + '"/><stop offset="' + f2(pPeak) + '%" stop-color="' + (sHotOn ? lensCenterEff : sp.cBodyPeak) + '"/><stop offset="' + f2(clamp(pPeak + 22, 34, 92)) + '%" stop-color="' + cChMid + '"/><stop offset="100%" stop-color="' + cChEdge + '"/></linearGradient>');
 let hotXml = '';
 if (sHotOn) {
 const isTubeBar = (L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8' || L.flashlightMode === 'horizBar');
 const hRx = Math.max(7, sg.hwOut * (clamp(L.hotSize, 4, 85) / 100) * (isTubeBar ? 1.46 : 1.16));
 const hRy = Math.max(2.2, sg.ledH * (L.diffuser === 'laser' ? 0.24 : (isTubeBar ? 0.36 : 0.48)));
+const hCx = sg.uCenter + (hotOffPct / 70) * Math.max(0, sg.hwOut - 6) * 0.78;
 const hCy = sg.dLedOut + sg.ledH * 0.52;
 const hOp = clamp((L.hotPower / 100) * sPwrK, 0, 1.35);
-defs.push('<radialGradient id="' + gHt + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(hRx) + '" gradientTransform="translate(' + f2(sg.uCenter) + ',' + f2(hCy) + ') scale(1,' + f2(hRy / hRx) + ')">' +
-'<stop offset="0%" stop-color="' + sp.cHotCenter + '" stop-opacity="' + f2(clamp(0.98 * hOp, 0, 1)) + '"/>' +
-'<stop offset="' + (isTubeBar ? '48%' : '36%') + '" stop-color="' + sp.cHotMid + '" stop-opacity="' + f2(clamp(0.76 * hOp, 0, 0.98)) + '"/>' +
+defs.push('<radialGradient id="' + gHt + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + f2(hRx) + '" gradientTransform="translate(' + f2(hCx) + ',' + f2(hCy) + ') scale(1,' + f2(hRy / hRx) + ')">' +
+'<stop offset="0%" stop-color="' + sp.cLensHotCenter + '" stop-opacity="' + f2(clamp(0.98 * hOp, 0, 1)) + '"/>' +
+'<stop offset="' + (isTubeBar ? '48%' : '36%') + '" stop-color="' + sp.cLensHotMid + '" stop-opacity="' + f2(clamp(0.76 * hOp, 0, 0.98)) + '"/>' +
 '<stop offset="78%" stop-color="' + sLed + '" stop-opacity="' + f2(clamp(0.28 * hOp, 0, 0.58)) + '"/>' +
 '<stop offset="100%" stop-color="' + sLed + '" stop-opacity="0"/></radialGradient>');
-hotXml = '<g clip-path="url(#' + cLn + ')"><ellipse cx="' + f2(sg.uCenter) + '" cy="' + f2(hCy) + '" rx="' + f2(hRx) + '" ry="' + f2(hRy) + '" fill="url(#' + gHt + ')"' + sClsPeak + '/></g>';
+hotXml = '<g clip-path="url(#' + cLn + ')"><ellipse cx="' + f2(hCx) + '" cy="' + f2(hCy) + '" rx="' + f2(hRx) + '" ry="' + f2(hRy) + '" fill="url(#' + gHt + ')"' + sClsPeak + '/></g>';
 }
 const ribsK = (L.diffuser === 'oled' || L.diffuser === 'glassBevel' || L.diffuser === 'stealthBevel8' || L.diffuser === 'smdMatrix') ? 0 : clamp((L.diffuser === 'ribs' ? Math.max(85, L.ribsOp) : L.ribsOp) / 100, 0, 1);
 let diffuserXml = '';
 if (L.diffuser === 'glassBevel') {
 const gGb = id('ggb' + k), gRimB = id('grimb' + k);
 const dGlassIn = mkTrap(clamp(sg.ledH * 0.16, 1.3, 2.7), 1.15);
+const gbDark0 = sp.isGold ? '#120500' : '#06080c';
+const gbDark1 = sp.isGold ? '#361100' : '#10151f';
+const gbRimEdge = sp.isGold ? mix(sLed, '#4a1c03', 0.45) : mix(sLed, '#121822', 0.45);
+const gbRimMid = sp.isGold ? mix(sLed, '#ffd88a', 0.42) : mix(sLed, lensMidEff, 0.46);
 defs.push('<linearGradient id="' + gGb + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0">' +
-'<stop offset="0%" stop-color="' + mix(sLed, '#120500', 0.78) + '"/>' +
-'<stop offset="12%" stop-color="' + mix(sLed, '#361100', 0.36) + '"/>' +
-'<stop offset="28%" stop-color="' + sLed + '"/>' +
-'<stop offset="42%" stop-color="' + sp.cHotMid + '"/>' +
-'<stop offset="50%" stop-color="' + sp.cHotCenter + '"/>' +
-'<stop offset="58%" stop-color="' + sp.cHotMid + '"/>' +
-'<stop offset="72%" stop-color="' + sLed + '"/>' +
-'<stop offset="88%" stop-color="' + mix(sLed, '#361100', 0.36) + '"/>' +
-'<stop offset="100%" stop-color="' + mix(sLed, '#120500', 0.78) + '"/></linearGradient>');
+'<stop offset="0%" stop-color="' + mix(sLed, gbDark0, 0.78) + '"/>' +
+'<stop offset="12%" stop-color="' + mix(sLed, gbDark1, 0.36) + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 22, 14, 62)) + '%" stop-color="' + sLed + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 8, 18, 72)) + '%" stop-color="' + lensMidEff + '"/>' +
+'<stop offset="' + f2(pPeak) + '%" stop-color="' + lensCenterEff + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 8, 28, 82)) + '%" stop-color="' + lensMidEff + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 22, 38, 86)) + '%" stop-color="' + sLed + '"/>' +
+'<stop offset="88%" stop-color="' + mix(sLed, gbDark1, 0.36) + '"/>' +
+'<stop offset="100%" stop-color="' + mix(sLed, gbDark0, 0.78) + '"/></linearGradient>');
 defs.push('<linearGradient id="' + gRimB + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0">' +
-'<stop offset="0%" stop-color="' + mix(sLed, '#4a1c03', 0.45) + '"/>' +
-'<stop offset="22%" stop-color="' + mix(sLed, '#ffd88a', 0.42) + '"/>' +
-'<stop offset="50%" stop-color="' + sp.cHotCenter + '"/>' +
-'<stop offset="78%" stop-color="' + mix(sLed, '#ffd88a', 0.42) + '"/>' +
-'<stop offset="100%" stop-color="' + mix(sLed, '#4a1c03', 0.45) + '"/></linearGradient>');
+'<stop offset="0%" stop-color="' + gbRimEdge + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 28, 10, 56)) + '%" stop-color="' + gbRimMid + '"/>' +
+'<stop offset="' + f2(pPeak) + '%" stop-color="' + lensCenterEff + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 28, 44, 90)) + '%" stop-color="' + gbRimMid + '"/>' +
+'<stop offset="100%" stop-color="' + gbRimEdge + '"/></linearGradient>');
 const topSpecY = sg.dLedOut + clamp(sg.ledH * 0.22, 1.8, 3.4);
 const topSpecHw = Math.max(4, sg.hwOut - (topSpecY - sg.dLedOut) * sg.cotA - 3.2);
 diffuserXml =
 '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.76 * sPwrK, 0, 0.96)) + '" d="' + dOuter + '"' + sClsBody + '/>' +
 '<path fill="url(#' + gGb + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + sClsBody + '/>' +
-'<path fill="none" stroke="#1a0700" stroke-opacity="0.62" stroke-width="1.35" d="' + dGlassIn + '"/>' +
+'<path fill="none" stroke="' + (sp.isGold ? '#1a0700' : '#080b10') + '" stroke-opacity="0.62" stroke-width="1.35" d="' + dGlassIn + '"/>' +
 '<path fill="none" stroke="url(#' + gRimB + ')" stroke-width="1.05" opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" d="' + dGlassIn + '"' + sClsBody + '/>' +
 '<line x1="' + f2(sg.uCenter - topSpecHw) + '" y1="' + f2(topSpecY) + '" x2="' + f2(sg.uCenter + topSpecHw) + '" y2="' + f2(topSpecY) + '" stroke="#ffffff" stroke-opacity="0.34" stroke-width="0.7" stroke-linecap="round"/>';
 } else if (L.diffuser === 'stealthBevel8') {
 const gSb8 = id('gsb8_' + k), gSb8V = id('gsb8v_' + k), gRim8 = id('grim8_' + k);
 const dGlassIn8 = mkTrap(clamp(sg.ledH * 0.175, 1.4, 2.85), 1.15);
 const dkE = clamp(L.darkEnds, 0, 100) / 100;
-const cEndSmk = mix(sLed, '#120f0c', clamp(0.50 + dkE * 0.44, 0.35, 0.94));
-const cShlSmk = mix(sLed, '#2b0f04', clamp(0.24 + dkE * 0.56, 0.18, 0.84));
-const cMidGlow = mix(sLed, sp.cHotMid, 0.16);
+const sbDarkEnd = sp.isGold ? '#120f0c' : '#0c0e12';
+const sbDarkShl = sp.isGold ? '#2b0f04' : '#11151d';
+const sbDarkMid = sp.isGold ? '#4a1402' : '#161c26';
+const cEndSmk = mix(sLed, sbDarkEnd, clamp(0.50 + dkE * 0.44, 0.35, 0.94));
+const cShlSmk = mix(sLed, sbDarkShl, clamp(0.24 + dkE * 0.56, 0.18, 0.84));
+const cMidGlow = mix(sLed, lensMidEff, 0.16);
+const sbRim0 = sp.isGold ? mix(sLed, '#5c382c', 0.68) : mix(sLed, '#2b323d', 0.68);
+const sbRim1 = sp.isGold ? mix(sLed, '#a86850', 0.56) : mix(sLed, mix(lensMidEff, '#64748b', 0.45), 0.56);
+const sbRim2 = sp.isGold ? mix(sLed, '#ffd094', 0.46) : mix(sLed, lensMidEff, 0.48);
 defs.push(
 '<linearGradient id="' + gSb8 + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0">' +
 '<stop offset="0%" stop-color="' + cEndSmk + '"/>' +
 '<stop offset="14%" stop-color="' + cShlSmk + '"/>' +
-'<stop offset="28%" stop-color="' + mix(sLed, '#4a1402', dkE * 0.42) + '"/>' +
-'<stop offset="39%" stop-color="' + cMidGlow + '"/>' +
-'<stop offset="46%" stop-color="' + sp.cHotMid + '"/>' +
-'<stop offset="50%" stop-color="' + sp.cHotCenter + '"/>' +
-'<stop offset="54%" stop-color="' + sp.cHotMid + '"/>' +
-'<stop offset="61%" stop-color="' + cMidGlow + '"/>' +
-'<stop offset="72%" stop-color="' + mix(sLed, '#4a1402', dkE * 0.42) + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 22, 16, 60)) + '%" stop-color="' + mix(sLed, sbDarkMid, dkE * 0.42) + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 11, 18, 68)) + '%" stop-color="' + cMidGlow + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 4, 20, 74)) + '%" stop-color="' + lensMidEff + '"/>' +
+'<stop offset="' + f2(pPeak) + '%" stop-color="' + lensCenterEff + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 4, 26, 80)) + '%" stop-color="' + lensMidEff + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 11, 32, 82)) + '%" stop-color="' + cMidGlow + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 22, 40, 84)) + '%" stop-color="' + mix(sLed, sbDarkMid, dkE * 0.42) + '"/>' +
 '<stop offset="86%" stop-color="' + cShlSmk + '"/>' +
 '<stop offset="100%" stop-color="' + cEndSmk + '"/></linearGradient>' +
 '<linearGradient id="' + gSb8V + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
@@ -4199,25 +4261,25 @@ defs.push(
 '<stop offset="80%" stop-color="#000000" stop-opacity="0.14"/>' +
 '<stop offset="100%" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>' +
 '<linearGradient id="' + gRim8 + '" gradientUnits="userSpaceOnUse" x1="' + f2(uL) + '" y1="0" x2="' + f2(uR) + '" y2="0">' +
-'<stop offset="0%" stop-color="' + mix(sLed, '#5c382c', 0.68) + '"/>' +
-'<stop offset="12%" stop-color="' + mix(sLed, '#a86850', 0.56) + '"/>' +
-'<stop offset="28%" stop-color="' + mix(sLed, '#ffd094', 0.46) + '"/>' +
-'<stop offset="50%" stop-color="' + sp.cHotCenter + '"/>' +
-'<stop offset="72%" stop-color="' + mix(sLed, '#ffd094', 0.46) + '"/>' +
-'<stop offset="88%" stop-color="' + mix(sLed, '#a86850', 0.56) + '"/>' +
-'<stop offset="100%" stop-color="' + mix(sLed, '#5c382c', 0.68) + '"/></linearGradient>'
+'<stop offset="0%" stop-color="' + sbRim0 + '"/>' +
+'<stop offset="12%" stop-color="' + sbRim1 + '"/>' +
+'<stop offset="' + f2(clamp(pPeak - 22, 16, 62)) + '%" stop-color="' + sbRim2 + '"/>' +
+'<stop offset="' + f2(pPeak) + '%" stop-color="' + lensCenterEff + '"/>' +
+'<stop offset="' + f2(clamp(pPeak + 22, 38, 84)) + '%" stop-color="' + sbRim2 + '"/>' +
+'<stop offset="88%" stop-color="' + sbRim1 + '"/>' +
+'<stop offset="100%" stop-color="' + sbRim0 + '"/></linearGradient>'
 );
 diffuserXml =
 '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.46 * sPwrK, 0, 0.85)) + '" d="' + dOuter + '"' + sClsBody + '/>' +
 '<path fill="url(#' + gSb8 + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + sClsBody + '/>' +
 '<path fill="url(#' + gSb8V + ')" d="' + dGlassIn8 + '"' + sClsBody + '/>' +
-'<path fill="none" stroke="#120501" stroke-opacity="0.72" stroke-width="1.65" stroke-linejoin="round" d="' + dGlassIn8 + '"/>' +
+'<path fill="none" stroke="' + (sp.isGold ? '#120501' : '#080a0f') + '" stroke-opacity="0.72" stroke-width="1.65" stroke-linejoin="round" d="' + dGlassIn8 + '"/>' +
 '<path fill="none" stroke="url(#' + gRim8 + ')" stroke-width="1.08" stroke-linejoin="round" opacity="' + f2(clamp(0.96 * sPwrK, 0, 1)) + '" d="' + dGlassIn8 + '"' + sClsBody + '/>';
 } else if (L.diffuser === 'laser') {
 const ly = sg.dLedOut + sg.ledH * 0.5;
 const lw = Math.max(4, sg.hwOut - sg.ledH * 0.5 * sg.cotA - 3);
 diffuserXml = '<path fill="url(#' + gBd + ')" opacity="' + f2(clamp(0.45 * sPwrK, 0, 0.8)) + '" d="' + dOuter + '"' + sClsBody + '/>' +
-'<line x1="' + f2(sg.uCenter - lw) + '" y1="' + f2(ly) + '" x2="' + f2(sg.uCenter + lw) + '" y2="' + f2(ly) + '" stroke="' + sp.cHotCenter + '" stroke-opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" stroke-width="' + f2(Math.max(1.6, sg.ledH * 0.22)) + '" stroke-linecap="round"' + sClsPeak + '/>';
+'<line x1="' + f2(sg.uCenter - lw) + '" y1="' + f2(ly) + '" x2="' + f2(sg.uCenter + lw) + '" y2="' + f2(ly) + '" stroke="' + lensCenterEff + '" stroke-opacity="' + f2(clamp(0.95 * sPwrK, 0, 1)) + '" stroke-width="' + f2(Math.max(1.6, sg.ledH * 0.22)) + '" stroke-linecap="round"' + sClsPeak + '/>';
 } else if (L.diffuser === 'ring') {
 diffuserXml = '<path fill-rule="evenodd" fill="url(#' + gBd + ')" opacity="' + f2(clamp(sPwrK, 0, 1)) + '" d="' + dOuter + ' ' + dRingIn + '"' + sClsBody + '/>' +
 '<path fill="none" stroke="url(#' + gCh + ')" stroke-width="0.9" d="' + dChamfer + '"' + sClsPeak + '/>';
@@ -4237,16 +4299,19 @@ const cellW = Math.max(1.8, pitchC - gapW);
 const cyCell = sg.dLedOut + sg.ledH * 0.51;
 const hCell = Math.max(2.6, sg.ledH * 0.56);
 const dkFactor = clamp(L.darkEnds, 0, 100) / 100;
+const shiftNorm = clamp(hotOffPct / 70, -0.85, 0.85);
 let smdXml = '';
 if (L.diffuser === 'smdMatrix') {
 smdXml += '<path fill="#0b0806" d="' + dOuter + '"/>';
 }
 for (let ci = 0; ci < nCells; ci++) {
 const cxCell = uStartC + (ci + 0.5) * pitchC;
-const distNorm = Math.abs(((ci + 0.5) / nCells) * 2 - 1);
+const posNorm = ((ci + 0.5) / nCells) * 2 - 1;
+const distNorm = Math.abs(posNorm);
+const distHot = Math.abs(posNorm - shiftNorm);
 const edgeDim = 1 - dkFactor * 0.62 * Math.pow(distNorm, 1.45);
-const cellCol = distNorm < 0.28 ? mix(sLed, sp.cHotCenter, 0.55) : (distNorm < 0.62 ? mix(sLed, sp.cHotMid, 0.28) : mix(sLed, '#160803', dkFactor * 0.48));
-const coreCol = distNorm < 0.36 ? sp.cHotCenter : sp.cHotMid;
+const cellCol = distHot < 0.28 ? mix(sLed, lensCenterEff, 0.55) : (distHot < 0.62 ? mix(sLed, lensMidEff, 0.28) : mix(sLed, (sp.isGold ? '#160803' : '#080b10'), dkFactor * 0.48));
+const coreCol = distHot < 0.36 ? lensCenterEff : lensMidEff;
 if (L.diffuser === 'smdMatrix') {
 smdXml += '<rect x="' + f2(cxCell - cellW * 0.5) + '" y="' + f2(cyCell - hCell * 0.5) + '" width="' + f2(cellW) + '" height="' + f2(hCell) + '" rx="' + f2(Math.min(2.2, cellW * 0.32)) + '" fill="' + cellCol + '" opacity="' + f2(clamp(sPwrK * edgeDim, 0.08, 1)) + '"/>' +
 '<ellipse cx="' + f2(cxCell) + '" cy="' + f2(cyCell) + '" rx="' + f2(cellW * 0.30) + '" ry="' + f2(hCell * 0.28) + '" fill="' + coreCol + '" opacity="' + f2(clamp(0.92 * sPwrK * edgeDim, 0.05, 1)) + '"/>';
@@ -4259,14 +4324,14 @@ smdXml += '<line x1="' + f2(divX) + '" y1="' + f2(sg.dLedOut - 1) + '" x2="' + f
 }
 if (L.diffuser === 'smdMatrix') {
 diffuserXml = '<g clip-path="url(#' + cInId + ')"' + sClsBody + '>' + smdXml + '</g>' +
-'<path fill="none" stroke="' + mix(sLed, sp.cHotMid, 0.35) + '" stroke-opacity="' + f2(clamp(0.75 * sPwrK, 0.12, 0.95)) + '" stroke-width="0.95" d="' + dCellIn + '"' + sClsBody + '/>';
+'<path fill="none" stroke="' + mix(sLed, lensMidEff, 0.35) + '" stroke-opacity="' + f2(clamp(0.75 * sPwrK, 0.12, 0.95)) + '" stroke-width="0.95" d="' + dCellIn + '"' + sClsBody + '/>';
 } else {
 diffuserXml += '<g clip-path="url(#' + cInId + ')"' + sClsBody + '>' + smdXml + '</g>';
 }
 }
 let ribsLines = '';
 const cRibDark = sp.isMint ? '#02120d' : (sp.isGold ? '#1c0700' : mix(sLed, '#040608', 0.88));
-const cRibHi = sp.isMint ? '#c8fff0' : (sp.isGold ? '#ffeab8' : mix(sp.cHotCenter, '#ffffff', 0.40));
+const cRibHi = sp.isMint ? '#c8fff0' : (sp.isGold ? '#ffeab8' : mix(lensCenterEff, '#ffffff', 0.40));
 const cOutStrk = sp.isMint ? mix(sLed, '#06261d', 0.62) : mix(sLed, sp.isGold ? '#260a01' : '#080c12', 0.62);
 if (ribsK > 0.02 && L.diffuser !== 'laser') {
 const rCnt = L.diffuser === 'ribs' ? 5 : (sg.ledH >= 15 ? 4 : 3);
@@ -5948,6 +6013,10 @@ hotOn: base.led.hotOn,
 hotSize: base.led.hotSize,
 hotPower: base.led.hotPower,
 hotTint: base.led.hotTint,
+hotHex: base.led.hotHex || '#fff4d6',
+hotCoreWhite: num(base.led.hotCoreWhite, 50),
+hotOffsetX: num(base.led.hotOffsetX, 0),
+hotSyncBounce: base.led.hotSyncBounce !== false,
 haloOn: base.led.haloOn,
 halo: base.led.halo
 });
@@ -6196,7 +6265,7 @@ setTimeout(updateScrollRail, 220);
 }
 const FX_EDIT_TARGETS = {
 main: { tab: 2, sec: 't2_s1', subKey: '', subVal: '', domIds: ['fx-target-main', 'fx-target-main-color'], label: 'Dioda Główna LED' },
-hot: { tab: 2, sec: 't2_s1', subKey: '', subVal: '', domIds: ['fx-target-hot', 'fx-target-hot-pwr', 'fx-target-hot-tint'], label: 'Gorący Hotspot' },
+hot: { tab: 2, sec: 't2_s1', subKey: '', subVal: '', domIds: ['fx-target-hot-card'], label: 'Gorący Hotspot' },
 wall: { tab: 2, sec: 't2_s1', subKey: '', subVal: '', domIds: ['fx-target-wall'], label: 'Ścianki 45° i Kanał' },
 halo: { tab: 2, sec: 't2_s1', subKey: '', subVal: '', domIds: ['fx-target-halo'], label: 'Mgiełka Halo (#30)' },
 pulse: { tab: 2, sec: 't2_s1', subKey: '', subVal: '', domIds: ['fx-target-pulse', 'fx-target-pulse-grid', 'fx-target-pulse-sl'], label: 'Puls / Oddech LED' },
@@ -6992,39 +7061,125 @@ v => setLedFxOn(st, ck.key, v),
 ));
 });
 body.appendChild(coreChecks);
-const mainSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+const mainSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
 const slMainPwr = makeSlider({ label: 'Moc Świecenia Diody', min: 0, max: 180, step: 2, hi: true, get: () => st.led.power, set: v => { st.led.power = v; if (v > 0) st.led.mainOn = true; }, unit: '%' });
-const slWallBnc = makeSlider({ label: 'Odbicie na Ściankach 45° i pod Ramką', min: 0, max: 160, step: 4, hi: true, get: () => st.led.wallBounce, set: v => { st.led.wallBounce = v; if (v > 0) st.led.wallOn = true; }, unit: '%' });
-const slHotSize = makeSlider({ label: 'Wielkość Hotspotu (0% = Równy)', min: 0, max: 85, step: 1, get: () => st.led.hotSize, set: v => { st.led.hotSize = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotPower === 0) st.led.hotPower = 85; } }, format: v => v === 0 ? '0% (Równy)' : v + '%' });
-const slHotPwr = makeSlider({ label: 'Jasność Hotspotu', min: 0, max: 150, step: 2, get: () => st.led.hotPower, set: v => { st.led.hotPower = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotSize === 0) st.led.hotSize = 22; } }, unit: '%' });
-const slHaloBase = makeSlider({ label: 'Mgiełka Poświaty na Zewnątrz (Halo)', min: 0, max: 160, step: 4, get: () => st.led.halo, set: v => { st.led.halo = v; if (v > 0) st.led.haloOn = true; }, unit: '%' });
+const slWallBnc = makeSlider({ label: 'Odbicie Ścianek 45° i Rantu', min: 0, max: 160, step: 4, hi: true, get: () => st.led.wallBounce, set: v => { st.led.wallBounce = v; if (v > 0) st.led.wallOn = true; }, unit: '%' });
+const slHaloBase = makeSlider({ label: 'Mgiełka Poświaty (Halo)', min: 0, max: 160, step: 4, get: () => st.led.halo, set: v => { st.led.halo = v; if (v > 0) st.led.haloOn = true; }, unit: '%' });
 slMainPwr.id = 'fx-target-main';
 slWallBnc.id = 'fx-target-wall';
-slHotSize.id = 'fx-target-hot';
-slHotPwr.id = 'fx-target-hot-pwr';
 slHaloBase.id = 'fx-target-halo';
-mainSliders.append(slMainPwr, slWallBnc, slHotSize, slHotPwr, slHaloBase);
+mainSliders.append(slMainPwr, slWallBnc, slHaloBase);
 body.appendChild(mainSliders);
-const tintRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
-tintRow.id = 'fx-target-hot-tint';
+const hotCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/45');
+hotCard.id = 'fx-target-hot-card';
+const hotQuickRow = el('div', 'flex flex-wrap items-center justify-between gap-2');
+const hotTintGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+const hotPickBar = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-0.5');
+const hotSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+hotCard.appendChild(makeFxCheckHeader('🔥 Gorący Punkt w Diodzie (Kolor i Korekcja Hotspotu)', 'hot', () => [hotQuickRow, hotTintGrid, hotPickBar, hotSliders]));
+const hotLivePill = el('div', 'inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#0d1420] border border-white/15');
+const hotLiveLens = el('span', 'w-12 h-4 rounded-full border border-white/30 shrink-0');
+const hotLiveHex = el('span', 'mono text-[11px] font-bold text-amber-200');
+hotLivePill.append(hotLiveLens, hotLiveHex);
+const bNoYellow = el('button', 'px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/55 cursor-pointer', '✨ Usuń Żółty (Auto pod Diodę)');
+bNoYellow.type = 'button';
+bNoYellow.addEventListener('click', () => {
+st.factoryId = 'custom';
+st.led.hotOn = true;
+st.led.hotTint = 'autoLed';
+st.led.hotCoreWhite = 50;
+if (st.led.hotSize === 0) st.led.hotSize = 28;
+if (st.led.hotPower === 0) st.led.hotPower = 110;
+syncUI(); schedulePreview();
+toast('Dopasowano gorący punkt automatycznie pod kolor diody (bez żółtego)');
+});
+hotQuickRow.append(hotLivePill, bNoYellow);
+hotCard.appendChild(hotQuickRow);
 [
-{ id: 'mint30', lbl: 'Miętowy #30 (Naturalny)' },
-{ id: 'led', lbl: 'Czysty Kolor LED' },
-{ id: 'gold', lbl: 'Ciepłe Złoto' },
-{ id: 'xenon', lbl: 'Biały Xenon' }
+{ id: 'autoLed', lbl: '🔗 Auto pod Diodę (Bez Żółci)' },
+{ id: 'xenon', lbl: '❄️ Biały Xenon (Czysta Biel)' },
+{ id: 'warmCream', lbl: '🍦 Ciepły Krem (Delikatny)' },
+{ id: 'led', lbl: '💎 Czysty Kolor LED' },
+{ id: 'mint30', lbl: '🌿 Miętowy #30' },
+{ id: 'gold', lbl: '☀️ Ciepłe Złoto (Foto)' },
+{ id: 'custom', lbl: '🎨 Własny Kolor Punktu' }
 ].forEach(ht => {
-const b = el('button', 'pill-btn', esc(ht.lbl)); b.type = 'button';
+const b = el('button', 'pill-btn !text-[10.5px]', esc(ht.lbl)); b.type = 'button';
 b.addEventListener('click', () => {
+st.factoryId = 'custom';
 st.led.hotOn = true;
 st.led.hotTint = ht.id;
-if (st.led.hotSize === 0) { st.led.hotSize = 22; st.led.hotPower = 88; }
+if (st.led.hotSize === 0) { st.led.hotSize = 24; st.led.hotPower = 96; }
 syncUI(); schedulePreview();
 });
 onSync(() => b.classList.toggle('on', st.led.hotTint === ht.id && isLedFxOn(st, 'hot')));
-tintRow.appendChild(b);
+hotTintGrid.appendChild(b);
 });
-onSync(() => tintRow.classList.toggle('fx-dimmed', !isLedFxOn(st, 'hot')));
-body.appendChild(tintRow);
+hotCard.appendChild(hotTintGrid);
+hotPickBar.appendChild(makeColorChip('🎨 Wybierz Kolor Punktu', () => {
+if (st.led.hotTint === 'custom') return st.led.hotHex || '#ffffff';
+return computeHotspotPalette(st.led.hex, st.led).lensCenter;
+}, hx => {
+st.factoryId = 'custom';
+st.led.hotOn = true;
+st.led.hotTint = 'custom';
+st.led.hotHex = hx;
+if (st.led.hotSize === 0) { st.led.hotSize = 24; st.led.hotPower = 100; }
+}, () => st.led.hotTint === 'custom'));
+const hotSwatchWrap = el('div', 'flex flex-wrap items-center gap-1.5');
+[
+{ hex: '#ffffff', tip: 'Czysta Biel' },
+{ hex: '#fff5e6', tip: 'Delikatny Krem' },
+{ hex: '#dff6ff', tip: 'Chłodny Lód' },
+{ hex: '#a7f3d0', tip: 'Miętowy' },
+{ hex: '#fde047', tip: 'Żółty / Złoty' },
+{ hex: '#fb923c', tip: 'Czysty Bursztyn' },
+{ hex: '#38bdf8', tip: 'Jasny Błękit' },
+{ hex: '#f472b6', tip: 'Róż / Rubin' },
+{ hex: '#c084fc', tip: 'Fiolet' }
+].forEach(sw => {
+const sb = el('button', 'w-6 h-6 rounded-full border cursor-pointer shrink-0 transition-transform');
+sb.type = 'button';
+sb.title = sw.tip + ' (' + sw.hex.toUpperCase() + ')';
+sb.style.background = sw.hex;
+sb.addEventListener('click', () => {
+st.factoryId = 'custom';
+st.led.hotOn = true;
+st.led.hotTint = 'custom';
+st.led.hotHex = sw.hex;
+if (st.led.hotSize === 0) { st.led.hotSize = 24; st.led.hotPower = 100; }
+syncUI(); schedulePreview();
+});
+onSync(() => {
+const act = st.led.hotTint === 'custom' && (st.led.hotHex || '').toLowerCase() === sw.hex.toLowerCase();
+sb.style.borderColor = act ? '#34d399' : 'rgba(255,255,255,0.35)';
+sb.style.boxShadow = act ? ('0 0 0 2px #07090c, 0 0 10px ' + sw.hex) : 'none';
+});
+hotSwatchWrap.appendChild(sb);
+});
+hotPickBar.appendChild(hotSwatchWrap);
+hotCard.appendChild(hotPickBar);
+const slHotSize = makeSlider({ label: 'Wielkość Punktu (0% = Równy)', min: 0, max: 85, step: 1, hi: true, get: () => st.led.hotSize, set: v => { st.led.hotSize = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotPower === 0) st.led.hotPower = 88; } }, format: v => v === 0 ? '0% (Równy)' : v + '%' });
+const slHotPwr = makeSlider({ label: 'Jasność / Moc Punktu', min: 0, max: 160, step: 2, hi: true, get: () => st.led.hotPower, set: v => { st.led.hotPower = v; if (v > 0) { st.led.hotOn = true; if (st.led.hotSize === 0) st.led.hotSize = 22; } }, unit: '%' });
+const slHotWhite = makeSlider({ label: 'Rozbielenie Środka (Kolor ↔ Biel)', min: 0, max: 100, step: 2, hi: true, get: () => num(st.led.hotCoreWhite, 50), set: v => { st.led.hotOn = true; st.led.hotCoreWhite = v; }, format: v => v === 50 ? '50% (Standard)' : (v < 50 ? v + '% (Więcej Koloru)' : v + '% (Bielszy Środek)') });
+const slHotOffX = makeSlider({ label: 'Pozycja Punktu w Diodzie (Lewo ↔ Prawo)', min: -70, max: 70, step: 2, get: () => num(st.led.hotOffsetX, 0), set: v => { st.led.hotOn = true; st.led.hotOffsetX = v; }, format: v => v === 0 ? '0% (Środek)' : ((v > 0 ? '+' : '') + v + '%') });
+slHotSize.id = 'fx-target-hot';
+slHotPwr.id = 'fx-target-hot-pwr';
+hotSliders.append(slHotSize, slHotPwr, slHotWhite, slHotOffX);
+hotCard.appendChild(hotSliders);
+hotCard.appendChild(makeCheckTile(
+'🔗 Użyj Koloru Hotspotu także w Odbiciach (Ścianki 45°, Łuna i Kontur 360°)',
+() => st.led.hotSyncBounce !== false,
+val => { st.led.hotSyncBounce = Boolean(val); },
+() => st.led.hotSyncBounce !== false ? 'SYNC ODBIĆ' : 'TYLKO KLOSZ'
+));
+onSync(() => {
+const hp = computeHotspotPalette(st.led.hex, st.led);
+hotLiveLens.style.background = 'radial-gradient(circle at 50% 50%, ' + hp.lensCenter + ' 0%, ' + hp.lensMid + ' 48%, ' + st.led.hex + ' 92%)';
+hotLiveLens.style.boxShadow = '0 0 10px ' + hp.lensMid;
+hotLiveHex.textContent = hp.lensCenter.toUpperCase();
+});
+body.appendChild(hotCard);
 const pGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
 const pSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
 const pHdr = makeFxCheckHeader('🌊 Płynny Oddech / Pulsowanie LED (bez gaśnięcia klosza)', 'pulse', () => [pGrid, pSliders]);
