@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Spin Win — Studio SVG v37 (Zawsze Widoczny Przycisk Cofnij po Lewej + Pełna Historia Wszystkich Funkcji)</title>
+<title>Spin Win — Studio SVG v38 (Przebarwianie i Odwracanie Kolorów Tekstury pod Diodę LED + Pełne Cofnij)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2198,6 +2198,122 @@ T.fxBacklightBlur = 22;
 const imgObjCache = new Map();
 const exportTexCache = new Map();
 const procExportCache = {};
+const texAccentCache = new Map();
+function rgbChromaAngleDeg(hexCol) {
+const { r, g, b } = hexToRgb(hexCol || '#f08210');
+const rf = r / 255, gf = g / 255, bf = b / 255;
+const y = 1.7320508 * (gf - bf);
+const x = 2 * rf - gf - bf;
+if (Math.abs(x) < 1e-6 && Math.abs(y) < 1e-6) return 0;
+return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+function detectImageAccentColor(rawUri, im) {
+const uri = fixDataUriMime(rawUri);
+if (!uri) return { hex: '#f08210', hasColor: false };
+if (texAccentCache.has(uri)) return texAccentCache.get(uri);
+if (!im || !im.complete || !im.naturalWidth) return { hex: '#f08210', hasColor: false };
+try {
+const cv = document.createElement('canvas');
+cv.width = 64; cv.height = 64;
+const ctx = cv.getContext('2d', { willReadFrequently: true });
+ctx.drawImage(im, 0, 0, 64, 64);
+const data = ctx.getImageData(0, 0, 64, 64).data;
+let sumR = 0, sumG = 0, sumB = 0, sumW = 0;
+for (let i = 0; i < data.length; i += 4) {
+if (data[i + 3] < 40) continue;
+const r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
+const mx = Math.max(r, g, b), mn = Math.min(r, g, b), chr = mx - mn;
+if (chr > 0.065 && mx > 0.09) {
+const w = (chr * chr) * (0.35 + 0.65 * mx);
+sumR += data[i] * w; sumG += data[i + 1] * w; sumB += data[i + 2] * w;
+sumW += w;
+}
+}
+const res = sumW > 0.03
+? { hex: rgbToHex(sumR / sumW, sumG / sumW, sumB / sumW), hasColor: true }
+: { hex: '#f08210', hasColor: false };
+if (texAccentCache.size > 40) texAccentCache.delete(texAccentCache.keys().next().value);
+texAccentCache.set(uri, res);
+return res;
+} catch (e) {
+return { hex: '#f08210', hasColor: false };
+}
+}
+function getDetectedTexAccentHex(rawUri, fallbackHex) {
+const uri = fixDataUriMime(rawUri);
+if (!uri) return fallbackHex || '#f08210';
+if (texAccentCache.has(uri)) {
+const hit = texAccentCache.get(uri);
+return (hit && hit.hasColor) ? hit.hex : (fallbackHex || '#f08210');
+}
+const im = imgObjCache.get(uri);
+if (im && im.complete && im.naturalWidth > 0) {
+const det = detectImageAccentColor(uri, im);
+return det.hasColor ? det.hex : (fallbackHex || '#f08210');
+}
+return fallbackHex || '#f08210';
+}
+function mat5Mul(A, B) {
+const out = new Array(20).fill(0);
+for (let r = 0; r < 4; r++) {
+for (let c = 0; c < 5; c++) {
+let s = 0;
+for (let k = 0; k < 4; k++) s += A[r * 5 + k] * B[k * 5 + c];
+if (c === 4) s += A[r * 5 + 4];
+out[r * 5 + c] = s;
+}
+}
+return out;
+}
+function isTexRecolorActive(mode, hueOff, satPct, brPct, ctPct) {
+const m = mode || 'orig';
+return m !== 'orig' || Math.abs(num(hueOff, 0)) > 0.4 || Math.abs(num(satPct, 100) - 100) > 0.5 || Math.abs(num(brPct, 100) - 100) > 0.5 || Math.abs(num(ctPct, 100) - 100) > 0.5;
+}
+function buildTexRecolorMatrixValues(mode, srcHex, dstHex, hueOffDeg, satPct, brightPct, contrastPct) {
+const m = mode || 'orig';
+let M = m === 'invertRgb'
+? [-1, 0, 0, 0, 1,  0, -1, 0, 0, 1,  0, 0, -1, 0, 1,  0, 0, 0, 1, 0]
+: [ 1, 0, 0, 0, 0,  0,  1, 0, 0, 0,  0, 0,  1, 0, 0,  0, 0, 0, 1, 0];
+let rotDeg = num(hueOffDeg, 0);
+let autoSatK = 1;
+if (m === 'syncLed' || m === 'custom') {
+const srcAng = rgbChromaAngleDeg(srcHex || '#f08210');
+const dstAng = rgbChromaAngleDeg(dstHex || '#1cb892');
+const dRgb = hexToRgb(dstHex || '#1cb892');
+const dstChr = (Math.max(dRgb.r, dRgb.g, dRgb.b) - Math.min(dRgb.r, dRgb.g, dRgb.b)) / 255;
+if (dstChr < 0.04) {
+autoSatK = 0;
+} else {
+rotDeg += (dstAng - srcAng);
+if (dstChr < 0.35) autoSatK = 0.25 + 0.75 * (dstChr / 0.35);
+}
+} else if (m === 'invertHue') {
+rotDeg += 180;
+}
+const sat = Math.max(0, (clamp(num(satPct, 100), 0, 260) / 100) * autoSatK);
+const rad = (rotDeg * Math.PI) / 180;
+const cA = Math.cos(rad) * sat;
+const sA = Math.sin(rad) * 0.57735027 * sat;
+const base = (1 - cA) / 3;
+const R = [
+base + cA, base - sA, base + sA, 0, 0,
+base + sA, base + cA, base - sA, 0, 0,
+base - sA, base + sA, base + cA, 0, 0,
+0,         0,         0,         1, 0
+];
+M = mat5Mul(R, M);
+const br = clamp(num(brightPct, 100) / 100, 0.2, 2.5);
+const ct = clamp(num(contrastPct, 100) / 100, 0.2, 2.5);
+const gain = br * ct;
+const off = (1 - ct) * 0.22;
+const BC = [
+gain, 0,    0,    0, off,
+0,    gain, 0,    0, off,
+0,    0,    gain, 0, off,
+0,    0,    0,    1, 0
+];
+return mat5Mul(BC, M).map(v => Number(v.toFixed(4))).join(' ');
+}
 function fixDataUriMime(uri) {
 if (!uri || typeof uri !== 'string' || !uri.startsWith('data:')) return uri || '';
 const comma = uri.indexOf(',');
@@ -2231,7 +2347,9 @@ if (imgObjCache.size > 24) {
 const firstKey = imgObjCache.keys().next().value;
 if (firstKey !== uri) imgObjCache.delete(firstKey);
 }
+detectImageAccentColor(uri, im);
 if (typeof syncUI === 'function') syncUI();
+if (typeof renderStage === 'function') renderStage();
 resolve(im);
 };
 im.onerror = () => resolve(null);
@@ -2844,7 +2962,15 @@ pvdId: 'none',
 pvdHex: '#0c3828',
 pvdOp: 0,
 pvdBlend: 'pvd', 
-pvdAuto: false
+pvdAuto: false,
+texColorMode: 'orig',
+texColorTargetHex: '#16c777',
+texBaseAuto: true,
+texBaseHex: '#f08210',
+texHueShift: 0,
+texSatPct: 100,
+texBrightPct: 100,
+texContrastPct: 100
 },
 reflex: {
 presetId: 'orig30',
@@ -2916,7 +3042,15 @@ outerTexRot: 0,
 outerTexDark: 36,
 outerTexBlend: 'soft-light',
 outerTexZone: 'full',
-outerTexKeepBevel: 72
+outerTexKeepBevel: 72,
+outerTexColorMode: 'syncPlate',
+outerTexColorHex: '#16c777',
+outerTexBaseAuto: true,
+outerTexBaseHex: '#f08210',
+outerTexHueShift: 0,
+outerTexSatPct: 100,
+outerTexBrightPct: 100,
+outerTexContrastPct: 100
 },
 stageBg: {
 presetId: 'default',
@@ -4749,6 +4883,21 @@ const isHdPat = !S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champIno
 const patW = f2((isRetinaPat ? 320 : (isHdPat ? 512 : 256)) * tScale);
 const patH = f2((isRetinaPat ? 160 : (isHdPat ? 256 : 128)) * tScale);
 const patTr = num(S.texRot, 0) !== 0 ? ' patternTransform="rotate(' + f2(S.texRot) + ' ' + CX + ' ' + CY + ')"' : '';
+let plTexFilterAttr = '';
+const plRecMode = S.texColorMode || 'orig';
+const plRecActive = Boolean(texUri) && isTexRecolorActive(plRecMode, S.texHueShift, S.texSatPct, S.texBrightPct, S.texContrastPct);
+if (plRecActive) {
+  const fPlTxId = id('ftx-col');
+  const plSrcHex = (S.texBaseAuto !== false && S.customUri)
+    ? getDetectedTexAccentHex(S.customUri, S.texBaseHex || '#f08210')
+    : (S.texBaseHex || '#f08210');
+  const plDstHex = (plRecMode === 'custom' && !opts.hexOv)
+    ? (S.texColorTargetHex || rawLed)
+    : rawLed;
+  const plMat = buildTexRecolorMatrixValues(plRecMode, plSrcHex, plDstHex, S.texHueShift, S.texSatPct, S.texBrightPct, S.texContrastPct);
+  defs.push('<filter id="' + fPlTxId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 8) + '" y="' + f2(oy0 - 8) + '" width="' + f2(W + 16) + '" height="' + f2(H + 16) + '" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' + plMat + '"/></filter>');
+  plTexFilterAttr = ' filter="url(#' + fPlTxId + ')"';
+}
 let outerTexUri = '', outerFrameTexXml = '';
 const outTexActive = Boolean(F.outerTexOn && num(F.outerTexOp, 0) > 0);
 if (outTexActive) {
@@ -4812,8 +4961,37 @@ if (outTexActive) {
         '<path fill="none" stroke="url(#' + gReCr + ')" stroke-width="' + f2(Math.max(0.75, rdW * 0.92)) + '" d="' + dCrOutRe + '"/>' +
         '<path fill="none" stroke="' + cHi + '" stroke-opacity="' + f2(clamp(0.46 * keepBevK, 0, 0.88)) + '" stroke-width="' + f2(Math.max(0.75, rdW * 0.88)) + '" d="' + dCrInRe + '"/>';
     }
+    let frTexFilterAttr = '';
+    const frColModeRaw = F.outerTexColorMode || 'syncPlate';
+    if (frColModeRaw === 'syncPlate') {
+      if (plRecActive) {
+        frTexFilterAttr = plTexFilterAttr;
+      } else if (isTexRecolorActive(S.texColorMode, S.texHueShift, S.texSatPct, S.texBrightPct, S.texContrastPct)) {
+        const fFrSyncId = id('ffrtx-scol');
+        const plSrcH = (S.texBaseAuto !== false && (isSyncPl ? S.customUri : fCustRaw))
+          ? getDetectedTexAccentHex(isSyncPl ? S.customUri : fCustRaw, S.texBaseHex || '#f08210')
+          : (S.texBaseHex || '#f08210');
+        const plDstH = (S.texColorMode === 'custom' && !opts.hexOv) ? (S.texColorTargetHex || rawLed) : rawLed;
+        const mSync = buildTexRecolorMatrixValues(S.texColorMode, plSrcH, plDstH, S.texHueShift, S.texSatPct, S.texBrightPct, S.texContrastPct);
+        defs.push('<filter id="' + fFrSyncId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 8) + '" y="' + f2(oy0 - 8) + '" width="' + f2(W + 16) + '" height="' + f2(H + 16) + '" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' + mSync + '"/></filter>');
+        frTexFilterAttr = ' filter="url(#' + fFrSyncId + ')"';
+      }
+    } else if (isTexRecolorActive(frColModeRaw, F.outerTexHueShift, F.outerTexSatPct, F.outerTexBrightPct, F.outerTexContrastPct)) {
+      const fFrColId = id('ffrtx-col');
+      const frSrcHex = (F.outerTexBaseAuto !== false && fCustRaw)
+        ? getDetectedTexAccentHex(fCustRaw, F.outerTexBaseHex || '#f08210')
+        : (F.outerTexBaseHex || '#f08210');
+      const frDstHex = (frColModeRaw === 'custom' && !opts.hexOv)
+        ? (F.outerTexColorHex || rawLed)
+        : rawLed;
+      const frMat = buildTexRecolorMatrixValues(frColModeRaw, frSrcHex, frDstHex, F.outerTexHueShift, F.outerTexSatPct, F.outerTexBrightPct, F.outerTexContrastPct);
+      defs.push('<filter id="' + fFrColId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - 8) + '" y="' + f2(oy0 - 8) + '" width="' + f2(W + 16) + '" height="' + f2(H + 16) + '" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' + frMat + '"/></filter>');
+      frTexFilterAttr = ' filter="url(#' + fFrColId + ')"';
+    }
     outerFrameTexXml = '<g clip-path="url(#' + id('cframe') + ')" pointer-events="none">' +
-      '<path fill-rule="evenodd" fill="url(#' + pFrId + ')" opacity="' + fOp + '"' + fBldAttr + ' d="' + dFrTex + '"/>' +
+      (frTexFilterAttr
+        ? ('<g opacity="' + fOp + '"' + fBldAttr + '><path fill-rule="evenodd" fill="url(#' + pFrId + ')"' + frTexFilterAttr + ' d="' + dFrTex + '"/></g>')
+        : ('<path fill-rule="evenodd" fill="url(#' + pFrId + ')" opacity="' + fOp + '"' + fBldAttr + ' d="' + dFrTex + '"/>')) +
       bevReHi +
       '</g>';
   }
@@ -5464,11 +5642,12 @@ const bhT = T.fxTexId === 'plateSync' ? f2(80 * ltScale) : f2(64 * ltScale);
 const ltRot = num(T.fxTexRot, 0);
 const ltTr = Math.abs(ltRot) > 0.2 ? ' patternTransform="rotate(' + f2(ltRot) + ' ' + CX + ' ' + CY + ')"' : '';
 defs.push('<pattern id="' + pTypoId + '" patternUnits="userSpaceOnUse" x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + bwT + '" height="' + bhT + '"' + ltTr + '><image href="' + lTexUri + '" x="0" y="0" width="' + bwT + '" height="' + bhT + '" preserveAspectRatio="none"/></pattern>');
+const tyTexFlt = (T.fxTexId === 'plateSync' && plTexFilterAttr) ? plTexFilterAttr : '';
 if (r1.trim()) {
-fxTexXml += '<g transform="' + gTrMain + '"><text x="' + xFix1 + '" y="' + yOff1 + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK) + '">' + r1 + '</text></g>';
+fxTexXml += '<g transform="' + gTrMain + '"' + tyTexFlt + '><text x="' + xFix1 + '" y="' + yOff1 + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK) + '">' + r1 + '</text></g>';
 }
 if (incSubFx) {
-fxTexXml += '<g transform="' + gTrSub + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK * 0.78) + '">' + r2 + '</text></g>';
+fxTexXml += '<g transform="' + gTrSub + '"' + tyTexFlt + '><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK * 0.78) + '">' + r2 + '</text></g>';
 }
 }
 if (rimOpK > 0.03) {
@@ -5939,7 +6118,11 @@ wallBounceXml +
 '<!-- Tafla Stali + Własna Tekstura / 12 Tekstur + Maski PVD + Refleksy -->' +
 '<g opacity="' + f2(clamp(S.alpha / 100, 0.1, 1)) + '">' +
 '<path fill="' + basePlateCol + '" d="' + dPlate + '"/>' +
-(texUri && S.texOp > 0 ? '<path fill="url(#' + id('ptex') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '" d="' + dPlate + '"/>' : '') +
+(texUri && S.texOp > 0
+  ? (plTexFilterAttr
+      ? '<g clip-path="url(#' + id('cplate') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '"><path fill="url(#' + id('ptex') + ')"' + plTexFilterAttr + ' d="' + dPlate + '"/></g>'
+      : '<path fill="url(#' + id('ptex') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '" d="' + dPlate + '"/>')
+  : '') +
 plateShadeXml +
 (S.pvdOp > 0 ? '<path fill="' + pvdCol + '" opacity="' + pvdAlpha + '" style="mix-blend-mode:' + pvdBlendCss + '" d="' + dPlate + '"/>' : '') +
 (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlate + '"/>' : '') +
@@ -7295,6 +7478,32 @@ makeSlider({ label: 'Nasycenie (S)', min: 0, max: 100, step: 1, get: () => st.le
 makeSlider({ label: 'Jasność Koloru (L)', min: 20, max: 80, step: 1, get: () => st.led.l, set: v => { st.led.l = v; st.led.hex = hslToHex(st.led.h, st.led.s, st.led.l); }, unit: '%' })
 );
 swBox.appendChild(hslGrid);
+const texSyncQuickRow = el('div', 'pt-1 border-t border-white/10 flex flex-wrap items-center justify-between gap-1.5');
+const texSyncChk = makeCheckTile(
+'🎨 Dopasuj też Kolor Dodatków / Linii na Teksturze do Diody LED',
+() => st.steel.texColorMode === 'syncLed',
+val => {
+st.factoryId = 'custom';
+st.steel.texColorMode = val ? 'syncLed' : 'orig';
+if (val && st.frame && st.frame.outerTexOn && st.frame.outerTexSource !== 'syncPlate' && st.frame.outerTexColorMode === 'orig') {
+st.frame.outerTexColorMode = 'syncLed';
+}
+},
+() => st.steel.texColorMode === 'syncLed' ? 'AUTO POD LED' : (st.steel.texColorMode === 'custom' ? 'WŁASNY KOLOR' : (st.steel.texColorMode === 'invertHue' || st.steel.texColorMode === 'invertRgb' ? 'ODWRÓCONY' : 'ORYGINAŁ')),
+{
+editLabel: '✎ Kolor Tekstury',
+onEdit: () => {
+ui.tab = 3;
+ui.openSec[3] = ui.focusMode ? ['t3_s1'] : Array.from(new Set([...(ui.openSec[3] || []), 't3_s1']));
+document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 3));
+buildActiveTab();
+scrollAndFlashTargets(['tex-recolor-card']);
+}
+}
+);
+texSyncChk.classList.add('w-full');
+texSyncQuickRow.appendChild(texSyncChk);
+swBox.appendChild(texSyncQuickRow);
 body.appendChild(swBox);
 const coreChecks = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
 [
@@ -8627,6 +8836,140 @@ bSlimMem.style.display = rawLen > 140000 ? 'inline-flex' : 'none';
 });
 texInfoRow.append(texInfoTxt, bSlimMem);
 body.appendChild(texInfoRow);
+
+const recCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/55');
+recCard.id = 'tex-recolor-card';
+const recHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+recHead.appendChild(el('span', 'text-xs font-extrabold text-emerald-300', '🎨 Kolor Dodatków / Linii na Teksturze i Odwracanie Kolorów:'));
+const recStatusBadge = el('span', 'mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-200 border border-emerald-400/35');
+onSync(() => {
+const m = st.steel.texColorMode || 'orig';
+const mapLbl = {
+orig: '🗄 Oryginał 1:1',
+syncLed: '🔗 Sync z Diodą LED',
+custom: '🎨 Własny Kolor',
+invertHue: '🔄 Odwrócona Barwa 180°',
+invertRgb: '🌗 Pełny Negatyw RGB'
+};
+recStatusBadge.textContent = mapLbl[m] || 'Aktywny';
+});
+recHead.appendChild(recStatusBadge);
+recCard.appendChild(recHead);
+recCard.appendChild(el('div', 'text-[10.5px] text-slate-300 leading-snug', 'Zmienia wyłącznie kolorowe linie i wzory na wgranej teksturze (np. pomarańczowe linie na zielone pod diodę LED), zostawiając czarne i grafitowe tło w 100% czarne. Działa też na ramce przy Sync 1:1.'));
+
+const recModesGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
+[
+{ id: 'orig', lbl: '🗄 Oryginał z Pliku' },
+{ id: 'syncLed', lbl: '🔗 Dopasuj do Diody LED' },
+{ id: 'custom', lbl: '🎨 Własny Kolor Dodatków' },
+{ id: 'invertHue', lbl: '🔄 Odwróć Kolor (180°)' },
+{ id: 'invertRgb', lbl: '🌗 Pełny Negatyw RGB' }
+].forEach(rm => {
+const b = el('button', 'pill-btn !text-[10.5px]', esc(rm.lbl));
+b.type = 'button';
+b.addEventListener('click', () => {
+st.factoryId = 'custom';
+st.steel.texColorMode = rm.id;
+if (rm.id === 'orig') {
+st.steel.texHueShift = 0;
+st.steel.texSatPct = 100;
+st.steel.texBrightPct = 100;
+st.steel.texContrastPct = 100;
+}
+syncUI(); schedulePreview();
+});
+onSync(() => b.classList.toggle('on', (st.steel.texColorMode || 'orig') === rm.id));
+recModesGrid.appendChild(b);
+});
+recCard.appendChild(recModesGrid);
+
+const recCustomRow = el('div', 'subcard p-2 space-y-1.5 border border-white/10');
+const recPickTop = el('div', 'flex flex-wrap items-center justify-between gap-2');
+recPickTop.appendChild(makeColorChip('🎨 Docelowy Kolor Dodatków', () => {
+return (st.steel.texColorMode === 'syncLed') ? st.led.hex : (st.steel.texColorTargetHex || '#16c777');
+}, hx => {
+st.factoryId = 'custom';
+st.steel.texColorMode = 'custom';
+st.steel.texColorTargetHex = hx;
+}, () => st.steel.texColorMode === 'custom'));
+
+const recQuickSwatches = el('div', 'flex flex-wrap items-center gap-1.5');
+LED_SWATCHES_12.forEach(sw => {
+const sb = el('button', 'w-6 h-6 rounded-full border cursor-pointer shrink-0 transition-transform');
+sb.type = 'button';
+sb.title = sw.name + ' (' + sw.hex.toUpperCase() + ')';
+sb.style.background = sw.hex;
+sb.addEventListener('click', () => {
+st.factoryId = 'custom';
+st.steel.texColorMode = 'custom';
+st.steel.texColorTargetHex = sw.hex;
+syncUI(); schedulePreview();
+});
+onSync(() => {
+const act = st.steel.texColorMode === 'custom' && (st.steel.texColorTargetHex || '').toLowerCase() === sw.hex.toLowerCase();
+sb.style.borderColor = act ? '#34d399' : 'rgba(255,255,255,0.32)';
+sb.style.boxShadow = act ? ('0 0 0 2px #07090c, 0 0 10px ' + sw.hex) : 'none';
+});
+recQuickSwatches.appendChild(sb);
+});
+recPickTop.appendChild(recQuickSwatches);
+recCustomRow.appendChild(recPickTop);
+
+const recBaseRow = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10');
+const bAutoBase = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]');
+bAutoBase.type = 'button';
+bAutoBase.addEventListener('click', () => {
+st.steel.texBaseAuto = !(st.steel.texBaseAuto !== false);
+syncUI(); schedulePreview();
+});
+const baseColorChip = makeColorChip('🎯 Kolor Bazowy na Pliku', () => {
+return (st.steel.texBaseAuto !== false && st.steel.customUri)
+  ? getDetectedTexAccentHex(st.steel.customUri, st.steel.texBaseHex || '#f08210')
+  : (st.steel.texBaseHex || '#f08210');
+}, hx => {
+st.steel.texBaseAuto = false;
+st.steel.texBaseHex = hx;
+}, () => st.steel.texBaseAuto === false);
+onSync(() => {
+const isAuto = st.steel.texBaseAuto !== false;
+const detHex = st.steel.customUri ? getDetectedTexAccentHex(st.steel.customUri, st.steel.texBaseHex || '#f08210') : (st.steel.texBaseHex || '#f08210');
+bAutoBase.textContent = isAuto ? ('✓ Auto-Wykryto na Pliku: ' + detHex.toUpperCase()) : 'Ręczny Kolor Bazowy Pliku';
+bAutoBase.classList.toggle('gold-on', isAuto);
+});
+recBaseRow.append(bAutoBase, baseColorChip);
+recCustomRow.appendChild(recBaseRow);
+recCard.appendChild(recCustomRow);
+
+const recSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+recSliders.append(
+makeSlider({
+label: 'Obrót / Korekta Barwy Dodatków (Hue)', min: -180, max: 180, step: 2, hi: true,
+get: () => num(st.steel.texHueShift, 0),
+set: v => { st.factoryId = 'custom'; st.steel.texHueShift = v; },
+format: v => (v > 0 ? '+' : '') + v + '°'
+}),
+makeSlider({
+label: 'Nasycenie Dodatków (0% = Srebrne Linie)', min: 0, max: 220, step: 5, hi: true,
+get: () => num(st.steel.texSatPct, 100),
+set: v => { st.factoryId = 'custom'; st.steel.texSatPct = v; },
+format: v => v === 0 ? '0% (Czyste Srebro)' : (v + '%')
+}),
+makeSlider({
+label: 'Jasność Linii i Tekstury', min: 35, max: 190, step: 3,
+get: () => num(st.steel.texBrightPct, 100),
+set: v => { st.factoryId = 'custom'; st.steel.texBrightPct = v; },
+unit: '%'
+}),
+makeSlider({
+label: 'Kontrast Dodatków na Tle', min: 50, max: 190, step: 3,
+get: () => num(st.steel.texContrastPct, 100),
+set: v => { st.factoryId = 'custom'; st.steel.texContrastPct = v; },
+unit: '%'
+})
+);
+recCard.appendChild(recSliders);
+body.appendChild(recCard);
+
 const texGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
 TEXTURES_9.forEach(tx => {
 const b = el('button', 'p-2 rounded-xl border text-left cursor-pointer transition-all');
@@ -9483,6 +9826,85 @@ unit: '%'
 })
 );
 outTexCard.appendChild(otSliders);
+
+const otRecBox = el('div', 'subcard p-2 space-y-2 border border-emerald-400/40 mt-1');
+const otRecTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+otRecTop.appendChild(el('span', 'text-[11px] font-extrabold text-emerald-300', '🎨 Kolor Dodatków i Odwracanie Tekstury na Ramce Zewnętrznej:'));
+const bJumpPlRec = el('button', 'chk-edit-btn', '✎ Pełny Mikser Koloru Tekstury');
+bJumpPlRec.type = 'button';
+bJumpPlRec.addEventListener('click', () => {
+ui.tab = 3;
+ui.openSec[3] = ui.focusMode ? ['t3_s1'] : Array.from(new Set([...(ui.openSec[3] || []), 't3_s1']));
+document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 3));
+buildActiveTab();
+scrollAndFlashTargets(['tex-recolor-card']);
+});
+otRecTop.appendChild(bJumpPlRec);
+otRecBox.appendChild(otRecTop);
+
+const otRecModes = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+[
+{ id: 'syncPlate', lbl: '🔗 Jak na Blaszce (Sync)' },
+{ id: 'orig', lbl: '🗄 Oryginał Pliku' },
+{ id: 'syncLed', lbl: '💡 Dopasuj do Diody LED' },
+{ id: 'custom', lbl: '🎨 Własny Kolor Ramki' },
+{ id: 'invertHue', lbl: '🔄 Odwróć Kolor (180°)' },
+{ id: 'invertRgb', lbl: '🌗 Pełny Negatyw RGB' }
+].forEach(md => {
+const b = el('button', 'pill-btn !text-[10.5px]', esc(md.lbl));
+b.type = 'button';
+b.addEventListener('click', () => {
+ensureOutTex();
+if (st.frame.outerTexSource === 'syncPlate' && md.id !== 'syncPlate') {
+st.steel.texColorMode = md.id;
+st.frame.outerTexColorMode = 'syncPlate';
+} else {
+st.frame.outerTexColorMode = md.id;
+}
+syncUI(); schedulePreview();
+});
+onSync(() => {
+const effM = (st.frame.outerTexSource === 'syncPlate' && (st.frame.outerTexColorMode || 'syncPlate') === 'syncPlate')
+  ? (st.steel.texColorMode || 'orig')
+  : (st.frame.outerTexColorMode || 'syncPlate');
+const act = st.frame.outerTexSource === 'syncPlate'
+  ? (md.id === 'syncPlate' ? false : effM === md.id)
+  : ((st.frame.outerTexColorMode || 'syncPlate') === md.id);
+b.classList.toggle('on', act || (st.frame.outerTexSource === 'syncPlate' && md.id === 'syncPlate' && (st.frame.outerTexColorMode || 'syncPlate') === 'syncPlate'));
+});
+otRecModes.appendChild(b);
+});
+otRecBox.appendChild(otRecModes);
+
+const otRecCustomLine = el('div', 'flex flex-wrap items-center justify-between gap-2');
+otRecCustomLine.appendChild(makeColorChip('🎨 Własny Kolor Dodatków Ramki', () => {
+if (st.frame.outerTexSource === 'syncPlate') return st.steel.texColorTargetHex || st.led.hex;
+return st.frame.outerTexColorHex || st.led.hex;
+}, hx => {
+ensureOutTex();
+if (st.frame.outerTexSource === 'syncPlate') {
+st.steel.texColorMode = 'custom';
+st.steel.texColorTargetHex = hx;
+st.frame.outerTexColorMode = 'syncPlate';
+} else {
+st.frame.outerTexColorMode = 'custom';
+st.frame.outerTexColorHex = hx;
+}
+}));
+const otHueSlider = makeSlider({
+label: 'Obrót Barwy Tekstury Ramki (Hue)', min: -180, max: 180, step: 2,
+get: () => st.frame.outerTexSource === 'syncPlate' ? num(st.steel.texHueShift, 0) : num(st.frame.outerTexHueShift, 0),
+set: v => {
+ensureOutTex();
+if (st.frame.outerTexSource === 'syncPlate') { st.steel.texHueShift = v; }
+else { if ((st.frame.outerTexColorMode || 'syncPlate') === 'syncPlate') st.frame.outerTexColorMode = 'orig'; st.frame.outerTexHueShift = v; }
+},
+format: v => (v > 0 ? '+' : '') + v + '°'
+});
+otHueSlider.classList.add('flex-1', 'min-w-[210px]');
+otRecCustomLine.appendChild(otHueSlider);
+otRecBox.appendChild(otRecCustomLine);
+outTexCard.appendChild(otRecBox);
 body.appendChild(outTexCard);
 
 const outMaskCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35 mt-1');
@@ -11281,7 +11703,11 @@ const keepOt = {
   outerTexCustomUri: st.frame.outerTexCustomUri, outerTexCustomName: st.frame.outerTexCustomName,
   outerTexOp: st.frame.outerTexOp, outerTexScale: st.frame.outerTexScale, outerTexRot: st.frame.outerTexRot,
   outerTexDark: st.frame.outerTexDark, outerTexBlend: st.frame.outerTexBlend, outerTexZone: st.frame.outerTexZone,
-  outerTexKeepBevel: st.frame.outerTexKeepBevel
+  outerTexKeepBevel: st.frame.outerTexKeepBevel,
+  outerTexColorMode: st.frame.outerTexColorMode, outerTexColorHex: st.frame.outerTexColorHex,
+  outerTexBaseAuto: st.frame.outerTexBaseAuto, outerTexBaseHex: st.frame.outerTexBaseHex,
+  outerTexHueShift: st.frame.outerTexHueShift, outerTexSatPct: st.frame.outerTexSatPct,
+  outerTexBrightPct: st.frame.outerTexBrightPct, outerTexContrastPct: st.frame.outerTexContrastPct
 };
 const keepPs = { on: st.steel.plateShadeOn, op: st.steel.plateShadeOp, mode: st.steel.plateShadeMode, pos: st.steel.plateShadePos };
 st.factoryId = pt.id;
@@ -11335,13 +11761,18 @@ card.addEventListener('click', () => {
 const keepTypo = clone(st.typo);
 const keepShape = clone(st.shape);
 const keepCustomTex = st.steel.customUri;
+const keepCustomName = st.steel.customName;
 const keepBm = st.brushMask ? clone(st.brushMask) : null;
 const keepOtF = {
   outerTexOn: st.frame.outerTexOn, outerTexSource: st.frame.outerTexSource, outerTexId: st.frame.outerTexId,
   outerTexCustomUri: st.frame.outerTexCustomUri, outerTexCustomName: st.frame.outerTexCustomName,
   outerTexOp: st.frame.outerTexOp, outerTexScale: st.frame.outerTexScale, outerTexRot: st.frame.outerTexRot,
   outerTexDark: st.frame.outerTexDark, outerTexBlend: st.frame.outerTexBlend, outerTexZone: st.frame.outerTexZone,
-  outerTexKeepBevel: st.frame.outerTexKeepBevel
+  outerTexKeepBevel: st.frame.outerTexKeepBevel,
+  outerTexColorMode: st.frame.outerTexColorMode, outerTexColorHex: st.frame.outerTexColorHex,
+  outerTexBaseAuto: st.frame.outerTexBaseAuto, outerTexBaseHex: st.frame.outerTexBaseHex,
+  outerTexHueShift: st.frame.outerTexHueShift, outerTexSatPct: st.frame.outerTexSatPct,
+  outerTexBrightPct: st.frame.outerTexBrightPct, outerTexContrastPct: st.frame.outerTexContrastPct
 };
 st.factoryId = ft.id;
 resetLedOptics3(st);
@@ -11349,7 +11780,7 @@ ft.apply(st);
 if (!ft.useOwnShape) st.shape = keepShape;
 if (ui.keepBrushMask && keepBm) st.brushMask = keepBm;
 if (ui.keepOuterTex) Object.assign(st.frame, keepOtF);
-if (keepCustomTex) st.steel.customUri = keepCustomTex;
+if (keepCustomTex) { st.steel.customUri = keepCustomTex; st.steel.customName = keepCustomName; }
 if (!st.applySampleTextOnTemplate) st.typo = keepTypo;
 else { st.typo.on = true; st.typo.l1 = ft.name.replace(/^#30\s*/, ''); st.typo.l2 = 'SN: SPW-15'; }
 syncUI();
@@ -11849,8 +12280,16 @@ rd.onload = e => {
 const cleanUri = fixDataUriMime(String(e.target.result || ''));
 st.steel.customUri = cleanUri;
 st.steel.customName = f.name;
+st.steel.texBaseAuto = true;
 if (st.steel.texOp < 30) st.steel.texOp = 85;
-preloadCustomImage(cleanUri).then(() => { syncUI(); });
+preloadCustomImage(cleanUri).then(im => {
+if (im) {
+const det = detectImageAccentColor(cleanUri, im);
+if (det && det.hasColor) st.steel.texBaseHex = det.hex;
+}
+syncUI();
+renderStage();
+});
 syncUI();
 schedulePreview();
 toast('Wgrano teksturę blaszki: ' + f.name);
@@ -11869,8 +12308,16 @@ st.frame.outerTexOn = true;
 st.frame.outerTexSource = 'own';
 st.frame.outerTexCustomUri = cleanUri;
 st.frame.outerTexCustomName = f.name;
+st.frame.outerTexBaseAuto = true;
 if (num(st.frame.outerTexOp, 0) < 25) st.frame.outerTexOp = 74;
-preloadCustomImage(cleanUri).then(() => { syncUI(); });
+preloadCustomImage(cleanUri).then(im => {
+if (im) {
+const det = detectImageAccentColor(cleanUri, im);
+if (det && det.hasColor) st.frame.outerTexBaseHex = det.hex;
+}
+syncUI();
+renderStage();
+});
 syncUI();
 schedulePreview();
 toast('Wgrano teksturę ramki zewnętrznej: ' + f.name);
