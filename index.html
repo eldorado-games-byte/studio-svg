@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Lucky Cash & Spin Win — Studio SVG v48 (Oczka Widoczności Warstw 👁 + Osobna Czcionka i Styl Numeru SN + Klikane Warstwy jak w Photoshopie)</title>
+<title>Lucky Cash & Spin Win — Studio SVG v50 (Makieta 1:1 Kształt z Warsztatu W×H×R + Prawdziwe Proporcje + Gładkie Narożniki 360° + Oczka Warstw 👁)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1447,13 +1447,28 @@ body.mode-ios #mk-inspector-pane {
   box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
   z-index: 6;
 }
-.mk-slot svg {
+.mk-slot.is-box-shape .mk-bg-fill svg {
   width: 100%;
   height: 100%;
   display: block;
 }
+.mk-slot.is-native-shape {
+  overflow: visible;
+}
+.mk-slot.is-native-shape .mk-native-media > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.mk-slot.is-native-shape .mk-native-media > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
 
-/* Karta w Szufladzie Katalogu */
+/* Karta w Szufladzie Katalogu — Prawdziwe proporcje W×H×R 1:1 */
 .cat-item-card {
   display: flex;
   align-items: center;
@@ -1474,22 +1489,26 @@ body.mode-ios #mk-inspector-pane {
   transform: scale(0.98);
 }
 .cat-thumb-box {
-  width: 74px;
-  height: 48px;
-  border-radius: 9px;
-  background: #070a10;
-  border: 1px solid rgba(255,255,255,0.10);
+  width: 84px;
+  height: 58px;
+  border-radius: 10px;
+  background: radial-gradient(120% 100% at 50% 30%, #151e30 0%, #070a10 90%);
+  border: 1px solid rgba(255,255,255,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
-  padding: 2px;
+  padding: 3px;
 }
-.cat-thumb-box img {
+.cat-thumb-box img,
+.cat-thumb-box svg {
   max-width: 100%;
   max-height: 100%;
+  width: auto !important;
+  height: auto !important;
   object-fit: contain;
+  display: block;
 }
 
 </style>
@@ -1512,6 +1531,7 @@ body.mode-ios #mk-inspector-pane {
 <input id="mk-cat-pngs-in" type="file" accept="image/*,.svg" multiple class="hidden" />
 <input id="mk-slot-png-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-slot-picto-in" type="file" accept="image/*,.svg" class="hidden" />
+<input id="mk-slot-art-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-bg-file-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-logo-file-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-frameov-file-in" type="file" accept="image/*,.svg" class="hidden" />
@@ -1711,10 +1731,11 @@ body.mode-ios #mk-inspector-pane {
   <section id="mk-phone-pane">
     <div class="w-full px-2.5 py-2 bg-[#0a0f18]/95 border-b border-[#1b283c] flex flex-wrap items-center justify-between gap-1.5 z-10">
       <div id="mk-screen-tabs" class="flex flex-wrap items-center gap-1"></div>
-      <div class="flex items-center gap-1">
-        <button type="button" id="mk-preset-candy" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-pink-500/20 border border-pink-400/50 text-pink-100 cursor-pointer" title="Załaduj jasny układ pastelowy / cukierkowy (jak na zrzutach 1–3)">🍬 Wzór Jasny</button>
-        <button type="button" id="mk-preset-cnc" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-100 cursor-pointer" title="Załaduj ciemny układ stalowy Stealth CNC (jak na zrzutach 4–8)">🔩 Wzór Ciemny CNC</button>
-        <button type="button" id="mk-toggle-grid-shape" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#131d2e] border border-sky-400/45 text-sky-200 cursor-pointer" title="Przełącz kształt kafelków automatów: Kwadratowe vs Poziome">⬜ Kwadraty</button>
+      <div class="flex flex-wrap items-center gap-1">
+        <button type="button" id="mk-preset-candy" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-pink-500/20 border border-pink-400/50 text-pink-100 cursor-pointer" title="Załaduj jasny układ pastelowy / cukierkowy">🍬 Jasny</button>
+        <button type="button" id="mk-preset-cnc" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-100 cursor-pointer" title="Załaduj ciemny układ stalowy Stealth CNC">🔩 Ciemny CNC</button>
+        <button type="button" id="mk-toggle-grid-shape" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/60 text-emerald-100 cursor-pointer" title="Kształt 1:1 z Warsztatu zachowuje dokładne proporcje W×H×R każdego stworzonego elementu bez rozciągania">📐 Kształt 1:1 z Warsztatu</button>
+        <button type="button" id="mk-toggle-grid-cols" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#131d2e] border border-sky-400/45 text-sky-200 cursor-pointer" title="Zmień liczbę kolumn siatki automatów (1, 2 lub 3 kolumny)">▦ 2 Kol.</button>
       </div>
     </div>
 
@@ -5089,6 +5110,10 @@ detectImageAccentColor(uri, im);
 detectArtAlphaInfo(uri, im);
 if (typeof syncUI === 'function') syncUI();
 if (typeof renderStage === 'function') renderStage();
+if (typeof ui !== 'undefined' && ui.mainView === 'mockup' && typeof renderMockupPhoneScreen === 'function') {
+  renderMockupCatalog();
+  renderMockupPhoneScreen();
+}
 resolve(im);
 };
 im.onerror = () => resolve(null);
@@ -6612,8 +6637,8 @@ const cEndObj = advShape ? advCs[(ei + 1) % 4] : null;
 const cEnd = advShape ? cEndObj.span : cCut;
 const uS = vEdge + cStart, uE = ec.fSpan - (vEdge + cEnd);
 const pS = mapUV(ec.key, uS, vEdge);
-if (!advShape || ei === 0) {
-cmds.push((ei === 0 ? 'M ' : 'L ') + f2(pS.x) + ' ' + f2(pS.y));
+if (ei === 0) {
+cmds.push('M ' + f2(pS.x) + ' ' + f2(pS.y));
 }
 edgeRecs[ec.key].forEach(rc => {
 const vFl = rc.dFloorBase + dIn;
@@ -6672,6 +6697,13 @@ return notchedBuilderFn(dClamped);
 const obW = clamp(num(F.outerBevelW, 2.6), 0.5, Math.max(1.2, fW * 0.48));
 const rdW = clamp(num(F.outerRidgeW, 1.1), 0.35, 3.2);
 const dOuter0 = boxOutlinePath(W, H, R, 0, isChamfer, SH);
+const GT = design.glassTile || {};
+const isGlassOn = Boolean(GT.on);
+const isFullGlass = isGlassOn && GT.frameMode !== 'insideCnc';
+const plateBleedPx = (!isFullGlass && innerActive && colW > 0.2 && maxPlateDelta >= 0.45)
+  ? Math.min(0.95, maxPlateDelta * 0.45)
+  : 0;
+const dPlateClip = plateBleedPx > 0.04 ? innerPathAt(Math.max(0, maxPlateDelta - plateBleedPx)) : dPlate;
 const FG = design.frostedGlass || {};
 const isFrostOn = Boolean(FG.on);
 const fgMode = FG.layerMode || 'overAll';
@@ -7651,8 +7683,8 @@ defs.push(
 '<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(0.18 * psK, 0, 0.75)) + '"/>' +
 '</linearGradient>'
 );
-plateShadeXml = (psMode === 'diagOnly' ? '' : '<path fill="url(#' + gPsH + ')" d="' + dPlate + '"/>') +
-'<path fill="url(#' + gPsV + ')" d="' + dPlate + '"/>';
+plateShadeXml = (psMode === 'diagOnly' ? '' : '<path fill="url(#' + gPsH + ')" d="' + dPlateClip + '"/>') +
+'<path fill="url(#' + gPsV + ')" d="' + dPlateClip + '"/>';
 } else if (!S.customUri && (S.texId === 'inoxcnc5' || S.texId === 'champInox6' || S.texId === 'cncStudio7')) {
 const isChamp6 = (S.texId === 'champInox6' || S.texId === 'cncStudio7');
 const isSt7 = S.texId === 'cncStudio7';
@@ -7688,8 +7720,8 @@ defs.push(
 '<stop offset="0%" stop-color="' + (isChamp6 ? '#fffaf0' : '#ffffff') + '" stop-opacity="' + f2(clamp(radOpBase * psK, 0, 0.85)) + '"/>' +
 '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
 );
-plateShadeXml = '<path fill="url(#' + gPsD + ')" d="' + dPlate + '"/>' +
-(psMode === 'diagOnly' ? '' : ('<path fill="url(#' + gPsAn + ')" d="' + dPlate + '"/><path fill="url(#' + gPsR + ')" d="' + dPlate + '"/>')) +
+plateShadeXml = '<path fill="url(#' + gPsD + ')" d="' + dPlateClip + '"/>' +
+(psMode === 'diagOnly' ? '' : ('<path fill="url(#' + gPsAn + ')" d="' + dPlateClip + '"/><path fill="url(#' + gPsR + ')" d="' + dPlateClip + '"/>')) +
 cavityAoXml;
 } else {
 plateShadeXml = cavityAoXml;
@@ -7705,7 +7737,7 @@ defs.push(
 '<stop offset="100%" stop-color="#000000" stop-opacity="' + f2(clamp(botOp, 0, 0.88)) + '"/>' +
 '</linearGradient>'
 );
-plateShadeXml = '<path fill="url(#' + gPs + ')" d="' + dPlate + '"/>';
+plateShadeXml = '<path fill="url(#' + gPs + ')" d="' + dPlateClip + '"/>';
 } else if (!S.customUri && S.texId === 'stealthAnode8' && psK > 0.005) {
 const gPs8V = id('gps8-v'), gPs8D = id('gps8-d');
 defs.push(
@@ -7719,8 +7751,8 @@ defs.push(
 '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.055 * psK, 0, 0.35)) + '"/>' +
 '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
 );
-plateShadeXml = '<path fill="url(#' + gPs8V + ')" d="' + dPlate + '"/>' +
-(psMode === 'diagOnly' ? '' : '<path fill="url(#' + gPs8D + ')" d="' + dPlate + '"/>');
+plateShadeXml = '<path fill="url(#' + gPs8V + ')" d="' + dPlateClip + '"/>' +
+(psMode === 'diagOnly' ? '' : '<path fill="url(#' + gPs8D + ')" d="' + dPlateClip + '"/>');
 }
 const usePlateCush = Boolean(F.plateCushionOn && num(F.plateCushionPwr, 0) > 0) || (innerActive && inStyle === 'cushion3d');
 const pCushK = usePlateCush ? clamp(num(F.plateCushionPwr, inStyle === 'cushion3d' ? 110 : 0) / 100, 0, 1.8) : 0;
@@ -7744,8 +7776,9 @@ defs.push(
 );
 plateCushionXml =
 '<g filter="url(#' + fCuId + ')">' +
-'<path fill="none" stroke="url(#' + gCuBot + ')" stroke-width="' + f2(cW * 2.4) + '" stroke-linejoin="round" d="' + dPlate + '"/>' +
-'<path fill="none" stroke="url(#' + gCuTop + ')" stroke-width="' + f2(cW * 1.35) + '" stroke-linejoin="round" d="' + dPlate + '"/>' +
+(plateBleedPx > 0.04 ? '<path fill="none" stroke="url(#' + gCuBot + ')" stroke-width="' + f2(cW * 2.4 + plateBleedPx * 2.2) + '" stroke-linejoin="round" d="' + dPlateClip + '"/>' : '') +
+'<path fill="none" stroke="url(#' + gCuBot + ')" stroke-width="' + f2(cW * 2.6) + '" stroke-linejoin="round" d="' + dPlate + '"/>' +
+'<path fill="none" stroke="url(#' + gCuTop + ')" stroke-width="' + f2(cW * 1.4) + '" stroke-linejoin="round" d="' + dPlate + '"/>' +
 cushionLedXml +
 '</g>';
 }
@@ -9608,7 +9641,10 @@ const ledLayersOverFrameXml = ledLayersOverFrameRaw ? '<g pointer-events="none">
 let innerFrameXml = '';
 if (innerActive && colW > 0.2) {
 if (inStyle === 'classic30') {
-innerFrameXml = '<path fill-rule="evenodd" fill="url(#' + id('gcol') + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' + emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1c') + '<path fill-rule="evenodd" fill="#0f1214" d="' + dGroove + ' ' + dPlate + '"/>';
+innerFrameXml = '<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + id('gcol') + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' +
+  emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1c') +
+  '<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="#0f1214" d="' + dGroove + ' ' + dPlate + '"/>' +
+  '<path shape-rendering="geometricPrecision" fill="none" stroke="#0a0d0f" stroke-opacity="0.76" stroke-width="0.95" stroke-linejoin="round" d="' + dPlate + '"/>';
 } else {
 const inCtrK = clamp(num(F.innerContrast, 110) / 100, 0.25, 1.85);
 let bHi = F.cHi, bMid = F.cMid, bLo = F.cLo;
@@ -9654,39 +9690,43 @@ defs.push(
 '<stop offset="88%" stop-color="' + mix(icLo, icGrv, 0.55) + '"/>' +
 '<stop offset="100%" stop-color="' + icGrv + '"/></linearGradient>' +
 '<linearGradient id="' + gInCushCr + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
-'<stop offset="0%" stop-color="' + icHi + '" stop-opacity="0.72"/>' +
-'<stop offset="18%" stop-color="' + icHi + '" stop-opacity="0.24"/>' +
-'<stop offset="32%" stop-color="' + icHi + '" stop-opacity="0"/>' +
-'<stop offset="100%" stop-color="' + icHi + '" stop-opacity="0"/></linearGradient>'
+'<stop offset="0%" stop-color="' + icHi + '" stop-opacity="0.74"/>' +
+'<stop offset="18%" stop-color="' + icHi + '" stop-opacity="0.26"/>' +
+'<stop offset="33%" stop-color="' + icHi + '" stop-opacity="0"/>' +
+'<stop offset="46%" stop-color="' + esc(icGrv) + '" stop-opacity="0.38"/>' +
+'<stop offset="78%" stop-color="' + esc(icGrv) + '" stop-opacity="0.78"/>' +
+'<stop offset="100%" stop-color="' + esc(icGrv) + '" stop-opacity="0.92"/></linearGradient>'
 );
 innerFrameXml =
-'<path fill-rule="evenodd" fill="url(#' + gInCush + ')" d="' + dCollarOut + ' ' + dPlate + '"/>' +
+'<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + gInCush + ')" d="' + dCollarOut + ' ' + dPlate + '"/>' +
 emitBrushMaskXml(dCollarOut + ' ' + dPlate, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1cu') +
-'<path fill="none" stroke="url(#' + gInCushCr + ')" stroke-width="1.05" stroke-linejoin="round" d="' + dPlate + '"/>' +
-'<path fill="none" stroke="#050506" stroke-opacity="0.76" stroke-width="0.8" d="' + dCollarOut + '"/>';
+'<path shape-rendering="geometricPrecision" fill="none" stroke="url(#' + gInCushCr + ')" stroke-width="1.15" stroke-linejoin="round" d="' + dPlate + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="#050506" stroke-opacity="0.76" stroke-width="0.8" d="' + dCollarOut + '"/>';
 } else if (inStyle === 'singleChamfer') {
 const dChCrest = innerPathAt(Math.max(0.3, colW - 0.55));
 innerFrameXml =
-'<path fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' +
+'<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dCollarOut + ' ' + dGroove + '"/>' +
 emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1s') +
-'<path fill="none" stroke="#080807" stroke-opacity="0.72" stroke-width="0.9" d="' + dCollarOut + '"/>' +
-'<path fill="none" stroke="url(#' + gInCr1 + ')" stroke-width="1.15" d="' + dChCrest + '"/>' +
-(inGrooveW > 0.15 ? '<path fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dGroove + ' ' + dPlate + '"/>' : '');
+'<path shape-rendering="geometricPrecision" fill="none" stroke="#080807" stroke-opacity="0.72" stroke-width="0.9" d="' + dCollarOut + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="url(#' + gInCr1 + ')" stroke-width="1.15" d="' + dChCrest + '"/>' +
+(inGrooveW > 0.15 ? '<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dGroove + ' ' + dPlate + '"/>' : '') +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="' + esc(icGrv) + '" stroke-opacity="0.76" stroke-width="0.95" stroke-linejoin="round" d="' + dPlate + '"/>';
 } else {
 const splitK = clamp(num(F.innerSplitPct, 66) / 100, 0.2, 0.88);
 const dSplit1 = innerPathAt(colW * (inStyle === 'stepped3d' ? 0.35 : splitK));
 const dGrvEnd = innerPathAt(colW + inGrooveW);
 const cr1W = clamp(colW * 0.25, 0.75, 1.55);
 innerFrameXml =
-'<path fill-rule="evenodd" fill="url(#' + gInSlp1 + ')" d="' + dCollarOut + ' ' + dSplit1 + '"/>' +
-'<path fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dSplit1 + ' ' + dGroove + '"/>' +
+'<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + gInSlp1 + ')" d="' + dCollarOut + ' ' + dSplit1 + '"/>' +
+'<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + gInDck1 + ')" d="' + dSplit1 + ' ' + dGroove + '"/>' +
 emitBrushMaskXml(dCollarOut + ' ' + dGroove, true, BM.inner1On, BM.inner1Op, BM.inner1AngMode, 'in1') +
-'<path fill="none" stroke="#070706" stroke-opacity="0.78" stroke-width="0.85" d="' + dCollarOut + '"/>' +
-'<path fill="none" stroke="url(#' + gInCr1 + ')" stroke-width="' + f2(cr1W) + '" opacity="0.95" d="' + (inStyle === 'stepped3d' ? innerPathAt(colW * 0.88) : dSplit1) + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="#070706" stroke-opacity="0.78" stroke-width="0.85" d="' + dCollarOut + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="url(#' + gInCr1 + ')" stroke-width="' + f2(cr1W) + '" opacity="0.95" d="' + (inStyle === 'stepped3d' ? innerPathAt(colW * 0.88) : dSplit1) + '"/>' +
 (inGrooveW > 0.15
-? '<path fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dGroove + ' ' + dGrvEnd + '"/>' +
-'<path fill="none" stroke="#030302" stroke-opacity="0.85" stroke-width="' + f2(Math.min(1.1, inGrooveW * 0.65)) + '" d="' + innerPathAt(colW + inGrooveW * 0.48) + '"/>'
-: '');
+? '<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dGroove + ' ' + dGrvEnd + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="#030302" stroke-opacity="0.85" stroke-width="' + f2(Math.min(1.1, inGrooveW * 0.65)) + '" d="' + innerPathAt(colW + inGrooveW * 0.48) + '"/>'
+: '') +
+(inBevel2W <= 0.15 ? '<path shape-rendering="geometricPrecision" fill="none" stroke="' + esc(icGrv) + '" stroke-opacity="0.74" stroke-width="0.95" stroke-linejoin="round" d="' + dPlate + '"/>' : '');
 if (inBevel2W > 0.15) {
 defs.push(
 '<linearGradient id="' + gInDck2 + '" x1="' + ix1 + '" y1="' + iy1 + '" x2="' + ix2 + '" y2="' + iy2 + '">' +
@@ -9703,32 +9743,29 @@ const dBev2End = hasRing3 ? innerPathAt(colW + inGrooveW + inBevel2W) : dPlate;
 const dCr2 = innerPathAt(colW + inGrooveW + inBevel2W * 0.34);
 const cr2W = clamp(inBevel2W * 0.44, 0.7, 1.45);
 innerFrameXml +=
-'<path fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrvEnd + ' ' + dBev2End + '"/>' +
+'<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrvEnd + ' ' + dBev2End + '"/>' +
 emitBrushMaskXml(dGrvEnd + ' ' + dBev2End, true, BM.inner2On, BM.inner2Op, BM.inner2AngMode, 'in2') +
-'<path fill="none" stroke="url(#' + gInCr2 + ')" stroke-width="' + f2(cr2W) + '" opacity="0.92" d="' + dCr2 + '"/>' +
-(!hasRing3 ? '<path fill="none" stroke="#0c0b09" stroke-opacity="0.58" stroke-width="0.75" d="' + dPlate + '"/>' : '');
+'<path shape-rendering="geometricPrecision" fill="none" stroke="url(#' + gInCr2 + ')" stroke-width="' + f2(cr2W) + '" opacity="0.92" d="' + dCr2 + '"/>' +
+(!hasRing3 ? '<path shape-rendering="geometricPrecision" fill="none" stroke="#0c0b09" stroke-opacity="0.72" stroke-width="0.95" stroke-linejoin="round" d="' + dPlate + '"/>' : '');
 if (hasRing3) {
 const dGrv2End = innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W);
 const dCr3 = innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W + inBevel3W * 0.34);
 const cr3W = clamp(inBevel3W * 0.42, 0.65, 1.35);
 innerFrameXml +=
 (inGroove2W > 0.15
-? '<path fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dBev2End + ' ' + dGrv2End + '"/>' +
-'<path fill="none" stroke="#030302" stroke-opacity="0.82" stroke-width="' + f2(Math.min(1.0, inGroove2W * 0.65)) + '" d="' + innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W * 0.48) + '"/>'
+? '<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="' + esc(icGrv) + '" d="' + dBev2End + ' ' + dGrv2End + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="#030302" stroke-opacity="0.82" stroke-width="' + f2(Math.min(1.0, inGroove2W * 0.65)) + '" d="' + innerPathAt(colW + inGrooveW + inBevel2W + inGroove2W * 0.48) + '"/>'
 : '') +
-'<path fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrv2End + ' ' + dPlate + '"/>' +
+'<path shape-rendering="geometricPrecision" fill-rule="evenodd" fill="url(#' + gInDck2 + ')" d="' + dGrv2End + ' ' + dPlate + '"/>' +
 emitBrushMaskXml(dGrv2End + ' ' + dPlate, true, BM.inner3On, BM.inner3Op, BM.inner3AngMode, 'in3') +
-'<path fill="none" stroke="url(#' + gInCr2 + ')" stroke-width="' + f2(cr3W) + '" opacity="0.88" d="' + dCr3 + '"/>' +
-'<path fill="none" stroke="#0c0b09" stroke-opacity="0.58" stroke-width="0.75" d="' + dPlate + '"/>';
+'<path shape-rendering="geometricPrecision" fill="none" stroke="url(#' + gInCr2 + ')" stroke-width="' + f2(cr3W) + '" opacity="0.88" d="' + dCr3 + '"/>' +
+'<path shape-rendering="geometricPrecision" fill="none" stroke="#0c0b09" stroke-opacity="0.72" stroke-width="0.95" stroke-linejoin="round" d="' + dPlate + '"/>';
 }
 }
 }
 }
 }
-const GT = design.glassTile || {};
-const isGlassOn = Boolean(GT.on);
-const isFullGlass = isGlassOn && GT.frameMode !== 'insideCnc';
-defs.push('<clipPath id="' + id('cglass') + '"><path d="' + dOuter0 + '"/></clipPath>');
+defs.push('<clipPath id="' + id('cglass') + '"><path shape-rendering="geometricPrecision" d="' + dOuter0 + '"/></clipPath>');
 let glassFullXml = '', glassInsidePlateXml = '';
 if (isGlassOn) {
   const gx = isFullGlass ? ox0 : pBox.x;
@@ -9972,22 +10009,31 @@ if (MA.on && MA.uri) {
     const acx = boxCx + num(MA.ox, 0), acy = boxCy + num(MA.oy, 0);
     const rotA = num(MA.rot, 0);
     const opA = f2(clamp(num(MA.opacity, 100) / 100, 0.05, 1));
+    let effArtW = drawW, effArtH = drawH;
+    if (fitM === 'contain' && imNatA && imNatA.naturalWidth > 0 && imNatA.naturalHeight > 0) {
+      const fitK = Math.min(drawW / imNatA.naturalWidth, drawH / imNatA.naturalHeight);
+      effArtW = Math.max(26, imNatA.naturalWidth * fitK);
+      effArtH = Math.max(26, imNatA.naturalHeight * fitK);
+    }
     if (trackBounds) {
-      let hitW = drawW, hitH = drawH;
-      if (fitM === 'contain' && imNatA && imNatA.naturalWidth > 0 && imNatA.naturalHeight > 0) {
-        const fitK = Math.min(drawW / imNatA.naturalWidth, drawH / imNatA.naturalHeight);
-        hitW = Math.max(26, imNatA.naturalWidth * fitK);
-        hitH = Math.max(26, imNatA.naturalHeight * fitK);
-      }
       stageHits.art = {
-        id: 'art', cx: acx, cy: acy, w: hitW, h: hitH, rot: rotA, canRot: true,
+        id: 'art', cx: acx, cy: acy, w: effArtW, h: effArtH, rot: rotA, canRot: true,
         zOrder: MA.zOrder || 'underText',
         label: '🖼 Obraz PNG',
         meta: 'X:' + Math.round(num(MA.ox, 0)) + ' Y:' + Math.round(num(MA.oy, -8)) + ' • ' + Math.round(num(MA.scalePct, 84)) + '%' + (Math.abs(rotA) > 0.4 ? (' • ' + Math.round(rotA) + '°') : '')
       };
     }
+    const _zOrdChk = MA.zOrder || 'underText';
+    const _mustClipChk = Boolean(MA.clipToTile || _zOrdChk === 'underGlass' || fitM !== 'contain' || insA > 0.25);
+    const _artAlphaInf = imNatA ? detectArtAlphaInfo(rawCleanArt, imNatA) : null;
+    const isFullOpaqueCover = Boolean(
+      _mustClipChk && !wandOn && _artAlphaInf && !_artAlphaInf.hasAlpha &&
+      Math.abs(rotA) < 0.3 &&
+      (acx - effArtW * 0.5) <= (inBox.x + 0.5) && (acx + effArtW * 0.5) >= (inBox.x + inBox.w - 0.5) &&
+      (acy - effArtH * 0.5) <= (inBox.y + 0.5) && (acy + effArtH * 0.5) >= (inBox.y + inBox.h - 0.5)
+    );
     let fltArtAttr = '';
-    if (MA.shadowOn && num(MA.shadowOp, 54) > 0 && fitM === 'contain') {
+    if (MA.shadowOn && num(MA.shadowOp, 54) > 0 && fitM === 'contain' && !isFullOpaqueCover) {
       const fArtId = id('fart-shd');
       const shColA = MA.glowSyncLed ? rawLed : '#070510';
       const shRgb = hexToRgb(shColA);
@@ -10112,9 +10158,9 @@ if (isFrostOn) {
 return '<svg xmlns="http://www.w3.org/2000/svg"' + (trackBounds ? ' data-stage-main="1"' : '') + ' viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
 '<defs>' +
 ((fontImport || animStyle) ? '<style>' + fontImport + animStyle + '</style>' : '') +
-'<clipPath id="' + id('cframe') + '"><path fill-rule="evenodd" clip-rule="evenodd" d="' + dOuter0 + ' ' + dFrameIn + '"/></clipPath>' +
-'<clipPath id="' + id('cplate') + '"><path d="' + dPlate + '"/></clipPath>' +
-'<clipPath id="' + id('cmoat') + '"><path fill-rule="evenodd" clip-rule="evenodd" d="' + dFrameIn + ' ' + dCollarOut + '"/></clipPath>' +
+'<clipPath id="' + id('cframe') + '"><path shape-rendering="geometricPrecision" fill-rule="evenodd" clip-rule="evenodd" d="' + dOuter0 + ' ' + dFrameIn + '"/></clipPath>' +
+'<clipPath id="' + id('cplate') + '"><path shape-rendering="geometricPrecision" d="' + dPlateClip + '"/></clipPath>' +
+'<clipPath id="' + id('cmoat') + '"><path shape-rendering="geometricPrecision" fill-rule="evenodd" clip-rule="evenodd" d="' + dFrameIn + ' ' + dCollarOut + '"/></clipPath>' +
 (texUri ? '<pattern id="' + id('ptex') + '" patternUnits="userSpaceOnUse" x="' + f2(pBox.x) + '" y="' + f2(pBox.y) + '" width="' + patW + '" height="' + patH + '"' + patTr + '><image href="' + texUri + '" x="0" y="0" width="' + patW + '" height="' + patH + '" preserveAspectRatio="none"/></pattern>' : '') +
 '<linearGradient id="' + id('gfr-rim') + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '"><stop offset="0%" stop-color="' + cHi + '"/><stop offset="55%" stop-color="' + cMid + '"/><stop offset="100%" stop-color="' + cLo + '"/></linearGradient>' +
 '<linearGradient id="' + id('gfr-body') + '" x1="' + lx1 + '" y1="' + ly1 + '" x2="' + lx2 + '" y2="' + ly2 + '"><stop offset="0%" stop-color="' + mix(cHi, cMid, 0.35) + '"/><stop offset="52%" stop-color="' + cMid + '"/><stop offset="100%" stop-color="' + mix(cMid, cLo, 0.55) + '"/></linearGradient>' +
@@ -10143,30 +10189,26 @@ outerHaloXml +
     frameBurnXml +
     frameOpticsXml +
     '<!-- Szczelina Obwodowa CAD + Odblask pod Rantem + Poświata Konturu 360° -->' +
-    '<path fill-rule="evenodd" fill="' + esc(gapColor) + '" d="' + dFrameIn + ' ' + dPlate + '"/>' +
+    '<path fill-rule="evenodd" fill="' + esc(gapColor) + '" d="' + dFrameIn + ' ' + dPlateClip + '"/>' +
     (moatXml ? '<g clip-path="url(#' + id('cmoat') + ')">' + moatXml + '</g>' : '') +
     rimGlowSoftXml +
     '<path fill="none" stroke="#020304" stroke-width="1.1" opacity="0.86" d="' + dFrameIn + '"/>' +
     rimCatchXml +
-    '<!-- Ramka Wewnętrzna -->' +
-    innerFrameXml +
-    rimGlowLineXml +
-    wallBounceXml +
-    '<!-- Tafla Stali / Szklista Tafla -->' +
+    '<!-- Tafla Stali / Szklista Tafla (z zakładką antyaliasingową dPlateClip pod kołnierzem) -->' +
     '<g opacity="' + f2(clamp(S.alpha / 100, 0.1, 1)) + '">' +
     (glassInsidePlateXml
       ? glassInsidePlateXml
       : (
-        '<path fill="' + basePlateCol + '" d="' + dPlate + '"/>' +
+        '<path fill="' + basePlateCol + '" d="' + dPlateClip + '"/>' +
         (texUri && S.texOp > 0
           ? (plTexFilterAttr
-              ? '<g clip-path="url(#' + id('cplate') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '"><path fill="url(#' + id('ptex') + ')"' + plTexFilterAttr + ' d="' + dPlate + '"/></g>'
-              : '<path fill="url(#' + id('ptex') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '" d="' + dPlate + '"/>')
+              ? '<g clip-path="url(#' + id('cplate') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '"><path fill="url(#' + id('ptex') + ')"' + plTexFilterAttr + ' d="' + dPlateClip + '"/></g>'
+              : '<path fill="url(#' + id('ptex') + ')" opacity="' + f2(clamp(S.texOp / 100, 0, 1)) + '" d="' + dPlateClip + '"/>')
           : '') +
         plateShadeXml +
-        (S.pvdOp > 0 ? '<path fill="' + pvdCol + '" opacity="' + pvdAlpha + '" style="mix-blend-mode:' + pvdBlendCss + '" d="' + dPlate + '"/>' : '') +
-        (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlate + '"/>' : '') +
-        emitBrushMaskXml(dPlate, false, BM.plateOn, BM.plateOp, BM.plateAngMode, 'plt') +
+        (S.pvdOp > 0 ? '<path fill="' + pvdCol + '" opacity="' + pvdAlpha + '" style="mix-blend-mode:' + pvdBlendCss + '" d="' + dPlateClip + '"/>' : '') +
+        (Number(vigOp) > 0.01 ? '<path fill="url(#' + id('gvig') + ')" d="' + dPlateClip + '"/>' : '') +
+        emitBrushMaskXml(dPlateClip, false, BM.plateOn, BM.plateOp, BM.plateAngMode, 'plt') +
         (!isGlassOn ? machineArtUnderGlassXml : '')
       )
     ) +
@@ -10176,8 +10218,6 @@ outerHaloXml +
     flashlightXml +
     plateEdgeXml +
     '</g>' +
-    (pCushK > 0.25 ? '' : '<path fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.7" d="' + dPlate + '"/>') +
-    plateRimXml +
     '</g>'
   )
 ))) +
@@ -10281,7 +10321,21 @@ outerHaloXml +
     }
   }
 
+  const artIsPopOut = Boolean(MA.on && MA.uri && !(MA.clipToTile || (MA.zOrder || 'underText') === 'underGlass' || (MA.fitMode || 'contain') !== 'contain' || num(MA.insetPx, 0) > 0.25));
+  const collarlessSealXml = (!isFullGlass && (!innerActive || colW <= 0.2))
+    ? '<path shape-rendering="geometricPrecision" fill="none" stroke="' + esc(gapColor) + '" stroke-opacity="0.88" stroke-width="1.05" stroke-linejoin="round" d="' + dPlate + '"/>'
+    : '';
+  const innerBezelOverXml = isFullGlass ? '' : (
+    '<!-- V49: Ramka Wewnętrzna Wektorowa Nad Krawędzią Tafli i PNG -->' +
+    innerFrameXml +
+    collarlessSealXml +
+    rimGlowLineXml +
+    wallBounceXml +
+    (pCushK > 0.25 ? '' : '<path shape-rendering="geometricPrecision" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.75" d="' + dPlate + '"/>') +
+    plateRimXml
+  );
   return (isFrostOn && frostSubBlurAttr ? ('<g' + frostSubBlurAttr + '>' + ledLayersUnderXml + '</g>') : ledLayersUnderXml) +
+    (artIsPopOut ? innerBezelOverXml : '') +
     machineArtUnderXml +
     pictoUnderFrostXml +
     typoUnderFrostXml +
@@ -10290,6 +10344,7 @@ outerHaloXml +
     typoOverFrostXml +
     machineArtOverXml +
     ledLayersOverTextXml +
+    (!artIsPopOut ? innerBezelOverXml : '') +
     ((!isFullGlass || GT.showLedOnGlass) ? ledXml : '') +
     ledLayersOverFrameXml +
     (() => {
@@ -18309,7 +18364,7 @@ setTimeout(() => URL.revokeObjectURL(url), 1200);
 function downloadSvgVariant(slugSuffix, hexOv, pwrOv) {
 const finishDl = fontAssets => {
 const code = compileSvg(st, Object.assign({ uid: 'sw15', isExport: true, hexOv, powerOv: pwrOv }, fontAssets || {}));
-const baseSlug = (isTypoLine1Visible(st) ? st.typo.l1 : (isTypoLine2Visible(st) ? st.typo.l2 : 'spin-win-v48')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
+const baseSlug = (isTypoLine1Visible(st) ? st.typo.l1 : (isTypoLine2Visible(st) ? st.typo.l2 : 'spin-win-v50')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
 const fname = baseSlug + (slugSuffix ? '-' + slugSuffix : '') + '.svg';
 const bytes = new Blob([code]).size;
 downloadFile(fname, code, 'image/svg+xml;charset=utf-8');
@@ -19998,18 +20053,20 @@ function syncPcQuickDock() {
 
 
 // =========================================================================
-// V45: SILNIK KATALOGU ELEMENTÓW + WIRTUALNEJ MAKIETY „LUCKY CASH”
+// V50: SILNIK KATALOGU ELEMENTÓW + WIRTUALNEJ MAKIETY 1:1 „LUCKY CASH”
+//      (Prawdziwe proporcje W×H×R z Warsztatu i PSD bez rozciągania!)
 // =========================================================================
 const MK_STORAGE_KEY = 'sw_v45_lucky_mockup_project';
 
 const PSD_DIMENSIONS_GUIDE = [
+  { grp: 'Dowolny Kafelek z Warsztatu (Tryb 1:1)', dim: 'Twój wymiar W × H × R', note: 'Makieta V50 automatycznie dopasowuje wysokość slotu do proporcji z Warsztatu!' },
   { grp: 'Tło główne ekranu (pod kafelkami)', dim: '1170 × 2532 px', note: 'Pełny ekran iPhone Retina 3x (PNG / WebP)' },
   { grp: 'Ramka ozdobna brzegowa (nakładka)', dim: '1170 × 2532 px', note: 'Środek przezroczysty, leży nad ekranem' },
   { grp: 'Logo / Szyld LUCKY CASH', dim: '960 × 230 px', note: 'Lub kompaktowy 520 × 120 px obok 6 kółek' },
   { grp: '6 okrągłych ikonek nagłówka', dim: '160 × 160 px', note: '1:1 z marginesem 10 px na cień' },
   { grp: 'Duża karta punktu (Kino Kołobrzeg)', dim: '1080 × 350 px', note: 'Miejsce na nazwę punktu, datę i suwak postępu' },
   { grp: '3 kafelki statusów (Wpisz/Odczytaj/Gotowe)', dim: '360 × 196 px', note: 'Lub pigułka 360 × 130 px • Licznik w prawym rogu' },
-  { grp: 'Kafelek automatu — Kwadratowy (Jasny)', dim: '520 × 540 px', note: 'Osobny piktogram maszyny w środku: 280 × 280 px' },
+  { grp: 'Kafelek automatu — Poduszka / Kwadrat', dim: '520 × 402 lub 520 × 540 px', note: 'Zachowuje 1:1 promień R, grafikę PNG i napis 3D z Warsztatu' },
   { grp: 'Kafelek automatu — Poziomy CNC (Ciemny)', dim: '560 × 264 px', note: 'Zgodny 1:1 ze Studiem SVG' },
   { grp: 'Duże okno podglądu maszyny 3D na dole', dim: '1040 × 960 px', note: 'Wycięta maszyna 3D PNG do środka: 800 × 900 px' },
   { grp: '3 małe przyciski (Zapisz CSV / Kopie / Rozlicz)', dim: '350 × 130 px', note: 'Rząd 3 przycisków nad dolnym dokiem' },
@@ -20028,93 +20085,123 @@ function makeStudioPresetState(mutatorFn) {
   return s;
 }
 
+function formatShapeTag(s) {
+  if (!s || !s.shape) return '';
+  return Math.round(num(s.shape.w, 560)) + '×' + Math.round(num(s.shape.h, 264)) + ' • R' + f2(num(s.shape.r, 40));
+}
+
 function buildStarterCatalog12() {
   return [
     {
-      id: 'cat_candy_mint_sq', name: 'Pastel Mięta Kwadrat', cat: 'tile', kind: 'studio', psd: '520×540 px',
+      id: 'cat_candy_mint_sq', name: 'Pastel Mięta Kwadrat', cat: 'tile', kind: 'studio', psd: '380×392 • R66',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'softArch', '#a7f3d0', '#6ee7b7', 380, 392, 66, false);
         s.frame.dropShadowPwr = 38;
       })
     },
     {
-      id: 'cat_candy_cream_sq', name: 'Pastel Wanilia-Róż Kwadrat', cat: 'tile', kind: 'studio', psd: '520×540 px',
+      id: 'cat_candy_cream_sq', name: 'Pastel Wanilia-Róż Kwadrat', cat: 'tile', kind: 'studio', psd: '380×392 • R66',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'sparkleWave', '#fef08a', '#fbcfe8', 380, 392, 66, false);
         s.frame.dropShadowPwr = 38;
       })
     },
     {
-      id: 'cat_candy_pink_sq', name: 'Pastel Różowy Szklisty', cat: 'tile', kind: 'studio', psd: '520×540 px',
+      id: 'cat_candy_pink_sq', name: 'Pastel Różowy Szklisty', cat: 'tile', kind: 'studio', psd: '380×392 • R66',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'sparkleWave', '#fbcfe8', '#f9a8d4', 380, 392, 66, false);
         s.frame.dropShadowPwr = 38;
       })
     },
     {
-      id: 'cat_candy_lav_card', name: 'Karta Punktu Lawenda Szkło', cat: 'card', kind: 'studio', psd: '1080×350 px',
+      id: 'cat_candy_pillow_520', name: 'Poduszka Pastel 520×402 R112', cat: 'tile', kind: 'studio', psd: '520×402 • R112',
       state: makeStudioPresetState(s => {
-        applyGlassPresetHelper(s, 'softArch', '#f3e8ff', '#ddd6fe', 600, 215, 48, false);
+        applyGlassPresetHelper(s, 'softArch', '#cbecd7', '#a4dbbb', 520, 402, 112, false);
+        s.frame.dropShadowPwr = 38;
+      })
+    },
+    {
+      id: 'cat_candy_lav_card', name: 'Karta Punktu Lawenda Szkło', cat: 'card', kind: 'studio', psd: '600×195 • R48',
+      state: makeStudioPresetState(s => {
+        applyGlassPresetHelper(s, 'softArch', '#f3e8ff', '#ddd6fe', 600, 195, 48, false);
         s.frame.dropShadowPwr = 36;
       })
     },
     {
-      id: 'cat_candy_pill_blue', name: 'Przycisk Pastel Błękit', cat: 'btn', kind: 'studio', psd: '360×196 px',
+      id: 'cat_candy_pill_blue', name: 'Przycisk Pastel Błękit', cat: 'btn', kind: 'studio', psd: '360×190 • R52',
       state: makeStudioPresetState(s => {
-        applyGlassPresetHelper(s, 'softArch', '#ddd6fe', '#bfdbfe', 420, 220, 56, false);
+        applyGlassPresetHelper(s, 'softArch', '#ddd6fe', '#bfdbfe', 360, 190, 52, false);
       })
     },
     {
-      id: 'cat_candy_pill_rose', name: 'Przycisk Pastel Róż', cat: 'btn', kind: 'studio', psd: '360×196 px',
+      id: 'cat_candy_pill_rose', name: 'Przycisk Pastel Róż', cat: 'btn', kind: 'studio', psd: '360×190 • R52',
       state: makeStudioPresetState(s => {
-        applyGlassPresetHelper(s, 'softArch', '#fce7f3', '#fbcfe8', 420, 220, 56, false);
+        applyGlassPresetHelper(s, 'softArch', '#fce7f3', '#fbcfe8', 360, 190, 52, false);
       })
     },
     {
-      id: 'cat_candy_circle', name: 'Kółko Nagłówka Pastel 1:1', cat: 'icon', kind: 'studio', psd: '160×160 px',
+      id: 'cat_candy_dock_mint', name: 'Dok Dolny Mięta 360×248', cat: 'btn', kind: 'studio', psd: '360×248 • R54',
+      state: makeStudioPresetState(s => {
+        applyGlassPresetHelper(s, 'softArch', '#a7f3d0', '#6ee7b7', 360, 248, 54, false);
+      })
+    },
+    {
+      id: 'cat_candy_dock_cream', name: 'Dok Dolny Wanilia 360×248', cat: 'btn', kind: 'studio', psd: '360×248 • R54',
+      state: makeStudioPresetState(s => {
+        applyGlassPresetHelper(s, 'sparkleWave', '#fef08a', '#fbcfe8', 360, 248, 54, false);
+      })
+    },
+    {
+      id: 'cat_candy_dock_pink', name: 'Dok Dolny Róż 360×248', cat: 'btn', kind: 'studio', psd: '360×248 • R54',
+      state: makeStudioPresetState(s => {
+        applyGlassPresetHelper(s, 'sparkleWave', '#fbcfe8', '#f9a8d4', 360, 248, 54, false);
+      })
+    },
+    {
+      id: 'cat_candy_circle', name: 'Kółko Nagłówka Pastel 1:1', cat: 'icon', kind: 'studio', psd: '240×240 • R120',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'candyComma', '#fbcfe8', '#e9d5ff', 240, 240, 120, false);
       })
     },
     {
-      id: 'cat_matte_white_pill', name: 'Biała Matowa Pigułka #1', cat: 'btn', kind: 'studio', psd: '350×130 px',
+      id: 'cat_matte_white_pill', name: 'Biała Matowa Pigułka #1', cat: 'btn', kind: 'studio', psd: '460×172 • R52',
       state: makeStudioPresetState(s => {
-        applyGlassPresetHelper(s, 'softMatteLight', '#f8fafc', '#e2e8f0', 460, 176, 52, false);
+        applyGlassPresetHelper(s, 'softMatteLight', '#f8fafc', '#e2e8f0', 460, 172, 52, false);
       })
     },
     {
-      id: 'cat_cnc_stealth8', name: 'Stealth Anoda 3D Bursztyn', cat: 'tile', kind: 'studio', psd: '560×264 px',
+      id: 'cat_cnc_stealth8', name: 'Stealth Anoda 3D Bursztyn', cat: 'tile', kind: 'studio', psd: '560×264 • R39.5',
       state: makeStudioPresetState(s => {
         PHOTO_TEMPLATES_8.find(x => x.id === 'p14').apply(s);
       })
     },
     {
-      id: 'cat_cnc_inox5', name: 'Srebrny Inox Podwójna CNC', cat: 'tile', kind: 'studio', psd: '560×264 px',
+      id: 'cat_cnc_inox5', name: 'Srebrny Inox Podwójna CNC', cat: 'tile', kind: 'studio', psd: '560×257 • R43',
       state: makeStudioPresetState(s => {
         PHOTO_TEMPLATES_8.find(x => x.id === 'p09').apply(s);
       })
     },
     {
-      id: 'cat_cnc_dark_card', name: 'Ciemna Karta Modala / Dok', cat: 'card', kind: 'studio', psd: '1020×220 px',
+      id: 'cat_cnc_dark_card', name: 'Ciemna Karta Modala / Dok', cat: 'card', kind: 'studio', psd: '520×220 • R42',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'softMatteDeep', '#1e293b', '#0f172a', 520, 220, 42, false);
         s.glassTile.matteLumAdj = -20;
       })
     },
     {
-      id: 'cat_cta_sky', name: 'Przycisk Akcji Błękitny CTA', cat: 'btn', kind: 'studio', psd: '1020×168 px',
+      id: 'cat_cta_sky', name: 'Przycisk Akcji Błękitny CTA', cat: 'btn', kind: 'studio', psd: '580×148 • R38',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'softArch', '#38bdf8', '#0284c7', 580, 148, 38, false);
       })
     },
     {
-      id: 'cat_cta_amber', name: 'Przycisk Akcji Bursztyn CTA', cat: 'btn', kind: 'studio', psd: '280×124 px',
+      id: 'cat_cta_amber', name: 'Przycisk Akcji Bursztyn CTA', cat: 'btn', kind: 'studio', psd: '360×156 • R38',
       state: makeStudioPresetState(s => {
-        applyGlassPresetHelper(s, 'softArch', '#fbbf24', '#d97706', 360, 160, 38, false);
+        applyGlassPresetHelper(s, 'softArch', '#fbbf24', '#d97706', 360, 156, 38, false);
       })
     },
     {
-      id: 'cat_cnc_circle', name: 'Kółko Nagłówka Ciemne CNC', cat: 'icon', kind: 'studio', psd: '160×160 px',
+      id: 'cat_cnc_circle', name: 'Kółko Nagłówka Ciemne CNC', cat: 'icon', kind: 'studio', psd: '240×240 • R120',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'softMatteDeep', '#27303f', '#131822', 240, 240, 120, false);
       })
@@ -20122,9 +20209,8 @@ function buildStarterCatalog12() {
   ];
 }
 
-// Pełna definicja wszystkich slotów Lucky Cash z 4 ekranów ze zrzutów użytkownika
+// Pełna definicja wszystkich slotów Lucky Cash z 4 ekranów
 const LUCKY_SLOTS_SCHEMA = {
-  // Nagłówek 6 okrągłych ikonek
   top_ico_1: { grp: 'top_icons', screen: 'home', name: 'Ikona 1: Motyw / Cukierek', psd: '160 × 160 px', defPic: 'star', l1: '', l2: '', bdg: '' },
   top_ico_2: { grp: 'top_icons', screen: 'home', name: 'Ikona 2: Historia / Kopie', psd: '160 × 160 px', defPic: 'history', l1: '', l2: '', bdg: '' },
   top_ico_3: { grp: 'top_icons', screen: 'home', name: 'Ikona 3: Pobierz / Eksport', psd: '160 × 160 px', defPic: 'download', l1: '', l2: '', bdg: '•' },
@@ -20132,42 +20218,34 @@ const LUCKY_SLOTS_SCHEMA = {
   top_ico_5: { grp: 'top_icons', screen: 'home', name: 'Ikona 5: Dźwięk', psd: '160 × 160 px', defPic: 'speaker', l1: '', l2: '', bdg: '•' },
   top_ico_6: { grp: 'top_icons', screen: 'home', name: 'Ikona 6: Ustawienia', psd: '160 × 160 px', defPic: 'gear', l1: '', l2: '', bdg: '' },
 
-  // Duża Karta Punktu
   venue_card: { grp: 'venue', screen: 'home', name: 'Karta Punktu (Kino Kołobrzeg)', psd: '1080 × 350 px', defPic: '', l1: 'Kino Kołobrzeg', l2: '19 gru 2026 • 100%', bdg: '3 / 19 gotowe' },
 
-  // Opcjonalny rząd 3 pigułek ze zrzutu #1 (Edytuj / + Automat / Rozlicz)
   qact_edit:   { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: Edytuj', psd: '350 × 126 px', defPic: 'edit', l1: 'Edytuj', l2: '', bdg: '' },
   qact_add:    { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: + Automat', psd: '350 × 126 px', defPic: 'plus', l1: '+ Automat', l2: '', bdg: '' },
   qact_settle: { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: Rozlicz', psd: '350 × 126 px', defPic: 'chart', l1: 'Rozlicz', l2: '', bdg: '' },
 
-  // 3 Kafelki Statusów
-  st_start: { grp: 'status_tabs', screen: 'home', name: 'Status 1: Wpisz start', psd: '360 × 196 px', defPic: 'edit', l1: 'Wpisz start', l2: '', bdg: '12' },
-  st_read:  { grp: 'status_tabs', screen: 'home', name: 'Status 2: Odczytaj', psd: '360 × 196 px', defPic: 'gauge', l1: 'Odczytaj', l2: '', bdg: '4' },
-  st_done:  { grp: 'status_tabs', screen: 'home', name: 'Status 3: Gotowe', psd: '360 × 196 px', defPic: 'check', l1: 'Gotowe', l2: '', bdg: '3' },
+  st_start: { grp: 'status_tabs', screen: 'home', name: 'Status 1: Wpisz start', psd: '360 × 190 px', defPic: 'edit', l1: 'Wpisz start', l2: '', bdg: '12' },
+  st_read:  { grp: 'status_tabs', screen: 'home', name: 'Status 2: Odczytaj', psd: '360 × 190 px', defPic: 'gauge', l1: 'Odczytaj', l2: '', bdg: '4' },
+  st_done:  { grp: 'status_tabs', screen: 'home', name: 'Status 3: Gotowe', psd: '360 × 190 px', defPic: 'check', l1: 'Gotowe', l2: '', bdg: '3' },
 
-  // Siatka Automatów (2 kolumny)
-  m_winnertime:  { grp: 'machines', screen: 'home', name: 'Automat 1: Winner Time', psd: '520×540 lub 560×264 px', defPic: 'clock', l1: 'Winner Time', l2: 'SN: WT-01', bdg: '●' },
-  m_spinwin:     { grp: 'machines', screen: 'home', name: 'Automat 2: Spin Win', psd: '520×540 lub 560×264 px', defPic: 'wheel', l1: 'Spin Win', l2: 'SN: SPW-01', bdg: '●' },
-  m_luckystar:   { grp: 'machines', screen: 'home', name: 'Automat 3: Lucky Star', psd: '520×540 lub 560×264 px', defPic: 'star', l1: 'Lucky Star', l2: 'SN: LS-01', bdg: '' },
-  m_skycarnival: { grp: 'machines', screen: 'home', name: 'Automat 4: Sky Carnival', psd: '520×540 lub 560×264 px', defPic: 'tent', l1: 'Sky Carnival', l2: 'SN: SC-01', bdg: '✓' },
-  m_teddy2go:    { grp: 'machines', screen: 'home', name: 'Automat 5: Teddy2Go', psd: '520×540 lub 560×264 px', defPic: 'teddy', l1: 'Teddy2Go', l2: 'SN: T2G-01', bdg: '●' },
-  m_cymbergaj:   { grp: 'machines', screen: 'home', name: 'Automat 6: Cymbergaj', psd: '520×540 lub 560×264 px', defPic: 'puck', l1: 'Cymbergaj', l2: 'SN: CYM-01', bdg: '✓' },
-  m_bujak:       { grp: 'machines', screen: 'home', name: 'Automat 7: Bujak', psd: '520×540 lub 560×264 px', defPic: 'car', l1: 'Bujak', l2: 'SN: B-04 x5', bdg: '' },
+  m_winnertime:  { grp: 'machines', screen: 'home', name: 'Automat 1: Winner Time', psd: 'Dowolny W×H z Warsztatu', defPic: 'clock', l1: 'Winner Time', l2: 'SN: WT-01', bdg: '●' },
+  m_spinwin:     { grp: 'machines', screen: 'home', name: 'Automat 2: Spin Win', psd: 'Dowolny W×H z Warsztatu', defPic: 'wheel', l1: 'Spin Win', l2: 'SN: SPW-01', bdg: '●' },
+  m_luckystar:   { grp: 'machines', screen: 'home', name: 'Automat 3: Lucky Star', psd: 'Dowolny W×H z Warsztatu', defPic: 'star', l1: 'Lucky Star', l2: 'SN: LS-01', bdg: '' },
+  m_skycarnival: { grp: 'machines', screen: 'home', name: 'Automat 4: Sky Carnival', psd: 'Dowolny W×H z Warsztatu', defPic: 'tent', l1: 'Sky Carnival', l2: 'SN: SC-01', bdg: '✓' },
+  m_teddy2go:    { grp: 'machines', screen: 'home', name: 'Automat 5: Teddy2Go', psd: 'Dowolny W×H z Warsztatu', defPic: 'teddy', l1: 'Teddy2Go', l2: 'SN: T2G-01', bdg: '●' },
+  m_cymbergaj:   { grp: 'machines', screen: 'home', name: 'Automat 6: Cymbergaj', psd: 'Dowolny W×H z Warsztatu', defPic: 'puck', l1: 'Cymbergaj', l2: 'SN: CYM-01', bdg: '✓' },
+  m_bujak:       { grp: 'machines', screen: 'home', name: 'Automat 7: Bujak', psd: 'Dowolny W×H z Warsztatu', defPic: 'car', l1: 'Bujak', l2: 'SN: B-04 x5', bdg: '' },
 
-  // Duże Okno Podglądu Wybranego Automatu 3D
-  showcase_frame: { grp: 'showcase', screen: 'home', name: 'Duże Okno Maszyny 3D (Ramka)', psd: '1040 × 960 px (Maszyna w środku: 800×900 px)', defPic: 'tent', l1: 'WINNER TIME 3D', l2: 'Podgląd wybranego automatu', bdg: '' },
+  showcase_frame: { grp: 'showcase', screen: 'home', name: 'Duże Okno Maszyny 3D (Ramka)', psd: '1040 × 960 px (Maszyna: 800×900 px)', defPic: 'tent', l1: 'WINNER TIME 3D', l2: 'Podgląd wybranego automatu', bdg: '' },
 
-  // 3 Małe Przyciski nad Dokiem
   mid_csv:    { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Zapisz CSV', psd: '350 × 130 px', defPic: 'download', l1: 'Zapisz CSV', l2: '', bdg: '' },
   mid_backup: { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Kopie (1,5s)', psd: '350 × 130 px', defPic: 'history', l1: 'Kopie (1,5s)', l2: '', bdg: '' },
   mid_settle: { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Rozlicz pkt', psd: '350 × 130 px', defPic: 'chart', l1: 'Rozlicz pkt', l2: '', bdg: '' },
 
-  // 3 Duże Przyciski Dolnego Doku
   dock_prizes:  { grp: 'bottom_dock', screen: 'home', name: 'Dok 1: Nagrody i serwis', psd: '360 × 248 px', defPic: 'gift', l1: 'Nagrody', l2: 'i serwis', bdg: '' },
   dock_manage:  { grp: 'bottom_dock', screen: 'home', name: 'Dok 2: Zarządzaj', psd: '360 × 248 px', defPic: 'wrench', l1: 'Zarządzaj', l2: '', bdg: '' },
   dock_summary: { grp: 'bottom_dock', screen: 'home', name: 'Dok 3: Podsumowanie', psd: '360 × 248 px', defPic: 'chart', l1: 'Podsumowanie', l2: '', bdg: '' },
 
-  // Ekran 2: Okno Zarządzaj
   mng_edit:   { grp: 'manage_cards', screen: 'manage', name: 'Karta: Edytuj automat', psd: '500 × 240 px', defPic: 'edit', l1: 'Edytuj automat', l2: 'Nazwa, SN, mnożnik, Nayax', bdg: '' },
   mng_add:    { grp: 'manage_cards', screen: 'manage', name: 'Karta: + Dodaj automat', psd: '500 × 240 px', defPic: 'plus', l1: '+ Dodaj automat', l2: 'Wybierz z 23 modeli', bdg: '' },
   mng_start:  { grp: 'manage_cards', screen: 'manage', name: 'Karta: Wpisz start', psd: '500 × 190 px', defPic: 'edit', l1: 'Wpisz start', l2: 'Stany początkowe', bdg: '' },
@@ -20176,7 +20254,6 @@ const LUCKY_SLOTS_SCHEMA = {
   mng_period: { grp: 'manage_wide', screen: 'manage', name: 'Karta: Nowy okres odczytów', psd: '1020 × 200 px', defPic: 'history', l1: 'Nowy okres odczytów na punkcie', l2: 'Przełącz automaty Gotowe ➔ Odczytaj', bdg: '' },
   mng_backup: { grp: 'manage_wide', screen: 'manage', name: 'Karta: Kopia CSV / JSON i Nayax', psd: '1020 × 200 px', defPic: 'download', l1: 'Kopia zapasowa, CSV / JSON i Nayax', l2: 'Eksport tabeli i raporty kartowe', bdg: '' },
 
-  // Ekran 3: Okno Rozliczenie
   stl_tab1:  { grp: 'settle_tabs', screen: 'settle', name: 'Zakładka: 1. Punkt', psd: '320 × 110 px', defPic: '', l1: '1. Punkt', l2: '', bdg: '' },
   stl_tab2:  { grp: 'settle_tabs', screen: 'settle', name: 'Zakładka: 2. Rok 2026', psd: '320 × 110 px', defPic: '', l1: '2. Rok 2026', l2: '', bdg: '' },
   stl_tab3:  { grp: 'settle_tabs', screen: 'settle', name: 'Zakładka: 3. Zdarzenia', psd: '320 × 110 px', defPic: '', l1: '3. Zdarzenia', l2: '', bdg: '' },
@@ -20185,7 +20262,6 @@ const LUCKY_SLOTS_SCHEMA = {
   stl_pdf:   { grp: 'settle_cta', screen: 'settle', name: 'Przycisk: Kwit / PDF dla klienta', psd: '1020 × 168 px', defPic: '', l1: 'Kwit / PDF dla klienta (Udostępnij)', l2: '', bdg: '' },
   stl_close: { grp: 'settle_cards', screen: 'settle', name: 'Karta: Zamknij okres (1,5 s)', psd: '1020 × 230 px', defPic: '', l1: 'Zamknij okres (przepisz liczniki)', l2: 'Przytrzymaj 1,5 s, aby otworzyć nową rundę', bdg: '1,5 s' },
 
-  // Ekran 4: Nagrody i Serwis
   prz_card1: { grp: 'prize_cards', screen: 'prizes', name: 'Karta: Nagroda 1 (brelok)', psd: '1020 × 280 px (Ikona: 128×128)', defPic: 'gift', l1: 'Nagroda 1 — brelok gumowy • 4,00 PLN', l2: 'Dołożono: +0 szt.', bdg: 'Stan: 0 szt.' },
   prz_btn1:  { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Dołóż 10', psd: '280 × 124 px', defPic: '', l1: '+ Dołóż 10', l2: '', bdg: '' },
   prz_card2: { grp: 'prize_cards', screen: 'prizes', name: 'Karta: Banknoty (kwota zł)', psd: '1020 × 280 px (Ikona: 128×128)', defPic: 'cash', l1: 'Banknoty • kwota zł', l2: 'Dołożono: +0 zł', bdg: 'Stan: 0 PLN' },
@@ -20193,6 +20269,8 @@ const LUCKY_SLOTS_SCHEMA = {
   prz_srv:   { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Dodaj 5 zł (Serwis)', psd: '280 × 124 px', defPic: '', l1: '+ Dodaj 5 zł', l2: '', bdg: '' },
   prz_ref:   { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Zwrot', psd: '280 × 124 px', defPic: '', l1: '+ Zwrot', l2: '', bdg: '' }
 };
+
+const DEFAULT_MACHINE_ORDER = ['m_winnertime', 'm_spinwin', 'm_luckystar', 'm_skycarnival', 'm_teddy2go', 'm_cymbergaj', 'm_bujak'];
 
 const GROUP_LABELS_PL = {
   top_icons: '6 Okrągłych Ikonek Nagłówka',
@@ -20215,6 +20293,7 @@ const GROUP_LABELS_PL = {
 function createDefaultMockupProject(themeVariant) {
   const isDark = themeVariant === 'cnc';
   const slots = {};
+  const needsFixedBox = new Set(['showcase_frame', 'stl_table', 'stl_close', 'venue_card', 'mng_venue', 'mng_period', 'mng_backup', 'prz_card1', 'prz_card2']);
   Object.keys(LUCKY_SLOTS_SCHEMA).forEach(sid => {
     const meta = LUCKY_SLOTS_SCHEMA[sid];
     let catId = 'cat_cnc_dark_card';
@@ -20228,7 +20307,7 @@ function createDefaultMockupProject(themeVariant) {
         catId = cycle[Object.keys(slots).length % cycle.length];
       }
       else if (meta.grp === 'mid_actions') catId = 'cat_matte_white_pill';
-      else if (meta.grp === 'bottom_dock') catId = sid === 'dock_prizes' ? 'cat_candy_mint_sq' : (sid === 'dock_manage' ? 'cat_candy_cream_sq' : 'cat_candy_pink_sq');
+      else if (meta.grp === 'bottom_dock') catId = sid === 'dock_prizes' ? 'cat_candy_dock_mint' : (sid === 'dock_manage' ? 'cat_candy_dock_cream' : 'cat_candy_dock_pink');
       else if (meta.grp === 'settle_cta' || meta.grp === 'prize_btns') catId = sid === 'prz_srv' ? 'cat_cta_amber' : 'cat_cta_sky';
       else catId = 'cat_candy_lav_card';
     } else {
@@ -20240,31 +20319,47 @@ function createDefaultMockupProject(themeVariant) {
     slots[sid] = {
       catId,
       mode: 'studio', // 'studio' | 'readyPng'
+      renderMode: 'baseOverlay', // 'workshop1to1' (pełny SVG 1:1 z Warsztatu) | 'baseOverlay' (czysta baza + etykieta HTML)
+      shapeFit: needsFixedBox.has(sid) ? 'slotBox' : 'native', // 'native' (1:1 proporcje W×H z Warsztatu) | 'slotBox' (dopasuj do pudełka makiety)
+      colSpan: 'auto', // 'auto' | 'full'
+      scalePct: 100,
+      hidden: false,
       readyPngUri: '',
       readyPngName: '',
       showOverlayOnPng: false,
+      slotArtUri: '',
+      slotArtName: '',
+      hideWorkshopArt: false,
       l1: meta.l1,
       l2: meta.l2,
+      l1On: Boolean(meta.l1),
+      l2On: Boolean(meta.l2),
       badge: meta.bdg,
+      badgeOn: Boolean(meta.bdg),
       textColor: isDark ? '#f8fafc' : '#181824',
       subColor: isDark ? '#cbd5e1' : '#475569',
-      picMode: meta.defPic ? 'preset' : 'none', // 'none' | 'preset' | 'png'
+      picMode: meta.defPic ? 'preset' : 'none',
       picPreset: meta.defPic || 'clock',
       picUri: '',
       picName: '',
-      picSizePx: meta.grp === 'machines' ? (isDark ? 0 : 54) : (meta.grp === 'top_icons' ? 20 : 22),
+      picSizePx: meta.grp === 'machines' ? (isDark ? 0 : 50) : (meta.grp === 'top_icons' ? 20 : 22),
       fontSizePx: meta.grp === 'machines' ? 14 : 12
     };
   });
 
   return {
+    v50NativeReady: true,
     themeName: isDark ? 'Lucky Cash — Ciemny Stealth CNC' : 'Lucky Cash — Jasny Pastel 3D',
-    activeScreen: 'home', // 'home' | 'manage' | 'settle' | 'prizes'
-    inspTab: 'slot', // 'slot' | 'layers' | 'psd'
+    activeScreen: 'home',
+    inspTab: 'slot',
     catFilter: 'all',
     selectedSlotId: 'm_spinwin',
-    pasteMode: 'readyPng', // 'readyPng' | 'picto'
-    machineGridMode: isDark ? 'horiz' : 'square', // 'square' | 'horiz'
+    pasteMode: 'readyPng',
+    machineGridMode: 'native', // 'native' (Kształt 1:1 z Warsztatu — DOMYŚLNY!) | 'square' | 'horiz'
+    machineCols: 2, // 1 | 2 | 3
+    machineGapPx: 10,
+    machineOrder: DEFAULT_MACHINE_ORDER.slice(),
+    carryTextOnInsert: true,
     showQuickPillsRow: false,
     layers: {
       bgColor1: isDark ? '#272a30' : '#fdf2f8',
@@ -20274,7 +20369,7 @@ function createDefaultMockupProject(themeVariant) {
       bgFit: 'cover',
       bgOp: 100,
       bgFixed: true,
-      headerLayout: 'compact', // 'banner' (jak IMG_3440) | 'compact' (jak IMG_3443 / IMG_3445)
+      headerLayout: 'compact',
       headerText: 'LUCKY CASH',
       headerStyle: isDark ? 'goldSerif' : 'candy3d',
       logoUri: '',
@@ -20301,41 +20396,190 @@ function getCatalogItemById(cid) {
   return mkCatalog.find(x => x.id === cid) || mkCatalog[0];
 }
 
-function getCachedCatalogBgSvg(catItem, targetW, targetH) {
+function getCatalogItemDimensions(ci) {
+  if (!ci) return { w: 520, h: 402, r: 66 };
+  if (ci.kind === 'readyPng' && ci.pngUri) {
+    const clean = fixDataUriMime(ci.pngUri);
+    const im = imgObjCache.get(clean);
+    if (!im) preloadCustomImage(clean);
+    if (im && im.naturalWidth > 0 && im.naturalHeight > 0) {
+      return { w: im.naturalWidth, h: im.naturalHeight, r: 0 };
+    }
+    return { w: num(ci.natW, 520), h: num(ci.natH, 402), r: 0 };
+  }
+  const sh = (ci.state && ci.state.shape) || {};
+  return {
+    w: clamp(num(sh.w, 520), 120, 680),
+    h: clamp(num(sh.h, 402), 80, 520),
+    r: num(sh.r, 40)
+  };
+}
+
+// Miniaturka w Szufladzie Katalogu — zawsze zachowuje 1:1 kształt W×H×R i warstwy z Warsztatu!
+function getCachedCatalogThumbSvg(catItem, idx) {
   if (!catItem) return '';
   if (catItem.kind === 'readyPng' && catItem.pngUri) {
-    return '<img src="' + catItem.pngUri + '" class="w-full h-full object-contain pointer-events-none" alt=""/>';
+    return '<img src="' + catItem.pngUri + '" alt=""/>';
   }
-  const key = catItem.id + '|' + Math.round(targetW) + 'x' + Math.round(targetH) + '|' + (catItem.ver || 0);
+  const uidSafe = 'mkc_' + idx + '_' + catItem.id.replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+  const key = 'th50|' + uidSafe + '|' + (catItem.ver || 0);
   if (mkThumbSvgCache.has(key)) return mkThumbSvgCache.get(key);
   const sCopy = mergeState(catItem.state);
-  sCopy.shape.w = clamp(targetW, 220, 640);
-  sCopy.shape.h = clamp(targetH, 110, 480);
-  if (targetW === targetH && sCopy.shape.r >= 90) {
-    sCopy.shape.r = Math.round(Math.min(sCopy.shape.w, sCopy.shape.h) * 0.49);
-  }
-  sCopy.typo.on = false;
-  sCopy.pictogram.on = false;
-  const uidSafe = 'mk_' + catItem.id.replace(/[^a-zA-Z0-9]/g, '').slice(-10) + '_' + Math.round(targetW);
-  const svg = compileSvg(sCopy, { uid: uidSafe, noAnim: true, forceTight: true, svgCls: 'w-full h-full block' });
-  if (mkThumbSvgCache.size > 160) mkThumbSvgCache.clear();
+  const svg = compileSvg(sCopy, { uid: uidSafe, noAnim: true, forceTight: true, svgCls: 'block' });
+  if (mkThumbSvgCache.size > 220) mkThumbSvgCache.clear();
   mkThumbSvgCache.set(key, svg);
+  return svg;
+}
+
+// Kompilacja SVG dla konkretnego slotu na ekranie telefonu (unikalne ID w DOM + wsparcie 1:1 z Warsztatu)
+function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to1, useNativeAspect) {
+  if (!catItem || !catItem.state) return '';
+  const sCopy = mergeState(catItem.state);
+
+  // Rozstrzygnięcie kształtu: w trybie 'native' NIGDY nie nadpisujemy shape.w / shape.h / shape.r!
+  const grp = LUCKY_SLOTS_SCHEMA[slotId] ? LUCKY_SLOTS_SCHEMA[slotId].grp : '';
+  if (grp === 'machines' && mkProj.machineGridMode === 'square' && sl.shapeFit !== 'lockNative') {
+    sCopy.shape.w = 380; sCopy.shape.h = 380;
+    sCopy.shape.r = Math.min(num(sCopy.shape.r, 66), 96);
+    sCopy.shape.indepCorners = false;
+  } else if (grp === 'machines' && mkProj.machineGridMode === 'horiz' && sl.shapeFit !== 'lockNative') {
+    sCopy.shape.w = 560; sCopy.shape.h = 264;
+    sCopy.shape.r = Math.min(num(sCopy.shape.r, 44), 80);
+    sCopy.shape.indepCorners = false;
+  } else if (!useNativeAspect) {
+    const tW = clamp(boxW * 2, 220, 640);
+    const tH = clamp(boxH * 2, 110, 480);
+    sCopy.shape.w = tW;
+    sCopy.shape.h = tH;
+    if (Math.abs(tW - tH) < 6 && sCopy.shape.r >= 90) {
+      sCopy.shape.r = Math.round(Math.min(tW, tH) * 0.49);
+    }
+  }
+
+  if (isFullWorkshop1to1) {
+    // Warstwa PNG automatu wewnątrz kafelka
+    if (sl.slotArtUri) {
+      if (!sCopy.machineArt) sCopy.machineArt = createDefaultState().machineArt;
+      sCopy.machineArt.on = true;
+      sCopy.machineArt.uri = sl.slotArtUri;
+      sCopy.machineArt.name = sl.slotArtName || 'Automat.png';
+    } else if (sl.hideWorkshopArt && sCopy.machineArt) {
+      sCopy.machineArt.on = false;
+    }
+
+    // Warstwy Napis 1 + Numer SN (renderowane bezpośrednio czcionką 3D/Inox z Warsztatu z poszanowaniem oczek 👁!)
+    const showL1 = sl.l1On !== false && Boolean(String(sl.l1 ?? '').trim());
+    const showL2 = Boolean(sl.l2On) && Boolean(String(sl.l2 ?? '').trim());
+    if (showL1 || showL2 || (sCopy.typo && sCopy.typo.snDotOn)) {
+      sCopy.typo.on = true;
+      if (sCopy.typo.presetId === 'none') sCopy.typo.presetId = 'ios';
+      sCopy.typo.l1 = String(sl.l1 ?? '');
+      sCopy.typo.l2 = String(sl.l2 ?? '');
+      sCopy.typo.l1On = showL1;
+      sCopy.typo.l2On = showL2;
+      sCopy.typo.badge = sl.badgeOn ? String(sl.badge ?? '') : '';
+    } else {
+      sCopy.typo.on = false;
+    }
+
+    // Piktogram: domyślnie dokładnie taki jak w Warsztacie (gdy w Warsztacie był WYŁ, nie rysuje czarnego koła na helikopterze!)
+    if (sl.picOvOn) {
+      if (!sCopy.pictogram) sCopy.pictogram = createDefaultState().pictogram;
+      if (sl.picMode === 'none' || num(sl.picSizePx, 0) <= 2) {
+        sCopy.pictogram.on = false;
+      } else if (sl.picMode === 'png' && sl.picUri) {
+        sCopy.pictogram.on = true; sCopy.pictogram.mode = 'png'; sCopy.pictogram.uri = sl.picUri;
+      } else if (sl.picMode === 'preset') {
+        sCopy.pictogram.on = true; sCopy.pictogram.mode = 'preset'; sCopy.pictogram.presetId = sl.picPreset || 'clock';
+      }
+    }
+  } else {
+    // Tryb czystej bazy (tekst i piktogram nakładane przez makietę HTML)
+    sCopy.typo.on = false;
+    sCopy.pictogram.on = false;
+  }
+
+  const uidSafe = 'mks_' + slotId.replace(/[^a-zA-Z0-9]/g, '');
+  const sig = [
+    uidSafe, catItem.id, catItem.ver || 0,
+    Math.round(sCopy.shape.w), Math.round(sCopy.shape.h), f2(sCopy.shape.r),
+    isFullWorkshop1to1 ? 1 : 0,
+    sCopy.typo.on ? 1 : 0, sCopy.typo.l1On ? 1 : 0, sCopy.typo.l2On ? 1 : 0,
+    sCopy.typo.l1, sCopy.typo.l2, sCopy.typo.badge,
+    sl.hideWorkshopArt ? 1 : 0, (sl.slotArtUri || '').length,
+    sl.picOvOn ? (sl.picMode + ':' + sl.picPreset + ':' + (sl.picUri || '').length) : 'wsPic'
+  ].join('|');
+
+  if (mkThumbSvgCache.has(sig)) return mkThumbSvgCache.get(sig);
+  const svgCls = useNativeAspect ? 'w-full h-auto block' : 'w-full h-full block';
+  const svg = compileSvg(sCopy, { uid: uidSafe, noAnim: true, forceTight: true, svgCls });
+  if (mkThumbSvgCache.size > 220) mkThumbSvgCache.clear();
+  mkThumbSvgCache.set(sig, svg);
   return svg;
 }
 
 function persistMockupState() {
   try {
-    // Save lightweight project + user catalog items (trimming huge bitmaps only for localStorage safety; full bitmaps stay in RAM and JSON export!)
-    const slimCat = mkCatalog.filter(c => c.isUser).map(c => {
-      const cp = clone(c);
-      if (cp.pngUri && cp.pngUri.length > 180000) cp.pngUri = '';
-      return cp;
-    });
-    const slimProj = clone(mkProj);
-    if (slimProj.layers.bgUri && slimProj.layers.bgUri.length > 180000) slimProj.layers.bgUri = '';
-    if (slimProj.layers.frameOverlayUri && slimProj.layers.frameOverlayUri.length > 180000) slimProj.layers.frameOverlayUri = '';
-    safeSet(MK_STORAGE_KEY, JSON.stringify({ proj: slimProj, userCat: slimCat }));
+    const userCatFull = mkCatalog.filter(c => c.isUser).map(c => clone(c));
+    const projFull = clone(mkProj);
+    const fullStr = JSON.stringify({ proj: projFull, userCat: userCatFull });
+    let savedOk = false;
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(MK_STORAGE_KEY, fullStr);
+        MEM_STORE[MK_STORAGE_KEY] = fullStr;
+        savedOk = true;
+      }
+    } catch (quotaErr) {
+      savedOk = false;
+    }
+    if (!savedOk) {
+      // Awaryjne odchudzenie dużych bitmap >160KB do lekkiego WebP, aby zmieścić komplet w localStorage ~5MB
+      const compressField = uri => {
+        if (!uri || uri.length < 160000) return uri || '';
+        const opt = getOptimizedCustomTexSync(uri, 560, 82, '__KEEP_ALPHA__');
+        return (opt && opt.length < 220000) ? opt : '';
+      };
+      userCatFull.forEach(cp => {
+        if (cp.pngUri) cp.pngUri = compressField(cp.pngUri);
+        if (cp.state && cp.state.machineArt && cp.state.machineArt.uri) {
+          cp.state.machineArt.uri = compressField(cp.state.machineArt.uri);
+        }
+        if (cp.state && cp.state.readyPng && cp.state.readyPng.uri) {
+          cp.state.readyPng.uri = compressField(cp.state.readyPng.uri);
+        }
+      });
+      if (projFull.layers.bgUri) projFull.layers.bgUri = compressField(projFull.layers.bgUri);
+      if (projFull.layers.frameOverlayUri) projFull.layers.frameOverlayUri = compressField(projFull.layers.frameOverlayUri);
+      safeSet(MK_STORAGE_KEY, JSON.stringify({ proj: projFull, userCat: userCatFull }));
+    }
   } catch (e) {}
+}
+
+function syncSlotFlagsFromWorkshopItem(sl, ci, overwriteText) {
+  if (!sl || !ci) return;
+  sl.renderMode = 'workshop1to1';
+  sl.shapeFit = 'native';
+  sl.hideWorkshopArt = false;
+  sl.picOvOn = false;
+  if (ci.kind === 'readyPng' && ci.pngUri) {
+    sl.mode = 'readyPng';
+    sl.readyPngUri = ci.pngUri;
+    sl.readyPngName = ci.name;
+    sl.showOverlayOnPng = false;
+    return;
+  }
+  sl.mode = 'studio';
+  const T = (ci.state && ci.state.typo) || {};
+  const tyActive = Boolean(T.on);
+  sl.l1On = Boolean(tyActive && T.l1On !== false && String(T.l1 || '').trim());
+  sl.l2On = Boolean(tyActive && T.l2On !== false && String(T.l2 || '').trim());
+  sl.badgeOn = Boolean(tyActive && String(T.badge || '').trim());
+  if (overwriteText) {
+    if (String(T.l1 || '').trim()) sl.l1 = T.l1;
+    if (String(T.l2 || '').trim()) sl.l2 = T.l2;
+    if (String(T.badge || '').trim()) sl.badge = T.badge;
+  }
 }
 
 function loadPersistedMockupState() {
@@ -20344,15 +20588,41 @@ function loadPersistedMockupState() {
     if (!raw) return;
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.userCat)) {
-      parsed.userCat.forEach(uc => {
-        if (uc && uc.id && !mkCatalog.some(x => x.id === uc.id)) mkCatalog.unshift(uc);
-      });
+      for (let i = parsed.userCat.length - 1; i >= 0; i--) {
+        const uc = parsed.userCat[i];
+        if (uc && uc.id && !mkCatalog.some(x => x.id === uc.id)) {
+          if (uc.state && uc.state.shape) uc.psd = formatShapeTag(uc.state);
+          if (uc.state && uc.state.machineArt && uc.state.machineArt.uri) preloadCustomImage(uc.state.machineArt.uri);
+          if (uc.pngUri) preloadCustomImage(uc.pngUri);
+          mkCatalog.unshift(uc);
+        }
+      }
     }
     if (parsed && parsed.proj && parsed.proj.slots) {
       const def = createDefaultMockupProject('candy');
+      const wasPreV50 = !parsed.proj.v50NativeReady;
       mkProj = Object.assign(def, parsed.proj);
       mkProj.layers = Object.assign(def.layers, parsed.proj.layers || {});
-      mkProj.slots = Object.assign(def.slots, parsed.proj.slots || {});
+      Object.keys(def.slots).forEach(sid => {
+        mkProj.slots[sid] = Object.assign(clone(def.slots[sid]), (parsed.proj.slots && parsed.proj.slots[sid]) || {});
+      });
+      if (!Array.isArray(mkProj.machineOrder) || !mkProj.machineOrder.length) {
+        mkProj.machineOrder = DEFAULT_MACHINE_ORDER.slice();
+      }
+      if (wasPreV50) {
+        // Automatyczna migracja V49 -> V50: odblokowuje prawdziwy kształt 1:1 dla wszystkich zapisanych elementów użytkownika!
+        mkProj.v50NativeReady = true;
+        mkProj.machineGridMode = 'native';
+        Object.keys(mkProj.slots).forEach(sid => {
+          const sl = mkProj.slots[sid];
+          const ci = mkCatalog.find(x => x.id === sl.catId);
+          if (ci && ci.isUser) {
+            syncSlotFlagsFromWorkshopItem(sl, ci, false);
+          } else if (sl.mode === 'readyPng' && sl.readyPngUri) {
+            sl.shapeFit = 'native';
+          }
+        });
+      }
     }
   } catch (e) {}
 }
@@ -20363,13 +20633,15 @@ function updateCatalogCountBadge() {
 }
 
 function addCurrentWorkshopToCatalog(switchAfter) {
-  const defaultName = (st.readyPng && st.readyPng.on && st.readyPng.uri)
-    ? (st.readyPng.name || 'Gotowiec PSD #' + (mkCatalog.length + 1))
-    : ((st.typo && st.typo.on && st.typo.l1) ? st.typo.l1 : ('Element #' + (mkCatalog.length + 1)));
   const isReady = Boolean(st.readyPng && st.readyPng.on && st.readyPng.uri);
+  const l1Vis = isTypoLine1Visible(st);
+  const l2Vis = isTypoLine2Visible(st);
+  const defaultName = isReady
+    ? (st.readyPng.name || 'Gotowiec PSD #' + (mkCatalog.length + 1))
+    : (l1Vis ? st.typo.l1 : (l2Vis ? st.typo.l2 : ((st.machineArt && st.machineArt.on && st.machineArt.name) ? st.machineArt.name.replace(/\.[a-z0-9]+$/i, '') : ('Element #' + (mkCatalog.length + 1)))));
   const w = Math.round(st.shape.w), h = Math.round(st.shape.h);
   let autoCat = 'tile';
-  if (Math.abs(w - h) < 25 && st.shape.r >= 80) autoCat = 'icon';
+  if (Math.abs(w - h) < 25 && st.shape.r >= 80 && w <= 280) autoCat = 'icon';
   else if (w / Math.max(1, h) > 2.4) autoCat = 'btn';
 
   const newItem = {
@@ -20378,7 +20650,7 @@ function addCurrentWorkshopToCatalog(switchAfter) {
     cat: autoCat,
     kind: isReady ? 'readyPng' : 'studio',
     pngUri: isReady ? st.readyPng.uri : '',
-    psd: w + '×' + h + ' px',
+    psd: isReady ? 'Gotowiec PNG 1:1' : formatShapeTag(st),
     isUser: true,
     ver: 1,
     carryText: Boolean(st.typo && st.typo.on),
@@ -20390,12 +20662,13 @@ function addCurrentWorkshopToCatalog(switchAfter) {
   };
   mkCatalog.unshift(newItem);
   updateCatalogCountBadge();
+  mkThumbSvgCache.clear();
   persistMockupState();
   if (ui.mainView === 'mockup') renderMockupAll();
   if (switchAfter) {
     setMainView('mockup');
   }
-  toast('📥 Dodano „' + newItem.name + '” do Szuflady Katalogu Makiety!');
+  toast('📥 Dodano „' + newItem.name + '” (' + newItem.psd + ') do Katalogu Makiety!');
   return newItem;
 }
 
@@ -20414,14 +20687,29 @@ function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
   const ci = getCatalogItemById(catId);
   if (!sl || !ci) return;
   sl.catId = ci.id;
+  sl.slotArtUri = '';
+  sl.slotArtName = '';
+
   if (ci.kind === 'readyPng' && ci.pngUri) {
     sl.mode = 'readyPng';
+    sl.renderMode = 'workshop1to1';
+    sl.shapeFit = 'native';
     sl.readyPngUri = ci.pngUri;
     sl.readyPngName = ci.name;
     sl.showOverlayOnPng = false;
+  } else if (ci.isUser) {
+    // Kafelek stworzony w Warsztacie: zachowuje 100% swojego kształtu W×H×R, PNG, czcionki 3D i oczek widoczności!
+    const shouldCopyTxt = Boolean(applyCarriedContent && mkProj.carryTextOnInsert !== false);
+    syncSlotFlagsFromWorkshopItem(sl, ci, shouldCopyTxt);
+    const grp = LUCKY_SLOTS_SCHEMA[slotId] ? LUCKY_SLOTS_SCHEMA[slotId].grp : '';
+    if (grp === 'machines' && mkProj.machineGridMode !== 'native') {
+      mkProj.machineGridMode = 'native';
+    }
   } else {
+    // Czysta baza startowa z biblioteki
     sl.mode = 'studio';
-    // Adjust default text contrast to tile brightness
+    sl.renderMode = 'baseOverlay';
+    sl.shapeFit = (slotId === 'stl_table' || slotId === 'showcase_frame') ? 'slotBox' : 'native';
     if (ci.state) {
       const isGlass = ci.state.glassTile && ci.state.glassTile.on;
       const hx = isGlass ? (ci.state.glassTile.hex || '#e2e8f0') : '#1e293b';
@@ -20430,23 +20718,15 @@ function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
       sl.textColor = lum > 0.52 ? '#181824' : '#f8fafc';
       sl.subColor = lum > 0.52 ? '#334155' : '#cbd5e1';
     }
-    if (applyCarriedContent && ci.isUser) {
-      if (ci.picto && ci.picto.on) {
-        if (ci.picto.mode === 'png' && ci.picto.uri) {
-          sl.picMode = 'png'; sl.picUri = ci.picto.uri; sl.picName = ci.picto.name || 'Piktogram.png';
-        } else {
-          sl.picMode = 'preset'; sl.picPreset = ci.picto.presetId || 'clock';
-        }
-        if (sl.picSizePx <= 0) sl.picSizePx = 38;
-      }
-    }
   }
+
   mkProj.selectedSlotId = slotId;
+  mkThumbSvgCache.clear();
   persistMockupState();
   renderMockupAll();
 }
 
-function applySlotStyleToWholeGroup(sourceSlotId) {
+function applySlotStyleToWholeGroup(sourceSlotId, includeWorkshopArt) {
   const srcSl = mkProj.slots[sourceSlotId];
   const meta = LUCKY_SLOTS_SCHEMA[sourceSlotId];
   if (!srcSl || !meta) return;
@@ -20454,12 +20734,30 @@ function applySlotStyleToWholeGroup(sourceSlotId) {
   Object.keys(LUCKY_SLOTS_SCHEMA).forEach(sid => {
     if (LUCKY_SLOTS_SCHEMA[sid].grp === meta.grp) {
       const dst = mkProj.slots[sid];
+      const isSame = sid === sourceSlotId;
       dst.catId = srcSl.catId;
       dst.mode = srcSl.mode;
+      dst.renderMode = srcSl.renderMode || 'workshop1to1';
+      dst.shapeFit = srcSl.shapeFit || 'native';
+      dst.colSpan = srcSl.colSpan || 'auto';
+      dst.scalePct = num(srcSl.scalePct, 100);
+      dst.l1On = srcSl.l1On !== false;
+      dst.l2On = Boolean(srcSl.l2On);
+      dst.badgeOn = Boolean(srcSl.badgeOn);
+      if (!isSame) {
+        if (includeWorkshopArt) {
+          dst.hideWorkshopArt = Boolean(srcSl.hideWorkshopArt);
+          dst.slotArtUri = srcSl.slotArtUri || '';
+          dst.slotArtName = srcSl.slotArtName || '';
+        } else {
+          // Zachowaj ewentualny własny PNG danego automatu, ale nie powielaj helikoptera ze Spin Win na inne maszyny
+          if (!dst.slotArtUri) dst.hideWorkshopArt = true;
+        }
+      }
       if (srcSl.mode === 'readyPng') {
         dst.readyPngUri = srcSl.readyPngUri;
         dst.readyPngName = srcSl.readyPngName;
-        dst.showOverlayOnPng = true; // keep individual machine/button labels distinguishable when cloning a base PNG across a group
+        dst.showOverlayOnPng = !isSame && !includeWorkshopArt ? true : Boolean(srcSl.showOverlayOnPng);
       }
       dst.textColor = srcSl.textColor;
       dst.subColor = srcSl.subColor;
@@ -20468,9 +20766,11 @@ function applySlotStyleToWholeGroup(sourceSlotId) {
       cnt++;
     }
   });
+  if (meta.grp === 'machines') mkProj.machineGridMode = 'native';
+  mkThumbSvgCache.clear();
   persistMockupState();
   renderMockupAll();
-  toast('🔁 Zastosowano wspólny wygląd dla całej grupy (' + cnt + ' miejsc)!');
+  toast('🔁 Zastosowano kształt 1:1 i styl dla całej grupy (' + cnt + ' miejsc)!');
 }
 
 function openSlotInWorkshop(slotId) {
@@ -20487,14 +20787,39 @@ function openSlotInWorkshop(slotId) {
     st.readyPng.showTypoOverlay = Boolean(sl.showOverlayOnPng);
   } else if (ci && ci.state) {
     st = mergeState(ci.state);
+    if (sl.slotArtUri) {
+      if (!st.machineArt) st.machineArt = createDefaultState().machineArt;
+      st.machineArt.on = true;
+      st.machineArt.uri = sl.slotArtUri;
+      st.machineArt.name = sl.slotArtName || 'Automat.png';
+    } else if (sl.hideWorkshopArt && st.machineArt) {
+      st.machineArt.on = false;
+    }
   }
   st.typo.l1 = sl.l1 || '';
   st.typo.l2 = sl.l2 || '';
   st.typo.badge = sl.badge || '';
-  if (sl.picMode === 'png' && sl.picUri) {
-    st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = sl.picUri; st.pictogram.name = sl.picName || 'Piktogram.png';
-  } else if (sl.picMode === 'preset' && sl.picPreset) {
-    st.pictogram.on = true; st.pictogram.mode = 'preset'; st.pictogram.presetId = sl.picPreset;
+  if (sl.renderMode === 'workshop1to1') {
+    st.typo.l1On = sl.l1On !== false;
+    st.typo.l2On = Boolean(sl.l2On);
+    st.typo.on = Boolean(st.typo.l1On || st.typo.l2On || st.typo.snDotOn);
+    if (sl.picOvOn) {
+      if (sl.picMode === 'none') st.pictogram.on = false;
+      else if (sl.picMode === 'png' && sl.picUri) { st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = sl.picUri; }
+      else if (sl.picMode === 'preset') { st.pictogram.on = true; st.pictogram.mode = 'preset'; st.pictogram.presetId = sl.picPreset || 'clock'; }
+    }
+  } else {
+    st.typo.l1On = Boolean(String(sl.l1 || '').trim());
+    st.typo.l2On = Boolean(String(sl.l2 || '').trim());
+    st.typo.on = Boolean(st.typo.l1On || st.typo.l2On);
+    if (st.typo.on && st.typo.presetId === 'none') st.typo.presetId = 'ios';
+    if (sl.picMode === 'png' && sl.picUri) {
+      st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = sl.picUri; st.pictogram.name = sl.picName || 'Piktogram.png';
+    } else if (sl.picMode === 'preset' && sl.picPreset && num(sl.picSizePx, 0) > 2) {
+      st.pictogram.on = true; st.pictogram.mode = 'preset'; st.pictogram.presetId = sl.picPreset;
+    } else {
+      st.pictogram.on = false;
+    }
   }
   pushExplicitHistoryStep(prevSnap);
   ui.editingMockupSlotId = slotId;
@@ -20502,7 +20827,7 @@ function openSlotInWorkshop(slotId) {
   setMainView('workshop');
   buildActiveTab();
   renderStage();
-  toast('🔧 Edytujesz „' + meta.name + '” — po skończeniu kliknij u góry „✅ Zapisz w Slocie na Makiecie”');
+  toast('🔧 Edytujesz „' + meta.name + '” (' + formatShapeTag(st) + ') — po skończeniu kliknij u góry „✅ Zapisz w Slocie na Makiecie”');
 }
 
 function commitWorkshopBackToSlot() {
@@ -20510,41 +20835,37 @@ function commitWorkshopBackToSlot() {
   if (!slotId || !mkProj.slots[slotId]) { setMainView('mockup'); return; }
   const meta = LUCKY_SLOTS_SCHEMA[slotId];
   const added = addCurrentWorkshopToCatalog(false);
-  added.name = meta.name + ' (Edytowany)';
+  added.name = (isTypoLine1Visible(st) ? st.typo.l1 : meta.name);
   const sl = mkProj.slots[slotId];
   sl.catId = added.id;
-  if (st.readyPng && st.readyPng.on && st.readyPng.uri) {
-    sl.mode = 'readyPng';
-    sl.readyPngUri = st.readyPng.uri;
-    sl.readyPngName = st.readyPng.name || meta.name;
-    sl.showOverlayOnPng = Boolean(st.readyPng.showTypoOverlay);
-  } else {
-    sl.mode = 'studio';
-  }
-  if (st.typo && st.typo.on) {
-    sl.l1 = st.typo.l1;
-    sl.l2 = st.typo.l2;
-    sl.badge = st.typo.badge;
-  }
-  if (st.pictogram && st.pictogram.on) {
-    if (st.pictogram.mode === 'png' && st.pictogram.uri) {
-      sl.picMode = 'png'; sl.picUri = st.pictogram.uri; sl.picName = st.pictogram.name;
-    } else {
-      sl.picMode = 'preset'; sl.picPreset = st.pictogram.presetId;
-    }
-    if (sl.picSizePx <= 0) sl.picSizePx = 32;
-  }
+  sl.slotArtUri = '';
+  sl.slotArtName = '';
+  syncSlotFlagsFromWorkshopItem(sl, added, true);
+  if (meta.grp === 'machines') mkProj.machineGridMode = 'native';
   ui.editingMockupSlotId = '';
   document.getElementById('btn-apply-back-mockup').classList.add('hidden');
+  mkThumbSvgCache.clear();
   persistMockupState();
   setMainView('mockup');
-  toast('✅ Zaktualizowano slot „' + meta.name + '” na Makiecie Lucky Cash!');
+  toast('✅ Zapisano 1:1 (' + added.psd + ') w slocie „' + meta.name + '”!');
 }
 
 function bindInteractiveSlotEvents(domNode, slotId) {
   domNode.classList.add('mk-slot');
   domNode.dataset.slotId = slotId;
   if (mkProj.selectedSlotId === slotId) domNode.classList.add('is-selected');
+
+  // Przeciąganie kafelków między slotami (zamiana kolejności automatów na ekranie!)
+  const meta = LUCKY_SLOTS_SCHEMA[slotId];
+  if (meta && meta.grp === 'machines') {
+    domNode.draggable = true;
+    domNode.addEventListener('dragstart', e => {
+      if (e.dataTransfer) {
+        e.dataTransfer.setData('text/sw-slot-swap', slotId);
+        e.dataTransfer.effectAllowed = 'move';
+      }
+    });
+  }
 
   domNode.addEventListener('click', e => {
     e.stopPropagation();
@@ -20569,14 +20890,33 @@ function bindInteractiveSlotEvents(domNode, slotId) {
     e.preventDefault();
     e.stopPropagation();
     domNode.classList.remove('is-drag-over');
-    // 1. Check if dropped from Catalog Drawer
+
+    // 0. Zamiana kolejności 2 automatów na makiecie metodą przeciągnij-i-upuść
+    const swapFrom = e.dataTransfer && e.dataTransfer.getData('text/sw-slot-swap');
+    if (swapFrom && swapFrom !== slotId && meta && meta.grp === 'machines') {
+      const ord = Array.isArray(mkProj.machineOrder) ? mkProj.machineOrder.slice() : DEFAULT_MACHINE_ORDER.slice();
+      const iA = ord.indexOf(swapFrom), iB = ord.indexOf(slotId);
+      if (iA >= 0 && iB >= 0) {
+        const tmp = ord[iA]; ord[iA] = ord[iB]; ord[iB] = tmp;
+        mkProj.machineOrder = ord;
+        mkProj.selectedSlotId = swapFrom;
+        persistMockupState();
+        renderMockupAll();
+        toast('⇄ Zamieniono miejscami kafelki na ekranie!');
+        return;
+      }
+    }
+
+    // 1. Przeciągnięcie elementu z Szuflady Katalogu (1:1 z Warsztatu)
     const catId = e.dataTransfer && e.dataTransfer.getData('text/sw-cat-id');
     if (catId) {
+      const ci = getCatalogItemById(catId);
       assignCatalogItemToSlot(slotId, catId, true);
-      toast('📥 Przypisano styl do: ' + LUCKY_SLOTS_SCHEMA[slotId].name);
+      toast('📥 Wstawiono 1:1 (' + (ci ? ci.psd : '') + ') w: ' + LUCKY_SLOTS_SCHEMA[slotId].name);
       return;
     }
-    // 2. Check if dropped a PNG/JPG/SVG file directly from Windows Explorer / Mac Finder!
+
+    // 2. Przeciągnięcie pliku PNG/JPG/SVG bezpośrednio z pulpitu / Eksploratora Windows
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (f && (f.type.startsWith('image/') || f.name.toLowerCase().endsWith('.svg'))) {
       const rd = new FileReader();
@@ -20584,13 +20924,16 @@ function bindInteractiveSlotEvents(domNode, slotId) {
         const uri = fixDataUriMime(String(ev.target.result || ''));
         const sl = mkProj.slots[slotId];
         sl.mode = 'readyPng';
+        sl.renderMode = 'workshop1to1';
+        sl.shapeFit = 'native';
         sl.readyPngUri = uri;
         sl.readyPngName = f.name;
         sl.showOverlayOnPng = false;
         mkProj.selectedSlotId = slotId;
+        preloadCustomImage(uri);
         persistMockupState();
         renderMockupAll();
-        toast('🖼 Wstawiono gotowy plik PNG 1:1 w slot: ' + LUCKY_SLOTS_SCHEMA[slotId].name);
+        toast('🖼 Wstawiono gotowy plik PNG 1:1 (bez rozciągania) w: ' + LUCKY_SLOTS_SCHEMA[slotId].name);
       };
       rd.readAsDataURL(f);
     }
@@ -20599,100 +20942,151 @@ function bindInteractiveSlotEvents(domNode, slotId) {
 
 function buildSlotVisualBox(slotId, boxW, boxH, extraCls, layoutKind) {
   const sl = mkProj.slots[slotId];
+  if (!sl || sl.hidden) return null;
   const ci = getCatalogItemById(sl.catId);
-  const wrap = el('div', 'relative overflow-hidden ' + (extraCls || ''));
-  wrap.style.minHeight = boxH + 'px';
+  const meta = LUCKY_SLOTS_SCHEMA[slotId] || {};
 
-  // Background layer: either Ready PNG 1:1 from Photoshop OR Studio SVG
-  const bgBox = el('div', 'absolute inset-0 pointer-events-none flex items-center justify-center');
-  if (sl.mode === 'readyPng' && sl.readyPngUri) {
-    bgBox.innerHTML = '<img src="' + sl.readyPngUri + '" class="w-full h-full object-fill pointer-events-none" style="filter:drop-shadow(0 5px 12px rgba(0,0,0,0.38));" alt=""/>';
-  } else {
-    bgBox.innerHTML = getCachedCatalogBgSvg(ci, boxW * 2, boxH * 2);
+  const isReadyPng = Boolean(sl.mode === 'readyPng' && sl.readyPngUri);
+  const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && ci.isUser && sl.renderMode !== 'baseOverlay'));
+  const useNativeAspect = isReadyPng
+    ? (sl.shapeFit !== 'slotBox')
+    : (sl.shapeFit !== 'slotBox' && !(meta.grp === 'machines' && (mkProj.machineGridMode === 'square' || mkProj.machineGridMode === 'horiz') && !isWs1to1));
+
+  const wrap = el('div', 'relative ' + (useNativeAspect ? 'is-native-shape ' : 'is-box-shape overflow-hidden ') + (extraCls || ''));
+
+  // Pełna szerokość rzędu (col-span-full) oraz indywidualna skala % przy zachowaniu proporcji 1:1
+  if (sl.colSpan === 'full') {
+    wrap.style.gridColumn = '1 / -1';
   }
-  wrap.appendChild(bgBox);
+  const scPct = clamp(num(sl.scalePct, 100), 40, 140);
+  if (Math.abs(scPct - 100) > 0.5 && meta.grp !== 'top_icons') {
+    wrap.style.width = scPct + '%';
+    wrap.style.marginLeft = 'auto';
+    wrap.style.marginRight = 'auto';
+  } else if (meta.grp === 'top_icons') {
+    const icoPx = Math.round(38 * (scPct / 100));
+    wrap.style.width = icoPx + 'px';
+    if (!useNativeAspect) wrap.style.height = icoPx + 'px';
+  }
 
-  // Foreground content (hidden when Ready PNG 1:1 has showOverlayOnPng === false!)
-  const showFg = !(sl.mode === 'readyPng' && sl.readyPngUri && !sl.showOverlayOnPng);
-  if (showFg) {
-    const fg = el('div', 'relative z-[2] w-full h-full pointer-events-none flex');
+  if (!useNativeAspect) {
+    wrap.style.minHeight = boxH + 'px';
+  }
+
+  // WARSTWA TŁA / PEŁNEJ IKONKI 1:1 Z WARSZTATU LUB PSD
+  if (useNativeAspect) {
+    const mediaBox = el('div', 'mk-native-media relative w-full pointer-events-none');
+    mediaBox.style.filter = 'drop-shadow(0 6px 13px rgba(0, 0, 0, 0.28))';
+    if (isReadyPng) {
+      mediaBox.innerHTML = '<img src="' + sl.readyPngUri + '" alt=""/>';
+    } else {
+      mediaBox.innerHTML = compileSlotStudioSvg(slotId, sl, ci, boxW, boxH, isWs1to1, true);
+    }
+    wrap.appendChild(mediaBox);
+  } else {
+    const bgBox = el('div', 'mk-bg-fill absolute inset-0 pointer-events-none flex items-center justify-center');
+    if (isReadyPng) {
+      bgBox.innerHTML = '<img src="' + sl.readyPngUri + '" class="w-full h-full object-contain pointer-events-none" style="filter:drop-shadow(0 5px 12px rgba(0,0,0,0.38));" alt=""/>';
+    } else {
+      bgBox.innerHTML = compileSlotStudioSvg(slotId, sl, ci, boxW, boxH, isWs1to1, false);
+    }
+    wrap.appendChild(bgBox);
+  }
+
+  // WARSTWA ETYKIET HTML MAKIETY:
+  // Wyłączona, gdy aktywny jest tryb 'workshop1to1' (bo napis 3D, PNG i oczka są wyrenderowane bezpośrednio w SVG 1:1 z Warsztatu!)
+  // oraz wyłączona dla czystego gotowca PNG z Photoshopa (chyba że włączono showOverlayOnPng).
+  const showHtmlFg = isReadyPng ? Boolean(sl.showOverlayOnPng) : !isWs1to1;
+
+  if (showHtmlFg) {
+    const fgPosCls = useNativeAspect ? 'absolute inset-0 z-[2] pointer-events-none flex' : 'relative z-[2] w-full h-full pointer-events-none flex';
+    const fg = el('div', fgPosCls);
     const tc = sl.textColor || '#181824';
     const sc = sl.subColor || '#475569';
     const fz = clamp(num(sl.fontSizePx, 13), 9, 26);
+    const txt1 = sl.l1On !== false ? sl.l1 : '';
+    const txt2 = sl.l2On !== false ? sl.l2 : '';
+    const bdgTxt = sl.badgeOn !== false ? sl.badge : '';
 
     if (layoutKind === 'circleIcon') {
       fg.className += ' items-center justify-center p-1';
       fg.innerHTML = renderSlotPictoHtml(sl, sl.picSizePx || 20);
-      if (sl.badge) {
+      if (bdgTxt) {
         fg.innerHTML += '<span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-black/50"></span>';
       }
     } else if (layoutKind === 'venueCard') {
-      fg.className += ' flex-col justify-between p-3.5 gap-2';
+      fg.className += ' flex-col justify-between p-3.5 gap-1.5';
       fg.innerHTML =
         '<div class="flex items-start justify-between gap-2">' +
-          '<div>' +
-            '<div style="color:' + tc + ';font-size:17px;font-weight:900;line-height:1.15;">' + esc(sl.l1) + '</div>' +
-            '<div style="color:' + sc + ';font-size:11.5px;font-weight:700;margin-top:2px;">● ' + esc(sl.l2) + '</div>' +
+          '<div class="min-w-0">' +
+            (txt1 ? '<div style="color:' + tc + ';font-size:17px;font-weight:900;line-height:1.15;" class="truncate">' + esc(txt1) + '</div>' : '') +
+            (txt2 ? '<div style="color:' + sc + ';font-size:11.5px;font-weight:700;margin-top:2px;" class="truncate">● ' + esc(txt2) + '</div>' : '') +
           '</div>' +
-          '<span class="px-2.5 py-1.5 rounded-xl bg-black/15 border border-white/25 text-xs font-extrabold" style="color:' + tc + '">⬍</span>' +
+          '<span class="px-2.5 py-1 rounded-xl bg-black/15 border border-white/25 text-xs font-extrabold shrink-0" style="color:' + tc + '">⬍</span>' +
         '</div>' +
-        '<div class="flex items-center gap-2.5 pt-1">' +
+        '<div class="flex items-center gap-2.5">' +
           '<div class="flex-1 h-2.5 rounded-full bg-black/20 overflow-hidden p-0.5"><div class="h-full w-1/3 rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400"></div></div>' +
-          '<span style="color:' + tc + ';font-size:11px;font-weight:800;">' + esc(sl.badge || '3 / 19 gotowe') + '</span>' +
+          (bdgTxt ? '<span style="color:' + tc + ';font-size:11px;font-weight:800;" class="shrink-0">' + esc(bdgTxt) + '</span>' : '') +
         '</div>';
     } else if (layoutKind === 'statusTab') {
       fg.className += ' flex-col items-center justify-center p-2 gap-1 text-center';
       fg.innerHTML =
         renderSlotPictoHtml(sl, sl.picSizePx || 20) +
-        '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.1;">' + esc(sl.l1) + '</div>' +
-        (sl.badge ? '<span class="absolute top-1.5 right-2 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white shadow">' + esc(sl.badge) + '</span>' : '');
+        (txt1 ? '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.1;">' + esc(txt1) + '</div>' : '') +
+        (bdgTxt ? '<span class="absolute top-1.5 right-2 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white shadow">' + esc(bdgTxt) + '</span>' : '');
     } else if (layoutKind === 'machineSq') {
       fg.className += ' flex-col items-center justify-between py-3 px-2 text-center';
       fg.innerHTML =
-        '<div class="flex-1 flex items-center justify-center">' + renderSlotPictoHtml(sl, sl.picSizePx || 54) + '</div>' +
+        '<div class="flex-1 flex items-center justify-center min-h-0">' + renderSlotPictoHtml(sl, sl.picSizePx || 50) + '</div>' +
         '<div class="w-full space-y-1">' +
-          '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:900;line-height:1.15;" class="truncate">' + esc(sl.l1) + '</div>' +
-          (sl.l2 ? '<div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-[#181824] text-[10px] font-extrabold shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' + esc(sl.l2) + '</div>' : '') +
+          (txt1 ? '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:900;line-height:1.15;" class="truncate">' + esc(txt1) + '</div>' : '') +
+          (txt2 ? '<div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-[#181824] text-[10px] font-extrabold shadow-sm max-w-full truncate"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span class="truncate">' + esc(txt2) + '</span></div>' : '') +
         '</div>' +
-        (sl.badge ? '<span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-white/80 text-[10px] font-black text-emerald-700 flex items-center justify-center shadow">' + esc(sl.badge) + '</span>' : '');
+        (bdgTxt ? '<span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-white/80 text-[10px] font-black text-emerald-700 flex items-center justify-center shadow">' + esc(bdgTxt) + '</span>' : '');
     } else if (layoutKind === 'machineHoriz') {
-      fg.className += ' items-center justify-start px-3.5 py-2.5 gap-2.5';
-      const picHtml = renderSlotPictoHtml(sl, sl.picSizePx);
+      fg.className += ' items-center justify-start px-3.5 py-2 gap-2.5';
       fg.innerHTML =
-        picHtml +
+        renderSlotPictoHtml(sl, sl.picSizePx) +
         '<div class="min-w-0 flex-1">' +
-          '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.15;" class="truncate">' + esc(sl.l1) + '</div>' +
-          (sl.l2 ? '<div style="color:' + sc + ';font-size:10px;font-weight:700;margin-top:2px;" class="flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>' + esc(sl.l2) + '</div>' : '') +
+          (txt1 ? '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.15;" class="truncate">' + esc(txt1) + '</div>' : '') +
+          (txt2 ? '<div style="color:' + sc + ';font-size:10px;font-weight:700;margin-top:2px;" class="flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>' + esc(txt2) + '</div>' : '') +
         '</div>';
     } else if (layoutKind === 'dockBtn') {
       fg.className += ' flex-col items-center justify-center p-2 gap-1 text-center';
       fg.innerHTML =
         renderSlotPictoHtml(sl, sl.picSizePx || 22) +
-        '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.12;">' + esc(sl.l1) + (sl.l2 ? '<br/>' + esc(sl.l2) : '') + '</div>';
+        '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.12;">' + esc(txt1) + (txt2 ? '<br/>' + esc(txt2) : '') + '</div>';
     } else if (layoutKind === 'card2line') {
-      fg.className += ' items-center justify-between px-3.5 py-2.5 gap-2.5';
+      fg.className += ' items-center justify-between px-3.5 py-2 gap-2.5';
       fg.innerHTML =
         '<div class="flex items-center gap-2.5 min-w-0">' +
           renderSlotPictoHtml(sl, sl.picSizePx || 24) +
           '<div class="min-w-0">' +
-            '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.2;">' + esc(sl.l1) + '</div>' +
-            (sl.l2 ? '<div style="color:' + sc + ';font-size:10.5px;line-height:1.25;margin-top:2px;">' + esc(sl.l2) + '</div>' : '') +
+            (txt1 ? '<div style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.2;">' + esc(txt1) + '</div>' : '') +
+            (txt2 ? '<div style="color:' + sc + ';font-size:10.5px;line-height:1.25;margin-top:2px;">' + esc(txt2) + '</div>' : '') +
           '</div>' +
         '</div>' +
-        (sl.badge ? '<span class="px-2 py-0.5 rounded-full bg-black/30 border border-white/15 text-[10.5px] font-extrabold shrink-0" style="color:' + tc + '">' + esc(sl.badge) + '</span>' : '');
+        (bdgTxt ? '<span class="px-2 py-0.5 rounded-full bg-black/30 border border-white/15 text-[10.5px] font-extrabold shrink-0" style="color:' + tc + '">' + esc(bdgTxt) + '</span>' : '');
     } else {
-      // Pill / single button
       fg.className += ' items-center justify-center px-2.5 py-1.5 gap-1.5 text-center';
       fg.innerHTML =
         renderSlotPictoHtml(sl, sl.picSizePx || 16) +
-        '<span style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.15;" class="truncate">' + esc(sl.l1) + '</span>' +
-        (sl.badge ? '<span class="px-1.5 py-0.2 rounded-full bg-black/25 text-[10px] font-extrabold" style="color:' + tc + '">' + esc(sl.badge) + '</span>' : '');
+        (txt1 ? '<span style="color:' + tc + ';font-size:' + fz + 'px;font-weight:800;line-height:1.15;" class="truncate">' + esc(txt1) + '</span>' : '') +
+        (bdgTxt ? '<span class="px-1.5 py-0.2 rounded-full bg-black/25 text-[10px] font-extrabold" style="color:' + tc + '">' + esc(bdgTxt) + '</span>' : '');
     }
     wrap.appendChild(fg);
+  } else if (isWs1to1 && sl.badgeOn && sl.badge && !(ci && ci.state && ci.state.typo && ci.state.typo.on && String(ci.state.typo.badge || '').trim())) {
+    // Opcjonalna plakietka narożna (np. ✓ lub 12), wyłącznie gdy użytkownik sam włączy jej oczko 👁 w Inspektorze
+    const bdgNode = el('span', 'absolute top-2 right-2 z-[3] px-1.5 min-w-[20px] h-5 rounded-full bg-white/85 text-[10px] font-black text-emerald-800 flex items-center justify-center shadow pointer-events-none', esc(sl.badge));
+    wrap.appendChild(bdgNode);
   }
 
   bindInteractiveSlotEvents(wrap, slotId);
   return wrap;
+}
+
+function appendSlotIfVisible(parent, node) {
+  if (parent && node) parent.appendChild(node);
 }
 
 function renderMockupPhoneScreen() {
@@ -20720,7 +21114,6 @@ function renderMockupPhoneScreen() {
     frameOv.style.backgroundImage = 'none';
   }
 
-  // Screen Tabs Bar above phone
   const sTabs = document.getElementById('mk-screen-tabs');
   if (sTabs) {
     sTabs.innerHTML = '';
@@ -20737,21 +21130,30 @@ function renderMockupPhoneScreen() {
       sTabs.appendChild(b);
     });
   }
+
   const bGridToggle = document.getElementById('mk-toggle-grid-shape');
   if (bGridToggle) {
-    bGridToggle.textContent = mkProj.machineGridMode === 'square' ? '⬜ Kafelki: Kwadraty' : '▭ Kafelki: Poziome CNC';
+    const gm = mkProj.machineGridMode || 'native';
+    bGridToggle.textContent = gm === 'native' ? '📐 Kształt 1:1 z Warsztatu' : (gm === 'square' ? '⬜ Wymuś: Kwadraty' : '▭ Wymuś: Poziome CNC');
+    bGridToggle.className = gm === 'native'
+      ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/25 border border-emerald-400 text-emerald-100 cursor-pointer'
+      : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#131d2e] border border-sky-400/45 text-sky-200 cursor-pointer';
+  }
+
+  const bColsToggle = document.getElementById('mk-toggle-grid-cols');
+  if (bColsToggle) {
+    const colsN = clamp(Math.round(num(mkProj.machineCols, 2)), 1, 3);
+    bColsToggle.textContent = colsN === 1 ? '▭ 1 Kol. (Szerokie)' : ('▦ ' + colsN + ' Kol.');
   }
 
   content.innerHTML = '';
 
-  // iOS Status Bar Mock
   const stBar = el('div', 'flex items-center justify-between px-2 pt-0.5 pb-1 text-[11px] font-extrabold pointer-events-none');
   stBar.style.color = L.sectionTextColor || '#334155';
   stBar.innerHTML = '<span>05:01</span><span>LTE • 100%</span>';
   content.appendChild(stBar);
 
   if (mkProj.activeScreen === 'home') {
-    // HEADER: Logo LUCKY CASH + 6 Round Icons
     const buildLogoNode = () => {
       const lw = el('div', 'flex items-center cursor-pointer rounded-xl px-1 transition-all hover:outline hover:outline-1 hover:outline-sky-400');
       lw.style.transform = 'translateY(' + num(L.logoOffsetY, 0) + 'px)';
@@ -20775,7 +21177,7 @@ function renderMockupPhoneScreen() {
 
     const iconsRow = el('div', 'flex items-center gap-1.5');
     ['top_ico_1', 'top_ico_2', 'top_ico_3', 'top_ico_4', 'top_ico_5', 'top_ico_6'].forEach(idIco => {
-      iconsRow.appendChild(buildSlotVisualBox(idIco, 38, 38, 'w-[38px] h-[38px] shrink-0', 'circleIcon'));
+      appendSlotIfVisible(iconsRow, buildSlotVisualBox(idIco, 38, 38, 'shrink-0', 'circleIcon'));
     });
 
     if (L.headerLayout === 'banner') {
@@ -20790,142 +21192,133 @@ function renderMockupPhoneScreen() {
       content.appendChild(hdrRow);
     }
 
-    // VENUE CARD (Kino Kołobrzeg)
-    content.appendChild(buildSlotVisualBox('venue_card', 360, 102, 'w-full', 'venueCard'));
+    appendSlotIfVisible(content, buildSlotVisualBox('venue_card', 360, 102, 'w-full', 'venueCard'));
 
-    // OPTIONAL QUICK PILLS ROW (Edytuj / + Automat / Rozlicz from IMG_3440)
     if (mkProj.showQuickPillsRow) {
-      const qRow = el('div', 'grid grid-cols-3 gap-2');
-      qRow.append(
-        buildSlotVisualBox('qact_edit', 112, 40, '', 'pill'),
-        buildSlotVisualBox('qact_add', 112, 40, '', 'pill'),
-        buildSlotVisualBox('qact_settle', 112, 40, '', 'pill')
-      );
+      const qRow = el('div', 'grid grid-cols-3 gap-2 items-start');
+      appendSlotIfVisible(qRow, buildSlotVisualBox('qact_edit', 112, 40, '', 'pill'));
+      appendSlotIfVisible(qRow, buildSlotVisualBox('qact_add', 112, 40, '', 'pill'));
+      appendSlotIfVisible(qRow, buildSlotVisualBox('qact_settle', 112, 40, '', 'pill'));
       content.appendChild(qRow);
     }
 
-    // 3 STATUS TABS (Wpisz start 12 | Odczytaj 4 | Gotowe 3)
-    const stRow = el('div', 'grid grid-cols-3 gap-2');
-    stRow.append(
-      buildSlotVisualBox('st_start', 114, 58, '', 'statusTab'),
-      buildSlotVisualBox('st_read', 114, 58, '', 'statusTab'),
-      buildSlotVisualBox('st_done', 114, 58, '', 'statusTab')
-    );
+    const stRow = el('div', 'grid grid-cols-3 gap-2 items-start');
+    appendSlotIfVisible(stRow, buildSlotVisualBox('st_start', 114, 58, '', 'statusTab'));
+    appendSlotIfVisible(stRow, buildSlotVisualBox('st_read', 114, 58, '', 'statusTab'));
+    appendSlotIfVisible(stRow, buildSlotVisualBox('st_done', 114, 58, '', 'statusTab'));
     content.appendChild(stRow);
 
-    // 2-COLUMN MACHINES GRID
-    const mGrid = el('div', 'grid grid-cols-2 gap-2.5 pt-0.5');
-    const isSq = mkProj.machineGridMode === 'square';
-    ['m_winnertime', 'm_spinwin', 'm_luckystar', 'm_skycarnival', 'm_teddy2go', 'm_cymbergaj', 'm_bujak'].forEach(mid => {
-      mGrid.appendChild(buildSlotVisualBox(mid, 174, isSq ? 168 : 84, '', isSq ? 'machineSq' : 'machineHoriz'));
+    // SIATKA AUTOMATÓW: items-start + konfigurowalna liczba kolumn (1 / 2 / 3) + pełne poszanowanie kształtu W×H×R!
+    const colsN = clamp(Math.round(num(mkProj.machineCols, 2)), 1, 3);
+    const gapPx = clamp(num(mkProj.machineGapPx, 10), 4, 24);
+    const mGrid = el('div', 'grid items-start pt-0.5');
+    mGrid.style.gridTemplateColumns = 'repeat(' + colsN + ', minmax(0, 1fr))';
+    mGrid.style.gap = gapPx + 'px';
+
+    const orderList = (Array.isArray(mkProj.machineOrder) && mkProj.machineOrder.length)
+      ? mkProj.machineOrder
+      : DEFAULT_MACHINE_ORDER;
+    DEFAULT_MACHINE_ORDER.forEach(idDef => { if (!orderList.includes(idDef)) orderList.push(idDef); });
+
+    orderList.forEach(mid => {
+      if (!mkProj.slots[mid]) return;
+      const slM = mkProj.slots[mid];
+      const ciM = getCatalogItemById(slM.catId);
+      const dims = getCatalogItemDimensions(ciM);
+      const isHorizBase = (mkProj.machineGridMode === 'horiz') || (mkProj.machineGridMode === 'native' && (dims.w / Math.max(1, dims.h)) > 1.65);
+      const colW = colsN === 1 ? 360 : (colsN === 3 ? 112 : 174);
+      const fbH = isHorizBase ? 84 : 168;
+      appendSlotIfVisible(mGrid, buildSlotVisualBox(mid, colW, fbH, '', isHorizBase ? 'machineHoriz' : 'machineSq'));
     });
     content.appendChild(mGrid);
 
-    // LARGE 3D MACHINE SHOWCASE WINDOW (from IMG_3444 & IMG_3446)
-    const showWrap = el('div', 'relative w-full rounded-3xl overflow-hidden mt-1');
-    const showSlot = buildSlotVisualBox('showcase_frame', 360, 270, 'w-full', 'pill');
-    // Override foreground of showcase_frame to display uploaded 3D machine PNG or clean preview placeholder
-    const fgOld = showSlot.querySelector('.relative.z-\\[2\\]');
-    if (fgOld) {
-      fgOld.className = 'relative z-[2] w-full h-[265px] flex flex-col items-center justify-center p-3 pointer-events-none';
-      if (L.showcaseArtUri) {
-        fgOld.innerHTML = '<img src="' + L.showcaseArtUri + '" style="height:' + clamp(num(L.showcaseScalePct, 88), 30, 115) + '%;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.65));" alt=""/>';
-      } else {
-        fgOld.innerHTML =
-          '<div class="w-24 h-24 flex items-center justify-center">' + renderSlotPictoHtml({ picMode: 'preset', picPreset: 'tent' }, 78) + '</div>' +
-          '<div class="text-xs font-extrabold text-white/90 bg-black/45 px-3 py-1 rounded-full border border-white/15 mt-1">Duże Okno Maszyny 3D (Wgraj PNG 800×900)</div>';
+    // DUŻE OKNO MASZYNY 3D
+    if (!mkProj.slots.showcase_frame || !mkProj.slots.showcase_frame.hidden) {
+      const showWrap = el('div', 'relative w-full rounded-3xl mt-1');
+      const showSlot = buildSlotVisualBox('showcase_frame', 360, 270, 'w-full', 'pill');
+      if (showSlot) {
+        const slSh = mkProj.slots.showcase_frame;
+        const isShCustom1to1 = (slSh.mode === 'readyPng' && slSh.readyPngUri) || slSh.renderMode === 'workshop1to1';
+        if (!isShCustom1to1) {
+          const fgOld = showSlot.querySelector('.z-\\[2\\]');
+          if (fgOld) {
+            fgOld.className = 'relative z-[2] w-full h-[265px] flex flex-col items-center justify-center p-3 pointer-events-none';
+            if (L.showcaseArtUri) {
+              fgOld.innerHTML = '<img src="' + L.showcaseArtUri + '" style="height:' + clamp(num(L.showcaseScalePct, 88), 30, 115) + '%;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.65));" alt=""/>';
+            } else {
+              fgOld.innerHTML =
+                '<div class="w-24 h-24 flex items-center justify-center">' + renderSlotPictoHtml({ picMode: 'preset', picPreset: 'tent' }, 78) + '</div>' +
+                '<div class="text-xs font-extrabold text-white/90 bg-black/45 px-3 py-1 rounded-full border border-white/15 mt-1">Duże Okno Maszyny 3D (Wgraj PNG lub wstaw z Warsztatu)</div>';
+            }
+          }
+        }
+        showWrap.appendChild(showSlot);
+        content.appendChild(showWrap);
       }
     }
-    showWrap.appendChild(showSlot);
-    content.appendChild(showWrap);
 
-    // 3 SMALL BUTTONS ABOVE DOCK (Zapisz CSV | Kopie (1,5s) | Rozlicz pkt)
-    const midRow = el('div', 'grid grid-cols-3 gap-2');
-    midRow.append(
-      buildSlotVisualBox('mid_csv', 114, 42, '', 'pill'),
-      buildSlotVisualBox('mid_backup', 114, 42, '', 'pill'),
-      buildSlotVisualBox('mid_settle', 114, 42, '', 'pill')
-    );
+    const midRow = el('div', 'grid grid-cols-3 gap-2 items-start');
+    appendSlotIfVisible(midRow, buildSlotVisualBox('mid_csv', 114, 42, '', 'pill'));
+    appendSlotIfVisible(midRow, buildSlotVisualBox('mid_backup', 114, 42, '', 'pill'));
+    appendSlotIfVisible(midRow, buildSlotVisualBox('mid_settle', 114, 42, '', 'pill'));
     content.appendChild(midRow);
 
-    // BOTTOM DOCK (Nagrody i serwis | Zarządzaj | Podsumowanie)
-    const dockRow = el('div', 'grid grid-cols-3 gap-2 pt-1');
-    dockRow.append(
-      buildSlotVisualBox('dock_prizes', 114, 76, '', 'dockBtn'),
-      buildSlotVisualBox('dock_manage', 114, 76, '', 'dockBtn'),
-      buildSlotVisualBox('dock_summary', 114, 76, '', 'dockBtn')
-    );
+    const dockRow = el('div', 'grid grid-cols-3 gap-2 pt-1 items-start');
+    appendSlotIfVisible(dockRow, buildSlotVisualBox('dock_prizes', 114, 76, '', 'dockBtn'));
+    appendSlotIfVisible(dockRow, buildSlotVisualBox('dock_manage', 114, 76, '', 'dockBtn'));
+    appendSlotIfVisible(dockRow, buildSlotVisualBox('dock_summary', 114, 76, '', 'dockBtn'));
     content.appendChild(dockRow);
   } else if (mkProj.activeScreen === 'manage') {
-    // EKRAN 2: OKNO ZARZĄDZAJ (IMG_3447)
     const hdr = el('div', 'flex items-center justify-between px-1 py-1');
     hdr.innerHTML = '<span class="text-base font-extrabold" style="color:' + (L.sectionTextColor || '#fff') + '">Zarządzaj • Kino Kołobrzeg</span><span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold text-white">✕</span>';
     content.appendChild(hdr);
     content.appendChild(el('div', 'text-[10px] font-extrabold tracking-wider uppercase opacity-75 px-1', 'WYBRANY AUTOMAT NA PUNKCIE'));
-    const g2a = el('div', 'grid grid-cols-2 gap-2');
-    g2a.append(
-      buildSlotVisualBox('mng_edit', 174, 84, '', 'card2line'),
-      buildSlotVisualBox('mng_add', 174, 84, '', 'card2line')
-    );
+    const g2a = el('div', 'grid grid-cols-2 gap-2 items-start');
+    appendSlotIfVisible(g2a, buildSlotVisualBox('mng_edit', 174, 84, '', 'card2line'));
+    appendSlotIfVisible(g2a, buildSlotVisualBox('mng_add', 174, 84, '', 'card2line'));
     content.appendChild(g2a);
     content.appendChild(el('div', 'text-[10px] font-extrabold tracking-wider uppercase opacity-75 px-1 pt-1', 'SZYBKIE WEJŚCIE W LICZNIKI'));
-    const g2b = el('div', 'grid grid-cols-2 gap-2');
-    g2b.append(
-      buildSlotVisualBox('mng_start', 174, 70, '', 'card2line'),
-      buildSlotVisualBox('mng_read', 174, 70, '', 'card2line')
-    );
+    const g2b = el('div', 'grid grid-cols-2 gap-2 items-start');
+    appendSlotIfVisible(g2b, buildSlotVisualBox('mng_start', 174, 70, '', 'card2line'));
+    appendSlotIfVisible(g2b, buildSlotVisualBox('mng_read', 174, 70, '', 'card2line'));
     content.appendChild(g2b);
     content.appendChild(el('div', 'text-[10px] font-extrabold tracking-wider uppercase opacity-75 px-1 pt-1', 'USTAWIENIA PUNKTU, OKRESU I KOPII DANYCH'));
-    content.append(
-      buildSlotVisualBox('mng_venue', 360, 74, '', 'card2line'),
-      buildSlotVisualBox('mng_period', 360, 74, '', 'card2line'),
-      buildSlotVisualBox('mng_backup', 360, 74, '', 'card2line')
-    );
+    appendSlotIfVisible(content, buildSlotVisualBox('mng_venue', 360, 74, '', 'card2line'));
+    appendSlotIfVisible(content, buildSlotVisualBox('mng_period', 360, 74, '', 'card2line'));
+    appendSlotIfVisible(content, buildSlotVisualBox('mng_backup', 360, 74, '', 'card2line'));
   } else if (mkProj.activeScreen === 'settle') {
-    // EKRAN 3: OKNO ROZLICZENIE (IMG_3448)
     const hdr = el('div', 'flex items-center justify-between px-1 py-1');
     hdr.innerHTML = '<span class="text-base font-extrabold" style="color:' + (L.sectionTextColor || '#fff') + '">Rozliczenie • Kino Kołobrzeg</span><span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold text-white">✕</span>';
     content.appendChild(hdr);
-    const tabs3 = el('div', 'grid grid-cols-3 gap-1.5');
-    tabs3.append(
-      buildSlotVisualBox('stl_tab1', 114, 40, '', 'pill'),
-      buildSlotVisualBox('stl_tab2', 114, 40, '', 'pill'),
-      buildSlotVisualBox('stl_tab3', 114, 40, '', 'pill')
-    );
+    const tabs3 = el('div', 'grid grid-cols-3 gap-1.5 items-start');
+    appendSlotIfVisible(tabs3, buildSlotVisualBox('stl_tab1', 114, 40, '', 'pill'));
+    appendSlotIfVisible(tabs3, buildSlotVisualBox('stl_tab2', 114, 40, '', 'pill'));
+    appendSlotIfVisible(tabs3, buildSlotVisualBox('stl_tab3', 114, 40, '', 'pill'));
     content.appendChild(tabs3);
-    content.append(
-      buildSlotVisualBox('stl_table', 360, 175, '', 'card2line'),
-      buildSlotVisualBox('stl_netto', 360, 56, '', 'card2line'),
-      buildSlotVisualBox('stl_pdf', 360, 56, '', 'pill'),
-      buildSlotVisualBox('stl_close', 360, 82, '', 'card2line')
-    );
+    appendSlotIfVisible(content, buildSlotVisualBox('stl_table', 360, 175, '', 'card2line'));
+    appendSlotIfVisible(content, buildSlotVisualBox('stl_netto', 360, 56, '', 'card2line'));
+    appendSlotIfVisible(content, buildSlotVisualBox('stl_pdf', 360, 56, '', 'pill'));
+    appendSlotIfVisible(content, buildSlotVisualBox('stl_close', 360, 82, '', 'card2line'));
   } else {
-    // EKRAN 4: DOŁÓŻ NAGRODY / SERWIS I ZWROTY (IMG_3449)
     const hdr = el('div', 'flex items-center justify-between px-1 py-1');
     hdr.innerHTML = '<span class="text-base font-extrabold" style="color:' + (L.sectionTextColor || '#fff') + '">‹ Treasure Alliance • Dołóż nagrody</span><span class="mono text-xs opacity-75" style="color:' + (L.sectionTextColor || '#fff') + '">SN: TA-01</span>';
     content.appendChild(hdr);
-    content.appendChild(buildSlotVisualBox('prz_card1', 360, 86, '', 'card2line'));
+    appendSlotIfVisible(content, buildSlotVisualBox('prz_card1', 360, 86, '', 'card2line'));
     const rBtn1 = el('div', 'flex items-center justify-end gap-2');
-    rBtn1.append(
-      el('div', 'px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-slate-300 font-bold', 'Ile: 10'),
-      buildSlotVisualBox('prz_btn1', 132, 44, 'w-[138px]', 'pill')
-    );
+    rBtn1.appendChild(el('div', 'px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-slate-300 font-bold', 'Ile: 10'));
+    appendSlotIfVisible(rBtn1, buildSlotVisualBox('prz_btn1', 132, 44, 'w-[138px]', 'pill'));
     content.appendChild(rBtn1);
 
-    content.appendChild(buildSlotVisualBox('prz_card2', 360, 86, '', 'card2line'));
+    appendSlotIfVisible(content, buildSlotVisualBox('prz_card2', 360, 86, '', 'card2line'));
     const rBtn2 = el('div', 'flex items-center justify-end gap-2');
-    rBtn2.append(
-      el('div', 'px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-slate-300 font-bold', 'Ile zł: 50'),
-      buildSlotVisualBox('prz_btn2', 132, 44, 'w-[138px]', 'pill')
-    );
+    rBtn2.appendChild(el('div', 'px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-slate-300 font-bold', 'Ile zł: 50'));
+    appendSlotIfVisible(rBtn2, buildSlotVisualBox('prz_btn2', 132, 44, 'w-[138px]', 'pill'));
     content.appendChild(rBtn2);
 
     content.appendChild(el('div', 'text-xs font-extrabold pt-2 px-1', 'Serwis i zwroty (bieżący okres)'));
-    const srvRow = el('div', 'grid grid-cols-2 gap-2');
-    srvRow.append(
-      buildSlotVisualBox('prz_srv', 170, 48, '', 'pill'),
-      buildSlotVisualBox('prz_ref', 170, 48, '', 'pill')
-    );
+    const srvRow = el('div', 'grid grid-cols-2 gap-2 items-start');
+    appendSlotIfVisible(srvRow, buildSlotVisualBox('prz_srv', 170, 48, '', 'pill'));
+    appendSlotIfVisible(srvRow, buildSlotVisualBox('prz_ref', 170, 48, '', 'pill'));
     content.appendChild(srvRow);
   }
 }
@@ -20952,7 +21345,7 @@ function renderMockupCatalog() {
 
   listHost.innerHTML = '';
   const items = mkProj.catFilter === 'all' ? mkCatalog : mkCatalog.filter(x => x.cat === mkProj.catFilter);
-  items.forEach(item => {
+  items.forEach((item, idx) => {
     const card = el('div', 'cat-item-card');
     card.draggable = true;
     card.addEventListener('dragstart', e => {
@@ -20963,20 +21356,25 @@ function renderMockupCatalog() {
     });
 
     const th = el('div', 'cat-thumb-box');
-    th.innerHTML = getCachedCatalogBgSvg(item, 220, item.cat === 'icon' ? 220 : 140);
+    th.innerHTML = getCachedCatalogThumbSvg(item, idx);
+
+    const shapeLabel = (item.kind === 'studio' && item.state && item.state.shape)
+      ? formatShapeTag(item.state)
+      : (item.psd || '');
+    const badgeKind = item.kind === 'readyPng' ? '🖼 PNG 1:1' : (item.isUser ? '✨ 1:1 Warsztat' : '🫧 Baza');
 
     const inf = el('div', 'min-w-0 flex-1 space-y-1');
     inf.innerHTML =
       '<div class="text-xs font-extrabold text-white truncate">' + esc(item.name) + '</div>' +
-      '<div class="text-[10px] text-slate-400 truncate">' + (item.kind === 'readyPng' ? '🖼 Gotowiec PNG' : '🫧 Styl Studia') + ' • ' + esc(item.psd || '') + '</div>';
+      '<div class="text-[10px] text-emerald-300/90 font-semibold truncate">' + badgeKind + ' • ' + esc(shapeLabel) + '</div>';
 
     const btnCol = el('div', 'flex flex-col gap-1 shrink-0');
-    const bAssign = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-extrabold bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 cursor-pointer', '➔ Wstaw');
+    const bAssign = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-extrabold bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 cursor-pointer', '➔ Wstaw 1:1');
     bAssign.type = 'button';
-    bAssign.title = 'Wstaw ten element w aktualnie zaznaczony slot na makiecie';
+    bAssign.title = 'Wstaw ten element z zachowaniem oryginalnego kształtu W×H×R i warstw w zaznaczony slot';
     bAssign.addEventListener('click', () => {
       assignCatalogItemToSlot(mkProj.selectedSlotId, item.id, true);
-      toast('➔ Wstawiono „' + item.name + '” w: ' + LUCKY_SLOTS_SCHEMA[mkProj.selectedSlotId].name);
+      toast('➔ Wstawiono 1:1 „' + item.name + '” (' + shapeLabel + ') w: ' + LUCKY_SLOTS_SCHEMA[mkProj.selectedSlotId].name);
     });
     btnCol.appendChild(bAssign);
 
@@ -21010,31 +21408,228 @@ function renderMockupInspector() {
     const sl = mkProj.slots[sid];
     const meta = LUCKY_SLOTS_SCHEMA[sid];
     if (!sl || !meta) return;
+    const ci = getCatalogItemById(sl.catId);
+    const dims = getCatalogItemDimensions(ci);
+    const isReadyPng = Boolean(sl.mode === 'readyPng' && sl.readyPngUri);
+    const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && ci.isUser && sl.renderMode !== 'baseOverlay'));
 
-    // Nagłówek wybranego slotu + wymiar PSD
-    const headCard = el('div', 'subcard p-2.5 space-y-1.5 border border-emerald-400/50 bg-[#0d1824]');
+    // Nagłówek wybranego slotu + rzeczywisty wymiar z Warsztatu
+    const headCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/50 bg-[#0d1824]');
+    const dimText = isReadyPng ? 'Gotowiec PNG 1:1' : (Math.round(dims.w) + ' × ' + Math.round(dims.h) + ' px • R' + f2(dims.r));
     headCard.innerHTML =
       '<div class="flex items-center justify-between gap-1.5">' +
         '<span class="text-xs font-extrabold text-emerald-300 truncate">🎯 ' + esc(meta.name) + '</span>' +
-        '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-amber-200 shrink-0">ID: ' + esc(sid) + '</span>' +
-      '</div>' +
-      '<div class="text-[11px] text-sky-200 font-semibold">📐 Wymiar PNG w Photoshopie: <strong class="text-white">' + esc(meta.psd) + '</strong></div>';
+        '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-amber-200 shrink-0">' + esc(dimText) + '</span>' +
+      '</div>';
 
-    const actBtns = el('div', 'grid grid-cols-1 gap-1.5 pt-1');
-    const bEditWs = el('button', 'py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#34d399] to-[#fde68a] text-[#05130e] cursor-pointer', '🔧 Otwórz i Rzeźb Ten Kafelek w Warsztacie SVG');
+    const actBtns = el('div', 'grid grid-cols-1 gap-1.5');
+    const bEditWs = el('button', 'py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#34d399] to-[#fde68a] text-[#05130e] cursor-pointer', '🔧 Otwórz i Edytuj Ten Kafelek w Warsztacie SVG');
     bEditWs.type = 'button';
     bEditWs.addEventListener('click', () => openSlotInWorkshop(sid));
 
-    const bApplyGrp = el('button', 'py-2 px-3 rounded-xl text-[11.5px] font-extrabold bg-amber-500/20 border border-amber-400/55 text-amber-100 cursor-pointer', '🔁 Zastosuj Ten Styl Tła do Całej Grupy: ' + (GROUP_LABELS_PL[meta.grp] || meta.grp));
+    const bApplyGrp = el('button', 'py-2 px-3 rounded-xl text-[11px] font-extrabold bg-amber-500/20 border border-amber-400/55 text-amber-100 cursor-pointer', '🔁 Kształt i Styl 1:1 na Całą Grupę (' + (GROUP_LABELS_PL[meta.grp] || meta.grp) + ')');
     bApplyGrp.type = 'button';
-    bApplyGrp.addEventListener('click', () => applySlotStyleToWholeGroup(sid));
+    bApplyGrp.title = 'Kopiuje kształt W×H×R, materiał i styl czcionki 3D na wszystkie sloty tej grupy, zachowując ich osobne nazwy';
+    bApplyGrp.addEventListener('click', () => applySlotStyleToWholeGroup(sid, false));
     actBtns.append(bEditWs, bApplyGrp);
+
+    if (ci && ci.state && ci.state.machineArt && ci.state.machineArt.on && ci.state.machineArt.uri) {
+      const bApplyWithArt = el('button', 'py-1.5 px-2.5 rounded-xl text-[10.5px] font-bold bg-[#142033] border border-sky-400/40 text-sky-200 cursor-pointer', '🔁 Klonuj na Grupę Razem z Tym Samym Obrazkiem PNG');
+      bApplyWithArt.type = 'button';
+      bApplyWithArt.addEventListener('click', () => applySlotStyleToWholeGroup(sid, true));
+      actBtns.appendChild(bApplyWithArt);
+    }
     headCard.appendChild(actBtns);
     host.appendChild(headCard);
 
-    // Sekcja 1: Gotowy Przycisk PNG 1:1 z Photoshopa dla tego slotu
+    // KARTA GEOMETRII I SWOBODY UKŁADU 1:1 NA MAKIECIE
+    const geomCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/40');
+    geomCard.appendChild(el('div', 'text-xs font-extrabold text-emerald-300', '📐 Kształt, Proporcje i Układ na Ekranie (Zero Rozciągania):'));
+
+    if (!isReadyPng) {
+      const rmRow = el('div', 'grid grid-cols-2 gap-1.5');
+      const bRm1 = el('button', 'pill-btn !text-[10.5px] ' + (isWs1to1 ? 'on' : ''), '✨ 1:1 z Warsztatu (Kształt + 3D + PNG)');
+      bRm1.type = 'button';
+      bRm1.addEventListener('click', () => {
+        sl.renderMode = 'workshop1to1';
+        sl.shapeFit = 'native';
+        if (meta.grp === 'machines') mkProj.machineGridMode = 'native';
+        mkThumbSvgCache.clear();
+        persistMockupState();
+        renderMockupAll();
+      });
+      const bRm2 = el('button', 'pill-btn !text-[10.5px] ' + (!isWs1to1 ? 'on' : ''), '🧱 Tylko Baza + Tekst Makiety');
+      bRm2.type = 'button';
+      bRm2.addEventListener('click', () => {
+        sl.renderMode = 'baseOverlay';
+        mkThumbSvgCache.clear();
+        persistMockupState();
+        renderMockupAll();
+      });
+      rmRow.append(bRm1, bRm2);
+      geomCard.appendChild(rmRow);
+    }
+
+    const fitRow = el('div', 'grid grid-cols-2 gap-1.5');
+    const isNatFit = sl.shapeFit !== 'slotBox';
+    const bFitNat = el('button', 'pill-btn !text-[10.5px] ' + (isNatFit ? 'on' : ''), '📐 Proporcje 1:1 (' + Math.round(dims.w) + '×' + Math.round(dims.h) + ')');
+    bFitNat.type = 'button';
+    bFitNat.addEventListener('click', () => {
+      sl.shapeFit = 'native';
+      if (meta.grp === 'machines') mkProj.machineGridMode = 'native';
+      mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
+    });
+    const bFitBox = el('button', 'pill-btn !text-[10.5px] ' + (!isNatFit ? 'gold-on' : ''), '▭ Dopasuj do Pudełka Makiety');
+    bFitBox.type = 'button';
+    bFitBox.addEventListener('click', () => {
+      sl.shapeFit = 'slotBox';
+      mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
+    });
+    fitRow.append(bFitNat, bFitBox);
+    geomCard.appendChild(fitRow);
+
+    // Szerokość w siatce (1 kolumna vs pełny rząd) + Skala % + Kolejność
+    const spanRow = el('div', 'grid grid-cols-2 gap-1.5');
+    const bSpan1 = el('button', 'pill-btn !text-[10.5px] ' + (sl.colSpan !== 'full' ? 'on' : ''), '▦ Szerokość Kolumny');
+    bSpan1.type = 'button';
+    bSpan1.addEventListener('click', () => { sl.colSpan = 'auto'; persistMockupState(); renderMockupPhoneScreen(); renderMockupInspector(); });
+    const bSpanFull = el('button', 'pill-btn !text-[10.5px] ' + (sl.colSpan === 'full' ? 'gold-on' : ''), '↔ Cały Rząd (Pełna Szer.)');
+    bSpanFull.type = 'button';
+    bSpanFull.addEventListener('click', () => { sl.colSpan = 'full'; persistMockupState(); renderMockupPhoneScreen(); renderMockupInspector(); });
+    spanRow.append(bSpan1, bSpanFull);
+    geomCard.appendChild(spanRow);
+
+    const scRow = el('div', 'flex items-center justify-between gap-2 pt-0.5');
+    scRow.appendChild(el('span', 'text-[11px] font-bold text-slate-300', 'Skala Wielkości w Slocie:'));
+    const scCtrls = el('div', 'flex items-center gap-1.5');
+    const bScM = el('button', 'step-btn !w-7 !h-7', '−'); bScM.type = 'button';
+    const scLbl = el('span', 'mono text-xs font-bold text-emerald-300', Math.round(num(sl.scalePct, 100)) + '%');
+    const bScP = el('button', 'step-btn !w-7 !h-7', '+'); bScP.type = 'button';
+    const bScRst = el('button', 'px-2 py-1 rounded-lg text-[10px] font-bold bg-white/10 text-slate-200 cursor-pointer', '100%'); bScRst.type = 'button';
+    bScM.addEventListener('click', () => { sl.scalePct = clamp(num(sl.scalePct, 100) - 5, 45, 135); scLbl.textContent = sl.scalePct + '%'; persistMockupState(); renderMockupPhoneScreen(); });
+    bScP.addEventListener('click', () => { sl.scalePct = clamp(num(sl.scalePct, 100) + 5, 45, 135); scLbl.textContent = sl.scalePct + '%'; persistMockupState(); renderMockupPhoneScreen(); });
+    bScRst.addEventListener('click', () => { sl.scalePct = 100; scLbl.textContent = '100%'; persistMockupState(); renderMockupPhoneScreen(); });
+    scCtrls.append(bScM, scLbl, bScP, bScRst);
+    scRow.appendChild(scCtrls);
+    geomCard.appendChild(scRow);
+
+    // Kolejność góra/dół dla automatów + ukrywanie slotu + liczba kolumn
+    const ordRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-white/10');
+    if (meta.grp === 'machines') {
+      const moveMachine = dir => {
+        const ord = (Array.isArray(mkProj.machineOrder) && mkProj.machineOrder.length) ? mkProj.machineOrder.slice() : DEFAULT_MACHINE_ORDER.slice();
+        const idx = ord.indexOf(sid);
+        const nxt = idx + dir;
+        if (idx >= 0 && nxt >= 0 && nxt < ord.length) {
+          const tmp = ord[idx]; ord[idx] = ord[nxt]; ord[nxt] = tmp;
+          mkProj.machineOrder = ord;
+          persistMockupState();
+          renderMockupPhoneScreen();
+        }
+      };
+      const bMvUp = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#141f33] border border-white/15 text-slate-200 cursor-pointer', '⬆ Wyżej');
+      bMvUp.type = 'button'; bMvUp.addEventListener('click', () => moveMachine(-1));
+      const bMvDn = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#141f33] border border-white/15 text-slate-200 cursor-pointer', '⬇ Niżej');
+      bMvDn.type = 'button'; bMvDn.addEventListener('click', () => moveMachine(1));
+      ordRow.append(bMvUp, bMvDn);
+    }
+    const bHideSl = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border cursor-pointer ' +
+      (!sl.hidden ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100' : 'bg-rose-500/25 border-rose-400/60 text-rose-100'),
+      !sl.hidden ? '👁 Slot Widoczny' : '🙈 Slot Ukryty (Kliknij, by pokazać)');
+    bHideSl.type = 'button';
+    bHideSl.addEventListener('click', () => { sl.hidden = !sl.hidden; persistMockupState(); renderMockupAll(); });
+    ordRow.appendChild(bHideSl);
+    if (Object.values(mkProj.slots).some(x => x && x.hidden)) {
+      const bShowAll = el('button', 'px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500/20 text-amber-100 cursor-pointer', '👁 Pokaż ukryte');
+      bShowAll.type = 'button';
+      bShowAll.addEventListener('click', () => { Object.values(mkProj.slots).forEach(x => { if (x) x.hidden = false; }); persistMockupState(); renderMockupAll(); });
+      ordRow.appendChild(bShowAll);
+    }
+    geomCard.appendChild(ordRow);
+    host.appendChild(geomCard);
+
+    // KARTA NAPISÓW I OCZEK WIDOCZNOŚCI 👁 (Działa bezpośrednio na napisie 3D z Warsztatu!)
+    const txtCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/40');
+    txtCard.appendChild(el('div', 'text-xs font-extrabold text-sky-300', isWs1to1
+      ? '🔤 Napisy 3D i Oczka Warstw 👁 w Tym Slocie (Renderowane w Stylu z Warsztatu):'
+      : '🔤 Edycja Napisu i Licznika w Tym Miejscu:'));
+
+    const mkEyeTxtIn = (lbl, val, eyeOn, onEye, onChg) => {
+      const w = el('div', 'space-y-1');
+      const topL = el('div', 'flex items-center justify-between gap-1.5');
+      topL.appendChild(el('span', 'text-[10.5px] text-slate-300 font-bold', esc(lbl)));
+      const eb = el('button', 'px-2 py-0.5 rounded-md text-[10px] font-extrabold border cursor-pointer ' +
+        (eyeOn ? 'bg-emerald-500/25 border-emerald-400/70 text-emerald-100' : 'bg-[#0d131c] border-slate-600 text-slate-400'),
+        eyeOn ? '👁 WŁ' : '🙈 Ukryty');
+      eb.type = 'button';
+      eb.addEventListener('click', () => { onEye(!eyeOn); mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll(); });
+      topL.appendChild(eb);
+      w.appendChild(topL);
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = val || '';
+      inp.style.opacity = eyeOn ? '1' : '0.45';
+      inp.className = 'w-full bg-[#111927] border border-white/15 focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-white font-bold outline-none';
+      inp.addEventListener('input', () => { onChg(inp.value); mkThumbSvgCache.clear(); persistMockupState(); renderMockupPhoneScreen(); });
+      w.appendChild(inp);
+      return w;
+    };
+
+    txtCard.append(
+      mkEyeTxtIn('1. Główny Napis / Nazwa Automatu:', sl.l1, sl.l1On !== false, v => { sl.l1On = v; }, v => { sl.l1 = v; sl.l1On = true; }),
+      mkEyeTxtIn('2. Podpis / Numer SN (niezależne oczko):', sl.l2, Boolean(sl.l2On), v => { sl.l2On = v; }, v => { sl.l2 = v; sl.l2On = Boolean(v.trim()); }),
+      mkEyeTxtIn('3. Licznik / Plakietka w rogu (np. 12, ✓):', sl.badge, Boolean(sl.badgeOn), v => { sl.badgeOn = v; }, v => { sl.badge = v; sl.badgeOn = Boolean(v.trim()); })
+    );
+
+    if (isWs1to1) {
+      // Podmiana samego obrazka PNG wewnątrz kafelka z Warsztatu (np. inny automat w tym samym kafelku 520×402 R112)
+      const artBox = el('div', 'pt-1.5 border-t border-white/10 space-y-1.5');
+      artBox.appendChild(el('div', 'text-[10.5px] font-bold text-emerald-200', '🖼 Obrazek PNG Automatu Wewnątrz Tego Kafelka (Zachowuje szkło i kształt 1:1):'));
+      const artBtns = el('div', 'flex flex-wrap items-center gap-1.5');
+      const bSubArt = el('button', 'flex-1 py-1.5 px-2.5 rounded-lg text-[10.5px] font-extrabold bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 cursor-pointer', '📂 Podmień PNG Automatu w Tym Kafelku');
+      bSubArt.type = 'button';
+      bSubArt.addEventListener('click', () => document.getElementById('mk-slot-art-in').click());
+      artBtns.appendChild(bSubArt);
+
+      const hasAnyArt = Boolean(sl.slotArtUri || (ci && ci.state && ci.state.machineArt && ci.state.machineArt.uri));
+      if (hasAnyArt) {
+        const artVis = Boolean(sl.slotArtUri || (!sl.hideWorkshopArt && ci && ci.state && ci.state.machineArt && ci.state.machineArt.on));
+        const bEyeArt = el('button', 'px-2.5 py-1.5 rounded-lg text-[10.5px] font-extrabold border cursor-pointer ' +
+          (artVis ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100' : 'bg-slate-800 border-slate-600 text-slate-400'),
+          artVis ? '👁 PNG WŁ' : '🙈 PNG Ukryty');
+        bEyeArt.type = 'button';
+        bEyeArt.addEventListener('click', () => {
+          if (sl.slotArtUri) { sl.slotArtUri = ''; sl.hideWorkshopArt = true; }
+          else sl.hideWorkshopArt = !sl.hideWorkshopArt;
+          mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
+        });
+        artBtns.appendChild(bEyeArt);
+      }
+      artBox.appendChild(artBtns);
+      txtCard.appendChild(artBox);
+    } else {
+      const colAndSz = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-1');
+      const cIn1 = document.createElement('input');
+      cIn1.type = 'color'; cIn1.value = sl.textColor || '#181824'; cIn1.className = 'w-8 h-7';
+      cIn1.addEventListener('input', () => { sl.textColor = cIn1.value; persistMockupState(); renderMockupPhoneScreen(); });
+      const cLab = el('label', 'subcard px-2.5 py-1 inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer', '<span>Kolor Tekstu</span>');
+      cLab.appendChild(cIn1);
+
+      const szWrap = el('div', 'flex items-center gap-1.5');
+      const bSm = el('button', 'step-btn !w-7 !h-7', '−'); bSm.type = 'button';
+      const szVal = el('span', 'mono text-xs font-bold text-amber-200', (sl.fontSizePx || 13) + 'px');
+      const bLg = el('button', 'step-btn !w-7 !h-7', '+'); bLg.type = 'button';
+      bSm.addEventListener('click', () => { sl.fontSizePx = clamp((sl.fontSizePx || 13) - 1, 9, 26); szVal.textContent = sl.fontSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
+      bLg.addEventListener('click', () => { sl.fontSizePx = clamp((sl.fontSizePx || 13) + 1, 9, 26); szVal.textContent = sl.fontSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
+      szWrap.append(bSm, szVal, bLg);
+      colAndSz.append(cLab, szWrap);
+      txtCard.appendChild(colAndSz);
+    }
+    host.appendChild(txtCard);
+
+    // Sekcja Gotowego Przycisku PNG 1:1 z Photoshopa
     const pngCard = el('div', 'subcard p-2.5 space-y-2 border border-pink-400/45');
-    pngCard.appendChild(el('div', 'text-xs font-extrabold text-pink-300', '🖼 Gotowy Przycisk PNG z Photoshopa (w to miejsce):'));
+    pngCard.appendChild(el('div', 'text-xs font-extrabold text-pink-300', '🖼 Lub Wgraj Cały Gotowy Przycisk PNG z Photoshopa (1:1 bez rozciągania):'));
     const upPngRow = el('div', 'grid grid-cols-2 gap-1.5');
     const bUpSlotPng = el('button', 'py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-gradient-to-b from-[#f9a8d4] to-[#ec4899] text-[#190511] cursor-pointer', '📂 Wgraj Gotowy PNG');
     bUpSlotPng.type = 'button';
@@ -21046,17 +21641,17 @@ function renderMockupInspector() {
     bPasteSlotPng.addEventListener('click', () => {
       mkProj.pasteMode = 'readyPng';
       renderMockupInspector();
-      toast('Skopiuj gotowy przycisk w Photoshopie i naciśnij Ctrl+V — wpadnie prosto w ten slot!');
+      toast('Skopiuj gotowy przycisk w Photoshopie i naciśnij Ctrl+V — zachowa 100% swoich wymiarów!');
     });
     upPngRow.append(bUpSlotPng, bPasteSlotPng);
     pngCard.appendChild(upPngRow);
 
     if (sl.readyPngUri) {
       const modeRow = el('div', 'grid grid-cols-2 gap-1.5');
-      const bPure = el('button', 'pill-btn !text-[10.5px] ' + (sl.mode === 'readyPng' && !sl.showOverlayOnPng ? 'on' : ''), '✓ Czysty PNG 1:1 (Z napisem z PSD)');
+      const bPure = el('button', 'pill-btn !text-[10.5px] ' + (sl.mode === 'readyPng' && !sl.showOverlayOnPng ? 'on' : ''), '✓ Czysty PNG 1:1');
       bPure.type = 'button';
       bPure.addEventListener('click', () => { sl.mode = 'readyPng'; sl.showOverlayOnPng = false; persistMockupState(); renderMockupAll(); });
-      const bWithLive = el('button', 'pill-btn !text-[10.5px] ' + (sl.mode === 'readyPng' && sl.showOverlayOnPng ? 'on' : ''), '🔢 PNG + Żywy Tekst / SN');
+      const bWithLive = el('button', 'pill-btn !text-[10.5px] ' + (sl.mode === 'readyPng' && sl.showOverlayOnPng ? 'on' : ''), '🔢 PNG + Żywy Tekst');
       bWithLive.type = 'button';
       bWithLive.addEventListener('click', () => { sl.mode = 'readyPng'; sl.showOverlayOnPng = true; persistMockupState(); renderMockupAll(); });
       modeRow.append(bPure, bWithLive);
@@ -21069,46 +21664,9 @@ function renderMockupInspector() {
     }
     host.appendChild(pngCard);
 
-    // Sekcja 2: Napisy i Licznik na tym slocie
-    const txtCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/40');
-    txtCard.appendChild(el('div', 'text-xs font-extrabold text-sky-300', '🔤 Edycja Napisu i Licznika w Tym Miejscu:'));
-    const mkTxtIn = (lbl, val, onChg) => {
-      const w = el('div', 'space-y-0.5');
-      w.appendChild(el('span', 'text-[10.5px] text-slate-400 font-bold block', esc(lbl)));
-      const inp = document.createElement('input');
-      inp.type = 'text';
-      inp.value = val || '';
-      inp.className = 'w-full bg-[#111927] border border-white/15 focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-white font-bold outline-none';
-      inp.addEventListener('input', () => { onChg(inp.value); persistMockupState(); renderMockupPhoneScreen(); });
-      w.appendChild(inp);
-      return w;
-    };
-    txtCard.append(
-      mkTxtIn('Główny napis przycisku / Nazwa (Linia 1):', sl.l1, v => { sl.l1 = v; }),
-      mkTxtIn('Podpis / Numer SN (Linia 2 — puste = brak):', sl.l2, v => { sl.l2 = v; }),
-      mkTxtIn('Licznik / Plakietka w rogu (np. 12, 3/19, ✓):', sl.badge, v => { sl.badge = v; })
-    );
-    const colAndSz = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-1');
-    const cIn1 = document.createElement('input');
-    cIn1.type = 'color'; cIn1.value = sl.textColor || '#181824'; cIn1.className = 'w-8 h-7';
-    cIn1.addEventListener('input', () => { sl.textColor = cIn1.value; persistMockupState(); renderMockupPhoneScreen(); });
-    const cLab = el('label', 'subcard px-2.5 py-1 inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer', '<span>Kolor Tekstu</span>');
-    cLab.appendChild(cIn1);
-
-    const szWrap = el('div', 'flex items-center gap-1.5');
-    const bSm = el('button', 'step-btn !w-7 !h-7', '−'); bSm.type = 'button';
-    const szVal = el('span', 'mono text-xs font-bold text-amber-200', (sl.fontSizePx || 13) + 'px');
-    const bLg = el('button', 'step-btn !w-7 !h-7', '+'); bLg.type = 'button';
-    bSm.addEventListener('click', () => { sl.fontSizePx = clamp((sl.fontSizePx || 13) - 1, 9, 26); szVal.textContent = sl.fontSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
-    bLg.addEventListener('click', () => { sl.fontSizePx = clamp((sl.fontSizePx || 13) + 1, 9, 26); szVal.textContent = sl.fontSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
-    szWrap.append(bSm, szVal, bLg);
-    colAndSz.append(cLab, szWrap);
-    txtCard.appendChild(colAndSz);
-    host.appendChild(txtCard);
-
-    // Sekcja 3: Piktogram PNG lub Wektorowy na tym slocie
+    // Sekcja Piktogramu
     const picCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/40');
-    picCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '🕒 Piktogram w PNG obok Napisu (Tylko dla tego slotu):'));
+    picCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '🕒 Piktogram obok Napisu (Dla Tego Slotu):'));
     const pUpRow = el('div', 'grid grid-cols-2 gap-1.5');
     const bUpPicS = el('button', 'py-2 px-2 rounded-xl text-[11px] font-extrabold bg-sky-500/25 border border-sky-400/50 text-sky-100 cursor-pointer', '📂 Wgraj Piktogram PNG');
     bUpPicS.type = 'button';
@@ -21120,44 +21678,80 @@ function renderMockupInspector() {
     bPastePicS.addEventListener('click', () => {
       mkProj.pasteMode = 'picto';
       renderMockupInspector();
-      toast('Teraz Ctrl+V wklei skopiowany w Photoshopie piktogram PNG obok napisu w tym slocie!');
+      toast('Teraz Ctrl+V wklei skopiowany piktogram PNG w ten slot!');
     });
     pUpRow.append(bUpPicS, bPastePicS);
     picCard.appendChild(pUpRow);
 
     const pSzRow = el('div', 'flex items-center justify-between gap-2');
-    pSzRow.appendChild(el('span', 'text-xs font-bold text-slate-300', 'Rozmiar Piktogramu:'));
+    pSzRow.appendChild(el('span', 'text-xs font-bold text-slate-300', 'Piktogram:'));
     const pCtrls = el('div', 'flex items-center gap-1.5');
-    const bNoPic = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-rose-500/20 text-rose-200 cursor-pointer', 'Brak');
+    const bNoPic = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-rose-500/20 text-rose-200 cursor-pointer', '✕ Brak');
     bNoPic.type = 'button';
-    bNoPic.addEventListener('click', () => { sl.picMode = 'none'; sl.picSizePx = 0; persistMockupState(); renderMockupAll(); });
-    const bPm = el('button', 'step-btn !w-7 !h-7', '−'); bPm.type = 'button';
-    const pVal = el('span', 'mono text-xs font-bold text-emerald-300', (sl.picSizePx || 0) + 'px');
-    const bPp = el('button', 'step-btn !w-7 !h-7', '+'); bPp.type = 'button';
-    bPm.addEventListener('click', () => { sl.picSizePx = clamp((sl.picSizePx || 24) - 4, 0, 110); if (sl.picSizePx === 0) sl.picMode = 'none'; pVal.textContent = sl.picSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
-    bPp.addEventListener('click', () => { if (sl.picMode === 'none') sl.picMode = sl.picUri ? 'png' : 'preset'; sl.picSizePx = clamp((sl.picSizePx || 20) + 4, 12, 110); pVal.textContent = sl.picSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
-    pCtrls.append(bNoPic, bPm, pVal, bPp);
+    bNoPic.addEventListener('click', () => { sl.picMode = 'none'; sl.picSizePx = 0; sl.picOvOn = true; mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll(); });
+    if (!isWs1to1) {
+      const bPm = el('button', 'step-btn !w-7 !h-7', '−'); bPm.type = 'button';
+      const pVal = el('span', 'mono text-xs font-bold text-emerald-300', (sl.picSizePx || 0) + 'px');
+      const bPp = el('button', 'step-btn !w-7 !h-7', '+'); bPp.type = 'button';
+      bPm.addEventListener('click', () => { sl.picSizePx = clamp((sl.picSizePx || 24) - 4, 0, 110); if (sl.picSizePx === 0) sl.picMode = 'none'; pVal.textContent = sl.picSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
+      bPp.addEventListener('click', () => { if (sl.picMode === 'none') sl.picMode = sl.picUri ? 'png' : 'preset'; sl.picSizePx = clamp((sl.picSizePx || 20) + 4, 12, 110); pVal.textContent = sl.picSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
+      pCtrls.append(bNoPic, bPm, pVal, bPp);
+    } else {
+      const bResetWsPic = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-500/20 text-emerald-100 cursor-pointer', '↺ Jak w Warsztacie');
+      bResetWsPic.type = 'button';
+      bResetWsPic.addEventListener('click', () => { sl.picOvOn = false; mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll(); });
+      pCtrls.append(bNoPic, bResetWsPic);
+    }
     pSzRow.appendChild(pCtrls);
     picCard.appendChild(pSzRow);
 
     const pGrid = el('div', 'grid grid-cols-4 gap-1 pt-0.5');
     VECTOR_PICTOGRAMS_20.forEach(vp => {
+      const isActP = (isWs1to1 ? sl.picOvOn : true) && sl.picMode === 'preset' && sl.picPreset === vp.id;
       const b = el('button', 'px-1.5 py-1 rounded-lg text-[10px] font-bold border truncate cursor-pointer ' +
-        (sl.picMode === 'preset' && sl.picPreset === vp.id ? 'bg-amber-500/25 border-amber-400 text-amber-100' : 'bg-[#0d1420] border-white/10 text-slate-300'), esc(vp.lbl.split(' ')[0] + ' ' + (vp.lbl.split(' ')[1] || '')));
+        (isActP ? 'bg-amber-500/25 border-amber-400 text-amber-100' : 'bg-[#0d1420] border-white/10 text-slate-300'), esc(vp.lbl.split(' ')[0] + ' ' + (vp.lbl.split(' ')[1] || '')));
       b.type = 'button';
       b.title = vp.lbl;
       b.addEventListener('click', () => {
-        sl.picMode = 'preset'; sl.picPreset = vp.id;
+        sl.picMode = 'preset'; sl.picPreset = vp.id; sl.picOvOn = true;
         if ((sl.picSizePx || 0) < 14) sl.picSizePx = meta.grp === 'machines' ? 48 : 22;
-        persistMockupState(); renderMockupAll();
+        mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
       });
       pGrid.appendChild(b);
     });
     picCard.appendChild(pGrid);
     host.appendChild(picCard);
   } else if (mkProj.inspTab === 'layers') {
-    // 3-WARSTWOWE TŁO PNG + NAGŁÓWEK LUCKY CASH + DUŻA MASZYNA 3D
     const L = mkProj.layers;
+
+    // Karta Siatki Ekranu (Kolumny i Odstępy)
+    const gridCfgCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/45');
+    gridCfgCard.innerHTML = '<div class="text-xs font-extrabold text-sky-300">📐 Układ Siatki Automatów na Ekranie (Kolumny i Odstępy)</div>';
+    const colBtns = el('div', 'grid grid-cols-3 gap-1.5');
+    [
+      { n: 1, lbl: '1 Kolumna (Szeroka)' },
+      { n: 2, lbl: '2 Kolumny (Standard)' },
+      { n: 3, lbl: '3 Kolumny (Drobne)' }
+    ].forEach(cb => {
+      const b = el('button', 'pill-btn !text-[10.5px] ' + (num(mkProj.machineCols, 2) === cb.n ? 'on' : ''), esc(cb.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { mkProj.machineCols = cb.n; persistMockupState(); renderMockupAll(); });
+      colBtns.appendChild(b);
+    });
+    gridCfgCard.appendChild(colBtns);
+
+    const gapRow = el('div', 'flex items-center justify-between gap-2');
+    gapRow.appendChild(el('span', 'text-xs font-bold text-slate-300', 'Odstęp Między Kafelkami:'));
+    const gapCtrls = el('div', 'flex items-center gap-1.5');
+    const bGm = el('button', 'step-btn !w-7 !h-7', '−'); bGm.type = 'button';
+    const gVal = el('span', 'mono text-xs font-bold text-emerald-300', num(mkProj.machineGapPx, 10) + 'px');
+    const bGp = el('button', 'step-btn !w-7 !h-7', '+'); bGp.type = 'button';
+    bGm.addEventListener('click', () => { mkProj.machineGapPx = clamp(num(mkProj.machineGapPx, 10) - 2, 4, 24); gVal.textContent = mkProj.machineGapPx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
+    bGp.addEventListener('click', () => { mkProj.machineGapPx = clamp(num(mkProj.machineGapPx, 10) + 2, 4, 24); gVal.textContent = mkProj.machineGapPx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
+    gapCtrls.append(bGm, gVal, bGp);
+    gapRow.appendChild(gapCtrls);
+    gridCfgCard.appendChild(gapRow);
+    host.appendChild(gridCfgCard);
 
     const bgCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/45');
     bgCard.innerHTML = '<div class="text-xs font-extrabold text-emerald-300">1. Tło Spodnie Ekranu (Pod Ikonkami • PSD: 1170×2532 px)</div>';
@@ -21191,7 +21785,6 @@ function renderMockupInspector() {
     bgCard.appendChild(bgColRow);
     host.appendChild(bgCard);
 
-    // Warstwa 2: Szyld / Logo LUCKY CASH
     const logoCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/45');
     logoCard.innerHTML = '<div class="text-xs font-extrabold text-[#f3dfc0]">2. Nagłówek i Napis „LUCKY CASH” (PSD: 960×230 px)</div>';
     const layBtns = el('div', 'grid grid-cols-2 gap-1.5');
@@ -21225,9 +21818,8 @@ function renderMockupInspector() {
     logoCard.appendChild(qRowChk);
     host.appendChild(logoCard);
 
-    // Warstwa 3: Dekoracyjna Ramka Brzegowa PNG na wierzchu (np. różowe bąbelki z IMG_3440)
     const frOvCard = el('div', 'subcard p-2.5 space-y-2 border border-pink-400/45');
-    frOvCard.innerHTML = '<div class="text-xs font-extrabold text-pink-300">3. Ozdobna Ramka Brzegowa PNG na Wierzchu (PSD: 1170×2532 px)</div><div class="text-[10.5px] text-slate-400">Przezroczysty środek — leży nad ekranem (jak bąbelki/żelki ze zrzutu #1) i przepuszcza kliknięcia pod spód.</div>';
+    frOvCard.innerHTML = '<div class="text-xs font-extrabold text-pink-300">3. Ozdobna Ramka Brzegowa PNG na Wierzchu (PSD: 1170×2532 px)</div><div class="text-[10.5px] text-slate-400">Przezroczysty środek — leży nad ekranem i przepuszcza kliknięcia pod spód.</div>';
     const frUpRow = el('div', 'flex items-center gap-1.5');
     const bUpFr = el('button', 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-pink-500/25 border border-pink-400/55 text-pink-100 cursor-pointer', '📂 Wgraj Ramkę Nakładkową PNG');
     bUpFr.type = 'button';
@@ -21242,7 +21834,6 @@ function renderMockupInspector() {
     frOvCard.appendChild(frUpRow);
     host.appendChild(frOvCard);
 
-    // Warstwa 4: Duży Render Automatu 3D w dolnym oknie
     const shwCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/45');
     shwCard.innerHTML = '<div class="text-xs font-extrabold text-sky-300">4. Duży Automat 3D PNG w Dolnym Oknie (PSD: 800×900 px)</div>';
     const shUpRow = el('div', 'flex items-center gap-1.5');
@@ -21259,11 +21850,10 @@ function renderMockupInspector() {
     shwCard.appendChild(shUpRow);
     host.appendChild(shwCard);
   } else {
-    // ZAKŁADKA 3: ŚCIĄGA WYMIARÓW PSD + EKSPORT / IMPORT CAŁEGO STYLU (.JSON)
     const expCard = el('div', 'subcard p-3 space-y-2 border border-emerald-400/60 bg-[#0c1a1a]');
     expCard.innerHTML =
-      '<div class="text-xs font-extrabold text-emerald-300">📦 Eksport Kompletnego Stylu dla Lucky Cash (.JSON)</div>' +
-      '<div class="text-[11px] text-slate-300 leading-snug">Zapisuje w jednym zoptymalizowanym pliku wszystkie Twoje warstwy tła, logo, przypisane kafelki ze Studia SVG oraz gotowce PNG z Photoshopa dla wszystkich 4 ekranów aplikacji. Wrzuć ten plik w czacie, aby wdrożyć całą nakładkę prosto w kod HTML Lucky Cash.</div>';
+      '<div class="text-xs font-extrabold text-emerald-300">📦 Eksport Kompletnego Stylu dla Lucky Cash (.JSON V50)</div>' +
+      '<div class="text-[11px] text-slate-300 leading-snug">Zapisuje dokładne wymiary i proporcje 1:1 (W×H×R) każdego kafelka z Warsztatu, oczka widoczności warstw, gotowce PNG z Photoshopa oraz układ kolumn dla wszystkich 4 ekranów Lucky Cash.</div>';
     const bDlTheme = el('button', 'w-full py-2.5 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer shadow-lg', '📦 Pobierz Gotowy Styl Aplikacji (.JSON)');
     bDlTheme.type = 'button';
     bDlTheme.addEventListener('click', exportLuckyCashThemePackage);
@@ -21275,7 +21865,7 @@ function renderMockupInspector() {
     host.appendChild(expCard);
 
     const tblCard = el('div', 'subcard p-2.5 space-y-1.5 border border-white/10');
-    tblCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '📐 Ściąga Wymiarów PNG do Photoshopa (Retina iPhone):'));
+    tblCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '📐 Ściąga Wymiarów i Proporcji (Warsztat 1:1 & Photoshop):'));
     PSD_DIMENSIONS_GUIDE.forEach(row => {
       const item = el('div', 'p-2 rounded-lg bg-[#0d131e] border border-white/5 space-y-0.5');
       item.innerHTML =
@@ -21316,57 +21906,74 @@ function handleMockupPasteImage(uri, fname) {
   const sid = mkProj.selectedSlotId || 'm_spinwin';
   const sl = mkProj.slots[sid];
   if (!sl) return;
+  preloadCustomImage(uri);
   if (mkProj.pasteMode === 'picto') {
     sl.picMode = 'png';
     sl.picUri = uri;
     sl.picName = fname;
+    sl.picOvOn = true;
     if ((sl.picSizePx || 0) < 16) sl.picSizePx = 38;
+    mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
     toast('📋 Wklejono Piktogram PNG w slot: ' + LUCKY_SLOTS_SCHEMA[sid].name);
   } else {
     sl.mode = 'readyPng';
+    sl.renderMode = 'workshop1to1';
+    sl.shapeFit = 'native';
     sl.readyPngUri = uri;
     sl.readyPngName = fname;
     sl.showOverlayOnPng = false;
+    mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
-    toast('📋 Wklejono Gotowy Przycisk PNG 1:1 w slot: ' + LUCKY_SLOTS_SCHEMA[sid].name);
+    toast('📋 Wklejono Gotowy Przycisk PNG 1:1 (bez rozciągania) w: ' + LUCKY_SLOTS_SCHEMA[sid].name);
   }
 }
 
 function exportLuckyCashThemePackage() {
-  // Deduplicate only the catalog styles actually referenced by slots (+ user catalog items)
   const usedCatIds = new Set();
   Object.values(mkProj.slots).forEach(sl => { if (sl && sl.catId) usedCatIds.add(sl.catId); });
   const catalogStyles = {};
   mkCatalog.forEach(ci => {
     if (usedCatIds.has(ci.id) || ci.isUser) {
-      let compiledBaseSvg = '';
+      let compiledBaseSvg = '', compiledFullSvg = '';
+      const dims = getCatalogItemDimensions(ci);
       if (ci.kind === 'studio' && ci.state) {
+        const sFull = mergeState(ci.state);
+        compiledFullSvg = compileSvg(sFull, { uid: 'lcf_' + ci.id.slice(-8), isExport: true, keepMetaOv: false });
         const sClean = mergeState(ci.state);
         sClean.typo.on = false;
         sClean.pictogram.on = false;
-        compiledBaseSvg = compileSvg(sClean, { uid: 'lc_' + ci.id.slice(-8), isExport: true, keepMetaOv: false });
+        compiledBaseSvg = compileSvg(sClean, { uid: 'lcb_' + ci.id.slice(-8), isExport: true, keepMetaOv: false });
       }
       catalogStyles[ci.id] = {
         name: ci.name,
         category: ci.cat,
         kind: ci.kind,
+        isUser: Boolean(ci.isUser),
+        nativeW: dims.w,
+        nativeH: dims.h,
+        nativeR: dims.r,
+        aspectRatio: Number((dims.w / Math.max(1, dims.h)).toFixed(4)),
         recommendedPsd: ci.psd,
         pngUri: ci.kind === 'readyPng' ? (ci.pngUri || '') : '',
         studioState: ci.kind === 'studio' ? ci.state : null,
+        compiledFullSvg,
         compiledBaseSvg
       };
     }
   });
 
   const pkg = {
-    format: 'LUCKY_CASH_UI_THEME_V45',
+    format: 'LUCKY_CASH_UI_THEME_V50',
     exportedAt: new Date().toISOString(),
     themeName: mkProj.themeName,
     layoutConfig: {
       machineGridMode: mkProj.machineGridMode,
+      machineCols: mkProj.machineCols,
+      machineGapPx: mkProj.machineGapPx,
+      machineOrder: mkProj.machineOrder,
       showQuickPillsRow: mkProj.showQuickPillsRow,
       headerLayout: mkProj.layers.headerLayout
     },
@@ -21374,12 +21981,19 @@ function exportLuckyCashThemePackage() {
     psdDimensionsGuide: PSD_DIMENSIONS_GUIDE,
     catalogStyles,
     slotsMap: Object.keys(LUCKY_SLOTS_SCHEMA).reduce((acc, sid) => {
+      const sl = mkProj.slots[sid];
+      const ci = getCatalogItemById(sl.catId);
+      const dims = getCatalogItemDimensions(ci);
       acc[sid] = Object.assign({
         slotLabel: LUCKY_SLOTS_SCHEMA[sid].name,
         group: LUCKY_SLOTS_SCHEMA[sid].grp,
         screen: LUCKY_SLOTS_SCHEMA[sid].screen,
+        nativeW: dims.w,
+        nativeH: dims.h,
+        nativeR: dims.r,
+        aspectRatio: Number((dims.w / Math.max(1, dims.h)).toFixed(4)),
         recommendedPsd: LUCKY_SLOTS_SCHEMA[sid].psd
-      }, clone(mkProj.slots[sid]));
+      }, clone(sl));
       return acc;
     }, {})
   };
@@ -21387,20 +22001,18 @@ function exportLuckyCashThemePackage() {
   const jsonStr = JSON.stringify(pkg, null, 2);
   const bytes = new Blob([jsonStr]).size;
   const slug = (mkProj.themeName || 'lucky-cash-styl').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lucky-cash-styl';
-  downloadFile(slug + '-v45.json', jsonStr, 'application/json;charset=utf-8');
-  toast('📦 Pobrano kompletny styl Lucky Cash (' + formatBytesKb(bytes) + ') — gotowy do wdrożenia w kod!');
+  downloadFile(slug + '-v50.json', jsonStr, 'application/json;charset=utf-8');
+  toast('📦 Pobrano kompletny styl Lucky Cash V50 (' + formatBytesKb(bytes) + ') — z zachowaniem proporcji 1:1!');
 }
 
-(function initV45WorkshopAndMockupBindings() {
+(function initV50WorkshopAndMockupBindings() {
   loadPersistedMockupState();
   updateCatalogCountBadge();
 
-  // Topbar primary view switch
   document.getElementById('btn-view-workshop').addEventListener('click', () => setMainView('workshop'));
   document.getElementById('btn-view-mockup').addEventListener('click', () => setMainView('mockup'));
   document.getElementById('btn-apply-back-mockup').addEventListener('click', commitWorkshopBackToSlot);
 
-  // Add to Catalog buttons (Topbar & PC Quick Dock & Mockup Drawer)
   document.getElementById('top-btn-addcat').addEventListener('click', () => addCurrentWorkshopToCatalog(false));
   document.getElementById('pcd-btn-addcat').addEventListener('click', () => addCurrentWorkshopToCatalog(true));
   document.getElementById('mk-btn-add-from-ws').addEventListener('click', () => addCurrentWorkshopToCatalog(false));
@@ -21409,7 +22021,6 @@ function exportLuckyCashThemePackage() {
     setMainView('workshop');
   });
 
-  // Quick jump buttons for Pictogram & ReadyPNG in Workshop
   const jumpToWsSection = (tabN, secId) => {
     setMainView('workshop');
     ui.tab = tabN;
@@ -21422,7 +22033,6 @@ function exportLuckyCashThemePackage() {
   document.getElementById('pcd-btn-picto').addEventListener('click', () => jumpToWsSection(5, 't5_spicto'));
   document.getElementById('pcd-btn-readypng').addEventListener('click', () => jumpToWsSection(3, 't3_sready'));
 
-  // Sync PC quick dock new buttons
   const origSyncDock = syncPcQuickDock;
   syncPcQuickDock = function () {
     origSyncDock();
@@ -21442,7 +22052,6 @@ function exportLuckyCashThemePackage() {
     }
   };
 
-  // Workshop Pictogram & ReadyPNG file inputs
   document.getElementById('picto-file-in').addEventListener('change', ev => {
     const f = ev.target.files && ev.target.files[0];
     if (!f) return;
@@ -21484,7 +22093,6 @@ function exportLuckyCashThemePackage() {
     ev.target.value = '';
   });
 
-  // Mockup Multi-PNG Catalog Upload
   document.getElementById('mk-btn-upload-pngs').addEventListener('click', () => document.getElementById('mk-cat-pngs-in').click());
   document.getElementById('mk-cat-pngs-in').addEventListener('change', ev => {
     const files = Array.from(ev.target.files || []);
@@ -21495,21 +22103,30 @@ function exportLuckyCashThemePackage() {
       rd.onload = e => {
         const uri = fixDataUriMime(String(e.target.result || ''));
         const cleanNm = f.name.replace(/\.(png|webp|jpg|jpeg|svg)$/i, '');
-        mkCatalog.unshift({
+        const item = {
           id: 'upng_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
           name: cleanNm,
           cat: 'btn',
           kind: 'readyPng',
           pngUri: uri,
-          psd: 'PNG z PSD',
+          psd: 'PNG 1:1 z PSD',
           isUser: true
+        };
+        preloadCustomImage(uri).then(im => {
+          if (im && im.naturalWidth > 0) {
+            item.natW = im.naturalWidth;
+            item.natH = im.naturalHeight;
+            item.psd = im.naturalWidth + '×' + im.naturalHeight + ' px';
+            if (ui.mainView === 'mockup') renderMockupAll();
+          }
         });
+        mkCatalog.unshift(item);
         done++;
         if (done === files.length) {
           mkProj.catFilter = 'all';
           persistMockupState();
           renderMockupAll();
-          toast('📂 Dodano do Katalogu gotowe pliki PNG (' + done + ' szt.) — przeciągaj je na ekran!');
+          toast('📂 Dodano do Katalogu gotowe pliki PNG (' + done + ' szt.) — wstawiają się 1:1 bez rozciągania!');
         }
       };
       rd.readAsDataURL(f);
@@ -21517,14 +22134,16 @@ function exportLuckyCashThemePackage() {
     ev.target.value = '';
   });
 
-  // Mockup Per-Slot Ready PNG & Per-Slot Picto PNG & Layer PNGs
   const bindMockupSingleImg = (inputId, onUri) => {
     document.getElementById(inputId).addEventListener('change', ev => {
       const f = ev.target.files && ev.target.files[0];
       if (!f) return;
       const rd = new FileReader();
       rd.onload = e => {
-        onUri(fixDataUriMime(String(e.target.result || '')), f.name);
+        const clean = fixDataUriMime(String(e.target.result || ''));
+        preloadCustomImage(clean);
+        onUri(clean, f.name);
+        mkThumbSvgCache.clear();
         persistMockupState();
         renderMockupAll();
       };
@@ -21536,14 +22155,23 @@ function exportLuckyCashThemePackage() {
   bindMockupSingleImg('mk-slot-png-in', (uri, name) => {
     const sl = mkProj.slots[mkProj.selectedSlotId];
     if (!sl) return;
-    sl.mode = 'readyPng'; sl.readyPngUri = uri; sl.readyPngName = name; sl.showOverlayOnPng = false;
-    toast('🖼 Wstawiono gotowy PNG w slot: ' + LUCKY_SLOTS_SCHEMA[mkProj.selectedSlotId].name);
+    sl.mode = 'readyPng'; sl.renderMode = 'workshop1to1'; sl.shapeFit = 'native';
+    sl.readyPngUri = uri; sl.readyPngName = name; sl.showOverlayOnPng = false;
+    toast('🖼 Wstawiono gotowy PNG 1:1 (bez rozciągania) w: ' + LUCKY_SLOTS_SCHEMA[mkProj.selectedSlotId].name);
+  });
+
+  bindMockupSingleImg('mk-slot-art-in', (uri, name) => {
+    const sl = mkProj.slots[mkProj.selectedSlotId];
+    if (!sl) return;
+    sl.mode = 'studio'; sl.renderMode = 'workshop1to1'; sl.shapeFit = 'native';
+    sl.slotArtUri = uri; sl.slotArtName = name; sl.hideWorkshopArt = false;
+    toast('🕹 Podmieniono PNG automatu wewnątrz kafelka 1:1: ' + name);
   });
 
   bindMockupSingleImg('mk-slot-picto-in', (uri, name) => {
     const sl = mkProj.slots[mkProj.selectedSlotId];
     if (!sl) return;
-    sl.picMode = 'png'; sl.picUri = uri; sl.picName = name;
+    sl.picMode = 'png'; sl.picUri = uri; sl.picName = name; sl.picOvOn = true;
     if ((sl.picSizePx || 0) < 16) sl.picSizePx = 38;
     toast('🕒 Wstawiono piktogram PNG obok napisu!');
   });
@@ -21568,7 +22196,6 @@ function exportLuckyCashThemePackage() {
     toast('🕹 Wstawiono duży automat 3D PNG do okna podglądu: ' + name);
   });
 
-  // Mockup Theme Presets & Grid Shape Toggle
   document.getElementById('mk-preset-candy').addEventListener('click', () => {
     const keepBg = clone(mkProj.layers);
     mkProj = createDefaultMockupProject('candy');
@@ -21576,34 +22203,44 @@ function exportLuckyCashThemePackage() {
     if (keepBg.logoUri) mkProj.layers.logoUri = keepBg.logoUri;
     if (keepBg.frameOverlayUri) mkProj.layers.frameOverlayUri = keepBg.frameOverlayUri;
     if (keepBg.showcaseArtUri) mkProj.layers.showcaseArtUri = keepBg.showcaseArtUri;
+    mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
-    toast('🍬 Załadowano jasny wzór pastelowy Lucky Cash');
+    toast('🍬 Załadowano jasny wzór pastelowy Lucky Cash (Tryb kształtu 1:1 aktywny)');
   });
 
   document.getElementById('mk-preset-cnc').addEventListener('click', () => {
     const keepBg = clone(mkProj.layers);
     mkProj = createDefaultMockupProject('cnc');
     if (keepBg.showcaseArtUri) mkProj.layers.showcaseArtUri = keepBg.showcaseArtUri;
+    mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
-    toast('🔩 Załadowano ciemny wzór stalowy Stealth CNC');
+    toast('🔩 Załadowano ciemny wzór stalowy Stealth CNC (Tryb kształtu 1:1 aktywny)');
   });
 
   document.getElementById('mk-toggle-grid-shape').addEventListener('click', () => {
-    mkProj.machineGridMode = mkProj.machineGridMode === 'square' ? 'horiz' : 'square';
-    Object.keys(LUCKY_SLOTS_SCHEMA).forEach(sid => {
-      if (LUCKY_SLOTS_SCHEMA[sid].grp === 'machines') {
-        const sl = mkProj.slots[sid];
-        if (mkProj.machineGridMode === 'horiz' && sl.picSizePx > 34) sl.picSizePx = 28;
-        if (mkProj.machineGridMode === 'square' && sl.picSizePx > 0 && sl.picSizePx < 44) sl.picSizePx = 54;
-      }
-    });
+    const order = ['native', 'square', 'horiz'];
+    const cur = mkProj.machineGridMode || 'native';
+    mkProj.machineGridMode = order[(order.indexOf(cur) + 1) % order.length];
+    mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
+    const msg = mkProj.machineGridMode === 'native'
+      ? '📐 Tryb 1:1 z Warsztatu — każdy kafelek zachowuje swoje prawdziwe W×H×R!'
+      : (mkProj.machineGridMode === 'square' ? '⬜ Podgląd wymuszonych kwadratów' : '▭ Podgląd wymuszonych poziomych belek CNC');
+    toast(msg);
   });
 
-  // Inspector Tabs & iOS Bottom Bar
+  document.getElementById('mk-toggle-grid-cols').addEventListener('click', () => {
+    const order = [2, 1, 3];
+    const cur = clamp(Math.round(num(mkProj.machineCols, 2)), 1, 3);
+    mkProj.machineCols = order[(order.indexOf(cur) + 1) % order.length];
+    persistMockupState();
+    renderMockupAll();
+    toast('▦ Układ listy automatów: ' + mkProj.machineCols + (mkProj.machineCols === 1 ? ' szeroka kolumna' : ' kolumny'));
+  });
+
   document.querySelectorAll('#mk-insp-tabs [data-mkitab]').forEach(btn => {
     btn.addEventListener('click', () => {
       mkProj.inspTab = btn.dataset.mkitab;
@@ -21630,7 +22267,6 @@ function exportLuckyCashThemePackage() {
     });
   });
 
-  // Topbar Export / Import Lucky Cash Theme JSON
   document.getElementById('top-btn-mk-export').addEventListener('click', exportLuckyCashThemePackage);
   document.getElementById('top-btn-mk-import').addEventListener('click', () => document.getElementById('mk-theme-json-in').click());
 
@@ -21646,28 +22282,34 @@ function exportLuckyCashThemePackage() {
             Object.keys(pkg.catalogStyles).forEach(cid => {
               const cs = pkg.catalogStyles[cid];
               if (!mkCatalog.some(x => x.id === cid)) {
+                const stIn = cs.studioState || createDefaultState();
                 mkCatalog.unshift({
                   id: cid,
                   name: cs.name || 'Import',
                   cat: cs.category || 'tile',
                   kind: cs.kind || 'studio',
                   pngUri: cs.pngUri || '',
-                  psd: cs.recommendedPsd || '',
-                  state: cs.studioState || createDefaultState(),
-                  isUser: true
+                  psd: cs.recommendedPsd || formatShapeTag(stIn),
+                  state: stIn,
+                  isUser: cs.isUser !== false
                 });
               }
             });
           }
           if (pkg.themeName) mkProj.themeName = pkg.themeName;
           if (pkg.layoutConfig) {
-            mkProj.machineGridMode = pkg.layoutConfig.machineGridMode || mkProj.machineGridMode;
+            mkProj.machineGridMode = pkg.layoutConfig.machineGridMode || 'native';
+            if (pkg.layoutConfig.machineCols) mkProj.machineCols = pkg.layoutConfig.machineCols;
+            if (pkg.layoutConfig.machineGapPx) mkProj.machineGapPx = pkg.layoutConfig.machineGapPx;
+            if (Array.isArray(pkg.layoutConfig.machineOrder)) mkProj.machineOrder = pkg.layoutConfig.machineOrder;
             mkProj.showQuickPillsRow = Boolean(pkg.layoutConfig.showQuickPillsRow);
           }
           if (pkg.screenLayers) Object.assign(mkProj.layers, pkg.screenLayers);
           Object.keys(pkg.slotsMap).forEach(sid => {
             if (mkProj.slots[sid]) Object.assign(mkProj.slots[sid], pkg.slotsMap[sid]);
           });
+          mkProj.v50NativeReady = true;
+          mkThumbSvgCache.clear();
           persistMockupState();
           renderMockupAll();
           toast('📂 Wczytano kompletny styl Lucky Cash: ' + (pkg.themeName || f.name));
