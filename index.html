@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Lucky Cash & Spin Win — Studio SVG v46 (100% Pełny Ekran + Aktywny Pasek Przewijania Myszką + Warsztat & Wirtualna Makieta Lucky Cash)</title>
+<title>Lucky Cash & Spin Win — Studio SVG v48 (Oczka Widoczności Warstw 👁 + Osobna Czcionka i Styl Numeru SN + Klikane Warstwy jak w Photoshopie)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,6 +49,177 @@ transition: height 0.18s ease, background 0.2s ease;
 #top-stage.h-xl    { height: 46vh; min-height: 296px; max-height: 430px; }
 #stage-svg-box { cursor: grab; touch-action: none; }
 #stage-svg-box.grabbing { cursor: grabbing; }
+#stage-svg-box.layer-move-mode { cursor: default; }
+#stage-svg-box.layer-dragging { cursor: move !important; }
+#stage-svg-box.layer-rotating { cursor: alias !important; }
+#stage-svg-box.layer-scaling { cursor: nwse-resize !important; }
+
+/* V47: Pasek Klikanych Warstw pod Podglądem (styl Photoshopa — PC + iOS) */
+#stage-layer-bar {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #0c1320 0%, #090e17 100%);
+  border-bottom: 1px solid #1b273a;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 21;
+}
+#stage-layer-bar::-webkit-scrollbar { display: none; }
+.slayer-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.slayer-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5px;
+  padding: 4.5px 9px;
+  border-radius: 9px;
+  font-size: 11.2px !important;
+  font-weight: 700;
+  background: #111927;
+  border: 1px solid #223149;
+  color: #94a3b8;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.15;
+  transition: all 0.13s ease;
+}
+.slayer-btn:hover {
+  background: #172336;
+  border-color: #38bdf8;
+  color: #f1f5f9;
+}
+.slayer-btn:active { transform: scale(0.95); }
+.slayer-btn.has-content {
+  color: #e2e8f0;
+  border-color: #2d4263;
+}
+.slayer-btn .sl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #334155;
+  flex-shrink: 0;
+}
+.slayer-btn.has-content .sl-dot {
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.85);
+}
+.slayer-btn.is-sel {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.30) 0%, rgba(14, 52, 78, 0.95) 100%);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+}
+.slayer-btn.is-sel .sl-dot {
+  background: #fde047;
+  box-shadow: 0 0 8px #fde047;
+}
+/* V48: Kapsuła warstwy z osobnym oczkiem widoczności 👁 jak w Photoshopie */
+.slayer-item {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #111927;
+  border: 1px solid #223149;
+  transition: all 0.13s ease;
+}
+.slayer-item:hover {
+  border-color: #38bdf8;
+}
+.slayer-item.has-content {
+  border-color: #2d4263;
+}
+.slayer-item.is-sel {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+}
+.slayer-item .slayer-btn {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+  padding: 4.5px 8.5px;
+}
+.slayer-item.is-sel .slayer-btn {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.30) 0%, rgba(14, 52, 78, 0.95) 100%);
+  color: #f0f9ff;
+}
+.slayer-eye {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6.5px;
+  font-size: 11.5px !important;
+  line-height: 1;
+  background: rgba(7, 10, 16, 0.50);
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(148, 163, 184, 0.36);
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+.slayer-eye:hover {
+  background: rgba(56, 189, 248, 0.18);
+  color: #f8fafc;
+}
+.slayer-eye.is-vis,
+.slayer-item.has-content .slayer-eye {
+  background: rgba(16, 185, 120, 0.20);
+  color: #6ee7b7;
+}
+.slayer-eye:not(.is-vis)::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 1.6px;
+  background: #f43f5e;
+  transform: rotate(-32deg);
+  opacity: 0.84;
+  pointer-events: none;
+}
+.slayer-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4.5px 8px;
+  border-radius: 8px;
+  font-size: 11px !important;
+  font-weight: 800;
+  background: #131d2e;
+  border: 1px solid #263752;
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+.slayer-tool-btn:hover {
+  background: #1b2a42;
+  border-color: #34d399;
+  color: #ecfdf5;
+}
+.slayer-tool-btn:active { transform: scale(0.94); }
+.slayer-tool-btn.is-on {
+  background: rgba(16, 185, 120, 0.22);
+  border-color: rgba(52, 211, 153, 0.72);
+  color: #ecfdf5;
+}
+/* Uchwyty transformacji SVG na scenie */
+.svg-gizmo-box { cursor: move; }
+.svg-gizmo-h-nw, .svg-gizmo-h-se { cursor: nwse-resize; }
+.svg-gizmo-h-ne, .svg-gizmo-h-sw { cursor: nesw-resize; }
+.svg-gizmo-h-rot { cursor: grab; }
 #top-stage.drag-over-art { outline: 2px dashed #34d399; outline-offset: -4px; box-shadow: inset 0 0 28px rgba(52, 211, 153, 0.28); }
 #zoom-hud {
 position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
@@ -1414,6 +1585,44 @@ body.mode-ios #mk-inspector-pane {
       </div>
     </section>
 
+    <!-- V48: PASEK KLIKANYCH WARSTW Z OCZKAMI WIDOCZNOŚCI 👁 JAK W PHOTOSHOPIE -->
+    <div id="stage-layer-bar" aria-label="Wybór aktywnej warstwy i jej widoczności">
+      <div class="slayer-group" id="slayer-pills-wrap">
+        <button type="button" data-slayer="cam" class="slayer-btn is-sel" title="Tryb Kamery / Lupy (klawisz H lub przytrzymaj Spację)">🔍 Kamera</button>
+        <div class="slayer-item" data-slayer-wrap="art">
+          <button type="button" data-slayer-eye="art" class="slayer-eye" title="Pokaż / Ukryj warstwę Obraz PNG (bez usuwania pliku)">👁</button>
+          <button type="button" data-slayer="art" class="slayer-btn" title="Zaznacz i przesuwaj myszką wklejony Obraz / PNG (klawisz V)">🖼 PNG</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="typo1">
+          <button type="button" data-slayer-eye="typo1" class="slayer-eye" title="Pokaż / Ukryj główny Napis 1 (bez kasowania tekstu i bez wyłączania SN)">👁</button>
+          <button type="button" data-slayer="typo1" class="slayer-btn" title="Zaznacz i przesuwaj główny Napis / Tytuł 3D">🔤 Napis 1</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="typo2">
+          <button type="button" data-slayer-eye="typo2" class="slayer-eye" title="Pokaż / Ukryj sam Numer SN (niezależnie od Napisu 1)">👁</button>
+          <button type="button" data-slayer="typo2" class="slayer-btn" title="Zaznacz i przesuwaj Numer SN oraz ustaw jego czcionkę">🔢 Napis SN</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="picto">
+          <button type="button" data-slayer-eye="picto" class="slayer-eye" title="Pokaż / Ukryj Piktogram obok napisu">👁</button>
+          <button type="button" data-slayer="picto" class="slayer-btn" title="Zaznacz i przesuwaj Piktogram obok napisu">🕒 Piktogram</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="ledLayer">
+          <button type="button" data-slayer-eye="ledLayer" class="slayer-eye" title="Pokaż / Ukryj dodatkowy Kształt LED">👁</button>
+          <button type="button" data-slayer="ledLayer" class="slayer-btn" title="Zaznacz i przesuwaj dodatkowy Kształt LED">★ LED</button>
+        </div>
+        <div class="slayer-item hidden" id="slayer-btn-ready" data-slayer-wrap="readyPng">
+          <button type="button" data-slayer-eye="readyPng" class="slayer-eye" title="Pokaż / Ukryj Gotowy Przycisk PNG z Photoshopa">👁</button>
+          <button type="button" data-slayer="readyPng" class="slayer-btn" title="Zaznacz i przesuwaj Gotowy Przycisk PNG z Photoshopa">🎨 Gotowiec</button>
+        </div>
+      </div>
+      <div class="slayer-group">
+        <button type="button" id="slayer-scale-dn" class="slayer-tool-btn" title="Pomniejsz wybraną warstwę (lub rolka myszy)">−</button>
+        <button type="button" id="slayer-scale-up" class="slayer-tool-btn" title="Powiększ wybraną warstwę (lub rolka myszy)">+</button>
+        <button type="button" id="slayer-center" class="slayer-tool-btn" title="Wyśrodkuj zaznaczoną warstwę na kafelku (X=0, Y=0, Obrót=0°)">⊕ Środek</button>
+        <button type="button" id="slayer-open-cfg" class="slayer-tool-btn is-on" title="Pokaż suwaki i opcje zaznaczonej warstwy w panelu obok">⚙ Suwaki</button>
+        <button type="button" id="slayer-gizmo-vis" class="slayer-tool-btn is-on" title="Pokaż / ukryj niebieską ramkę zaznaczenia na podglądzie">▣ Ramka</button>
+      </div>
+    </div>
+
     <!-- PODRĘCZNY DOK SZYBKIEJ EDYCJI POD PODGLĄDEM (WIDOCZNY W TRYBIE 🖥 PC STUDIO) -->
     <div id="pc-quick-dock">
       <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -1428,8 +1637,15 @@ body.mode-ios #mk-inspector-pane {
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <input id="pcd-inp-l1" type="text" placeholder="Tekst przycisku / Nazwa (np. Rozlicz punkt / Spin Win)" class="w-full bg-[#111927] border border-white/15 focus:border-emerald-400 rounded-xl px-3 py-1.5 text-white font-bold outline-none" />
-        <input id="pcd-inp-l2" type="text" placeholder="Linia 2 / SN / Opis (puste = 1 linia)" class="w-full bg-[#111927] border border-white/15 focus:border-emerald-400 rounded-xl px-3 py-1.5 text-slate-200 font-semibold outline-none" />
+        <div class="flex items-center gap-1 bg-[#111927] border border-white/15 focus-within:border-emerald-400 rounded-xl px-1.5 py-1">
+          <button type="button" id="pcd-eye-l1" class="slayer-eye !rounded-lg !border !border-white/10 shrink-0" title="Pokaż / Ukryj główny Napis 1 (bez kasowania tekstu)">👁</button>
+          <input id="pcd-inp-l1" type="text" placeholder="Napis 1 / Nazwa (np. Spin Win)" class="w-full min-w-0 bg-transparent border-0 px-1.5 py-0.5 text-white font-bold outline-none" />
+        </div>
+        <div class="flex items-center gap-1 bg-[#111927] border border-white/15 focus-within:border-emerald-400 rounded-xl px-1.5 py-1">
+          <button type="button" id="pcd-eye-l2" class="slayer-eye !rounded-lg !border !border-white/10 shrink-0" title="Pokaż / Ukryj sam Numer SN (niezależnie od Napisu 1)">👁</button>
+          <input id="pcd-inp-l2" type="text" placeholder="Numer SN / Opis (np. SN: SPW-01)" class="w-full min-w-0 bg-transparent border-0 px-1.5 py-0.5 text-slate-200 font-semibold outline-none" />
+          <button type="button" id="pcd-btn-snfont" class="px-1.5 py-0.5 rounded-md text-[10.5px] font-extrabold bg-amber-500/20 border border-amber-400/45 text-amber-100 cursor-pointer shrink-0" title="Wybierz osobną czcionkę, kolor i pozycję dla samego Numeru SN">Aa</button>
+        </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
         <div class="flex items-center gap-1.5">
@@ -1549,7 +1765,7 @@ document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 });
 document.addEventListener('touchmove', e => {
 if (e.touches && e.touches.length > 1) { e.preventDefault(); return; }
-if (!e.target.closest('#workspace, #tab-bar, #scroll-rail-visual, #scroll-rail-track, #fs-launch-bar, #pc-quick-dock, .quick-nav-sticky, .font-cat-scroll, #mk-phone-stage-scroll, .mk-scroll, #studio-topbar')) e.preventDefault();
+if (!e.target.closest('#workspace, #tab-bar, #scroll-rail-visual, #scroll-rail-track, #fs-launch-bar, #pc-quick-dock, .quick-nav-sticky, .font-cat-scroll, #mk-phone-stage-scroll, .mk-scroll, #studio-topbar, #stage-layer-bar')) e.preventDefault();
 }, { passive: false });
 document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 40));
 const num = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
@@ -2748,6 +2964,24 @@ function resolveActiveFontObj(T) {
   return FONTS_10.find(x => x.id === (T && T.fontId)) || FONTS_10[0];
 }
 
+function resolveSnFontObj(T) {
+  if (!T || !T.fontId2 || T.fontId2 === 'sync') return resolveActiveFontObj(T);
+  if (T.fontId2 === 'customFont' && T.customFontUri) {
+    return resolveActiveFontObj(Object.assign({}, T, { fontId: 'customFont' }));
+  }
+  return FONTS_10.find(x => x.id === T.fontId2) || resolveActiveFontObj(T);
+}
+
+function isTypoLine1Visible(design) {
+  const T = (design || st).typo;
+  return Boolean(T && T.on && T.l1On !== false && String(T.l1 || '').trim());
+}
+
+function isTypoLine2Visible(design) {
+  const T = (design || st).typo;
+  return Boolean(T && T.on && T.l2On !== false && String(T.l2 || '').trim());
+}
+
 function registerCustomFontInDom(dataUri, famName) {
   if (!dataUri) return Promise.resolve(false);
   const safeFam = famName || 'SpinWinCustomFont';
@@ -2884,57 +3118,90 @@ function measureLiveCharLayout(rawStr, fontFam, weightN, fSizeN, trkPx, ancLine)
   return { chars: out, totalW };
 }
 
+async function loadOpentypeForFontObj(foObj, weightVal, sampleStr) {
+  if (!foObj || !window.opentype) return null;
+  if (foObj.isCustom && parsedCustomOpentypeFont) return parsedCustomOpentypeFont;
+  const slug = foObj.id === 'fredoka_b' ? 'fredoka' : (foObj.gp ? foObj.gp.split(':')[0].toLowerCase().replace(/\+/g, '-') : '');
+  if (!slug) return null;
+  const wTarget = foObj.fixedW || clamp(Math.round(num(weightVal, 700) / 100) * 100, 400, foObj.maxW || 800);
+  const cKey = slug + ':' + wTarget;
+  if (!otUrlFontCache.has(cKey)) {
+    const tryUrls = [
+      'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-' + wTarget + '-normal.woff',
+      'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-700-normal.woff',
+      'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-400-normal.woff'
+    ];
+    for (const u of tryUrls) {
+      try {
+        const r = await fetch(u);
+        if (r.ok) {
+          const ab = await r.arrayBuffer();
+          const parsed = window.opentype.parse(ab);
+          if (parsed && parsed.unitsPerEm) {
+            otUrlFontCache.set(cKey, parsed);
+            break;
+          }
+        }
+      } catch (e) {}
+    }
+  }
+  const cand = otUrlFontCache.get(cKey);
+  if (cand) {
+    const hasAll = Array.from(sampleStr || '').every(ch => !ch.trim() || cand.charToGlyphIndex(ch) > 0);
+    if (hasAll) return cand;
+  }
+  return null;
+}
+
+async function buildEmbeddedCssForFontObj(foObj, T, sampleStr) {
+  if (!foObj) return '';
+  if (foObj.isCustom && T && T.customFontUri) {
+    const safeFam = T.customFontFamily || 'SpinWinCustomFont';
+    return "@font-face{font-family:'" + safeFam + "';src:url('" + T.customFontUri + "');font-weight:100 900;font-style:normal;}";
+  }
+  if (foObj.gp) {
+    return await fetchEmbeddedGoogleFontCss(foObj.gp, sampleStr);
+  }
+  return '';
+}
+
 async function prepareExportFontAssets(design) {
   const T = design && design.typo;
   if (!T || !T.on) return {};
   const mode = ui.exportFontMode || 'embedBase64';
   if (mode === 'cssLink') return {};
   const fo = resolveActiveFontObj(T);
-  const allTxt = (T.l1 || '') + (T.l1 || '').toUpperCase() + (T.l2 || '') + (T.l2 || '').toUpperCase() + (T.badge || '');
+  const fo2 = resolveSnFontObj(T);
+  const txt1 = (T.l1On !== false ? (T.l1 || '') : '') + (T.badge || '');
+  const txt2 = T.l2On !== false ? (T.l2 || '') : '';
+  const allTxt1 = txt1 + txt1.toUpperCase() + (fo2.id === fo.id ? (txt2 + txt2.toUpperCase()) : '');
+  const allTxt2 = txt2 + txt2.toUpperCase();
+  const out = {};
+  const cssParts = [];
+
   if (mode === 'curvesPath' && window.opentype) {
-    if (fo.isCustom && parsedCustomOpentypeFont) {
-      return { otFont: parsedCustomOpentypeFont };
+    if (allTxt1.trim()) {
+      const ot1 = await loadOpentypeForFontObj(fo, T.weight, allTxt1);
+      if (ot1) out.otFont = ot1;
     }
-    const slug = fo.id === 'fredoka_b' ? 'fredoka' : (fo.gp ? fo.gp.split(':')[0].toLowerCase().replace(/\+/g, '-') : '');
-    if (slug) {
-      const wTarget = fo.fixedW || clamp(Math.round(num(T.weight, 700) / 100) * 100, 400, fo.maxW || 800);
-      const cKey = slug + ':' + wTarget;
-      if (!otUrlFontCache.has(cKey)) {
-        const tryUrls = [
-          'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-' + wTarget + '-normal.woff',
-          'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-700-normal.woff',
-          'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-400-normal.woff'
-        ];
-        for (const u of tryUrls) {
-          try {
-            const r = await fetch(u);
-            if (r.ok) {
-              const ab = await r.arrayBuffer();
-              const parsed = window.opentype.parse(ab);
-              if (parsed && parsed.unitsPerEm) {
-                otUrlFontCache.set(cKey, parsed);
-                break;
-              }
-            }
-          } catch (e) {}
-        }
-      }
-      const cand = otUrlFontCache.get(cKey);
-      if (cand) {
-        const hasAll = Array.from(allTxt).every(ch => !ch.trim() || cand.charToGlyphIndex(ch) > 0);
-        if (hasAll) return { otFont: cand };
-      }
+    if (fo2.id !== fo.id && allTxt2.trim()) {
+      const w2Eff = (T.weight2 && num(T.weight2, 0) >= 400) ? T.weight2 : 600;
+      const ot2 = await loadOpentypeForFontObj(fo2, w2Eff, allTxt2);
+      if (ot2) out.otFont2 = ot2;
+    } else if (fo2.id === fo.id && out.otFont) {
+      out.otFont2 = out.otFont;
     }
   }
-  if (fo.isCustom && T.customFontUri) {
-    const safeFam = T.customFontFamily || 'SpinWinCustomFont';
-    return { embeddedFontCss: "@font-face{font-family:'" + safeFam + "';src:url('" + T.customFontUri + "');font-weight:100 900;font-style:normal;}" };
+  if (!out.otFont && allTxt1.trim()) {
+    const c1 = await buildEmbeddedCssForFontObj(fo, T, allTxt1);
+    if (c1) cssParts.push(c1);
   }
-  if (fo.gp) {
-    const embCss = await fetchEmbeddedGoogleFontCss(fo.gp, allTxt);
-    if (embCss) return { embeddedFontCss: embCss };
+  if (fo2.id !== fo.id && !out.otFont2 && allTxt2.trim()) {
+    const c2 = await buildEmbeddedCssForFontObj(fo2, T, allTxt2);
+    if (c2) cssParts.push(c2);
   }
-  return {};
+  if (cssParts.length) out.embeddedFontCss = cssParts.join('');
+  return out;
 }
 
 const TEXT_STYLES_8 = [
@@ -5721,6 +5988,14 @@ fxTexOp: 80,
 fxTexScale: 100,
 fxTexRot: 0,
 fxTexRim: 56,
+l1On: true,
+l2On: true,
+fontId2: 'sync',
+weight2: 0,
+useSnColor: false,
+snColor: '#e2e8f0',
+tracking2: 'sync',
+uppercase2: 'sync',
 align2: 'sync', 
 ox2: 0,
 oy2: 4,
@@ -5762,6 +6037,9 @@ pcStagePct: 43,
 optFilter: '',
 mainView: 'workshop',
 pasteTarget: 'art',
+stageLayer: 'cam',
+showLayerGizmo: true,
+autoJumpLayerPanel: true,
 editingMockupSlotId: '',
 tab: 1,
 focusMode: true, 
@@ -6127,7 +6405,10 @@ isMint: tint === 'mint30',
 isGold: tint === 'gold' && wm <= 82
 };
 }
+let lastStageBounds = {};
 function compileSvg(design, opts = {}) {
+const trackBounds = Boolean(opts.interactiveStage);
+const stageHits = trackBounds ? {} : null;
 const uid = opts.uid || 'sw';
 const id = k => uid + '-' + k;
 const SH = design.shape, L = design.led, P = design.pulse, S = design.steel, RF = design.reflex, F = design.frame, T = design.typo;
@@ -7643,24 +7924,37 @@ const drawText = T.on && (!opts.isExport || ui.exportWithText);
 const drawStandaloneDot = !drawText && Boolean(T.snDotOn && T.snDotAlways !== false);
 if (drawText || drawStandaloneDot) {
 const fo = resolveActiveFontObj(T);
+const fo2 = resolveSnFontObj(T);
+const otFont2Eff = opts.otFont2 || (fo2.id === fo.id ? opts.otFont : null);
 if (opts.isExport) {
   if (opts.embeddedFontCss) {
     fontImport = opts.embeddedFontCss;
-  } else if (!opts.otFont) {
-    if (fo.isCustom && T.customFontUri) {
-      const safeFam = T.customFontFamily || 'SpinWinCustomFont';
-      fontImport = "@font-face{font-family:'" + safeFam + "';src:url('" + T.customFontUri + "');font-weight:100 900;font-style:normal;}";
-    } else if (fo.gp) {
-      fontImport = "@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');";
+  } else {
+    const fCssArr = [];
+    if (!opts.otFont) {
+      if (fo.isCustom && T.customFontUri) {
+        const safeFam = T.customFontFamily || 'SpinWinCustomFont';
+        fCssArr.push("@font-face{font-family:'" + safeFam + "';src:url('" + T.customFontUri + "');font-weight:100 900;font-style:normal;}");
+      } else if (fo.gp) {
+        fCssArr.push("@import url('https://fonts.googleapis.com/css2?family=" + fo.gp + "&display=swap');");
+      }
     }
+    if (fo2.id !== fo.id && !otFont2Eff && fo2.gp) {
+      fCssArr.push("@import url('https://fonts.googleapis.com/css2?family=" + fo2.gp + "&display=swap');");
+    }
+    fontImport = fCssArr.join('');
   }
 }
-const rawStr1 = String(opts.txtOv ? opts.txtOv.l1 : (T.l1 ?? ''));
-const rawStr2 = String(opts.txtOv ? opts.txtOv.l2 : (T.l2 ?? ''));
+const l1Active = T.l1On !== false;
+const l2Active = T.l2On !== false;
+const rawStr1 = opts.txtOv ? String(opts.txtOv.l1 ?? '') : (l1Active ? String(T.l1 ?? '') : '');
+const rawStr2 = opts.txtOv ? String(opts.txtOv.l2 ?? '') : (l2Active ? String(T.l2 ?? '') : '');
+const caps2 = T.uppercase2 === 'on' ? true : (T.uppercase2 === 'off' ? false : Boolean(T.uppercase));
 const dispStr1 = T.uppercase ? rawStr1.toUpperCase() : rawStr1;
-const dispStr2 = T.uppercase ? rawStr2.toUpperCase() : rawStr2;
+const dispStr2 = caps2 ? rawStr2.toUpperCase() : rawStr2;
 const r1 = esc(dispStr1);
 const r2 = esc(dispStr2);
+const snFillCustom = (T.useSnColor && T.snColor) ? T.snColor : '';
 const bTxt = esc(opts.txtOv && opts.txtOv.badge !== undefined ? opts.txtOv.badge : T.badge);
 const sc = clamp(pBox.w / 400, 0.62, 1.35);
 const padL = (!design.ring360 && design.sides.left.on) ? pBox.w * 0.11 : pBox.w * 0.075;
@@ -7681,10 +7975,17 @@ let tx2 = tx2Anchor;
 const s1Num = T.s1 * sc, s2Num = T.s2 * sc;
 const s1 = f2(s1Num), s2 = f2(s2Num);
 const fw = fo.fixedW ? fo.fixedW : clamp(Math.round(num(T.weight, 700) / 100) * 100, 400, fo.maxW || 900);
-const fwSub = fo.fixedW ? fo.fixedW : Math.min(600, fo.maxW || 600);
+const fwSub = fo2.fixedW
+  ? fo2.fixedW
+  : ((T.weight2 && num(T.weight2, 0) >= 400)
+      ? clamp(Math.round(num(T.weight2, 600) / 100) * 100, 400, fo2.maxW || 900)
+      : Math.min(600, fo2.maxW || 600));
 const sx = clamp(num(T.scaleX, 100), 75, 155) / 100;
 const trk1 = num(T.tracking, 0) * sc;
-const trk2 = num(T.tracking, 0) * 0.55 * sc;
+const rawTrk2 = (T.tracking2 !== undefined && T.tracking2 !== null && T.tracking2 !== 'sync')
+  ? num(T.tracking2, 0)
+  : (num(T.tracking, 0) * 0.55);
+const trk2 = rawTrk2 * sc;
 const xFix1 = anc === 'middle' ? f2(trk1 * 0.5) : (anc === 'end' ? f2(trk1) : '0');
 const xFix2 = anc2 === 'middle' ? f2(trk2 * 0.5) : (anc2 === 'end' ? f2(trk2) : '0');
 const trkAttr1 = Math.abs(trk1) > 0.05 ? ' letter-spacing="' + f2(trk1) + '"' : '';
@@ -7701,7 +8002,7 @@ const dDiam = clamp(num(T.snDotSize, 5.6), 2.5, 20) * sc;
 const rDot = dDiam * 0.5;
 const gapPx = num(T.snDotGap, 6.5) * sc;
 const dSide = T.snDotSide === 'right' ? 'right' : 'left';
-const wSnPx = has2 ? (measureSvgTextWidth(dispStr2, fo.fam, fwSub, s2Num, num(T.tracking, 0) * 0.55 * sc) * sx) : 0;
+const wSnPx = has2 ? (measureSvgTextWidth(dispStr2, fo2.fam, fwSub, s2Num, trk2) * sx) : 0;
 let dotCx = tx2Anchor;
 if (!has2) {
 dotCx = tx2Anchor + gapPx;
@@ -7849,7 +8150,7 @@ const refRawLed = domPal ? domPal.hex : rawLed;
 const refHotC = domPal ? domPal.cHotCenter : cHotCenter;
 const ledTintPeak = mix(pal.glint, refHotC, 0.38);
 const ledTintMid = mix(pal.hiMid, refRawLed, 0.36);
-const renderCnc3dLine = (txtEsc, rawLen, pxBase, pyBase, ancLine, fSizeN, trkPx, trkAttr, xLocStr, lineTag, weightN) => {
+const renderCnc3dLine = (txtEsc, rawLen, pxBase, pyBase, ancLine, fSizeN, trkPx, trkAttr, xLocStr, lineTag, weightN, famOv) => {
 if (!txtEsc.trim()) return '';
 const kSz = clamp(fSizeN / 105, 0.30, 1.55);
 const bevK = clamp(num(T.bevelW, 100) / 100, 0.25, 2.2);
@@ -7913,7 +8214,7 @@ defs.push(
 '<stop offset="84%" stop-color="#ffffff" stop-opacity="0.92"/>' +
 '<stop offset="100%" stop-color="' + pal.hiEdge + '" stop-opacity="0.25"/></linearGradient>'
 );
-const baseAttr = ' text-anchor="' + ancLine + '" font-family="' + esc(fo.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"' + trkAttr;
+const baseAttr = ' text-anchor="' + ancLine + '" font-family="' + esc(famOv || fo.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"' + trkAttr;
 let layers = '';
 if (shdK > 0.02) {
 const dMul = 0.45 + 0.55 * Math.max(0.4, depK);
@@ -7957,15 +8258,15 @@ layers += '<text x="' + f2(xL) + '" y="0"' + baseAttr + ' fill="#000000" filter=
 }
 return '<g transform="translate(' + f2(pxBase) + ',' + f2(pyBase) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' + layers + '</g>';
 };
-const line1Xml = renderCnc3dLine(r1, dispStr1.length, tx, y1, anc, s1Num, trk1, trkAttr1, xFix1, 'l1', fw);
+const line1Xml = renderCnc3dLine(r1, dispStr1.length, tx, y1, anc, s1Num, trk1, trkAttr1, xFix1, 'l1', fw, fo.fam);
 let line2Xml = '';
 if (has2) {
 if (T.apply3dSub) {
-line2Xml = renderCnc3dLine(r2, dispStr2.length, tx2, y2, anc2, s2Num, trk2, trkAttr2, xFix2, 'l2', fo.fixedW ? fo.fixedW : Math.max(600, fw - 100));
+line2Xml = renderCnc3dLine(r2, dispStr2.length, tx2, y2, anc2, s2Num, trk2, trkAttr2, xFix2, 'l2', fo2.fixedW ? fo2.fixedW : Math.max(600, fwSub), fo2.fam);
 } else {
 line2Xml = '<g transform="translate(' + f2(tx2) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' +
-(T.fxShadowOn ? '' : '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>') +
-'<text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + pal.fTop + '" opacity="0.90">' + r2 + '</text></g>';
+(T.fxShadowOn ? '' : '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>') +
+'<text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + (snFillCustom || pal.fTop) + '" opacity="0.94">' + r2 + '</text></g>';
 }
 }
 typoBody1Xml = line1Xml; typoBody2Xml = line2Xml; typoXml = line1Xml + line2Xml;
@@ -7983,10 +8284,12 @@ const kSz = clamp(fSizeN / 96, 0.28, 1.65);
 const xL = Number(xLocStr);
 const yTop = -fSizeN * 0.78, yBot = fSizeN * 0.08;
 const yCenterLoc = (yTop + yBot) * 0.5;
-const baseAttr = ' text-anchor="' + ancLine + '" font-family="' + esc(fo.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"' + trkAttr;
-const charAttrStart = ' text-anchor="start" font-family="' + esc(fo.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"';
-const otLine = opts.otFont ? buildOpentypeGlyphItems(opts.otFont, rawStr, fSizeN, trkPx, ancLine) : null;
-const liveLayoutPre = measureLiveCharLayout(rawStr, fo.fam, weightN, fSizeN, trkPx, ancLine);
+const foLine = lineTag === 'l2' ? fo2 : fo;
+const otFontLine = lineTag === 'l2' ? otFont2Eff : opts.otFont;
+const baseAttr = ' text-anchor="' + ancLine + '" font-family="' + esc(foLine.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"' + trkAttr;
+const charAttrStart = ' text-anchor="start" font-family="' + esc(foLine.fam) + '" font-size="' + f2(fSizeN) + '" font-weight="' + weightN + '"';
+const otLine = otFontLine ? buildOpentypeGlyphItems(otFontLine, rawStr, fSizeN, trkPx, ancLine) : null;
+const liveLayoutPre = measureLiveCharLayout(rawStr, foLine.fam, weightN, fSizeN, trkPx, ancLine);
 const isLine1Ov = (lineTag === 'l1') && hasAnyCharTransformOverrides(T, liveLayoutPre.chars.length);
 const buildCharXformStr = (cx, cy, cw, scVal) => {
   let tr = 'translate(' + f2(cx) + ',' + f2(cy) + ')';
@@ -8679,9 +8982,10 @@ if (has2) {
 if (T.apply3dSub) {
 p3Line2 = renderPhoto3dStyleLine(dispStr2, r2, tx2, y2, anc2, s2Num, trk2, trkAttr2, xFix2, 'l2', fwSub);
 } else {
+const snDefCol = snFillCustom || (T.style === 'puffyCake' ? '#f8fafc' : mix(T.color || '#facc15', '#ffffff', 0.35));
 p3Line2 = '<g transform="translate(' + f2(tx2) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '') + '">' +
-(T.fxShadowOn ? '' : '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>') +
-'<text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + (T.style === 'puffyCake' ? '#f8fafc' : mix(T.color || '#facc15', '#ffffff', 0.35)) + '" opacity="0.92">' + r2 + '</text></g>';
+(T.fxShadowOn ? '' : '<text x="' + xFix2 + '" y="1.4" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.65">' + r2 + '</text>') +
+'<text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + snDefCol + '" opacity="0.94">' + r2 + '</text></g>';
 }
 }
 typoBody1Xml = p3Line1; typoBody2Xml = p3Line2; typoXml = p3Line1 + p3Line2;
@@ -8705,25 +9009,30 @@ extra1 = '<text x="' + xFix1 + '" y="1.15" text-anchor="' + anc + '" font-family
 const sh1 = (T.style === 'engrave' || T.fxShadowOn) ? '' : '<text x="' + xFix1 + '" y="1.8" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="#000000" opacity="0.62">' + r1 + '</text>';
 const gTr1 = 'translate(' + f2(tx) + ',' + f2(y1) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
 const gTr2 = 'translate(' + f2(tx2) + ',' + f2(y2) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
-const subFillCol = mix(T.color || '#f8fafc', '#cbd5e1', 0.52);
-const sh2 = (T.style === 'engrave' || T.fxShadowOn) ? '' : '<text x="' + xFix2 + '" y="1.3" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.56">' + r2 + '</text>';
-const otSolid1 = opts.otFont ? buildOpentypeGlyphItems(opts.otFont, dispStr1, s1Num, trk1, anc) : null;
-const otSolid2 = (opts.otFont && has2) ? buildOpentypeGlyphItems(opts.otFont, dispStr2, s2Num, trk2, anc2) : null;
-if (otSolid1 && otSolid1.combinedD) {
+const subFillCol = snFillCustom || mix(T.color || '#f8fafc', '#cbd5e1', 0.52);
+const sh2 = (T.style === 'engrave' || T.fxShadowOn) ? '' : '<text x="' + xFix2 + '" y="1.3" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="#000000" opacity="0.56">' + r2 + '</text>';
+const otSolid1 = (opts.otFont && r1.trim()) ? buildOpentypeGlyphItems(opts.otFont, dispStr1, s1Num, trk1, anc) : null;
+const otSolid2 = (otFont2Eff && has2) ? buildOpentypeGlyphItems(otFont2Eff, dispStr2, s2Num, trk2, anc2) : null;
+if (!r1.trim()) {
+  typoBody1Xml = '';
+} else if (otSolid1 && otSolid1.combinedD) {
   const sh1P = (T.style === 'engrave' || T.fxShadowOn) ? '' : '<path d="' + otSolid1.combinedD + '" transform="translate(0,1.8)" fill="#000000" opacity="0.62"/>';
   const ex1P = T.style === 'neon' ? ('<path d="' + otSolid1.combinedD + '" stroke="' + rawLed + '" stroke-width="3.6" stroke-opacity="0.38" fill="none"/>') : (T.style === 'engrave' ? ('<path d="' + otSolid1.combinedD + '" transform="translate(0,1.15)" fill="#ffffff" opacity="0.26"/>') : '');
-  const l2P = (has2 && otSolid2 && otSolid2.combinedD) ? ('<g transform="' + gTr2 + '">' + ((T.style === 'engrave' || T.fxShadowOn) ? '' : '<path d="' + otSolid2.combinedD + '" transform="translate(0,1.3)" fill="#000000" opacity="0.56"/>') + '<path d="' + otSolid2.combinedD + '" fill="' + subFillCol + '" opacity="0.92"/></g>') : '';
   typoBody1Xml = '<g transform="' + gTr1 + '">' + sh1P + ex1P + '<path d="' + otSolid1.combinedD + '" fill="' + fill1 + '"/></g>';
-  typoBody2Xml = l2P;
-  typoXml = typoBody1Xml + typoBody2Xml;
 } else {
   typoBody1Xml =
   '<g transform="' + gTr1 + '">' + sh1 + extra1 +
   '<text x="' + xFix1 + '" y="0" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="' + fill1 + '">' + r1 + '</text>' +
   '</g>';
-  typoBody2Xml = (has2 ? '<g transform="' + gTr2 + '">' + sh2 + '<text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + subFillCol + '" opacity="0.92">' + r2 + '</text></g>' : '');
-  typoXml = typoBody1Xml + typoBody2Xml;
 }
+if (!has2) {
+  typoBody2Xml = '';
+} else if (otSolid2 && otSolid2.combinedD) {
+  typoBody2Xml = '<g transform="' + gTr2 + '">' + ((T.style === 'engrave' || T.fxShadowOn) ? '' : '<path d="' + otSolid2.combinedD + '" transform="translate(0,1.3)" fill="#000000" opacity="0.56"/>') + '<path d="' + otSolid2.combinedD + '" fill="' + subFillCol + '" opacity="0.94"/></g>';
+} else {
+  typoBody2Xml = '<g transform="' + gTr2 + '">' + sh2 + '<text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + subFillCol + '" opacity="0.94">' + r2 + '</text></g>';
+}
+typoXml = typoBody1Xml + typoBody2Xml;
 }
 let fxBackXml = '', fxShadXml = '', fxGlowUnderXml = '', fxGlowOverXml = '';
 const gTrMain = 'translate(' + f2(tx) + ',' + f2(y1) + ')' + (Math.abs(sx - 1) > 0.005 ? ' scale(' + f2(sx) + ',1)' : '');
@@ -8740,8 +9049,8 @@ if (V40_PASTEL_3D_SET.has(T.style)) {
   else if (T.style === 'plushStitch') extraBodySw1 += 4.6 * kSzFx1 * rK1;
   else if (T.style === 'glassyBalloon') extraBodySw1 += 3.6 * kSzFx1 * rK1;
 }
-const otFx1 = opts.otFont ? buildOpentypeGlyphItems(opts.otFont, dispStr1, s1Num, trk1, anc) : null;
-const otFx2 = (opts.otFont && incSubFx) ? buildOpentypeGlyphItems(opts.otFont, dispStr2, s2Num, trk2, anc2) : null;
+const otFx1 = (opts.otFont && r1.trim()) ? buildOpentypeGlyphItems(opts.otFont, dispStr1, s1Num, trk1, anc) : null;
+const otFx2 = (otFont2Eff && incSubFx) ? buildOpentypeGlyphItems(otFont2Eff, dispStr2, s2Num, trk2, anc2) : null;
 const layoutFx1 = measureLiveCharLayout(dispStr1, fo.fam, fw, s1Num, trk1, anc);
 const hasFx1Ov = hasAnyCharTransformOverrides(T, layoutFx1.chars.length);
 const yCenterFx1 = (-s1Num * 0.78 + s1Num * 0.08) * 0.5;
@@ -8786,7 +9095,7 @@ const buildRawTextPair = (fillCol, strkCol, swMain, swSub, dxPx, dyPx) => {
     if (otFx2 && otFx2.combinedD) {
       g2Xml = '<g transform="' + tr2 + '"><path d="' + otFx2.combinedD + '" fill="' + fillCol + '"' + strk2 + '/></g>';
     } else {
-      g2Xml = '<g transform="' + tr2 + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + fillCol + '"' + strk2 + '>' + r2 + '</text></g>';
+      g2Xml = '<g transform="' + tr2 + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="' + fillCol + '"' + strk2 + '>' + r2 + '</text></g>';
     }
   }
   return g1Xml + g2Xml;
@@ -8804,7 +9113,7 @@ const blHot = mix(blCol, '#ffffff', 0.62);
 const blCls = (T.fxBacklightPulse !== false && isAnim) ? clsPeak : '';
 const estSpanW1 = Math.max(s1Num * 1.8, dispStr1.length * (s1Num * 0.62 + Math.max(0, trk1)) * sx);
 const blCenterX1 = anc === 'middle' ? tx : (anc === 'end' ? (tx - estSpanW1 * 0.5) : (tx + estSpanW1 * 0.5));
-const isSeparated2 = has2 && (Math.hypot(tx2Anchor - tx, cyT2 - cyT1) > 26 || anc2 !== anc);
+const isSeparated2 = has2 && (!r1.trim() || Math.hypot(tx2Anchor - tx, cyT2 - cyT1) > 26 || anc2 !== anc);
 let blParts = '';
 if (blMode === 'full' || blMode === 'plateWash' || blMode === 'bottomRamp') {
 const gBlId = id('gbl-wash');
@@ -8903,7 +9212,7 @@ if (r1.trim()) {
 fxTexXml += '<g transform="' + gTrMain + '"' + tyTexFlt + '><text x="' + xFix1 + '" y="' + yOff1 + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK) + '">' + r1 + '</text></g>';
 }
 if (incSubFx) {
-fxTexXml += '<g transform="' + gTrSub + '"' + tyTexFlt + '><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK * 0.78) + '">' + r2 + '</text></g>';
+fxTexXml += '<g transform="' + gTrSub + '"' + tyTexFlt + '><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="url(#' + pTypoId + ')" opacity="' + f2(texOpK * 0.78) + '">' + r2 + '</text></g>';
 }
 }
 if (rimOpK > 0.03) {
@@ -8917,7 +9226,7 @@ if (r1.trim()) {
 fxTexXml += '<g transform="' + gTrMain + '"><text x="' + xFix1 + '" y="' + yOff1 + '" text-anchor="' + anc + '" font-family="' + esc(fo.fam) + '" font-size="' + s1 + '" font-weight="' + fw + '"' + trkAttr1 + ' fill="none" stroke="url(#' + gTrRim + ')" stroke-width="' + f2(clamp(s1Num * 0.024, 0.55, 1.35)) + '" stroke-linejoin="round">' + r1 + '</text></g>';
 }
 if (incSubFx) {
-fxTexXml += '<g transform="' + gTrSub + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="none" stroke="url(#' + gTrRim + ')" stroke-width="0.5" stroke-linejoin="round">' + r2 + '</text></g>';
+fxTexXml += '<g transform="' + gTrSub + '"><text x="' + xFix2 + '" y="0" text-anchor="' + anc2 + '" font-family="' + esc(fo2.fam) + '" font-size="' + s2 + '" font-weight="' + fwSub + '"' + trkAttr2 + ' fill="none" stroke="url(#' + gTrRim + ')" stroke-width="0.5" stroke-linejoin="round">' + r2 + '</text></g>';
 }
 }
 }
@@ -8939,6 +9248,23 @@ if (drawStandaloneDot) {
     fxBackXml + fxShadXml + fxGlowUnderXml + typoXml + fxTexXml + fxGlowOverXml + snDotXml + badgeXml + '</g>';
 }
 typoXml = typoUnderFrostXml + typoOverFrostXml;
+if (trackBounds && drawText) {
+  if (r1.trim()) {
+    const w1Est = Math.max(s1Num * 1.15, measureSvgTextWidth(dispStr1, fo.fam, fw, s1Num, trk1) * sx + 14);
+    const h1Est = Math.max(22, s1Num * 1.12);
+    const cx1B = anc === 'middle' ? tx : (anc === 'end' ? (tx - w1Est * 0.5 + 7) : (tx + w1Est * 0.5 - 7));
+    const cy1B = y1 - s1Num * 0.31;
+    stageHits.typo1 = { id: 'typo1', cx: cx1B, cy: cy1B, w: w1Est, h: h1Est, rot: 0, canRot: false, label: '🔤 Napis 1', meta: 'X:' + Math.round(num(T.ox, 0)) + ' Y:' + Math.round(num(T.oy, 4)) + ' • ' + f2(T.s1) + 'px' };
+  }
+  if (has2) {
+    const dotExtra = T.snDotOn ? (clamp(num(T.snDotSize, 5.6), 2.5, 20) + Math.max(0, num(T.snDotGap, 6.5))) * sc : 0;
+    const w2Est = Math.max(s2Num * 1.7, measureSvgTextWidth(dispStr2, fo2.fam, fwSub, s2Num, trk2) * sx + dotExtra + 14);
+    const h2Est = Math.max(18, s2Num * 1.32);
+    const cx2B = anc2 === 'middle' ? tx2Anchor : (anc2 === 'end' ? (tx2Anchor - w2Est * 0.5 + 7) : (tx2Anchor + w2Est * 0.5 - 7));
+    const cy2B = y2 - s2Num * 0.32;
+    stageHits.typo2 = { id: 'typo2', cx: cx2B, cy: cy2B, w: w2Est, h: h2Est, rot: 0, canRot: false, label: '🔢 Napis SN', meta: 'X:' + Math.round(effOx2) + ' Y:' + Math.round(effOy2) + ' • ' + f2(T.s2) + 'px' };
+  }
+}
 }
 const tight = opts.forceTight || (ui.tightExport && opts.isExport);
 const bdInfo = resolveBackdropAndShadow(design, opts.hexOv);
@@ -9259,6 +9585,18 @@ gInner +=
 }
 }
 const rotVal = num(ly.rot, 0);
+if (trackBounds) {
+  if (!stageHits.ledLayerItems) stageHits.ledLayerItems = [];
+  const lyHit = {
+    id: 'ledLayer', layerIdx: li, cx: lCx, cy: lCy, w: Math.max(20, effW), h: Math.max(20, effH),
+    rot: rotVal, canRot: true, zOrder: ly.zOrder || 'underText',
+    label: '★ LED #' + (li + 1),
+    meta: 'X:' + Math.round(num(ly.ox, 0)) + ' Y:' + Math.round(num(ly.oy, 0)) + ' • ' + f2(ly.wPct) + '%×' + f2(ly.hPct) + '%'
+  };
+  stageHits.ledLayerItems.push(lyHit);
+  const actIdx = clamp(num(design.ledLayers && design.ledLayers.activeIdx, 0), 0, Math.max(0, llArr.length - 1));
+  if (li === actIdx || !stageHits.ledLayer) stageHits.ledLayer = lyHit;
+}
 const gWrap = '<g id="' + id('led-layer-' + (li + 1)) + '" transform="translate(' + f2(lCx) + ',' + f2(lCy) + ')' + (Math.abs(rotVal) > 0.1 ? ' rotate(' + f2(rotVal) + ')' : '') + '">' + gInner + '</g>';
 if (ly.zOrder === 'overFrame') ledLayersOverFrameRaw += gWrap;
 else if (ly.zOrder === 'overText') ledLayersOverTextRaw += gWrap;
@@ -9634,6 +9972,20 @@ if (MA.on && MA.uri) {
     const acx = boxCx + num(MA.ox, 0), acy = boxCy + num(MA.oy, 0);
     const rotA = num(MA.rot, 0);
     const opA = f2(clamp(num(MA.opacity, 100) / 100, 0.05, 1));
+    if (trackBounds) {
+      let hitW = drawW, hitH = drawH;
+      if (fitM === 'contain' && imNatA && imNatA.naturalWidth > 0 && imNatA.naturalHeight > 0) {
+        const fitK = Math.min(drawW / imNatA.naturalWidth, drawH / imNatA.naturalHeight);
+        hitW = Math.max(26, imNatA.naturalWidth * fitK);
+        hitH = Math.max(26, imNatA.naturalHeight * fitK);
+      }
+      stageHits.art = {
+        id: 'art', cx: acx, cy: acy, w: hitW, h: hitH, rot: rotA, canRot: true,
+        zOrder: MA.zOrder || 'underText',
+        label: '🖼 Obraz PNG',
+        meta: 'X:' + Math.round(num(MA.ox, 0)) + ' Y:' + Math.round(num(MA.oy, -8)) + ' • ' + Math.round(num(MA.scalePct, 84)) + '%' + (Math.abs(rotA) > 0.4 ? (' • ' + Math.round(rotA) + '°') : '')
+      };
+    }
     let fltArtAttr = '';
     if (MA.shadowOn && num(MA.shadowOp, 54) > 0 && fitM === 'contain') {
       const fArtId = id('fart-shd');
@@ -9757,7 +10109,7 @@ if (isFrostOn) {
   '</g>';
 }
 
-return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
+return '<svg xmlns="http://www.w3.org/2000/svg"' + (trackBounds ? ' data-stage-main="1"' : '') + ' viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
 '<defs>' +
 ((fontImport || animStyle) ? '<style>' + fontImport + animStyle + '</style>' : '') +
 '<clipPath id="' + id('cframe') + '"><path fill-rule="evenodd" clip-rule="evenodd" d="' + dOuter0 + ' ' + dFrameIn + '"/></clipPath>' +
@@ -9851,6 +10203,15 @@ outerHaloXml +
       const fRpId = id('frp-shd');
       rpFlt = ' filter="url(#' + fRpId + ')"';
     }
+    if (trackBounds) {
+      stageHits.readyPng = {
+        id: 'readyPng', cx: rcx, cy: rcy, w: Math.max(32, rw), h: Math.max(32, rh), rot: 0, canRot: false,
+        label: '🎨 Gotowiec PSD',
+        meta: 'X:' + Math.round(num(RP.ox, 0)) + ' Y:' + Math.round(num(RP.oy, 0)) + ' • ' + Math.round(num(RP.scalePct, 100)) + '%'
+      };
+      lastStageBounds = stageHits;
+    }
+    const rpGizmo = (trackBounds && typeof buildStageGizmoXml === 'function') ? buildStageGizmoXml(stageHits) : '';
     const rpOverlayTypo = RP.showTypoOverlay ? (typoUnderFrostXml + typoOverFrostXml) : '';
     return '<g id="' + id('gotowiec-psd') + '">' +
       (RP.shadowOn !== false && num(RP.shadowOp, 42) > 0
@@ -9858,7 +10219,7 @@ outerHaloXml +
         : '') +
       '<image id="' + id('readypng-img') + '" href="' + rpHref + '" x="' + f2(rcx - rw * 0.5) + '" y="' + f2(rcy - rh * 0.5) + '" width="' + f2(rw) + '" height="' + f2(rh) + '" preserveAspectRatio="' + parRp + '"' + rpFlt + '/>' +
       rpOverlayTypo +
-      '</g>';
+      '</g>' + rpGizmo;
   }
 
   let pictoUnderFrostXml = '', pictoOverFrostXml = '';
@@ -9903,6 +10264,13 @@ outerHaloXml +
         pShadDef = '<defs><filter id="' + fPid + '" x="-35%" y="-35%" width="170%" height="175%"><feDropShadow dx="0" dy="' + f2(num(PC.shadowY, 4)) + '" stdDeviation="' + f2(clamp(num(PC.shadowBlur, 8) * 0.5, 0.4, 20)) + '" flood-color="' + shC + '" flood-opacity="' + f2(clamp(num(PC.shadowOp, 52) / 100, 0, 0.95)) + '"/></filter></defs>';
         pFltAttr = ' filter="url(#' + fPid + ')"';
       }
+      if (trackBounds) {
+        stageHits.picto = {
+          id: 'picto', cx: pcx, cy: pcy, w: Math.max(22, pSize), h: Math.max(22, pSize), rot: rotP, canRot: true,
+          label: '🕒 Piktogram',
+          meta: 'X:' + Math.round(num(PC.ox, 0)) + ' Y:' + Math.round(num(PC.oy, 0)) + ' • ' + Math.round(num(PC.scalePct, 46)) + '%' + (Math.abs(rotP) > 0.4 ? (' • ' + Math.round(rotP) + '°') : '')
+        };
+      }
       const pClp = isFullGlass ? id('cglass') : id('cplate');
       const pNode = pShadDef + '<g clip-path="url(#' + pClp + ')" pointer-events="none"><g id="' + id('piktogram') + '" transform="translate(' + f2(pcx) + ',' + f2(pcy) + ')' + (Math.abs(rotP) > 0.2 ? ' rotate(' + f2(rotP) + ')' : '') + '" opacity="' + opP + '"' + pFltAttr + '>' + pBody + '</g></g>';
       if (PC.zOrder === 'underFrost' || PC.zOrder === 'underGlass') {
@@ -9923,7 +10291,12 @@ outerHaloXml +
     machineArtOverXml +
     ledLayersOverTextXml +
     ((!isFullGlass || GT.showLedOnGlass) ? ledXml : '') +
-    ledLayersOverFrameXml;
+    ledLayersOverFrameXml +
+    (() => {
+      if (!trackBounds) return '';
+      lastStageBounds = stageHits;
+      return (typeof buildStageGizmoXml === 'function') ? buildStageGizmoXml(stageHits) : '';
+    })();
 })() +
 '</svg>';
 }
@@ -11212,6 +11585,7 @@ document.getElementById('pill-cam').textContent = camLbl;
 document.getElementById('pill-bg').textContent = (bdInfo && bdInfo.label) || 'Tło: Czarne';
 document.getElementById('pill-size').textContent = isPcNow ? ('↔ Podgląd ' + Math.round(ui.pcStagePct || 43) + '%') : (szTxt[ui.stageH] || '↕ Std');
 if (typeof syncPcQuickDock === 'function') syncPcQuickDock();
+if (typeof syncStageLayerBar === 'function') syncStageLayerBar();
 syncGlobalUndoHud();
 const bRst = document.getElementById('btn-zm-rst');
 const bCyc = document.getElementById('btn-zn-cycle');
@@ -11243,6 +11617,51 @@ const cam = computeCameraVb(st);
 svg.setAttribute('viewBox', cam.vbStr);
 syncZoomHud();
 }
+function buildStageGizmoXml(hits) {
+  if (!hits || !ui.showLayerGizmo || !ui.stageLayer || ui.stageLayer === 'cam') return '';
+  const b = hits[ui.stageLayer];
+  if (!b) return '';
+  const zInv = 1 / clamp(ui.zoom || 1, 1, 4.2);
+  const hw = Math.max(12, b.w * 0.5 + 4 * zInv);
+  const hh = Math.max(12, b.h * 0.5 + 4 * zInv);
+  const hSz = 9.5 * zInv;
+  const sw1 = f2(1.7 * zInv), sw2 = f2(1.2 * zInv);
+  const dsh = f2(6 * zInv) + ' ' + f2(4.5 * zInv);
+  const rotTr = Math.abs(num(b.rot, 0)) > 0.15 ? (' rotate(' + f2(b.rot) + ')') : '';
+  const corners = [
+    { k: 'nw', x: -hw, y: -hh, cls: 'svg-gizmo-h-nw' },
+    { k: 'ne', x:  hw, y: -hh, cls: 'svg-gizmo-h-ne' },
+    { k: 'se', x:  hw, y:  hh, cls: 'svg-gizmo-h-se' },
+    { k: 'sw', x: -hw, y:  hh, cls: 'svg-gizmo-h-sw' }
+  ];
+  let handlesXml = corners.map(c =>
+    '<rect class="' + c.cls + '" data-gizmo-handle="' + c.k + '" x="' + f2(c.x - hSz * 0.5) + '" y="' + f2(c.y - hSz * 0.5) + '" width="' + f2(hSz) + '" height="' + f2(hSz) + '" rx="' + f2(2.2 * zInv) + '" fill="#ffffff" stroke="#0284c7" stroke-width="' + sw1 + '"/>'
+  ).join('');
+  if (b.canRot) {
+    const rDist = hh + 20 * zInv;
+    handlesXml +=
+      '<line x1="0" y1="' + f2(-hh) + '" x2="0" y2="' + f2(-rDist) + '" stroke="#38bdf8" stroke-width="' + sw1 + '"/>' +
+      '<circle class="svg-gizmo-h-rot" data-gizmo-handle="rot" cx="0" cy="' + f2(-rDist) + '" r="' + f2(5.6 * zInv) + '" fill="#34d399" stroke="#ffffff" stroke-width="' + sw1 + '"/>';
+  }
+  const tagTxt = esc((b.label || '') + (b.meta ? (' • ' + b.meta) : ''));
+  const tagW = Math.max(96, tagTxt.length * 5.7) * zInv;
+  const tagH = 17 * zInv;
+  const tagY = b.canRot ? (hh + 7 * zInv) : (-hh - tagH - 6 * zInv);
+  const badgeXml =
+    '<g pointer-events="none" transform="translate(' + f2(-tagW * 0.5) + ',' + f2(tagY) + ')">' +
+      '<rect x="0" y="0" width="' + f2(tagW) + '" height="' + f2(tagH) + '" rx="' + f2(5 * zInv) + '" fill="#07111e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="' + f2(1 * zInv) + '"/>' +
+      '<text x="' + f2(tagW * 0.5) + '" y="' + f2(tagH * 0.71) + '" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="' + f2(9.8 * zInv) + '" font-weight="800" fill="#e0f2fe">' + tagTxt + '</text>' +
+    '</g>';
+  return '<g id="p1-stage-gizmo" transform="translate(' + f2(b.cx) + ',' + f2(b.cy) + ')' + rotTr + '">' +
+    '<rect class="svg-gizmo-box" data-gizmo-handle="move" x="' + f2(-hw) + '" y="' + f2(-hh) + '" width="' + f2(hw * 2) + '" height="' + f2(hh * 2) + '" fill="rgba(56,189,248,0.03)" stroke="#06101c" stroke-opacity="0.85" stroke-width="' + f2(2.6 * zInv) + '" rx="' + f2(4 * zInv) + '"/>' +
+    '<rect pointer-events="none" x="' + f2(-hw) + '" y="' + f2(-hh) + '" width="' + f2(hw * 2) + '" height="' + f2(hh * 2) + '" fill="none" stroke="#38bdf8" stroke-width="' + sw1 + '" stroke-dasharray="' + dsh + '" rx="' + f2(4 * zInv) + '"/>' +
+    '<line pointer-events="none" x1="' + f2(-5 * zInv) + '" y1="0" x2="' + f2(5 * zInv) + '" y2="0" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="' + sw2 + '"/>' +
+    '<line pointer-events="none" x1="0" y1="' + f2(-5 * zInv) + '" x2="0" y2="' + f2(5 * zInv) + '" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="' + sw2 + '"/>' +
+    handlesXml +
+    badgeXml +
+  '</g>';
+}
+
 function renderStage() {
 const box = document.getElementById('stage-svg-box');
 if (ui.cam === '2col') {
@@ -11250,7 +11669,7 @@ if (refBaselineState) {
   box.innerHTML =
     '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
       '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
-        compileSvg(st, { uid: 'c1' }) +
+        compileSvg(st, { uid: 'c1', interactiveStage: true }) +
         '<span class="absolute bottom-0.5 left-1.5 px-1.5 py-0.5 rounded bg-emerald-950/85 border border-emerald-400/45 text-[9.5px] font-bold text-emerald-200 pointer-events-none">✎ Edytowany</span>' +
       '</div>' +
       '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
@@ -11265,13 +11684,13 @@ if (refBaselineState) {
   : { l1: 'Teddy To Go', l2: 'SN: T2G-01', badge: '50/50' };
   const hasSideCol = !st.ring360 && ['top', 'bottom', 'left', 'right'].some(k => st.sides[k] && st.sides[k].on && st.sides[k].useHex);
   box.innerHTML = '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
-  compileSvg(st, { uid: 'c1' }) +
+  compileSvg(st, { uid: 'c1', interactiveStage: true }) +
   compileSvg(st, { uid: 'c2', hexOv: (isHeroBtn || hasSideCol) ? undefined : '#f08c18', txtOv: pairTxt }) + '</div>';
 }
 } else {
 const useCustomCam = ui.zoom > 1.01 || Math.hypot(ui.panX, ui.panY) > 0.5 || ui.zoneIdx >= 0;
 const customVb = useCustomCam ? computeCameraVb(st).vbStr : undefined;
-box.innerHTML = compileSvg(st, { uid: 'p1', customVb });
+box.innerHTML = compileSvg(st, { uid: 'p1', customVb, interactiveStage: true });
 }
 syncZoomHud();
 document.querySelectorAll('[data-mask-pct-badge="1"]').forEach(nd => {
@@ -15234,7 +15653,7 @@ host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor na
   body.appendChild(picSl);
 }));
 
-host.appendChild(makeAccordion('t5_s1', '1. Edytor Napisów, Czcionki i Wzorce (w tym 3D Metal CNC)', () => st.typo.on ? st.typo.l1 : 'Czysty #30', body => {
+host.appendChild(makeAccordion('t5_s1', '1. Edytor Napisów, Czcionki i Wzorce (Osobny Napis 1 + Osobny Numer SN)', () => isTypoLine1Visible(st) ? st.typo.l1 : (isTypoLine2Visible(st) ? ('SN: ' + st.typo.l2) : 'Czysty #30'), body => {
 const applyHero3dWord = (word, s1Val, trkVal, sxVal, fullPhotoLook) => {
 st.typo.on = true;
 st.typo.style = 'cnc3d';
@@ -15391,22 +15810,47 @@ chWrap.appendChild(b);
 });
 body.appendChild(chWrap);
 const inpRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
-const mkInp = (lbl, getV, setV) => {
+const mkInp = (lbl, getV, setV, layerEyeId) => {
 const w = el('div', 'subcard p-2 space-y-1');
-w.appendChild(el('span', 'text-[11px] text-slate-300 font-semibold block', esc(lbl)));
+const topL = el('div', 'flex items-center justify-between gap-1.5');
+topL.appendChild(el('span', 'text-[11px] text-slate-300 font-semibold truncate', esc(lbl)));
+if (layerEyeId) {
+  const eb = el('button', 'px-2 py-0.5 rounded-md text-[10px] font-extrabold border cursor-pointer shrink-0');
+  eb.type = 'button';
+  eb.addEventListener('click', () => toggleStageLayerVisibility(layerEyeId));
+  onSync(() => {
+    const vis = isLayerPresentOnTile(layerEyeId);
+    eb.textContent = vis ? '👁 WŁ' : '🙈 Ukryty';
+    eb.style.borderColor = vis ? '#34d399' : '#334155';
+    eb.style.background = vis ? 'rgba(16,185,120,0.22)' : '#0d131c';
+    eb.style.color = vis ? '#ecfdf5' : '#94a3b8';
+  });
+  topL.appendChild(eb);
+}
+w.appendChild(topL);
 const i = document.createElement('input');
 i.type = 'text';
 i.className = 'w-full bg-[#121a28] border border-white/15 rounded-lg px-2.5 py-1.5 text-white outline-none';
 i.value = getV();
-i.addEventListener('input', () => { st.typo.on = true; setV(i.value); syncUI(); schedulePreview(); });
+i.addEventListener('input', () => {
+  if (!st.typo.on) {
+    if (layerEyeId === 'typo2') st.typo.l1On = false;
+    else if (layerEyeId === 'typo1') st.typo.l2On = false;
+  }
+  st.typo.on = true;
+  if (layerEyeId === 'typo1') st.typo.l1On = true;
+  if (layerEyeId === 'typo2') st.typo.l2On = true;
+  setV(i.value);
+  syncUI(); schedulePreview();
+});
 onSync(() => { if (document.activeElement !== i) i.value = getV(); });
 w.appendChild(i);
 return w;
 };
 inpRow.append(
-mkInp('Tytuł (Linia 1 — np. MENU / START):', () => st.typo.l1, v => st.typo.l1 = v),
-mkInp('Podtytuł / SN (Linia 2 — puste = 1 linia):', () => st.typo.l2, v => st.typo.l2 = v),
-mkInp('Plakietka Badge (np. 100%):', () => st.typo.badge, v => st.typo.badge = v)
+mkInp('1. Napis Główny (Tytuł 3D):', () => st.typo.l1, v => st.typo.l1 = v, 'typo1'),
+mkInp('2. Numer SN / Opis (Niezależny):', () => st.typo.l2, v => st.typo.l2 = v, 'typo2'),
+mkInp('Plakietka Badge (np. 100%):', () => st.typo.badge, v => st.typo.badge = v, '')
 );
 body.appendChild(inpRow);
 const cncBox = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
@@ -16856,19 +17300,193 @@ unit: ' px'
 );
 posL1Card.appendChild(posL1Sliders);
 tyPosWrap.appendChild(posL1Card);
-const posL2Card = el('div', 'subcard p-2.5 space-y-2 border border-[#d4b483]/45');
+const posL2Card = el('div', 'subcard p-2.5 space-y-2.5 border border-[#d4b483]/55');
+posL2Card.id = 'pos-l2-sn-card';
 const posL2Head = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-posL2Head.appendChild(el('span', 'text-xs font-extrabold text-[#f3dfc0]', '🎯 2. Pozycja Napisu SN (Linia 2 — przesuwaj dowolnie):'));
-const bRstSn = el('button', 'px-2.5 py-0.5 rounded-lg text-[10.5px] font-bold bg-amber-500/20 border border-amber-400/40 text-amber-100 cursor-pointer', '↺ Reset Pozycji SN');
+posL2Head.appendChild(el('span', 'text-xs font-extrabold text-[#f3dfc0]', '🔢 2. Osobny Edytor Numeru SN (Widoczność 👁, Własna Czcionka, Kolor i Pozycja):'));
+const bRstSn = el('button', 'px-2.5 py-0.5 rounded-lg text-[10.5px] font-bold bg-amber-500/20 border border-amber-400/40 text-amber-100 cursor-pointer', '↺ Reset SN');
 bRstSn.type = 'button';
 bRstSn.addEventListener('click', () => {
 st.typo.align2 = 'sync';
 st.typo.ox2 = 0;
 st.typo.oy2 = 4;
+st.typo.fontId2 = 'sync';
+st.typo.weight2 = 0;
+st.typo.useSnColor = false;
+st.typo.tracking2 = 'sync';
+st.typo.uppercase2 = 'sync';
 syncUI(); schedulePreview();
 });
 posL2Head.appendChild(bRstSn);
 posL2Card.appendChild(posL2Head);
+
+const snQuickModeRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+const bOnlySnNow = el('button', 'py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#34d399] to-[#fde68a] text-[#05130e] cursor-pointer shadow', '🔢 Tylko Sam SN (Ukryj Napis 1)');
+bOnlySnNow.type = 'button';
+bOnlySnNow.addEventListener('click', () => {
+  st.typo.on = true;
+  st.typo.l1On = false;
+  st.typo.l2On = true;
+  if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+  if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
+  if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
+  ui.stageLayer = 'typo2';
+  recordLedHistoryStep();
+  syncUI(); schedulePreview();
+  toast('🔢 Zostawiono na kafelku sam Numer SN (Napis 1 ukryty pod oczkiem 👁)');
+});
+const bBothLinesNow = el('button', 'pill-btn !text-[10.5px]', '👁 Pokaż Oba (Napis 1 + SN)');
+bBothLinesNow.type = 'button';
+bBothLinesNow.addEventListener('click', () => {
+  st.typo.on = true; st.typo.l1On = true; st.typo.l2On = true;
+  if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+  if (!String(st.typo.l1 || '').trim()) st.typo.l1 = 'Spin Win';
+  if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
+  recordLedHistoryStep();
+  syncUI(); schedulePreview();
+});
+const bToggleSnEye = el('button', 'pill-btn !text-[10.5px]');
+bToggleSnEye.type = 'button';
+bToggleSnEye.addEventListener('click', () => toggleStageLayerVisibility('typo2'));
+onSync(() => {
+  const vis2 = isTypoLine2Visible(st);
+  bToggleSnEye.textContent = vis2 ? '👁 SN Widoczny: WŁ' : '🙈 SN Ukryty: WYŁ';
+  bToggleSnEye.classList.toggle('on', vis2);
+});
+snQuickModeRow.append(bOnlySnNow, bBothLinesNow, bToggleSnEye);
+posL2Card.appendChild(snQuickModeRow);
+
+const SN_QUICK_FONTS_12 = [
+  { id: 'sync',       lbl: '🔗 Jak Napis 1' },
+  { id: 'jbmono',     lbl: 'JetBrains Mono' },
+  { id: 'ibmmono',    lbl: 'IBM Plex Mono' },
+  { id: 'atkinson',   lbl: 'Atkinson (0/O)' },
+  { id: 'rajdhani',   lbl: 'Rajdhani HUD' },
+  { id: 'chakra',     lbl: 'Chakra Petch' },
+  { id: 'orbitron',   lbl: 'Orbitron LED' },
+  { id: 'jakarta',    lbl: 'Plus Jakarta' },
+  { id: 'inter',      lbl: 'Inter UI' },
+  { id: 'barlowcond', lbl: 'Barlow Wąski' },
+  { id: 'montserrat', lbl: 'Montserrat' },
+  { id: 'baloo2',     lbl: 'Baloo 2 PL' }
+];
+const snFontBox = el('div', 'subcard p-2 space-y-2 border border-sky-400/45 bg-[#09111c]');
+const snFontTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+snFontTop.appendChild(el('span', 'text-[11px] font-extrabold text-sky-300', '🔤 Osobna Czcionka tylko dla Numeru SN (69 krojów):'));
+const snFontSel = document.createElement('select');
+snFontSel.className = 'bg-[#0e1522] border border-sky-400/45 rounded-lg px-2 py-1 text-xs font-bold text-white outline-none cursor-pointer max-w-[240px]';
+const rebuildSnFontSelect = () => {
+  const curVal = st.typo.fontId2 || 'sync';
+  snFontSel.innerHTML = '<option value="sync">🔗 Taka sama jak Napis 1 (Sync)</option>' +
+    (st.typo.customFontUri ? ('<option value="customFont">★ ' + esc(st.typo.customFontName || 'Własny Font') + '</option>') : '') +
+    FONTS_10.map(f => '<option value="' + esc(f.id) + '">' + esc(f.name) + ' [' + esc(f.tag || '') + ']</option>').join('');
+  snFontSel.value = curVal;
+};
+rebuildSnFontSelect();
+snFontSel.addEventListener('change', () => {
+  if (!st.typo.on) st.typo.l1On = false;
+  st.typo.on = true; st.typo.l2On = true;
+  if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
+  st.typo.fontId2 = snFontSel.value;
+  syncUI(); schedulePreview();
+});
+onSync(() => {
+  if (snFontSel.options.length < FONTS_10.length + (st.typo.customFontUri ? 2 : 1)) rebuildSnFontSelect();
+  if (document.activeElement !== snFontSel) snFontSel.value = st.typo.fontId2 || 'sync';
+});
+snFontTop.appendChild(snFontSel);
+snFontBox.appendChild(snFontTop);
+
+const snFontPills = el('div', 'flex flex-wrap gap-1');
+SN_QUICK_FONTS_12.forEach(qf => {
+  const fObj = qf.id === 'sync' ? null : FONTS_10.find(x => x.id === qf.id);
+  const b = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold border cursor-pointer', esc(qf.lbl));
+  b.type = 'button';
+  if (fObj) b.style.fontFamily = fObj.fam;
+  b.addEventListener('click', () => {
+    if (!st.typo.on) st.typo.l1On = false;
+    st.typo.on = true; st.typo.l2On = true;
+    if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
+    st.typo.fontId2 = qf.id;
+    syncUI(); schedulePreview();
+  });
+  onSync(() => {
+    const act = (st.typo.fontId2 || 'sync') === qf.id;
+    b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+    b.style.background = act ? 'rgba(56,189,248,0.24)' : '#0d131c';
+    b.style.color = act ? '#ffffff' : '#cbd5e1';
+  });
+  snFontPills.appendChild(b);
+});
+snFontBox.appendChild(snFontPills);
+
+const snStyleRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-0.5');
+snStyleRow.append(
+  makeCheckTile(
+    '🎨 Własny Kolor SN',
+    () => Boolean(st.typo.useSnColor),
+    val => {
+      st.typo.useSnColor = Boolean(val);
+      if (val) { if (!st.typo.on) st.typo.l1On = false; st.typo.on = true; st.typo.l2On = true; }
+    }
+  ),
+  makeColorChip('Kolor SN', () => st.typo.snColor || '#e2e8f0', hx => {
+    if (!st.typo.on) st.typo.l1On = false;
+    st.typo.on = true; st.typo.l2On = true;
+    st.typo.useSnColor = true; st.typo.snColor = hx;
+  }, () => Boolean(st.typo.useSnColor))
+);
+[
+  { lbl: 'W:Auto', w: 0 },
+  { lbl: 'W500',   w: 500 },
+  { lbl: 'W600',   w: 600 },
+  { lbl: 'W700',   w: 700 },
+  { lbl: 'W800',   w: 800 }
+].forEach(wo => {
+  const b = el('button', 'pill-btn !py-1 !px-2 !text-[10.5px]', esc(wo.lbl));
+  b.type = 'button';
+  b.addEventListener('click', () => {
+    if (!st.typo.on) st.typo.l1On = false;
+    st.typo.on = true; st.typo.l2On = true;
+    st.typo.weight2 = wo.w;
+    syncUI(); schedulePreview();
+  });
+  onSync(() => b.classList.toggle('gold-on', num(st.typo.weight2, 0) === wo.w));
+  snStyleRow.appendChild(b);
+});
+const bSnCaps = el('button', 'pill-btn !py-1 !px-2 !text-[10.5px]');
+bSnCaps.type = 'button';
+bSnCaps.addEventListener('click', () => {
+  const order = ['sync', 'on', 'off'];
+  const nxt = order[(order.indexOf(st.typo.uppercase2 || 'sync') + 1) % order.length];
+  st.typo.uppercase2 = nxt;
+  syncUI(); schedulePreview();
+});
+onSync(() => {
+  const m = st.typo.uppercase2 || 'sync';
+  bSnCaps.textContent = m === 'on' ? 'CAPS: WŁ' : (m === 'off' ? 'Caps: oryginalne' : 'Caps: Sync');
+  bSnCaps.classList.toggle('on', m === 'on');
+});
+snStyleRow.appendChild(bSnCaps);
+snFontBox.appendChild(snStyleRow);
+
+const snOwnSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+snOwnSliders.append(
+  makeSlider({
+    label: 'Rozmiar Czcionki Numeru SN', min: 9, max: 56, step: 0.5, hi: true,
+    get: () => st.typo.s2,
+    set: v => { if (!st.typo.on) st.typo.l1On = false; st.typo.on = true; st.typo.l2On = true; st.typo.s2 = v; },
+    unit: ' px'
+  }),
+  makeSlider({
+    label: 'Odstępy Liter SN (Tracking SN)', min: -4, max: 18, step: 0.5,
+    get: () => (st.typo.tracking2 !== undefined && st.typo.tracking2 !== null && st.typo.tracking2 !== 'sync') ? num(st.typo.tracking2, 0) : Number((num(st.typo.tracking, 0) * 0.55).toFixed(1)),
+    set: v => { if (!st.typo.on) st.typo.l1On = false; st.typo.on = true; st.typo.l2On = true; st.typo.tracking2 = v; },
+    unit: ' px'
+  })
+);
+snFontBox.appendChild(snOwnSliders);
+posL2Card.appendChild(snFontBox);
 const snAlignRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
 [
 { id: 'sync', lbl: '🔗 Wyrównaj jak Nazwę' },
@@ -16899,7 +17517,9 @@ const snQuickSpots = el('div', 'flex flex-wrap gap-1.5');
 const b = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]', esc(sp.lbl));
 b.type = 'button';
 b.addEventListener('click', () => {
+if (!st.typo.on) st.typo.l1On = false;
 st.typo.on = true;
+st.typo.l2On = true;
 if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
 sp.fn();
 syncUI(); schedulePreview();
@@ -17689,7 +18309,7 @@ setTimeout(() => URL.revokeObjectURL(url), 1200);
 function downloadSvgVariant(slugSuffix, hexOv, pwrOv) {
 const finishDl = fontAssets => {
 const code = compileSvg(st, Object.assign({ uid: 'sw15', isExport: true, hexOv, powerOv: pwrOv }, fontAssets || {}));
-const baseSlug = (st.typo.on && st.typo.l1 ? st.typo.l1 : 'spin-win-v46').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
+const baseSlug = (isTypoLine1Visible(st) ? st.typo.l1 : (isTypoLine2Visible(st) ? st.typo.l2 : 'spin-win-v48')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kafelek';
 const fname = baseSlug + (slugSuffix ? '-' + slugSuffix : '') + '.svg';
 const bytes = new Blob([code]).size;
 downloadFile(fname, code, 'image/svg+xml;charset=utf-8');
@@ -17785,125 +18405,758 @@ jumpZoomZone(1);
 });
 document.getElementById('btn-zn-next').addEventListener('click', () => jumpZoomZone(1));
 document.getElementById('btn-zn-prev').addEventListener('click', () => jumpZoomZone(-1));
+function isLayerPresentOnTile(layerId) {
+  if (layerId === 'art') return Boolean(st.machineArt && st.machineArt.on && st.machineArt.uri);
+  if (layerId === 'typo1') return isTypoLine1Visible(st);
+  if (layerId === 'typo2') return isTypoLine2Visible(st);
+  if (layerId === 'picto') return Boolean(st.pictogram && st.pictogram.on);
+  if (layerId === 'ledLayer') return Boolean(st.ledLayers && st.ledLayers.masterOn !== false && Array.isArray(st.ledLayers.items) && st.ledLayers.items.some(x => x && x.on));
+  if (layerId === 'readyPng') return Boolean(st.readyPng && st.readyPng.on && st.readyPng.uri);
+  return false;
+}
+
+function toggleStageLayerVisibility(layerId) {
+  commitPendingLedScrub();
+  st.factoryId = 'custom';
+  if (layerId === 'art') {
+    if (!st.machineArt) st.machineArt = createDefaultState().machineArt;
+    if (!st.machineArt.uri) { document.getElementById('art-file-in').click(); return; }
+    st.machineArt.on = !st.machineArt.on;
+    if (st.machineArt.on) ui.stageLayer = 'art';
+    else if (ui.stageLayer === 'art') ui.stageLayer = 'cam';
+    toast(st.machineArt.on ? '👁 Pokazano warstwę Obraz PNG' : '🙈 Ukryto Obraz PNG (plik zachowany w pamięci)');
+  } else if (layerId === 'typo1') {
+    const cur1 = isTypoLine1Visible(st);
+    const was2 = isTypoLine2Visible(st);
+    if (cur1) {
+      st.typo.l1On = false;
+      if (ui.stageLayer === 'typo1') ui.stageLayer = was2 ? 'typo2' : 'cam';
+      toast('🙈 Ukryto Napis 1 (tekst zachowany — kliknij 👁, aby przywrócić)');
+    } else {
+      st.typo.l2On = st.typo.on ? was2 : false;
+      st.typo.on = true;
+      st.typo.l1On = true;
+      if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+      if (!String(st.typo.l1 || '').trim()) st.typo.l1 = 'Spin Win';
+      if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
+      ui.stageLayer = 'typo1';
+      toast('👁 Pokazano główny Napis 1');
+    }
+  } else if (layerId === 'typo2') {
+    const cur2 = isTypoLine2Visible(st);
+    const was1 = isTypoLine1Visible(st);
+    if (cur2) {
+      st.typo.l2On = false;
+      if (ui.stageLayer === 'typo2') ui.stageLayer = was1 ? 'typo1' : 'cam';
+      toast('🙈 Ukryto Numer SN (tekst zachowany — kliknij 👁, aby przywrócić)');
+    } else {
+      st.typo.l1On = st.typo.on ? was1 : false;
+      st.typo.on = true;
+      st.typo.l2On = true;
+      if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+      if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
+      if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
+      ui.stageLayer = 'typo2';
+      toast('👁 Pokazano Numer SN' + (!st.typo.l1On ? ' (bez głównego napisu)' : ''));
+    }
+  } else if (layerId === 'picto') {
+    if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
+    st.pictogram.on = !st.pictogram.on;
+    if (st.pictogram.on) ui.stageLayer = 'picto';
+    else if (ui.stageLayer === 'picto') ui.stageLayer = 'cam';
+    toast(st.pictogram.on ? '👁 Pokazano Piktogram' : '🙈 Ukryto Piktogram');
+  } else if (layerId === 'ledLayer') {
+    if (!st.ledLayers || !Array.isArray(st.ledLayers.items)) st.ledLayers = { masterOn: true, activeIdx: 0, items: [] };
+    if (isLayerPresentOnTile('ledLayer')) {
+      st.ledLayers.masterOn = false;
+      if (ui.stageLayer === 'ledLayer') ui.stageLayer = 'cam';
+      toast('🙈 Ukryto dodatkowe Kształty LED');
+    } else {
+      st.ledLayers.masterOn = true;
+      if (!st.ledLayers.items.length) {
+        st.ledLayers.items.push(createLedLayer({ name: 'Ramka Neon', shapeId: 'innerFrame', hex: st.led.hex }));
+        st.ledLayers.activeIdx = 0;
+      } else if (!st.ledLayers.items.some(x => x && x.on)) {
+        st.ledLayers.items[0].on = true;
+        st.ledLayers.activeIdx = 0;
+      }
+      ui.stageLayer = 'ledLayer';
+      toast('👁 Pokazano dodatkowy Kształt LED');
+    }
+  } else if (layerId === 'readyPng') {
+    if (!st.readyPng) st.readyPng = createDefaultState().readyPng;
+    if (!st.readyPng.uri) { document.getElementById('readypng-file-in').click(); return; }
+    st.readyPng.on = !st.readyPng.on;
+    if (st.readyPng.on) ui.stageLayer = 'readyPng';
+    else if (ui.stageLayer === 'readyPng') ui.stageLayer = 'cam';
+    toast(st.readyPng.on ? '👁 Pokazano Gotowiec PSD' : '🙈 Ukryto Gotowiec PSD');
+  }
+  recordLedHistoryStep();
+  syncUI();
+  renderStage();
+}
+
+function syncStageLayerBar() {
+  const bar = document.getElementById('stage-layer-bar');
+  if (!bar) return;
+  const bReady = document.getElementById('slayer-btn-ready');
+  if (bReady) {
+    const hasRp = Boolean((st.readyPng && st.readyPng.uri) || ui.stageLayer === 'readyPng');
+    bReady.classList.toggle('hidden', !hasRp);
+  }
+  bar.querySelectorAll('[data-slayer]').forEach(btn => {
+    const lid = btn.dataset.slayer;
+    const isSel = (ui.stageLayer || 'cam') === lid;
+    const present = lid !== 'cam' && isLayerPresentOnTile(lid);
+    btn.classList.toggle('is-sel', isSel);
+    btn.classList.toggle('has-content', present);
+    const wrap = bar.querySelector('[data-slayer-wrap="' + lid + '"]');
+    if (wrap) {
+      wrap.classList.toggle('is-sel', isSel);
+      wrap.classList.toggle('has-content', present);
+    }
+    const eye = bar.querySelector('[data-slayer-eye="' + lid + '"]');
+    if (eye) eye.classList.toggle('is-vis', present);
+  });
+  const bGiz = document.getElementById('slayer-gizmo-vis');
+  if (bGiz) bGiz.classList.toggle('is-on', Boolean(ui.showLayerGizmo));
+  const bCfg = document.getElementById('slayer-open-cfg');
+  if (bCfg) bCfg.classList.toggle('is-on', Boolean(ui.autoJumpLayerPanel));
+  const stageBox = document.getElementById('stage-svg-box');
+  if (stageBox) stageBox.classList.toggle('layer-move-mode', Boolean(ui.stageLayer && ui.stageLayer !== 'cam'));
+}
+
+function jumpToLayerInspector(layerId, flashCards) {
+  if (!layerId || layerId === 'cam') return;
+  const map = {
+    art:      { tab: 3, sec: 't3_spng',   subKey: 't3_spng', subVal: 'layout', flash: ['sec-t3_spng'] },
+    typo1:    { tab: 5, sec: 't5_s1',     subKey: '',        subVal: '',       flash: ['sec-t5_s1'] },
+    typo2:    { tab: 5, sec: 't5_s1',     subKey: 't5_s1',   subVal: 'font',   flash: ['pos-l2-sn-card', 'sec-t5_s1'] },
+    picto:    { tab: 5, sec: 't5_spicto', subKey: '',        subVal: '',       flash: ['sec-t5_spicto'] },
+    ledLayer: { tab: 2, sec: 't2_s4',     subKey: 't2_s4',   subVal: 'pos',    flash: ['sec-t2_s4'] },
+    readyPng: { tab: 3, sec: 't3_sready', subKey: '',        subVal: '',       flash: ['sec-t3_sready'] }
+  };
+  const cfg = map[layerId];
+  if (!cfg) return;
+  if (ui.optFilter) {
+    ui.optFilter = '';
+    document.body.classList.remove('has-opt-filter');
+  }
+  if (cfg.subKey && cfg.subVal) ui.subTab[cfg.subKey] = cfg.subVal;
+  const curOpen = ui.openSec[cfg.tab] || [];
+  const needOpen = !curOpen.includes(cfg.sec);
+  if (ui.focusMode) ui.openSec[cfg.tab] = [cfg.sec];
+  else if (needOpen) ui.openSec[cfg.tab] = curOpen.concat([cfg.sec]);
+
+  if (ui.tab !== cfg.tab) {
+    ui.tab = cfg.tab;
+    document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === cfg.tab));
+    buildActiveTab();
+  } else {
+    syncUI();
+  }
+  if (flashCards) scrollAndFlashTargets(cfg.flash);
+}
+
+function selectStageLayer(layerId, opts = {}) {
+  ui.stageLayer = layerId || 'cam';
+  if (ui.stageLayer !== 'cam' && opts.ensureVisible) {
+    if (layerId === 'art') {
+      if (!st.machineArt) st.machineArt = createDefaultState().machineArt;
+      if (st.machineArt.uri) st.machineArt.on = true;
+      else if (opts.promptUploadIfEmpty) document.getElementById('art-file-in').click();
+    } else if (layerId === 'typo1') {
+      if (!st.typo.on) st.typo.l2On = false;
+      st.typo.on = true;
+      st.typo.l1On = true;
+      if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+      if (!String(st.typo.l1 || '').trim()) st.typo.l1 = 'Spin Win';
+      if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
+    } else if (layerId === 'typo2') {
+      if (!st.typo.on) st.typo.l1On = false;
+      st.typo.on = true;
+      st.typo.l2On = true;
+      if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+      if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
+      if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
+    } else if (layerId === 'picto') {
+      if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
+      st.pictogram.on = true;
+    } else if (layerId === 'ledLayer') {
+      if (!st.ledLayers || !Array.isArray(st.ledLayers.items)) st.ledLayers = { masterOn: true, activeIdx: 0, items: [] };
+      st.ledLayers.masterOn = true;
+      if (!st.ledLayers.items.length) {
+        st.ledLayers.items.push(createLedLayer({ name: 'Ramka Neon', shapeId: 'innerFrame', hex: st.led.hex }));
+        st.ledLayers.activeIdx = 0;
+      } else if (!st.ledLayers.items.some(x => x && x.on)) {
+        st.ledLayers.items[0].on = true;
+        st.ledLayers.activeIdx = 0;
+      }
+    } else if (layerId === 'readyPng') {
+      if (!st.readyPng) st.readyPng = createDefaultState().readyPng;
+      if (st.readyPng.uri) st.readyPng.on = true;
+      else if (opts.promptUploadIfEmpty) document.getElementById('readypng-file-in').click();
+    }
+  }
+  if (ui.stageLayer !== 'cam' && (opts.jumpPanel || (opts.autoJump && ui.autoJumpLayerPanel))) {
+    jumpToLayerInspector(ui.stageLayer, Boolean(opts.flash));
+  } else {
+    syncUI();
+  }
+  renderStage();
+}
+
+function centerSelectedStageLayer() {
+  const lid = ui.stageLayer || 'cam';
+  if (lid === 'cam') { resetCamera1to1(); toast('👁 Wyśrodkowano kamerę 1:1'); return; }
+  if (lid === 'art' && st.machineArt) {
+    st.machineArt.ox = 0; st.machineArt.oy = 0; st.machineArt.rot = 0;
+  } else if (lid === 'typo1' && st.typo) {
+    if (st.typo.ox2 === undefined) st.typo.ox2 = num(st.typo.ox, 0);
+    if (st.typo.oy2 === undefined) st.typo.oy2 = num(st.typo.oy, 4);
+    st.typo.align = 'center'; st.typo.ox = 0; st.typo.oy = 4;
+  } else if (lid === 'typo2' && st.typo) {
+    st.typo.align2 = 'center'; st.typo.ox2 = 0; st.typo.oy2 = 4;
+  } else if (lid === 'picto' && st.pictogram) {
+    st.pictogram.ox = 0; st.pictogram.oy = 0; st.pictogram.rot = 0;
+  } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items.length) {
+    const ly = st.ledLayers.items[clamp(st.ledLayers.activeIdx, 0, st.ledLayers.items.length - 1)];
+    if (ly) { ly.ox = 0; ly.oy = 0; ly.rot = 0; }
+  } else if (lid === 'readyPng' && st.readyPng) {
+    st.readyPng.ox = 0; st.readyPng.oy = 0;
+  }
+  recordLedHistoryStep();
+  syncUI();
+  renderStage();
+  toast('⊕ Wyśrodkowano wybraną warstwę na kafelku');
+}
+
+function stepSelectedLayerScale(dir) {
+  const lid = ui.stageLayer || 'cam';
+  if (lid === 'cam' || !isLayerPresentOnTile(lid)) {
+    stepZoomBy(dir > 0 ? 1.22 : (1 / 1.22));
+    return;
+  }
+  ledScrubbing = true;
+  if (lid === 'art' && st.machineArt) {
+    st.machineArt.scalePct = clamp(Math.round(num(st.machineArt.scalePct, 84) + dir * 4), 10, 250);
+  } else if (lid === 'typo1' && st.typo) {
+    st.typo.s1 = clamp(Number((num(st.typo.s1, 27) + dir * 2).toFixed(1)), 14, 140);
+  } else if (lid === 'typo2' && st.typo) {
+    st.typo.s2 = clamp(Number((num(st.typo.s2, 14.5) + dir * 1).toFixed(1)), 9, 56);
+  } else if (lid === 'picto' && st.pictogram) {
+    st.pictogram.scalePct = clamp(Math.round(num(st.pictogram.scalePct, 46) + dir * 4), 12, 160);
+  } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items.length) {
+    const ly = st.ledLayers.items[clamp(st.ledLayers.activeIdx, 0, st.ledLayers.items.length - 1)];
+    if (ly) {
+      ly.wPct = clamp(Number((num(ly.wPct, 82) + dir * 3).toFixed(1)), 2, 125);
+      ly.hPct = clamp(Number((num(ly.hPct, 70) + dir * 3).toFixed(1)), 2, 125);
+    }
+  } else if (lid === 'readyPng' && st.readyPng) {
+    st.readyPng.scalePct = clamp(Math.round(num(st.readyPng.scalePct, 100) + dir * 4), 25, 200);
+  }
+  recordLedHistoryStep();
+  syncUI();
+  renderStage();
+}
+
+function nudgeSelectedStageLayer(dx, dy) {
+  const lid = ui.stageLayer || 'cam';
+  if (lid === 'cam' || !isLayerPresentOnTile(lid)) return false;
+  ledScrubbing = true;
+  if (lid === 'art' && st.machineArt) {
+    st.machineArt.ox = clamp(Math.round(num(st.machineArt.ox, 0) + dx), -420, 420);
+    st.machineArt.oy = clamp(Math.round(num(st.machineArt.oy, -8) + dy), -340, 340);
+  } else if (lid === 'typo1' && st.typo) {
+    if (st.typo.ox2 === undefined) st.typo.ox2 = num(st.typo.ox, 0);
+    if (st.typo.oy2 === undefined) st.typo.oy2 = num(st.typo.oy, 4);
+    st.typo.ox = clamp(Math.round(num(st.typo.ox, 0) + dx), -420, 420);
+    st.typo.oy = clamp(Math.round(num(st.typo.oy, 4) + dy), -240, 240);
+  } else if (lid === 'typo2' && st.typo) {
+    st.typo.ox2 = clamp(Math.round(num(st.typo.ox2, num(st.typo.ox, 0)) + dx), -420, 420);
+    st.typo.oy2 = clamp(Math.round(num(st.typo.oy2, num(st.typo.oy, 4)) + dy), -240, 240);
+  } else if (lid === 'picto' && st.pictogram) {
+    st.pictogram.ox = clamp(Math.round(num(st.pictogram.ox, 0) + dx), -360, 360);
+    st.pictogram.oy = clamp(Math.round(num(st.pictogram.oy, 0) + dy), -260, 260);
+  } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items.length) {
+    const ly = st.ledLayers.items[clamp(st.ledLayers.activeIdx, 0, st.ledLayers.items.length - 1)];
+    if (ly) {
+      ly.ox = clamp(Math.round(num(ly.ox, 0) + dx), -340, 340);
+      ly.oy = clamp(Math.round(num(ly.oy, 2) + dy), -260, 260);
+    }
+  } else if (lid === 'readyPng' && st.readyPng) {
+    st.readyPng.ox = clamp(Math.round(num(st.readyPng.ox, 0) + dx), -260, 260);
+    st.readyPng.oy = clamp(Math.round(num(st.readyPng.oy, 0) + dy), -200, 200);
+  }
+  recordLedHistoryStep();
+  syncUI();
+  renderStage();
+  return true;
+}
+
 (function initStageTouchAndMouse() {
-const stageBox = document.getElementById('stage-svg-box');
-let t1 = null, pinch = null, lastTapT = 0, lastTapX = 0, lastTapY = 0, mDrag = null;
-function getSvgPxScale() {
-const svg = stageBox.querySelector('svg');
-const bb = getStageBaseBox(st);
-const z = clamp(ui.zoom, 1, 6);
-const vw = bb.baseW / z, vh = bb.baseH / z;
-if (!svg) return 1;
-const r = svg.getBoundingClientRect();
-if (!r.width || !r.height) return 1;
-return Math.max(0.1, Math.min(r.width / vw, r.height / vh));
-}
-stageBox.addEventListener('touchstart', e => {
-if (e.target.closest('button')) return;
-if (e.touches.length === 2) {
-if (ui.cam === '2col') { ui.cam = 'zoom'; renderStage(); }
-const a = e.touches[0], b = e.touches[1];
-pinch = {
-dist: Math.max(14, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY)),
-mx: (a.clientX + b.clientX) * 0.5,
-my: (a.clientY + b.clientY) * 0.5,
-zoom: ui.zoom, panX: ui.panX, panY: ui.panY
-};
-t1 = null;
-} else if (e.touches.length === 1) {
-const a = e.touches[0];
-t1 = { x: a.clientX, y: a.clientY, panX: ui.panX, panY: ui.panY, moved: false };
-}
-}, { passive: true });
-stageBox.addEventListener('touchmove', e => {
-if (e.touches.length === 2 && pinch) {
-e.preventDefault();
-const a = e.touches[0], b = e.touches[1];
-const dist = Math.max(14, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY));
-ui.zoom = clamp(Number((pinch.zoom * (dist / pinch.dist)).toFixed(2)), 1, 6);
-ui.cam = ui.zoom > 1.02 ? 'zoom' : '1to1';
-const sc = getSvgPxScale();
-const mx = (a.clientX + b.clientX) * 0.5, my = (a.clientY + b.clientY) * 0.5;
-ui.panX = pinch.panX - (mx - pinch.mx) / sc;
-ui.panY = pinch.panY - (my - pinch.my) / sc;
-ui.zoneIdx = -2;
-applyCameraFast();
-} else if (e.touches.length === 1 && t1 && !pinch) {
-const a = e.touches[0];
-const dx = a.clientX - t1.x, dy = a.clientY - t1.y;
-if (!t1.moved && Math.hypot(dx, dy) < 3.5) return;
-e.preventDefault();
-if (!t1.moved && ui.cam === '2col') {
-ui.cam = 'zoom'; if (ui.zoom < 1.8) ui.zoom = 2.4;
-renderStage();
-}
-t1.moved = true;
-const sc = getSvgPxScale();
-ui.panX = t1.panX - dx / sc;
-ui.panY = t1.panY - dy / sc;
-ui.zoneIdx = -2;
-if (ui.zoom > 1.02) ui.cam = 'zoom';
-applyCameraFast();
-}
-}, { passive: false });
-stageBox.addEventListener('touchend', e => {
-if (pinch && e.touches.length === 1) {
-const a = e.touches[0];
-pinch = null;
-t1 = { x: a.clientX, y: a.clientY, panX: ui.panX, panY: ui.panY, moved: true };
-return;
-}
-if (e.touches.length === 0) {
-if (t1 && !t1.moved && !pinch) {
-const now = Date.now();
-if (now - lastTapT < 290 && Math.hypot(t1.x - lastTapX, t1.y - lastTapY) < 28) {
-if (ui.cam !== '2col' && ui.zoom > 1.15) {
-resetCamera1to1();
-} else {
-if (ui.cam === '2col') { ui.cam = 'zoom'; renderStage(); }
-const svg = stageBox.querySelector('svg');
-if (svg) {
-const r = svg.getBoundingClientRect();
-const sc = getSvgPxScale();
-ui.panX += (t1.x - (r.left + r.width * 0.5)) / sc;
-ui.panY += (t1.y - (r.top + r.height * 0.5)) / sc;
-}
-ui.zoom = 2.6; ui.cam = 'zoom'; ui.zoneIdx = -2;
-applyCameraFast();
-}
-lastTapT = 0;
-} else {
-lastTapT = now; lastTapX = t1.x; lastTapY = t1.y;
-}
-}
-t1 = null; pinch = null;
-}
-});
-stageBox.addEventListener('touchcancel', () => { t1 = null; pinch = null; });
-stageBox.addEventListener('mousedown', e => {
-if (e.button !== 0 || e.target.closest('button')) return;
-mDrag = { x: e.clientX, y: e.clientY, panX: ui.panX, panY: ui.panY, moved: false };
-stageBox.classList.add('grabbing');
-});
-window.addEventListener('mousemove', e => {
-if (!mDrag) return;
-const dx = e.clientX - mDrag.x, dy = e.clientY - mDrag.y;
-if (!mDrag.moved && Math.hypot(dx, dy) < 3) return;
-if (!mDrag.moved && ui.cam === '2col') { ui.cam = 'zoom'; if (ui.zoom < 1.8) ui.zoom = 2.4; renderStage(); }
-mDrag.moved = true;
-const sc = getSvgPxScale();
-ui.panX = mDrag.panX - dx / sc;
-ui.panY = mDrag.panY - dy / sc;
-ui.zoneIdx = -2;
-applyCameraFast();
-});
-window.addEventListener('mouseup', () => {
-if (mDrag) { mDrag = null; stageBox.classList.remove('grabbing'); }
-});
-stageBox.addEventListener('wheel', e => {
-e.preventDefault();
-stepZoomBy(e.deltaY < 0 ? 1.18 : (1 / 1.18));
-}, { passive: false });
+  const stageBox = document.getElementById('stage-svg-box');
+  let pinch = null, lastTapT = 0, lastTapX = 0, lastTapY = 0;
+  let pSession = null;
+  let dragRaf = 0;
+  let spaceHeld = false;
+
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space') {
+      const tg = e.target;
+      const inEd = Boolean(tg && (tg.tagName === 'TEXTAREA' || tg.isContentEditable || (tg.tagName === 'INPUT' && !['button','checkbox','radio','color','range','file'].includes((tg.type||'').toLowerCase()))));
+      if (!inEd) spaceHeld = true;
+    }
+  });
+  window.addEventListener('keyup', e => { if (e.code === 'Space') spaceHeld = false; });
+  window.addEventListener('blur', () => { spaceHeld = false; });
+
+  function getMainSvg() {
+    return stageBox.querySelector('svg[data-stage-main="1"]') || stageBox.querySelector('svg');
+  }
+
+  function getSvgPxScale() {
+    const svg = getMainSvg();
+    const bb = getStageBaseBox(st);
+    const z = clamp(ui.zoom, 1, 6);
+    const vw = bb.baseW / z, vh = bb.baseH / z;
+    if (!svg) return 1;
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return 1;
+    return Math.max(0.1, Math.min(r.width / vw, r.height / vh));
+  }
+
+  function clientToSvgPt(clientX, clientY) {
+    const svg = getMainSvg();
+    if (!svg) return { x: CX, y: CY };
+    try {
+      if (svg.createSVGPoint && svg.getScreenCTM) {
+        const ctm = svg.getScreenCTM();
+        if (ctm) {
+          const pt = svg.createSVGPoint();
+          pt.x = clientX; pt.y = clientY;
+          const loc = pt.matrixTransform(ctm.inverse());
+          if (Number.isFinite(loc.x) && Number.isFinite(loc.y)) return { x: loc.x, y: loc.y };
+        }
+      }
+    } catch (err) {}
+    const vbAttr = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+    const r = svg.getBoundingClientRect();
+    if (vbAttr.length === 4 && r.width > 0 && r.height > 0) {
+      const [vx, vy, vw, vh] = vbAttr;
+      const sc = Math.min(r.width / vw, r.height / vh);
+      const offX = r.left + (r.width - vw * sc) * 0.5;
+      const offY = r.top + (r.height - vh * sc) * 0.5;
+      return { x: vx + (clientX - offX) / sc, y: vy + (clientY - offY) / sc };
+    }
+    return { x: CX, y: CY };
+  }
+
+  function pointHitsBox(pt, b, padSvg) {
+    if (!b) return false;
+    const dx = pt.x - b.cx, dy = pt.y - b.cy;
+    const rad = (-num(b.rot, 0) * Math.PI) / 180;
+    const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+    const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+    const pad = padSvg !== undefined ? padSvg : 6;
+    return Math.abs(lx) <= (b.w * 0.5 + pad) && Math.abs(ly) <= (b.h * 0.5 + pad);
+  }
+
+  function hitTestTopmostLayer(pt) {
+    const h = lastStageBounds || {};
+    if (h.readyPng) return pointHitsBox(pt, h.readyPng, 6) ? { layer: 'readyPng', box: h.readyPng } : null;
+    const order = [];
+    if (Array.isArray(h.ledLayerItems)) {
+      for (let i = h.ledLayerItems.length - 1; i >= 0; i--) {
+        const it = h.ledLayerItems[i];
+        if (it.zOrder === 'overFrame' || it.zOrder === 'overText') order.push({ layer: 'ledLayer', ledIdx: it.layerIdx, box: it });
+      }
+    }
+    if (h.art && h.art.zOrder === 'overText') order.push({ layer: 'art', box: h.art });
+    if (h.typo2) order.push({ layer: 'typo2', box: h.typo2 });
+    if (h.typo1) order.push({ layer: 'typo1', box: h.typo1 });
+    if (h.picto) order.push({ layer: 'picto', box: h.picto });
+    if (h.art && h.art.zOrder !== 'overText') order.push({ layer: 'art', box: h.art });
+    if (Array.isArray(h.ledLayerItems)) {
+      for (let i = h.ledLayerItems.length - 1; i >= 0; i--) {
+        const it = h.ledLayerItems[i];
+        if (it.zOrder !== 'overFrame' && it.zOrder !== 'overText') order.push({ layer: 'ledLayer', ledIdx: it.layerIdx, box: it });
+      }
+    }
+    for (let i = 0; i < order.length; i++) {
+      if (pointHitsBox(pt, order[i].box, 6)) return order[i];
+    }
+    return null;
+  }
+
+  function captureLayerStartValues(lid, ledIdx) {
+    if (lid === 'art') {
+      const m = st.machineArt || {};
+      return { ox: num(m.ox, 0), oy: num(m.oy, -8), scale: num(m.scalePct, m.fitMode === 'cover' ? 100 : 84), rot: num(m.rot, 0) };
+    }
+    if (lid === 'typo1') {
+      if (st.typo.ox2 === undefined) st.typo.ox2 = num(st.typo.ox, 0);
+      if (st.typo.oy2 === undefined) st.typo.oy2 = num(st.typo.oy, 4);
+      return { ox: num(st.typo.ox, 0), oy: num(st.typo.oy, 4), scale: num(st.typo.s1, 27), rot: 0 };
+    }
+    if (lid === 'typo2') {
+      const ox2 = st.typo.ox2 !== undefined ? num(st.typo.ox2, 0) : num(st.typo.ox, 0);
+      const oy2 = st.typo.oy2 !== undefined ? num(st.typo.oy2, 4) : num(st.typo.oy, 4);
+      st.typo.ox2 = ox2; st.typo.oy2 = oy2;
+      return { ox: ox2, oy: oy2, scale: num(st.typo.s2, 14.5), rot: 0 };
+    }
+    if (lid === 'picto') {
+      const p = st.pictogram || {};
+      return { ox: num(p.ox, 0), oy: num(p.oy, 0), scale: num(p.scalePct, 46), rot: num(p.rot, 0) };
+    }
+    if (lid === 'ledLayer') {
+      const arr = (st.ledLayers && st.ledLayers.items) || [];
+      const idx = clamp(ledIdx !== undefined ? ledIdx : num(st.ledLayers && st.ledLayers.activeIdx, 0), 0, Math.max(0, arr.length - 1));
+      if (st.ledLayers) st.ledLayers.activeIdx = idx;
+      const ly = arr[idx] || {};
+      return { ledIdx: idx, ox: num(ly.ox, 0), oy: num(ly.oy, 2), wPct: num(ly.wPct, 82), hPct: num(ly.hPct, 70), rot: num(ly.rot, 0) };
+    }
+    if (lid === 'readyPng') {
+      const r = st.readyPng || {};
+      return { ox: num(r.ox, 0), oy: num(r.oy, 0), scale: num(r.scalePct, 100), rot: 0 };
+    }
+    return { ox: 0, oy: 0, scale: 100, rot: 0 };
+  }
+
+  function scheduleStageDragRender() {
+    recordLedHistoryStep();
+    if (dragRaf) return;
+    dragRaf = requestAnimationFrame(() => {
+      dragRaf = 0;
+      renderStage();
+    });
+  }
+
+  stageBox.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      pSession = null;
+      stageBox.classList.remove('grabbing', 'layer-dragging', 'layer-rotating', 'layer-scaling');
+      if (ui.cam === '2col') { ui.cam = 'zoom'; renderStage(); }
+      const a = e.touches[0], b = e.touches[1];
+      pinch = {
+        dist: Math.max(14, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY)),
+        mx: (a.clientX + b.clientX) * 0.5,
+        my: (a.clientY + b.clientY) * 0.5,
+        zoom: ui.zoom, panX: ui.panX, panY: ui.panY
+      };
+    }
+  }, { passive: true });
+
+  stageBox.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinch) {
+      e.preventDefault();
+      const a = e.touches[0], b = e.touches[1];
+      const dist = Math.max(14, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY));
+      ui.zoom = clamp(Number((pinch.zoom * (dist / pinch.dist)).toFixed(2)), 1, 6);
+      ui.cam = ui.zoom > 1.02 ? 'zoom' : '1to1';
+      const sc = getSvgPxScale();
+      const mx = (a.clientX + b.clientX) * 0.5, my = (a.clientY + b.clientY) * 0.5;
+      ui.panX = pinch.panX - (mx - pinch.mx) / sc;
+      ui.panY = pinch.panY - (my - pinch.my) / sc;
+      ui.zoneIdx = -2;
+      applyCameraFast();
+    }
+  }, { passive: false });
+
+  stageBox.addEventListener('touchend', e => {
+    if (e.touches.length < 2) pinch = null;
+  });
+  stageBox.addEventListener('touchcancel', () => { pinch = null; });
+
+  stageBox.addEventListener('pointerdown', e => {
+    if (pinch) return;
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
+    if (e.target && e.target.closest('button')) return;
+
+    const forceCam = spaceHeld || (e.pointerType === 'mouse' && e.button === 1);
+    const svgPt = clientToSvgPt(e.clientX, e.clientY);
+    const curLid = ui.stageLayer || 'cam';
+    const curBox = (curLid !== 'cam' && lastStageBounds) ? lastStageBounds[curLid] : null;
+    const handleEl = (!forceCam && e.target && e.target.closest) ? e.target.closest('[data-gizmo-handle]') : null;
+    const handleKind = handleEl ? handleEl.getAttribute('data-gizmo-handle') : '';
+
+    let action = 'cam';
+    let targetLid = curLid;
+    let targetLedIdx = st.ledLayers ? st.ledLayers.activeIdx : 0;
+    let activeBox = curBox;
+    let switchedLayer = false;
+
+    if (!forceCam) {
+      if (curBox && handleKind && handleKind !== 'move') {
+        action = handleKind === 'rot' ? 'rotate' : 'scale';
+      } else if (curBox && (handleKind === 'move' || pointHitsBox(svgPt, curBox, 8))) {
+        action = 'move';
+      } else {
+        const hit = hitTestTopmostLayer(svgPt);
+        if (hit) {
+          targetLid = hit.layer;
+          if (hit.ledIdx !== undefined) targetLedIdx = hit.ledIdx;
+          activeBox = hit.box;
+          action = 'move';
+          switchedLayer = (targetLid !== curLid) || (targetLid === 'ledLayer' && st.ledLayers && st.ledLayers.activeIdx !== targetLedIdx);
+        }
+      }
+    }
+
+    pSession = {
+      pid: e.pointerId,
+      pType: e.pointerType,
+      action,
+      targetLid,
+      targetLedIdx,
+      switchedLayer,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      startSvgPt: svgPt,
+      panX: ui.panX,
+      panY: ui.panY,
+      moved: false,
+      boxCx: activeBox ? activeBox.cx : CX,
+      boxCy: activeBox ? activeBox.cy : CY,
+      startDist: activeBox ? Math.max(12, Math.hypot(svgPt.x - activeBox.cx, svgPt.y - activeBox.cy)) : 40,
+      startAngle: activeBox ? (Math.atan2(svgPt.y - activeBox.cy, svgPt.x - activeBox.cx) * 180 / Math.PI) : 0,
+      initVals: action !== 'cam' ? captureLayerStartValues(targetLid, targetLedIdx) : null
+    };
+
+    if (switchedLayer && action !== 'cam') {
+      ui.stageLayer = targetLid;
+      if (targetLid === 'ledLayer' && st.ledLayers) st.ledLayers.activeIdx = targetLedIdx;
+      renderStage();
+    }
+
+    if (action === 'cam') stageBox.classList.add('grabbing');
+    else if (action === 'rotate') stageBox.classList.add('layer-rotating');
+    else if (action === 'scale') stageBox.classList.add('layer-scaling');
+    else stageBox.classList.add('layer-dragging');
+
+    try { stageBox.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  stageBox.addEventListener('pointermove', e => {
+    if (!pSession || e.pointerId !== pSession.pid || pinch) return;
+    const dxPx = e.clientX - pSession.startClientX;
+    const dyPx = e.clientY - pSession.startClientY;
+    if (!pSession.moved && Math.hypot(dxPx, dyPx) < 3.2) return;
+    if (e.cancelable) e.preventDefault();
+
+    if (pSession.action === 'cam') {
+      if (!pSession.moved && ui.cam === '2col') {
+        ui.cam = 'zoom'; if (ui.zoom < 1.8) ui.zoom = 2.4;
+        renderStage();
+      }
+      pSession.moved = true;
+      const sc = getSvgPxScale();
+      ui.panX = pSession.panX - dxPx / sc;
+      ui.panY = pSession.panY - dyPx / sc;
+      ui.zoneIdx = -2;
+      if (ui.zoom > 1.02) ui.cam = 'zoom';
+      applyCameraFast();
+      return;
+    }
+
+    pSession.moved = true;
+    ledScrubbing = true;
+    const curPt = clientToSvgPt(e.clientX, e.clientY);
+    const dxSvg = curPt.x - pSession.startSvgPt.x;
+    const dySvg = curPt.y - pSession.startSvgPt.y;
+    const iv = pSession.initVals;
+    const lid = pSession.targetLid;
+
+    if (pSession.action === 'move') {
+      if (lid === 'art' && st.machineArt) {
+        st.machineArt.ox = clamp(Math.round(iv.ox + dxSvg), -420, 420);
+        st.machineArt.oy = clamp(Math.round(iv.oy + dySvg), -340, 340);
+      } else if (lid === 'typo1' && st.typo) {
+        st.typo.ox = clamp(Math.round(iv.ox + dxSvg), -420, 420);
+        st.typo.oy = clamp(Math.round(iv.oy + dySvg), -240, 240);
+      } else if (lid === 'typo2' && st.typo) {
+        st.typo.ox2 = clamp(Math.round(iv.ox + dxSvg), -420, 420);
+        st.typo.oy2 = clamp(Math.round(iv.oy + dySvg), -240, 240);
+      } else if (lid === 'picto' && st.pictogram) {
+        st.pictogram.ox = clamp(Math.round(iv.ox + dxSvg), -360, 360);
+        st.pictogram.oy = clamp(Math.round(iv.oy + dySvg), -260, 260);
+      } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items[iv.ledIdx]) {
+        const ly = st.ledLayers.items[iv.ledIdx];
+        ly.ox = clamp(Math.round(iv.ox + dxSvg), -340, 340);
+        ly.oy = clamp(Math.round(iv.oy + dySvg), -260, 260);
+      } else if (lid === 'readyPng' && st.readyPng) {
+        st.readyPng.ox = clamp(Math.round(iv.ox + dxSvg), -260, 260);
+        st.readyPng.oy = clamp(Math.round(iv.oy + dySvg), -200, 200);
+      }
+    } else if (pSession.action === 'scale') {
+      const curDist = Math.max(6, Math.hypot(curPt.x - pSession.boxCx, curPt.y - pSession.boxCy));
+      const ratio = clamp(curDist / pSession.startDist, 0.2, 4.5);
+      if (lid === 'art' && st.machineArt) {
+        st.machineArt.scalePct = clamp(Math.round(iv.scale * ratio), 10, 250);
+      } else if (lid === 'typo1' && st.typo) {
+        st.typo.s1 = clamp(Number((iv.scale * ratio).toFixed(1)), 14, 140);
+      } else if (lid === 'typo2' && st.typo) {
+        st.typo.s2 = clamp(Number((iv.scale * ratio).toFixed(1)), 9, 56);
+      } else if (lid === 'picto' && st.pictogram) {
+        st.pictogram.scalePct = clamp(Math.round(iv.scale * ratio), 12, 160);
+      } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items[iv.ledIdx]) {
+        const ly = st.ledLayers.items[iv.ledIdx];
+        ly.wPct = clamp(Number((iv.wPct * ratio).toFixed(1)), 2, 125);
+        ly.hPct = clamp(Number((iv.hPct * ratio).toFixed(1)), 2, 125);
+      } else if (lid === 'readyPng' && st.readyPng) {
+        st.readyPng.scalePct = clamp(Math.round(iv.scale * ratio), 25, 200);
+      }
+    } else if (pSession.action === 'rotate') {
+      const curAng = Math.atan2(curPt.y - pSession.boxCy, curPt.x - pSession.boxCx) * 180 / Math.PI;
+      let nextRot = iv.rot + (curAng - pSession.startAngle);
+      if (e.shiftKey) nextRot = Math.round(nextRot / 15) * 15;
+      if (lid === 'art' && st.machineArt) {
+        while (nextRot > 180) nextRot -= 360;
+        while (nextRot < -180) nextRot += 360;
+        st.machineArt.rot = Math.round(nextRot);
+      } else if (lid === 'picto' && st.pictogram) {
+        while (nextRot > 180) nextRot -= 360;
+        while (nextRot < -180) nextRot += 360;
+        st.pictogram.rot = Math.round(nextRot);
+      } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items[iv.ledIdx]) {
+        st.ledLayers.items[iv.ledIdx].rot = ((Math.round(nextRot) % 360) + 360) % 360;
+      }
+    }
+
+    scheduleStageDragRender();
+  });
+
+  function finishPointerSession(e) {
+    if (!pSession || (e && e.pointerId !== undefined && e.pointerId !== pSession.pid)) return;
+    try { stageBox.releasePointerCapture(pSession.pid); } catch (err) {}
+    stageBox.classList.remove('grabbing', 'layer-dragging', 'layer-rotating', 'layer-scaling');
+
+    const sess = pSession;
+    pSession = null;
+
+    if (sess.moved && sess.action !== 'cam') {
+      commitPendingLedScrub();
+      if (sess.switchedLayer && ui.autoJumpLayerPanel) {
+        jumpToLayerInspector(ui.stageLayer, false);
+      } else {
+        syncUI();
+      }
+      renderStage();
+      return;
+    }
+
+    if (!sess.moved) {
+      const clickPt = clientToSvgPt(sess.startClientX, sess.startClientY);
+      const topHit = hitTestTopmostLayer(clickPt);
+      if (topHit) {
+        if (topHit.ledIdx !== undefined && st.ledLayers) st.ledLayers.activeIdx = topHit.ledIdx;
+        selectStageLayer(topHit.layer, { autoJump: true, flash: false });
+        return;
+      }
+      if (ui.stageLayer && ui.stageLayer !== 'cam') {
+        selectStageLayer('cam');
+        return;
+      }
+      if (sess.pType === 'touch') {
+        const now = Date.now();
+        if (now - lastTapT < 290 && Math.hypot(sess.startClientX - lastTapX, sess.startClientY - lastTapY) < 28) {
+          if (ui.cam !== '2col' && ui.zoom > 1.15) {
+            resetCamera1to1();
+          } else {
+            if (ui.cam === '2col') { ui.cam = 'zoom'; renderStage(); }
+            const svg = getMainSvg();
+            if (svg) {
+              const r = svg.getBoundingClientRect();
+              const sc = getSvgPxScale();
+              ui.panX += (sess.startClientX - (r.left + r.width * 0.5)) / sc;
+              ui.panY += (sess.startClientY - (r.top + r.height * 0.5)) / sc;
+            }
+            ui.zoom = 2.6; ui.cam = 'zoom'; ui.zoneIdx = -2;
+            applyCameraFast();
+          }
+          lastTapT = 0;
+        } else {
+          lastTapT = now; lastTapX = sess.startClientX; lastTapY = sess.startClientY;
+        }
+      }
+    }
+  }
+
+  stageBox.addEventListener('pointerup', finishPointerSession);
+  stageBox.addEventListener('pointercancel', finishPointerSession);
+
+  stageBox.addEventListener('wheel', e => {
+    e.preventDefault();
+    const lid = ui.stageLayer || 'cam';
+    if (lid !== 'cam' && !e.ctrlKey && !e.metaKey && !spaceHeld && isLayerPresentOnTile(lid)) {
+      const dir = e.deltaY < 0 ? 1 : -1;
+      if (e.altKey) {
+        ledScrubbing = true;
+        if (lid === 'art' && st.machineArt) st.machineArt.rot = clamp(Math.round(num(st.machineArt.rot, 0) + dir * 3), -180, 180);
+        else if (lid === 'picto' && st.pictogram) st.pictogram.rot = clamp(Math.round(num(st.pictogram.rot, 0) + dir * 3), -180, 180);
+        else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items.length) {
+          const ly = st.ledLayers.items[clamp(st.ledLayers.activeIdx, 0, st.ledLayers.items.length - 1)];
+          if (ly) ly.rot = ((Math.round(num(ly.rot, 0) + dir * 3) % 360) + 360) % 360;
+        }
+        recordLedHistoryStep();
+        syncUI();
+        renderStage();
+      } else {
+        stepSelectedLayerScale(dir);
+      }
+      return;
+    }
+    stepZoomBy(e.deltaY < 0 ? 1.18 : (1 / 1.18));
+  }, { passive: false });
+
+  document.querySelectorAll('#stage-layer-bar [data-slayer]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lid = btn.dataset.slayer;
+      if (lid === 'cam') {
+        selectStageLayer('cam');
+        return;
+      }
+      const alreadySel = (ui.stageLayer === lid);
+      if (lid === 'art' && (!st.machineArt || !st.machineArt.uri)) {
+        selectStageLayer('art', { jumpPanel: true, flash: true, ensureVisible: true, promptUploadIfEmpty: alreadySel });
+        if (!alreadySel) toast('🖼 Wklej obrazek przez Ctrl+V lub kliknij „📂 Wgraj PNG” w panelu!');
+        return;
+      }
+      selectStageLayer(lid, { ensureVisible: true, jumpPanel: true, flash: lid === 'typo2' || alreadySel });
+    });
+  });
+
+  document.querySelectorAll('#stage-layer-bar [data-slayer-eye]').forEach(eyeBtn => {
+    eyeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleStageLayerVisibility(eyeBtn.dataset.slayerEye);
+    });
+  });
+
+  const bScDn = document.getElementById('slayer-scale-dn');
+  const bScUp = document.getElementById('slayer-scale-up');
+  const bCnt  = document.getElementById('slayer-center');
+  const bCfg  = document.getElementById('slayer-open-cfg');
+  const bGiz  = document.getElementById('slayer-gizmo-vis');
+  if (bScDn) bScDn.addEventListener('click', () => stepSelectedLayerScale(-1));
+  if (bScUp) bScUp.addEventListener('click', () => stepSelectedLayerScale(1));
+  if (bCnt)  bCnt.addEventListener('click', centerSelectedStageLayer);
+  if (bCfg)  bCfg.addEventListener('click', () => {
+    if (ui.stageLayer && ui.stageLayer !== 'cam') {
+      ui.autoJumpLayerPanel = true;
+      jumpToLayerInspector(ui.stageLayer, true);
+      syncStageLayerBar();
+    } else {
+      ui.autoJumpLayerPanel = !ui.autoJumpLayerPanel;
+      syncStageLayerBar();
+      toast(ui.autoJumpLayerPanel ? '⚙ Auto-otwieranie suwaków wybranej warstwy: WŁ' : '⚙ Auto-otwieranie suwaków: WYŁ');
+    }
+  });
+  if (bGiz) bGiz.addEventListener('click', () => {
+    ui.showLayerGizmo = !ui.showLayerGizmo;
+    renderStage();
+    toast(ui.showLayerGizmo ? '👁 Ramka zaznaczenia warstwy: WIDOCZNA' : '👁 Ukryto ramkę zaznaczenia (przesuwanie nadal działa!)');
+  });
 })();
 document.getElementById('workspace').addEventListener('scroll', updateScrollRail, { passive: true });
 window.addEventListener('resize', updateScrollRail);
@@ -18163,6 +19416,26 @@ window.addEventListener('keydown', e => {
   } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f') {
     e.preventDefault();
     toggleAppFullscreen();
+  } else if (!e.ctrlKey && !e.metaKey && !e.altKey && ui.mainView !== 'mockup') {
+    const k = e.key.toLowerCase();
+    if (k === 'v') {
+      e.preventDefault();
+      const pref = isLayerPresentOnTile('art') ? 'art' : (isLayerPresentOnTile('typo1') ? 'typo1' : (isLayerPresentOnTile('picto') ? 'picto' : 'art'));
+      selectStageLayer(pref, { ensureVisible: isLayerPresentOnTile(pref), autoJump: true });
+      toast('✋ Narzędzie Przesuwania Warstwy (klawisz V)');
+    } else if (k === 'h') {
+      e.preventDefault();
+      selectStageLayer('cam');
+      toast('🔍 Tryb Kamery / Lupy (klawisz H)');
+    } else if (e.key === 'Escape' && ui.stageLayer && ui.stageLayer !== 'cam') {
+      ui.stageLayer = 'cam';
+      renderStage();
+    } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key) && ui.stageLayer && ui.stageLayer !== 'cam') {
+      const step = e.shiftKey ? 10 : 1;
+      const dx = e.key === 'ArrowLeft' ? -step : (e.key === 'ArrowRight' ? step : 0);
+      const dy = e.key === 'ArrowUp' ? -step : (e.key === 'ArrowDown' ? step : 0);
+      if (nudgeSelectedStageLayer(dx, dy)) e.preventDefault();
+    }
   }
 });
 document.getElementById('pill-bg').addEventListener('click', () => {
@@ -18274,9 +19547,12 @@ function ingestMachineArtDataUri(rawDataUri, fileName, sourceLabel) {
     syncUI();
     renderStage();
   });
-  syncUI();
+  ui.stageLayer = 'art';
+  ui.showLayerGizmo = true;
+  if (ui.autoJumpLayerPanel) jumpToLayerInspector('art', false);
+  else syncUI();
   schedulePreview();
-  toast((sourceLabel || 'Wgrano obrazek: ') + (fileName || 'Automat.png'));
+  toast((sourceLabel || 'Wgrano obrazek: ') + (fileName || 'Automat.png') + ' — złap myszką na podglądzie, aby przesuwać!');
 }
 document.getElementById('art-file-in').addEventListener('change', ev => {
   const f = ev.target.files && ev.target.files[0];
@@ -18308,17 +19584,21 @@ window.addEventListener('paste', ev => {
         if (ui.pasteTarget === 'pictogram') {
           if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
           st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = uri; st.pictogram.name = 'Schowek-Piktogram.png';
+          ui.stageLayer = 'picto'; ui.showLayerGizmo = true;
+          if (ui.autoJumpLayerPanel) jumpToLayerInspector('picto', false);
           preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
           syncUI(); schedulePreview();
-          toast('📋 Wklejono Piktogram PNG obok napisu!');
+          toast('📋 Wklejono Piktogram PNG — złap myszką na kafelku, aby go przesuwać!');
           return;
         }
         if (ui.pasteTarget === 'readyPng') {
           if (!st.readyPng) st.readyPng = createDefaultState().readyPng;
           st.readyPng.on = true; st.readyPng.uri = uri; st.readyPng.name = 'Schowek-Gotowiec.png';
+          ui.stageLayer = 'readyPng'; ui.showLayerGizmo = true;
+          if (ui.autoJumpLayerPanel) jumpToLayerInspector('readyPng', false);
           preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
           syncUI(); schedulePreview();
-          toast('📋 Wklejono Gotowy Przycisk PNG 1:1 z Photoshopa!');
+          toast('📋 Wklejono Gotowy Przycisk PNG — złap myszką na podglądzie, aby ustawić!');
           return;
         }
         ingestMachineArtDataUri(uri, 'Photoshop-Schowek.png', '📋 Wklejono ze schowka: ');
@@ -18547,14 +19827,26 @@ function syncPcQuickDock() {
   bFr.style.background = fgOn ? 'rgba(16,185,120,0.22)' : '#111927';
   bFr.style.color = fgOn ? '#ecfdf5' : '#cbd5e1';
 
-  const tyOn = Boolean(st.typo && st.typo.on);
-  bTy.textContent = tyOn ? '🔤 Napis: WŁ ✓' : '🔤 Napis: WYŁ';
+  const l1Vis = isTypoLine1Visible(st);
+  const l2Vis = isTypoLine2Visible(st);
+  const tyOn = Boolean(st.typo && st.typo.on && (l1Vis || l2Vis));
+  bTy.textContent = (l1Vis && l2Vis) ? '🔤 Napis 1 + SN: WŁ ✓' : (l1Vis ? '🔤 Tylko Napis 1 ✓' : (l2Vis ? '🔢 Tylko SN ✓' : '🔤 Napisy: WYŁ'));
   bTy.style.borderColor = tyOn ? '#34d399' : 'rgba(255,255,255,0.15)';
   bTy.style.background = tyOn ? 'rgba(16,185,120,0.22)' : '#111927';
   bTy.style.color = tyOn ? '#ecfdf5' : '#cbd5e1';
 
-  if (in1 && document.activeElement !== in1) in1.value = st.typo.l1 || '';
-  if (in2 && document.activeElement !== in2) in2.value = st.typo.l2 || '';
+  const eye1 = document.getElementById('pcd-eye-l1');
+  const eye2 = document.getElementById('pcd-eye-l2');
+  if (eye1) eye1.classList.toggle('is-vis', l1Vis);
+  if (eye2) eye2.classList.toggle('is-vis', l2Vis);
+  if (in1) {
+    if (document.activeElement !== in1) in1.value = st.typo.l1 || '';
+    in1.style.opacity = l1Vis ? '1' : '0.45';
+  }
+  if (in2) {
+    if (document.activeElement !== in2) in2.value = st.typo.l2 || '';
+    in2.style.opacity = l2Vis ? '1' : '0.45';
+  }
 }
 
 (function initV44Ergonomics() {
@@ -18638,24 +19930,41 @@ function syncPcQuickDock() {
     syncUI(); schedulePreview();
   });
   document.getElementById('pcd-btn-typo-on').addEventListener('click', () => {
-    st.typo.on = !st.typo.on;
-    if (st.typo.on && st.typo.presetId === 'none') st.typo.presetId = 'ios';
+    const anyVis = isTypoLine1Visible(st) || isTypoLine2Visible(st);
+    st.typo.on = !anyVis;
+    if (st.typo.on) {
+      if (st.typo.l1On === false && st.typo.l2On === false) { st.typo.l1On = true; st.typo.l2On = true; }
+      if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
+    }
     syncUI(); schedulePreview();
+  });
+  document.getElementById('pcd-eye-l1').addEventListener('click', () => toggleStageLayerVisibility('typo1'));
+  document.getElementById('pcd-eye-l2').addEventListener('click', () => toggleStageLayerVisibility('typo2'));
+  document.getElementById('pcd-btn-snfont').addEventListener('click', () => {
+    if (!st.typo.on) st.typo.l1On = false;
+    st.typo.on = true; st.typo.l2On = true;
+    ui.stageLayer = 'typo2';
+    jumpToLayerInspector('typo2', true);
   });
   document.getElementById('pcd-btn-roll').addEventListener('click', () => {
     if (st.typo.pastelLocked) { toast('🔒 Odblokuj kłódkę kolorów w zakładce Napisy!'); return; }
+    st.typo.l1On = true;
     rollPastelLetters(st, false);
     syncUI(); schedulePreview();
     toast('🎲 Wylosowano wielokolorowe litery 3D!');
   });
   document.getElementById('pcd-inp-l1').addEventListener('input', e => {
+    if (!st.typo.on) st.typo.l2On = false;
     st.typo.on = true;
+    st.typo.l1On = true;
     if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
     st.typo.l1 = e.target.value;
     syncUI(); schedulePreview();
   });
   document.getElementById('pcd-inp-l2').addEventListener('input', e => {
+    if (!st.typo.on) st.typo.l1On = false;
     st.typo.on = true;
+    st.typo.l2On = true;
     if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
     st.typo.l2 = e.target.value;
     syncUI(); schedulePreview();
@@ -20145,9 +21454,11 @@ function exportLuckyCashThemePackage() {
       st.pictogram.mode = 'png';
       st.pictogram.uri = uri;
       st.pictogram.name = f.name;
+      ui.stageLayer = 'picto'; ui.showLayerGizmo = true;
+      if (ui.autoJumpLayerPanel) jumpToLayerInspector('picto', false);
       preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
       syncUI(); schedulePreview();
-      toast('🕒 Wgrano piktogram PNG: ' + f.name);
+      toast('🕒 Wgrano piktogram PNG — złap myszką na kafelku, aby przesuwać!');
     };
     rd.readAsDataURL(f);
     ev.target.value = '';
@@ -20163,9 +21474,11 @@ function exportLuckyCashThemePackage() {
       st.readyPng.on = true;
       st.readyPng.uri = uri;
       st.readyPng.name = f.name.replace(/\.(png|webp|jpg|jpeg|svg)$/i, '');
+      ui.stageLayer = 'readyPng'; ui.showLayerGizmo = true;
+      if (ui.autoJumpLayerPanel) jumpToLayerInspector('readyPng', false);
       preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
       syncUI(); schedulePreview();
-      toast('🎨 Wgrano gotowy przycisk PNG 1:1 z Photoshopa: ' + f.name);
+      toast('🎨 Wgrano gotowiec PNG — złap myszką na podglądzie, aby ustawić!');
     };
     rd.readAsDataURL(f);
     ev.target.value = '';
