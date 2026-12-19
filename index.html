@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Lucky Cash & Spin Win — Studio SVG v50 (Makieta 1:1 Kształt z Warsztatu W×H×R + Prawdziwe Proporcje + Gładkie Narożniki 360° + Oczka Warstw 👁)</title>
+<title>Lucky Cash & Spin Win — Studio SVG V51 (Smuga 45° Prędkość & Częstotliwość + Pasek Stanu LED + Pasek Postępu + W TOKU RGB + Makieta 1:1)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -220,6 +220,8 @@ transition: height 0.18s ease, background 0.2s ease;
 .svg-gizmo-h-nw, .svg-gizmo-h-se { cursor: nwse-resize; }
 .svg-gizmo-h-ne, .svg-gizmo-h-sw { cursor: nesw-resize; }
 .svg-gizmo-h-rot { cursor: grab; }
+.v51-pb-knob { cursor: ew-resize; }
+.v51-pb-track { cursor: pointer; }
 #top-stage.drag-over-art { outline: 2px dashed #34d399; outline-offset: -4px; box-shadow: inset 0 0 28px rgba(52, 211, 153, 0.28); }
 #zoom-hud {
 position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
@@ -1633,6 +1635,22 @@ body.mode-ios #mk-inspector-pane {
           <button type="button" data-slayer-eye="readyPng" class="slayer-eye" title="Pokaż / Ukryj Gotowy Przycisk PNG z Photoshopa">👁</button>
           <button type="button" data-slayer="readyPng" class="slayer-btn" title="Zaznacz i przesuwaj Gotowy Przycisk PNG z Photoshopa">🎨 Gotowiec</button>
         </div>
+        <div class="slayer-item" data-slayer-wrap="sweep45">
+          <button type="button" data-slayer-eye="sweep45" class="slayer-eye" title="Włącz / Wyłącz Smugę Aktywności 45° (Tęcza Candy / Cień)">👁</button>
+          <button type="button" data-slayer="sweep45" class="slayer-btn" title="Edytuj Smugę Aktywności 45° — osobna Prędkość i Częstotliwość">🌈 Smuga 45°</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="statusLine">
+          <button type="button" data-slayer-eye="statusLine" class="slayer-eye" title="Włącz / Wyłącz Poziomy Pasek Stanu LED">👁</button>
+          <button type="button" data-slayer="statusLine" class="slayer-btn" title="Zaznacz i przesuwaj Poziomy Pasek Stanu LED (wysokość Y)">💡 Pasek LED</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="progressBar">
+          <button type="button" data-slayer-eye="progressBar" class="slayer-eye" title="Włącz / Wyłącz Wklęsły Rowek Paska Postępu i Kulkę">👁</button>
+          <button type="button" data-slayer="progressBar" class="slayer-btn" title="Zaznacz Pasek Postępu i przeciągaj kulkę % na kafelku">🎚 Postęp</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="wtokuBadge">
+          <button type="button" data-slayer-eye="wtokuBadge" class="slayer-eye" title="Włącz / Wyłącz Kapsułę Statusu W TOKU z diodą RGB">👁</button>
+          <button type="button" data-slayer="wtokuBadge" class="slayer-btn" title="Zaznacz i przesuwaj Kapsułę Statusu W TOKU RGB">🟢 W TOKU</button>
+        </div>
       </div>
       <div class="slayer-group">
         <button type="button" id="slayer-scale-dn" class="slayer-tool-btn" title="Pomniejsz wybraną warstwę (lub rolka myszy)">−</button>
@@ -1673,6 +1691,16 @@ body.mode-ios #mk-inspector-pane {
           <button type="button" id="pcd-btn-readypng" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#111927] border border-pink-400/40 text-pink-200 cursor-pointer" title="Tryb gotowego przycisku PNG 1:1 prosto z Photoshopa">🖼 Gotowiec PSD</button>
         </div>
         <button type="button" id="pcd-btn-addcat" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#fde68a] to-[#f59e0b] text-[#090b10] cursor-pointer shadow">📥 Wrzuć do Katalogu Makiety ➔</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-white/10">
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" id="pcd-btn-sweep" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-[#111927] border border-pink-400/40 text-pink-200 cursor-pointer" title="Włącz / Edytuj Smugę Aktywności 45° (Prędkość i Częstotliwość)">🌈 Smuga 45°</button>
+          <button type="button" id="pcd-btn-swpark" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#111927] border border-amber-400/40 text-amber-200 cursor-pointer" title="Zatrzymaj smugę 45° na środku kafelka do wygodnej edycji">📌 Środek</button>
+          <button type="button" id="pcd-btn-sline" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-[#111927] border border-emerald-400/40 text-emerald-200 cursor-pointer" title="Włącz / Edytuj Poziomy Pasek Stanu LED (wysokość Y)">💡 Pasek LED</button>
+          <button type="button" id="pcd-btn-pbar" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-[#111927] border border-sky-400/40 text-sky-200 cursor-pointer" title="Włącz / Edytuj Wklęsły Pasek Postępu z kulką">🎚 Postęp</button>
+          <button type="button" id="pcd-btn-wtoku" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-[#111927] border border-teal-400/40 text-teal-200 cursor-pointer" title="Włącz / Edytuj Kapsułę W TOKU z diodą RGB">🟢 W TOKU</button>
+        </div>
+        <button type="button" id="pcd-btn-v51json" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 cursor-pointer" title="Skopiuj konfigurację JSON V51 do schowka">📋 JSON V51</button>
       </div>
     </div>
   </div>
@@ -1736,6 +1764,7 @@ body.mode-ios #mk-inspector-pane {
         <button type="button" id="mk-preset-cnc" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-100 cursor-pointer" title="Załaduj ciemny układ stalowy Stealth CNC">🔩 Ciemny CNC</button>
         <button type="button" id="mk-toggle-grid-shape" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/60 text-emerald-100 cursor-pointer" title="Kształt 1:1 z Warsztatu zachowuje dokładne proporcje W×H×R każdego stworzonego elementu bez rozciągania">📐 Kształt 1:1 z Warsztatu</button>
         <button type="button" id="mk-toggle-grid-cols" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#131d2e] border border-sky-400/45 text-sky-200 cursor-pointer" title="Zmień liczbę kolumn siatki automatów (1, 2 lub 3 kolumny)">▦ 2 Kol.</button>
+        <button type="button" id="mk-toggle-v51-anim" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-pink-500/20 border border-pink-400/55 text-pink-100 cursor-pointer" title="Włącz / Wyłącz animacje na żywo (Smuga 45°, Pasek LED, Pasek Postępu, Dioda RGB) na ekranie wirtualnego iPhone'a">✨ Animacje V51: WŁ</button>
       </div>
     </div>
 
@@ -2503,13 +2532,175 @@ const VECTOR_PICTOGRAMS_20 = [
   { id: 'gear',     lbl: '⚙ Ustawienia',   vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="32" r="10" fill="none" stroke="'+c1+'" stroke-width="4.8"/><circle cx="32" cy="32" r="18" fill="none" stroke="'+c2+'" stroke-width="5.5" stroke-dasharray="6 7.5" stroke-linecap="round"/>' }
 ];
 
+let SWEEP_T0 = performance.now();
+
 const GLASS_MODELS_3 = [
   { id: 'softMatteLight', name: '1. Jasny Mat / Soft Clay (Ikona #1)', sub: 'Perłowy spokojny mat • Łagodne ugięcie brzegów bez blików' },
   { id: 'softMatteDeep', name: '2. Głęboki Mat 3D (Ikona #2)', sub: 'Ciemniejszy mat • Wyraźny zawinięty rant 3D dookoła' },
   { id: 'sparkleWave', name: '3. Szklista Iskierka ✦ (Wzór #1)', sub: 'Fala szyby S + fasolka + gwiazdka ✦ + dolny łuk' },
   { id: 'softArch', name: '4. Miękka Poduszka 3D (Wzór #2)', sub: 'Gładka mydelniczka + pełny górny łuk połysku (#3407)' },
-  { id: 'candyComma', name: '5. Kostka Candy 3D (Wzór #3)', sub: 'Błysk przecinek + 2 kropelki + jasny dolny rant (#3408)' }
+  { id: 'candyComma', name: '5. Kostka Candy 3D (Wzór #3)', sub: 'Błysk przecinek + 2 kropelki + jasny dolny rant (#3408)' },
+  { id: 'v51UltraGlass', name: '6. Ultra-Szkło 3D Gloss (V51)', sub: 'Podwójny rant szkła + 2 ukośne soczewkowe bliki 3D' },
+  { id: 'v51MuseSilk', name: '7. Pastel Muse Silk (V51)', sub: 'Jedwabista kopuła + dolna podwójna fala refrakcji' },
+  { id: 'v51Titanium', name: '8. iPhone Tytan / Anoda 4K (V51)', sub: 'Szczotkowany mikro-szlif tytanu + metaliczny rant iOS' }
 ];
+
+const V51_TILE_BASES_18 = [
+  { id: 'ultra-pink', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Cukierkowy Róż 3D', top: '#ffd9f1', mid: '#ff92c7', bot: '#d8458b', border: '#c4568d', rim: '#ffffff', gShadow: '#b53575', gMid: '#ee89bc', gLight: '#fcd1e7', drop: '#d6488b' },
+  { id: 'ultra-cobalt', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Królewski Kobalt 3D', top: '#c4dcff', mid: '#5285ea', bot: '#163894', border: '#29458a', rim: '#ffffff', gShadow: '#16348a', gMid: '#4674db', gLight: '#92b6f9', drop: '#1b40a3' },
+  { id: 'ultra-mint', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Jasna Mięta 3D', top: '#edffed', mid: '#b0ecb9', bot: '#53ad6c', border: '#60a676', rim: '#ffffff', gShadow: '#3d9155', gMid: '#99dfa7', gLight: '#ddf9e4', drop: '#52a66c' },
+  { id: 'ultra-emerald', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Szmaragdowa Zieleń 3D', top: '#ccf9d6', mid: '#5fce80', bot: '#1a7436', border: '#317248', rim: '#ffffff', gShadow: '#186d35', gMid: '#50bf70', gLight: '#aaedc1', drop: '#1f7e3f' },
+
+  { id: 'muse-lilac', cat: 'muse', model: 'v51MuseSilk', name: 'Fiolet Lilia', top: '#f7defc', mid: '#c886f4', bot: '#914cc4', border: '#a868c8', rim: '#ffffff', gShadow: '#7e3eb2', gMid: '#bc7de9', gLight: '#ecd0fd', drop: '#9c56cc' },
+  { id: 'muse-pink', cat: 'muse', model: 'v51MuseSilk', name: 'Róż Pastel', top: '#fde2f4', mid: '#f88fca', bot: '#cc549b', border: '#cc74a3', rim: '#ffffff', gShadow: '#b54587', gMid: '#ee8bc2', gLight: '#fde0f0', drop: '#d462a2' },
+  { id: 'muse-ice', cat: 'muse', model: 'v51MuseSilk', name: 'Błękit Lód', top: '#e0f7ff', mid: '#93d5fd', bot: '#4f9be0', border: '#5c9cd6', rim: '#ffffff', gShadow: '#3d80bf', gMid: '#82c5f5', gLight: '#d8f1ff', drop: '#4992d4' },
+  { id: 'muse-celadon', cat: 'muse', model: 'v51MuseSilk', name: 'Mięta Seledyn', top: '#e2fcf6', mid: '#8eecca', bot: '#4fb593', border: '#59b396', rim: '#ffffff', gShadow: '#3e9c7d', gMid: '#85dfc0', gLight: '#d9fcf0', drop: '#52b897' },
+  { id: 'muse-amber', cat: 'muse', model: 'v51MuseSilk', name: 'Złoty Bursztyn', top: '#fcf9d8', mid: '#facd70', bot: '#c99135', border: '#cc9642', rim: '#ffffff', gShadow: '#b07b25', gMid: '#ecc065', gLight: '#fdf0c8', drop: '#cfa83c' },
+  { id: 'muse-lavender', cat: 'muse', model: 'v51MuseSilk', name: 'Jasna Lawenda', top: '#f4e5ff', mid: '#d8b4fe', bot: '#a876e8', border: '#9f75db', rim: '#ffffff', gShadow: '#8358c4', gMid: '#c49ef2', gLight: '#f1e4ff', drop: '#9366d6' },
+
+  { id: 'mat-pearl-1', cat: 'studio', model: 'softMatteLight', name: 'Perłowy Jasny Mat #1', top: '#f6f5f8', mid: '#ecebef', bot: '#dddbe2', border: '#c2bfca', rim: '#ffffff', gShadow: '#b2afbc', gMid: '#d5d3dc', gLight: '#f0f0f4', drop: '#8a8796' },
+  { id: 'mat-ash-2', cat: 'studio', model: 'softMatteDeep', name: 'Popiel Głęboki Mat #2', top: '#ecebf1', mid: '#dddbe5', bot: '#c8c5d3', border: '#a9a5b6', rim: '#f8f8fb', gShadow: '#9995a6', gMid: '#c0bdca', gLight: '#e3e1ea', drop: '#767285' },
+  { id: 'mat-mist-blue', cat: 'studio', model: 'softMatteDeep', name: 'Mglisty Błękit Mat', top: '#e7f0f8', mid: '#d3e2ef', bot: '#bcd0e2', border: '#98b0c6', rim: '#f5faff', gShadow: '#869fb6', gMid: '#b4c7da', gLight: '#dfeaf4', drop: '#6a849d' },
+  { id: 'mat-sage', cat: 'studio', model: 'softMatteDeep', name: 'Szałwia Mat', top: '#e6f2eb', mid: '#d2e5db', bot: '#bbd3c6', border: '#96b4a4', rim: '#f4fbf7', gShadow: '#83a292', gMid: '#b3cbc0', gLight: '#deede5', drop: '#678676' },
+  { id: 'ios-nat-ti', cat: 'studio', model: 'v51Titanium', name: 'iPhone Naturalny Tytan', top: '#e4e0d9', mid: '#cfc9bf', bot: '#b6afa3', border: '#91897d', rim: '#f4f1ec', gShadow: '#837d72', gMid: '#b2aca1', gLight: '#dcd7cf', drop: '#645e53' },
+  { id: 'ios-silver-pro', cat: 'studio', model: 'v51Titanium', name: 'iPhone Srebrny Pro', top: '#f9fafc', mid: '#eceff4', bot: '#d7dce5', border: '#aeb7c6', rim: '#ffffff', gShadow: '#a2abbb', gMid: '#ced4df', gLight: '#f1f3f7', drop: '#828b9c' },
+  { id: 'ios-sapphire', cat: 'studio', model: 'v51Titanium', name: 'iPhone Szafir iOS', top: '#324e7b', mid: '#22385c', bot: '#14243e', border: '#5579b2', rim: '#779ad1', gShadow: '#0b1526', gMid: '#192b47', gLight: '#314d78', drop: '#050b16' },
+  { id: 'cnc-stealth-4k', cat: 'studio', model: 'v51Titanium', name: 'Stealth Czarna Anoda 4K', top: '#2d313b', mid: '#1e2128', bot: '#121419', border: '#4b5262', rim: '#5e667a', gShadow: '#08090c', gMid: '#15181e', gLight: '#2b2f3a', drop: '#020304' }
+];
+
+const V51_SWEEP_PRESETS_9 = [
+  { id: 'sw-candy-prism', name: '🌈 Tęcza Candy Pryzmat', sample: 'linear-gradient(90deg,#ff7eb9,#fde047,#6ee7b7,#60a5fa,#c084fc)', mode: 'multi', core: '#ffffff', colors: ['#ff7eb9', '#fde047', '#6ee7b7', '#60a5fa', '#c084fc'] },
+  { id: 'sw-neon-rgb', name: '🍭 Neon Arcade RGB', sample: 'linear-gradient(90deg,#f43f5e,#facc15,#22d3ee,#a855f7)', mode: 'multi', core: '#ffffff', colors: ['#f43f5e', '#facc15', '#22d3ee', '#a855f7'] },
+  { id: 'sw-pink-cyan', name: '🍬 Candy Róż + Cyjan', sample: 'linear-gradient(90deg,#ff6bb5,#ffffff,#38bdf8)', mode: 'multi', core: '#ffffff', colors: ['#ff6bb5', '#ffffff', '#38bdf8'] },
+  { id: 'sw-eldorado', name: '🌅 Złoto-Różowy El Dorado', sample: 'linear-gradient(90deg,#f59e0b,#fef08a,#ec4899)', mode: 'multi', core: '#fffbeb', colors: ['#f59e0b', '#fef08a', '#ec4899'] },
+  { id: 'sw-mint-lav', name: '💎 Mięta + Lawenda Pastel', sample: 'linear-gradient(90deg,#34d399,#e0f2fe,#c084fc)', mode: 'multi', core: '#ffffff', colors: ['#34d399', '#e0f2fe', '#c084fc'] },
+  { id: 'sw-muse-shadow', name: '🌑 Cień 45° (1:1 Muse)', sample: 'linear-gradient(90deg,#1e293b,#060913,#334155)', mode: 'shadowOnly', core: '#050811', colors: ['#0a0f1d', '#050811', '#0a0f1d'] },
+  { id: 'sw-shadow-glint', name: '🌗 Cień + Biały Blik 3D', sample: 'linear-gradient(90deg,#090d1a 22%,#ffffff 76%)', mode: 'shadowGlint', core: '#ffffff', colors: ['#080c18', '#ffffff'] },
+  { id: 'sw-silver-ios', name: '✨ Srebrny Błysk iOS', sample: 'linear-gradient(90deg,#94a3b8,#ffffff,#cbd5e1)', mode: 'multi', core: '#ffffff', colors: ['#cbd5e1', '#ffffff', '#e2e8f0'] },
+  { id: 'sw-custom-3', name: '🎨 Własne 3 Kolory HEX', sample: 'linear-gradient(90deg,#ff7eb9,#fde047,#38bdf8)', mode: 'multi', core: '#ffffff', colors: ['#ff7eb9', '#fde047', '#38bdf8'] }
+];
+
+const V51_CLEAN_BAR_PALETTES_6 = [
+  { id: 'cl-rainbow-pastel', name: 'Tęczowa pastelowa', tag: 'Muse #1', topRim: '#7e5c94', botRim: '#8c76a8', stops: [{ o: '0%', c: '#dfb8ff' }, { o: '20%', c: '#f9a8d4' }, { o: '42%', c: '#fcd385' }, { o: '64%', c: '#a7f3d0' }, { o: '84%', c: '#a5d8ff' }, { o: '100%', c: '#dfb8ff' }] },
+  { id: 'cl-rainbow-candy', name: 'Tęczowa Candy', tag: 'Muse #2', topRim: '#6d2458', botRim: '#5c2d82', stops: [{ o: '0%', c: '#ec4899' }, { o: '18%', c: '#fb923c' }, { o: '36%', c: '#facc15' }, { o: '55%', c: '#34d399' }, { o: '74%', c: '#38bdf8' }, { o: '88%', c: '#a855f7' }, { o: '100%', c: '#ec4899' }] },
+  { id: 'cl-pearl-ios', name: 'Perłowa biel iOS', tag: 'Muse #3', topRim: '#64748b', botRim: '#94a3b8', stops: [{ o: '0%', c: '#cbd5e1' }, { o: '26%', c: '#ffffff' }, { o: '52%', c: '#dce4ef' }, { o: '78%', c: '#ffffff' }, { o: '100%', c: '#cbd5e1' }] },
+  { id: 'cl-mint-blue', name: 'Miętowo-błękitna', tag: 'Muse #4', topRim: '#0f5366', botRim: '#155e75', stops: [{ o: '0%', c: '#34d399' }, { o: '26%', c: '#67e8f9' }, { o: '54%', c: '#38bdf8' }, { o: '78%', c: '#0ea5e9' }, { o: '100%', c: '#34d399' }] },
+  { id: 'cl-silver-graphite', name: 'Grafitowy Chrom iOS', tag: 'iPhone', topRim: '#27303f', botRim: '#3b4559', stops: [{ o: '0%', c: '#f1f5f9' }, { o: '28%', c: '#94a3b8' }, { o: '54%', c: '#475569' }, { o: '80%', c: '#94a3b8' }, { o: '100%', c: '#f1f5f9' }] },
+  { id: 'cl-champagne-ti', name: 'Tytan Szampan', tag: 'Ti Pro', topRim: '#5e584f', botRim: '#878075', stops: [{ o: '0%', c: '#cfc7b8' }, { o: '30%', c: '#f5f0e6' }, { o: '60%', c: '#b8afa0' }, { o: '85%', c: '#efeae0' }, { o: '100%', c: '#cfc7b8' }] }
+];
+
+const V51_TWISTED_BAR_PALETTES_6 = [
+  { id: 'tw-muse-rainbow', name: 'Tęcza Muse (.mov)', tag: 'Oryginał', topRim: '#6e4866', botRim: '#7a5c85', stops: [{ o: '0%', c: '#baf6fc' }, { o: '18%', c: '#d1cdfe' }, { o: '36%', c: '#ffc5fe' }, { o: '54%', c: '#fffda5' }, { o: '72%', c: '#c3feed' }, { o: '87%', c: '#fed4f1' }, { o: '100%', c: '#baf6fc' }] },
+  { id: 'tw-film1-silver', name: 'Film #1 Szaro-Biały Srebrny', tag: 'Film #1', topRim: '#4d4f4a', botRim: '#7a7c77', stops: [{ o: '0%', c: '#b8bab7' }, { o: '24%', c: '#d3d5d2' }, { o: '48%', c: '#e7e9e5' }, { o: '60%', c: '#f8faf7' }, { o: '69%', c: '#c1c3c0' }, { o: '84%', c: '#d8dad7' }, { o: '100%', c: '#b8bab7' }] },
+  { id: 'tw-film2-pearl', name: 'Film #2 Jasna Biała Perła', tag: 'Film #2', topRim: '#777874', botRim: '#9c9e9a', stops: [{ o: '0%', c: '#d5d7d4' }, { o: '25%', c: '#e6e8e5' }, { o: '50%', c: '#f3f4f2' }, { o: '62%', c: '#ffffff' }, { o: '71%', c: '#dcdedb' }, { o: '86%', c: '#eceeeb' }, { o: '100%', c: '#d5d7d4' }] },
+  { id: 'tw-graphite-ios', name: 'Grafitowy Chrom iOS', tag: 'Pro Dark', topRim: '#1e222b', botRim: '#383e4c', stops: [{ o: '0%', c: '#525866' }, { o: '25%', c: '#7b8394' }, { o: '50%', c: '#c9d0dc' }, { o: '61%', c: '#f4f7fc' }, { o: '70%', c: '#5f6675' }, { o: '85%', c: '#8a92a3' }, { o: '100%', c: '#525866' }] },
+  { id: 'tw-mono-contrast', name: 'Czarno-Biały Kontrast', tag: 'Mono', topRim: '#181a20', botRim: '#2e323b', stops: [{ o: '0%', c: '#393d46' }, { o: '26%', c: '#878d99' }, { o: '50%', c: '#e4e7ee' }, { o: '60%', c: '#ffffff' }, { o: '70%', c: '#4e535e' }, { o: '86%', c: '#969ca8' }, { o: '100%', c: '#393d46' }] },
+  { id: 'tw-champagne-ti', name: 'Tytan Szampan', tag: 'iPhone Ti', topRim: '#5e584f', botRim: '#878075', stops: [{ o: '0%', c: '#bdb5a8' }, { o: '26%', c: '#d9d2c6' }, { o: '50%', c: '#efeae2' }, { o: '61%', c: '#ffffff' }, { o: '70%', c: '#c8c0b3' }, { o: '86%', c: '#e2dcd2' }, { o: '100%', c: '#bdb5a8' }] }
+];
+
+const V51_DOT_PALETTES_12 = [
+  { id: 'dot-sapphire', name: 'Szafirowy Błękit (2 bliki)', top: '#eef7ff', mid: '#8db5fa', bot: '#4b78d8', border: '#3f6bcc', shadow: '#1e3f8f', defFin: 'glass', glint: 'double' },
+  { id: 'dot-rose-pearl', name: 'Różowa Perła (Soczewka)', top: '#fff0f5', mid: '#fbaac3', bot: '#d66d94', border: '#d4628b', shadow: '#9e385e', defFin: 'glass', glint: 'pearl' },
+  { id: 'dot-candy-magenta', name: 'Cukierkowa Magenta', top: '#ffeaf8', mid: '#f77ec9', bot: '#c53b93', border: '#b4207d', shadow: '#851158', defFin: 'glass', glint: 'single' },
+  { id: 'dot-peach-amber', name: 'Brzoskwiniowy Bursztyn', top: '#fff6eb', mid: '#fcbc85', bot: '#dc8243', border: '#d97932', shadow: '#9e4e14', defFin: 'glass', glint: 'single' },
+  { id: 'dot-matte-white', name: 'Biała w Macie (Nakładka)', top: '#f8fafc', mid: '#e5e9f2', bot: '#c8cfde', border: '#949eb2', shadow: '#454e61', defFin: 'matte', glint: 'single' },
+  { id: 'dot-pearl-gray', name: 'Perłowa Szarość', top: '#eef0f5', mid: '#d5dae4', bot: '#b5bccb', border: '#838b9c', shadow: '#3b4252', defFin: 'matte', glint: 'single' },
+  { id: 'dot-silver-ios', name: 'Srebro iOS', top: '#e3e7ee', mid: '#c2c8d4', bot: '#9da5b5', border: '#6f7787', shadow: '#313745', defFin: 'matte', glint: 'single' },
+  { id: 'dot-mid-ash', name: 'Średni Popiel', top: '#cbd0da', mid: '#a0a7b5', bot: '#7a8291', border: '#555d6b', shadow: '#242933', defFin: 'matte', glint: 'single' },
+  { id: 'dot-cool-ti', name: 'Chłodny Tytan', top: '#b4bcc9', mid: '#868f9e', bot: '#606878', border: '#414856', shadow: '#1c2029', defFin: 'matte', glint: 'single' },
+  { id: 'dot-dark-graphite', name: 'Ciemny Grafit', top: '#828997', mid: '#565d6b', bot: '#363c47', border: '#232730', shadow: '#0e1116', defFin: 'matte', glint: 'single' },
+  { id: 'dot-anthracite-pro', name: 'Antracyt Pro', top: '#5c6270', mid: '#383d48', bot: '#20242c', border: '#13161c', shadow: '#07090c', defFin: 'matte', glint: 'single' },
+  { id: 'dot-obsidian-black', name: 'Czarny Obsydian', top: '#3b404a', mid: '#1d2027', bot: '#0c0e12', border: '#050608', shadow: '#010203', defFin: 'matte', glint: 'single' }
+];
+
+function applyV51ToneShift(hexCol, tonePct) {
+  const tn = num(tonePct, 0);
+  if (!tn) return hexCol;
+  if (tn < 0) return mix(hexCol, '#090c14', clamp(Math.abs(tn) / 85, 0, 0.85));
+  return mix(hexCol, '#ffffff', clamp(tn / 55, 0, 0.78));
+}
+
+function resolveV51SweepObj(swCfg) {
+  const cfg = swCfg || {};
+  const p = V51_SWEEP_PRESETS_9.find(x => x.id === cfg.presetId) || V51_SWEEP_PRESETS_9[0];
+  if (p.id === 'sw-custom-3') {
+    return Object.assign({}, p, { colors: [cfg.hex1 || '#ff7eb9', cfg.hex2 || '#fde047', cfg.hex3 || '#38bdf8'] });
+  }
+  return p;
+}
+
+function resolveV51BarObj(pbCfg) {
+  const cfg = pbCfg || {};
+  const isClean = (cfg.barMode || 'clean') === 'clean';
+  if (cfg.barId === 'custom-bar') {
+    const c1 = cfg.custom1 || '#ec4899', c2 = cfg.custom2 || '#facc15', c3 = cfg.custom3 || '#38bdf8';
+    return isClean
+      ? { id: 'custom-bar', name: 'Własne 3 Kolory HEX', tag: 'HEX', topRim: mix(c1, '#0f172a', 0.45), botRim: mix(c3, '#0f172a', 0.35), stops: [{ o: '0%', c: c1 }, { o: '34%', c: c2 }, { o: '68%', c: c3 }, { o: '100%', c: c1 }] }
+      : { id: 'custom-bar', name: 'Własne 3 Kolory HEX', tag: 'HEX', topRim: mix(c1, '#111827', 0.50), botRim: mix(c3, '#1e293b', 0.35), stops: [{ o: '0%', c: c1 }, { o: '28%', c: c2 }, { o: '58%', c: c3 }, { o: '82%', c: c2 }, { o: '100%', c: c1 }] };
+  }
+  const pool = isClean ? V51_CLEAN_BAR_PALETTES_6 : V51_TWISTED_BAR_PALETTES_6;
+  return pool.find(b => b.id === cfg.barId) || pool[0];
+}
+
+function resolveV51DotObj(pbCfg) {
+  const cfg = pbCfg || {};
+  const base = cfg.dotId === 'custom-dot'
+    ? { id: 'custom-dot', name: 'Własna Kropka HEX', top: mix(cfg.dotCustomHex || '#94a3b8', '#ffffff', 0.50), mid: cfg.dotCustomHex || '#94a3b8', bot: mix(cfg.dotCustomHex || '#94a3b8', '#090c14', 0.30), border: mix(cfg.dotCustomHex || '#94a3b8', '#090c14', 0.46), shadow: mix(cfg.dotCustomHex || '#94a3b8', '#04060a', 0.65), glint: 'single' }
+    : (V51_DOT_PALETTES_12.find(d => d.id === cfg.dotId) || V51_DOT_PALETTES_12[0]);
+  const tn = num(cfg.dotTonePct, 0);
+  return {
+    id: base.id,
+    name: base.name,
+    glint: base.glint || 'single',
+    top: applyV51ToneShift(base.top, tn),
+    mid: applyV51ToneShift(base.mid, tn),
+    bot: applyV51ToneShift(base.bot, tn),
+    border: applyV51ToneShift(base.border, tn < 0 ? tn * 0.8 : tn * 0.45),
+    shadow: base.shadow
+  };
+}
+
+function applyV51TileBaseToState(s, baseId, keepShape) {
+  const tb = V51_TILE_BASES_18.find(x => x.id === baseId) || V51_TILE_BASES_18[0];
+  if (!keepShape && !s.shape) {
+    s.shape = { id: 'v51_' + tb.id, w: 560, h: 198, r: 36, chamfer45: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false, rTL: 36, rTR: 36, rBR: 36, rBL: 36 };
+  }
+  if (!s.glassTile) s.glassTile = createDefaultState().glassTile;
+  const hsl = hexToHsl(tb.mid);
+  Object.assign(s.glassTile, {
+    on: true,
+    v51BaseId: tb.id,
+    model: tb.model,
+    matteLumAdj: 0,
+    frameMode: 'fullGlass',
+    colorMode: 'custom',
+    hex: tb.mid,
+    hex2: tb.bot,
+    topHex: tb.top,
+    botHex: tb.bot,
+    borderHex: tb.border,
+    rimHex: tb.rim,
+    gShadow: tb.gShadow,
+    gMid: tb.gMid,
+    gLight: tb.gLight,
+    h: hsl.h, s: hsl.s, l: hsl.l,
+    glossOp: 100,
+    depthOp: 100
+  });
+  const rgbM = hexToRgb(tb.mid);
+  const isDk = (0.299 * rgbM.r + 0.587 * rgbM.g + 0.114 * rgbM.b) / 255 < 0.38;
+  Object.assign(s.frame, {
+    dropShadowOn: true,
+    dropShadowPwr: isDk ? 92 : 48,
+    dropShadowBlur: 16,
+    dropShadowY: 8,
+    dropShadowX: 0,
+    dropShadowSpread: 0.5,
+    dropShadowColorMode: 'custom',
+    dropShadowHex: tb.drop
+  });
+  return tb;
+}
 
 const MATTE_SWATCHES_8 = [
   { id: 'm_pearl1', name: 'Perłowy Jasny #1', hex: '#efedee', hex2: '#e1dfe3', model: 'softMatteLight' },
@@ -3431,6 +3622,12 @@ s.frostedGlass.on = false;
 if (s.machineArt && !(typeof ui !== 'undefined' && ui.keepMachineArt)) {
 s.machineArt.on = false;
 }
+if (!(typeof ui !== 'undefined' && ui.keepV51Fx)) {
+if (s.sweep45) s.sweep45.on = false;
+if (s.statusLine) s.statusLine.on = false;
+if (s.progressBar) s.progressBar.on = false;
+if (s.wtokuBadge) s.wtokuBadge.on = false;
+}
 }
 const BRUSH_MASK_STYLES_6 = [
 { id: 'satinSheen4k', name: '1. Delikatna Satyna 4K + Poświata', sub: 'Subtelne przezroczyste mikro-włókna Retina bez tła' },
@@ -3663,8 +3860,17 @@ function applyGlassPresetHelper(s, modelId, hex1, hex2, w, h, r, showLed) {
     waveOn: modelId === 'sparkleWave',
     showLedOnGlass: Boolean(showLed)
   });
+  s.glassTile.v51BaseId = '';
+  s.glassTile.topHex = '';
+  s.glassTile.botHex = '';
   if (s.frostedGlass && !(typeof ui !== 'undefined' && ui.keepFrostedGlass)) {
     s.frostedGlass.on = false;
+  }
+  if (!(typeof ui !== 'undefined' && ui.keepV51Fx)) {
+    if (s.sweep45) s.sweep45.on = false;
+    if (s.statusLine) s.statusLine.on = false;
+    if (s.progressBar) s.progressBar.on = false;
+    if (s.wtokuBadge) s.wtokuBadge.on = false;
   }
   Object.assign(s.frame, {
     dropShadowOn: true,
@@ -5412,7 +5618,11 @@ const LED_FX_ITEMS_12 = [
 { key: 'outerGlow', lbl: '🌟 Poświata Zewnętrzna' },
 { key: 'rimGlow', lbl: '⚡ Kontur 360° Szczeliny' },
 { key: 'layers', lbl: '★ Dodatkowe Kształty LED' },
-{ key: 'snDot', lbl: '🟢 Diodka przy SN' }
+{ key: 'snDot', lbl: '🟢 Diodka przy SN' },
+{ key: 'sweep45', lbl: '🌈 Smuga Aktywności 45°' },
+{ key: 'statusLine', lbl: '💡 Poziomy Pasek Stanu LED' },
+{ key: 'progressBar', lbl: '🎚 Pasek Postępu + Kulka' },
+{ key: 'wtokuBadge', lbl: '🟢 Kapsuła „W TOKU” RGB' }
 ];
 function isLedFxOn(s, key) {
 const L = s.led, P = s.pulse, F = s.frame;
@@ -5429,6 +5639,10 @@ if (key === 'outerGlow') return L.outerGlowOn !== false && num(L.outerGlow, 0) >
 if (key === 'rimGlow') return F.rimGlowOn !== false && num(F.rimGlow, 0) > 0;
 if (key === 'layers') return Boolean(s.ledLayers && s.ledLayers.masterOn !== false && Array.isArray(s.ledLayers.items) && s.ledLayers.items.some(x => x && x.on));
 if (key === 'snDot') return Boolean(s.typo && s.typo.snDotOn && (s.typo.on || s.typo.snDotAlways !== false));
+if (key === 'sweep45') return Boolean(s.sweep45 && s.sweep45.on);
+if (key === 'statusLine') return Boolean(s.statusLine && s.statusLine.on);
+if (key === 'progressBar') return Boolean(s.progressBar && s.progressBar.on);
+if (key === 'wtokuBadge') return Boolean(s.wtokuBadge && s.wtokuBadge.on);
 return false;
 }
 function getLedFxMetaText(s, key) {
@@ -5454,6 +5668,13 @@ if (key === 'snDot') {
 const bm = (s.typo && s.typo.snDotBlinkMode) || 'sync';
 return bm === 'sync' ? 'SYNC' : (bm === 'static' ? 'STAŁA' : (bm === 'heartbeat' ? '2×BŁYSK' : (bm === 'blink' ? 'MIGA' : 'PULS')));
 }
+if (key === 'sweep45') {
+if (s.sweep45.parked) return 'ŚRODEK';
+return Number(num(s.sweep45.durationSec, 1.3)).toFixed(2) + 's/' + Number(num(s.sweep45.durationSec, 1.3) + num(s.sweep45.pauseSec, 1.5)).toFixed(1) + 's';
+}
+if (key === 'statusLine') return 'Y:' + Math.round(num(s.statusLine.yPct, 90)) + '%';
+if (key === 'progressBar') return Math.round(num(s.progressBar.pct, 68)) + '%';
+if (key === 'wtokuBadge') return (s.wtokuBadge.text || 'W TOKU').slice(0, 8);
 return 'WŁ';
 }
 function setLedFxOn(s, key, nextOn) {
@@ -5532,6 +5753,20 @@ if (s.typo.snDotAlways === false) s.typo.on = true;
 if (!String(s.typo.l2 || '').trim()) s.typo.l2 = 'SN: SPW-01';
 }
 }
+} else if (key === 'sweep45') {
+if (!s.sweep45) s.sweep45 = createDefaultState().sweep45;
+s.sweep45.on = Boolean(nextOn);
+if (!nextOn) s.sweep45.parked = false;
+else SWEEP_T0 = performance.now();
+} else if (key === 'statusLine') {
+if (!s.statusLine) s.statusLine = createDefaultState().statusLine;
+s.statusLine.on = Boolean(nextOn);
+} else if (key === 'progressBar') {
+if (!s.progressBar) s.progressBar = createDefaultState().progressBar;
+s.progressBar.on = Boolean(nextOn);
+} else if (key === 'wtokuBadge') {
+if (!s.wtokuBadge) s.wtokuBadge = createDefaultState().wtokuBadge;
+s.wtokuBadge.on = Boolean(nextOn);
 }
 }
 const LED_OPTICS_PRESETS_6 = [
@@ -6038,6 +6273,68 @@ snDotGlowSpread: 11,
 snDotBlinkMode: 'sync', 
 snDotBlinkHz: 0.90, 
 snDotBlinkMin: 14 
+},
+sweep45: {
+on: false,
+parked: false,
+presetId: 'sw-candy-prism',
+hex1: '#ff7eb9',
+hex2: '#fde047',
+hex3: '#38bdf8',
+shape: 'prismCore',
+angle: 45,
+widthPct: 36,
+opacityPct: 68,
+blurPx: 4,
+durationSec: 1.30,
+pauseSec: 1.50,
+phasePct: 0,
+blend: 'normal',
+zOrder: 'overAll'
+},
+statusLine: {
+on: false,
+yPct: 90,
+xOffPx: 0,
+heightPx: 8,
+widthPct: 78,
+troughPct: 42,
+mode: 'leds',
+colorSource: 'bar',
+hex1: '#ff7eb9',
+hex2: '#fde047',
+hex3: '#38bdf8',
+speedSec: 1.85
+},
+progressBar: {
+on: false,
+pct: 68,
+totalUnits: 19,
+counterOn: false,
+yPct: 65,
+ox: 0,
+widthPct: 60,
+heightPx: 42,
+barMode: 'clean',
+barFinish: 'glossy',
+barId: 'cl-rainbow-candy',
+custom1: '#ec4899',
+custom2: '#facc15',
+custom3: '#38bdf8',
+speedSec: 2.2,
+dotFinish: 'glass',
+dotId: 'dot-sapphire',
+dotCustomHex: '#94a3b8',
+dotTonePct: 0
+},
+wtokuBadge: {
+on: false,
+ledMode: 'rgb',
+text: 'W TOKU',
+corner: 'topRight',
+scalePct: 100,
+ox: 0,
+oy: 0
 }
 };
 return s;
@@ -6088,6 +6385,10 @@ keepPlateShade: false,
 keepGlassTile: false,
 keepFrostedGlass: false,
 keepMachineArt: true,
+keepV51Fx: false,
+compareBarFinish: false,
+pbAutoTest: false,
+v51TileCat: 'ultra3d',
 texMaskPreview: false,
 exportFontMode: 'embedBase64',
 sampleWordOnPreset: true,
@@ -9814,7 +10115,82 @@ if (isGlassOn) {
   }
   const _rgbG = hexToRgb(gc1);
   const _lumG = (0.299 * _rgbG.r + 0.587 * _rgbG.g + 0.114 * _rgbG.b) / 255;
-  if (gModel === 'softMatteLight' || gModel === 'softMatteDeep') {
+  if (gModel === 'v51UltraGlass' || gModel === 'v51MuseSilk' || gModel === 'v51Titanium') {
+    const isU = gModel === 'v51UltraGlass';
+    const isMS = gModel === 'v51MuseSilk';
+    const isTiV = gModel === 'v51Titanium';
+    const isV51Glass = isU || isMS;
+    const isDkV = _lumG < 0.38;
+    let cTopV = (GT.colorMode === 'custom' && GT.topHex && Math.abs(mLum) <= 0.4)
+      ? GT.topHex
+      : mix(gc1, '#ffffff', isV51Glass ? 0.54 : (isDkV ? 0.16 : 0.36));
+    let cBotV = (GT.colorMode === 'custom' && GT.botHex && Math.abs(mLum) <= 0.4)
+      ? GT.botHex
+      : mix(gc2, '#070a12', isV51Glass ? 0.22 : (isDkV ? 0.32 : 0.14));
+    if (Math.abs(mLum) > 0.4) {
+      if (mLum > 0) {
+        cTopV = mix(cTopV, '#ffffff', clamp(mLum / 52, 0, 0.85));
+        cBotV = mix(cBotV, '#ffffff', clamp(mLum / 62, 0, 0.78));
+      } else {
+        cTopV = mix(cTopV, '#14161d', clamp(-mLum / 74, 0, 0.88));
+        cBotV = mix(cBotV, '#0a0c10', clamp(-mLum / 66, 0, 0.90));
+      }
+    }
+    const cBorderV = (GT.colorMode === 'custom' && GT.borderHex)
+      ? GT.borderHex
+      : (isDkV ? mix(gc1, '#ffffff', 0.24) : mix(cBotV, '#0f172a', 0.22));
+    const cRimV = (GT.colorMode === 'custom' && GT.rimHex) ? GT.rimHex : (isDkV ? mix(gc1, '#ffffff', 0.30) : '#ffffff');
+    const gDomeV = id('gv51-dm'), pTiV = id('pv51-ti');
+    defs.push(
+      '<linearGradient id="' + gBodyId + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+        '<stop offset="0%" stop-color="' + cTopV + '"/>' +
+        '<stop offset="48%" stop-color="' + gc1 + '"/>' +
+        '<stop offset="100%" stop-color="' + cBotV + '"/></linearGradient>' +
+      '<linearGradient id="' + gDomeV + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp((isV51Glass ? 0.62 : (isDkV ? 0.16 : 0.45)) * glossGK, 0, 0.96)) + '"/>' +
+        '<stop offset="55%" stop-color="#ffffff" stop-opacity="' + f2(clamp((isV51Glass ? 0.18 : 0.08) * glossGK, 0, 0.55)) + '"/>' +
+        '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
+    );
+    if (isTiV) {
+      defs.push(
+        '<pattern id="' + pTiV + '" width="120" height="5" patternUnits="userSpaceOnUse">' +
+          '<line x1="0" y1="1" x2="120" y2="1" stroke="#ffffff" stroke-opacity="' + (isDkV ? '0.045' : '0.09') + '" stroke-width="0.8"/>' +
+          '<line x1="0" y1="3.5" x2="120" y2="3.5" stroke="#000000" stroke-opacity="' + (isDkV ? '0.12' : '0.045') + '" stroke-width="0.8"/>' +
+        '</pattern>'
+      );
+    }
+    const dIn1 = isFullGlass ? boxOutlinePath(W, H, R, 2.6, isChamfer, SH) : gPath;
+    const dIn2 = isFullGlass ? boxOutlinePath(W, H, R, 6.2, isChamfer, SH) : gPath;
+    const dInTi = isFullGlass ? boxOutlinePath(W, H, R, 3.4, isChamfer, SH) : gPath;
+    const domeH = clamp(gh * (isV51Glass ? 0.40 : 0.31), 24, 140);
+    const waveY1 = gy + gh * 0.86, waveY2 = gy + gh * 0.91;
+    const silkWavesXml = isMS ? (
+      '<path d="M ' + f2(gx - 2) + ' ' + f2(waveY1) + ' C ' + f2(gx + gw * 0.24) + ' ' + f2(gy + gh * 0.79) + ', ' + f2(gx + gw * 0.52) + ' ' + f2(gy + gh * 0.95) + ', ' + f2(gx + gw * 0.78) + ' ' + f2(waveY1) + ' C ' + f2(gx + gw * 0.90) + ' ' + f2(gy + gh * 0.82) + ', ' + f2(gx + gw * 0.97) + ' ' + f2(gy + gh * 0.87) + ', ' + f2(gx + gw + 2) + ' ' + f2(gy + gh * 0.85) + ' L ' + f2(gx + gw + 2) + ' ' + f2(gy + gh + 4) + ' L ' + f2(gx - 2) + ' ' + f2(gy + gh + 4) + ' Z" fill="#ffffff" fill-opacity="' + f2(clamp(0.22 * glossGK, 0, 0.65)) + '"/>' +
+      '<path d="M ' + f2(gx - 2) + ' ' + f2(waveY2) + ' C ' + f2(gx + gw * 0.30) + ' ' + f2(gy + gh * 0.98) + ', ' + f2(gx + gw * 0.60) + ' ' + f2(gy + gh * 0.82) + ', ' + f2(gx + gw + 2) + ' ' + f2(waveY2) + ' L ' + f2(gx + gw + 2) + ' ' + f2(gy + gh + 4) + ' L ' + f2(gx - 2) + ' ' + f2(gy + gh + 4) + ' Z" fill="' + mix(cBotV, '#090612', 0.35) + '" fill-opacity="' + f2(clamp(0.18 * depthGK, 0, 0.6)) + '"/>'
+    ) : '';
+    const el1Cx = gx + clamp(R * 0.78, 22, gw * 0.16), el1Cy = gy + clamp(R * 0.68, 18, gh * 0.22);
+    const el2Cx = gx + gw - clamp(R * 0.66, 18, gw * 0.14), el2Cy = gy + clamp(R * 0.74, 20, gh * 0.24);
+    const kEl = clamp(minDim / 198, 0.55, 1.45);
+    const ultraGlintsXml = (isU && GT.sparkleOn !== false) ? (
+      '<ellipse cx="' + f2(el1Cx) + '" cy="' + f2(el1Cy) + '" rx="' + f2(12.2 * kEl) + '" ry="' + f2(5.0 * kEl) + '" transform="rotate(-32 ' + f2(el1Cx) + ' ' + f2(el1Cy) + ')" fill="#ffffff" fill-opacity="' + f2(clamp(0.94 * glossGK, 0, 1)) + '"/>' +
+      '<ellipse cx="' + f2(el2Cx) + '" cy="' + f2(el2Cy) + '" rx="' + f2(5.6 * kEl) + '" ry="' + f2(2.8 * kEl) + '" transform="rotate(25 ' + f2(el2Cx) + ' ' + f2(el2Cy) + ')" fill="#ffffff" fill-opacity="' + f2(clamp(0.86 * glossGK, 0, 1)) + '"/>'
+    ) : '';
+    gLayers =
+      '<path fill="url(#' + gBodyId + ')" d="' + gPath + '"/>' +
+      '<g clip-path="url(#' + gClip + ')">' +
+        (isTiV ? '<rect x="' + f2(gx) + '" y="' + f2(gy) + '" width="' + f2(gw) + '" height="' + f2(gh) + '" fill="url(#' + pTiV + ')"/>' : '') +
+        '<rect x="' + f2(gx + 10) + '" y="' + f2(gy + 5) + '" width="' + f2(Math.max(16, gw - 20)) + '" height="' + f2(domeH) + '" rx="' + f2(Math.max(10, R * 0.75)) + '" fill="url(#' + gDomeV + ')" filter="url(#' + fSoftGlId + ')"/>' +
+        silkWavesXml +
+        (isV51Glass ? (
+          '<path fill="none" stroke="' + cBorderV + '" stroke-opacity="' + f2(clamp(0.36 * depthGK, 0, 0.85)) + '" stroke-width="2.4" d="' + dIn1 + '"/>' +
+          '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.55 * glossGK, 0, 0.95)) + '" stroke-width="1.75" d="' + dIn2 + '"/>' +
+          ultraGlintsXml
+        ) : (
+          '<path fill="none" stroke="' + cRimV + '" stroke-opacity="' + f2(clamp((isDkV ? 0.26 : 0.65) * glossGK, 0, 0.92)) + '" stroke-width="1.5" d="' + dInTi + '"/>'
+        )) +
+      '</g>' +
+      '<path fill="none" stroke="' + cBorderV + '" stroke-width="' + (isTiV ? '2.1' : '1.6') + '" d="' + gPath + '"/>';
+  } else if (gModel === 'softMatteLight' || gModel === 'softMatteDeep') {
     const isDeepM = gModel === 'softMatteDeep';
     const cMatRim = mix(gc2, _lumG > 0.35 ? (isDeepM ? '#585660' : '#7c7a84') : '#040507', clamp((isDeepM ? 0.56 : 0.36) * depthGK, 0, 0.92));
     const gMatCrn = id('ggl-mcrn');
@@ -10155,6 +10531,425 @@ if (isFrostOn) {
   '</g>';
 }
 
+// =========================================================================
+// V51: SMUGA AKTYWNOŚCI 45°, POZIOMY PASEK STANU LED, PASEK POSTĘPU & W TOKU
+// =========================================================================
+let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51ProgressBarXml = '', v51WtokuBadgeXml = '';
+{
+  const RP_chk = opts.readyPngOv || design.readyPng || {};
+  const isRpMode = Boolean(RP_chk && RP_chk.on && RP_chk.uri);
+  const vBox = (isFullGlass || isRpMode) ? { x: ox0, y: oy0, w: W, h: H } : pBox;
+  const vClipId = (isFullGlass || isRpMode) ? id('cglass') : id('cplate');
+
+  // 1. SMUGA AKTYWNOŚCI 45° (Osobna Prędkość durationSec + Częstotliwość pauseSec)
+  const SW = design.sweep45 || {};
+  if (SW.on) {
+    const swObj = resolveV51SweepObj(SW);
+    const diag = Math.hypot(vBox.w, vBox.h);
+    const bandW = Math.max(20, diag * (clamp(num(SW.widthPct, 36), 12, 65) / 100) * 0.86);
+    const bandH = diag * 1.98;
+    const halfW = bandW * 0.5, halfH = bandH * 0.5;
+    const opK = clamp(num(SW.opacityPct, 68) / 100, 0.08, 1.0);
+    const blurPx = clamp(num(SW.blurPx, 4), 0, 24) * (vBox.w < 250 ? 0.68 : 1.0);
+    const cols = swObj.colors;
+    const fSwBlur = id('v51-swb'), gSwMain = id('v51-swg'), gSwCore = id('v51-swc');
+
+    if (blurPx > 0.15) {
+      defs.push('<filter id="' + fSwBlur + '" x="-65%" y="-25%" width="230%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(blurPx) + '"/></filter>');
+    }
+    if (swObj.mode === 'shadowGlint') {
+      defs.push(
+        '<linearGradient id="' + gSwMain + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="#070b14" stop-opacity="0"/>' +
+          '<stop offset="28%" stop-color="#070b14" stop-opacity="' + f2(0.50 * opK) + '"/>' +
+          '<stop offset="52%" stop-color="#070b14" stop-opacity="' + f2(0.16 * opK) + '"/>' +
+          '<stop offset="74%" stop-color="#ffffff" stop-opacity="' + f2(0.78 * opK) + '"/>' +
+          '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
+      );
+    } else {
+      const isCut = SW.shape === 'glassCut';
+      const padP = isCut ? 6 : 16, spanP = 100 - padP * 2;
+      const stps = cols.map((c, idx) => {
+        const pct = (padP + (idx / Math.max(1, cols.length - 1)) * spanP).toFixed(1);
+        const bell = isCut ? 0.96 : (0.65 + 0.35 * Math.sin((idx / Math.max(1, cols.length - 1)) * Math.PI));
+        const alpha = ((swObj.mode === 'shadowOnly' ? 0.52 : 0.92) * opK * bell).toFixed(3);
+        return '<stop offset="' + pct + '%" stop-color="' + c + '" stop-opacity="' + alpha + '"/>';
+      }).join('');
+      defs.push('<linearGradient id="' + gSwMain + '" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="' + cols[0] + '" stop-opacity="0"/>' + stps + '<stop offset="100%" stop-color="' + cols[cols.length - 1] + '" stop-opacity="0"/></linearGradient>');
+    }
+    const coreCol = swObj.mode === 'shadowOnly' ? '#04060d' : (swObj.core || '#ffffff');
+    const coreAlpha = ((swObj.mode === 'shadowOnly' ? 0.36 : 0.84) * opK).toFixed(3);
+    defs.push('<linearGradient id="' + gSwCore + '" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="' + coreCol + '" stop-opacity="0"/><stop offset="50%" stop-color="' + coreCol + '" stop-opacity="' + coreAlpha + '"/><stop offset="100%" stop-color="' + coreCol + '" stop-opacity="0"/></linearGradient>');
+
+    let swRects = '';
+    const shp = SW.shape || 'prismCore';
+    if (shp === 'twin') {
+      const w1 = bandW * 0.62, w2 = Math.max(6, bandW * 0.22), gapS = Math.max(7, bandW * 0.15);
+      swRects =
+        '<rect x="' + f2(-halfW) + '" y="' + f2(-halfH) + '" width="' + f2(w1) + '" height="' + f2(bandH) + '" fill="url(#' + gSwMain + ')"/>' +
+        '<rect x="' + f2(-halfW + w1 + gapS) + '" y="' + f2(-halfH) + '" width="' + f2(w2) + '" height="' + f2(bandH) + '" fill="url(#' + gSwMain + ')"/>' +
+        '<rect x="' + f2(-halfW + w1 + gapS + w2 * 0.26) + '" y="' + f2(-halfH) + '" width="' + f2(w2 * 0.48) + '" height="' + f2(bandH) + '" fill="url(#' + gSwCore + ')"/>';
+    } else if (shp === 'prismCore') {
+      const cw = Math.max(6, bandW * 0.25);
+      swRects =
+        '<rect x="' + f2(-halfW) + '" y="' + f2(-halfH) + '" width="' + f2(bandW) + '" height="' + f2(bandH) + '" fill="url(#' + gSwMain + ')"/>' +
+        '<rect x="' + f2(-cw * 0.5) + '" y="' + f2(-halfH) + '" width="' + f2(cw) + '" height="' + f2(bandH) + '" fill="url(#' + gSwCore + ')"/>';
+    } else if (shp === 'glassCut') {
+      const edgeW = Math.max(1.8, bandW * 0.05);
+      swRects =
+        '<rect x="' + f2(-halfW) + '" y="' + f2(-halfH) + '" width="' + f2(bandW) + '" height="' + f2(bandH) + '" fill="url(#' + gSwMain + ')"/>' +
+        '<rect x="' + f2(halfW * 0.80) + '" y="' + f2(-halfH) + '" width="' + f2(edgeW) + '" height="' + f2(bandH) + '" fill="' + coreCol + '" fill-opacity="' + f2(0.68 * opK) + '"/>';
+    } else {
+      swRects = '<rect x="' + f2(-halfW) + '" y="' + f2(-halfH) + '" width="' + f2(bandW) + '" height="' + f2(bandH) + '" fill="url(#' + gSwMain + ')"/>';
+    }
+
+    const swCx = vBox.x + vBox.w * 0.5, swCy = vBox.y + vBox.h * 0.5;
+    const swRot = -num(SW.angle, 45);
+    const swSpan = diag * 0.66 + halfW + 22;
+    const fltA = blurPx > 0.15 ? (' filter="url(#' + fSwBlur + ')"') : '';
+    const bldA = (SW.blend && SW.blend !== 'normal') ? (' style="mix-blend-mode:' + esc(SW.blend) + ';"') : '';
+
+    let swAnimCls = '', swStaticOp = '';
+    if (SW.parked) {
+      swStaticOp = ' opacity="1"';
+    } else if (opts.noAnim) {
+      swStaticOp = ' opacity="0.76"';
+    } else {
+      const durS = clamp(num(SW.durationSec, 1.30), 0.20, 6.0);
+      const pauseS = clamp(num(SW.pauseSec, 1.50), 0, 15.0);
+      const totS = durS + pauseS;
+      const actPct = (durS / totS) * 100;
+      const kfSw = id('kf-v51sw'), clsSw = id('cl-v51sw');
+      const samples = [0, 0.08, 0.16, 0.25, 0.36, 0.50, 0.64, 0.75, 0.84, 0.92, 1.0];
+      let kfSteps = '';
+      samples.forEach(u => {
+        const p = (u * actPct).toFixed(2);
+        const ease = u < 0.5 ? (2 * u * u) : (1 - Math.pow(-2 * u + 2, 2) / 2);
+        const tx = -swSpan + ease * (2 * swSpan);
+        const fd = u < 0.10 ? (u / 0.10) : (u > 0.88 ? ((1 - u) / 0.12) : 1);
+        kfSteps += p + '%{transform:translate(' + f2(tx) + 'px,0px);opacity:' + f2(clamp(fd, 0, 1)) + ';}';
+      });
+      if (pauseS > 0.015) {
+        const pOff = Math.min(99.95, actPct + 0.04).toFixed(2);
+        kfSteps += pOff + '%,100%{transform:translate(' + f2(swSpan) + 'px,0px);opacity:0;}';
+      }
+      const phFrac = clamp((opts.sweepPhaseOv !== undefined ? opts.sweepPhaseOv : num(SW.phasePct, 0)) / 100, 0, 0.99);
+      const elap = (((performance.now() - SWEEP_T0) / 1000) + phFrac * totS) % totS;
+      animStyle += '@keyframes ' + kfSw + '{' + kfSteps + '}.' + clsSw + '{animation:' + kfSw + ' ' + totS.toFixed(3) + 's linear -' + elap.toFixed(3) + 's infinite;}';
+      swAnimCls = ' class="' + clsSw + '"';
+    }
+
+    const swXml = '<g clip-path="url(#' + vClipId + ')" pointer-events="none">' +
+      '<g' + bldA + ' transform="translate(' + f2(swCx) + ',' + f2(swCy) + ') rotate(' + f2(swRot) + ')">' +
+        '<g' + swAnimCls + swStaticOp + fltA + '>' + swRects + '</g>' +
+      '</g></g>';
+
+    if (SW.zOrder === 'underText') v51SweepUnderXml = swXml;
+    else v51SweepOverXml = swXml;
+  }
+
+  // 2. POZIOMY PASEK STANU LED (WŁ/WYŁ, Wysokość Y 6-92%, 4 Tryby)
+  const SL = design.statusLine || {};
+  if (SL.on) {
+    const slH = clamp(num(SL.heightPx, 8), 3, 26);
+    const slW = Math.max(24, (vBox.w - 14) * (clamp(num(SL.widthPct, 78), 25, 96) / 100));
+    const maxShiftX = Math.max(0, (vBox.w - slW) * 0.5 - 3);
+    const slX = vBox.x + (vBox.w - slW) * 0.5 + clamp(num(SL.xOffPx, 0), -maxShiftX - 40, maxShiftX + 40);
+    const minSlY = vBox.y + 5;
+    const maxSlY = Math.max(minSlY, vBox.y + vBox.h - slH - 5);
+    const normSlY = (clamp(num(SL.yPct, 90), 6, 92) - 6) / (92 - 6);
+    const slY = minSlY + normSlY * (maxSlY - minSlY);
+    const slRx = slH * 0.5;
+
+    let slCols = ['#ec4899', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#a855f7'];
+    const cSrc = SL.colorSource || 'bar';
+    if (cSrc === 'custom3') {
+      slCols = [SL.hex1 || '#ff7eb9', SL.hex2 || '#fde047', SL.hex3 || '#38bdf8'];
+    } else if (cSrc === 'sweep') {
+      slCols = resolveV51SweepObj(design.sweep45).colors.slice();
+    } else if (cSrc === 'led') {
+      slCols = [rawLed, mix(rawLed, '#ffffff', 0.58), mix(rawLed, '#38bdf8', 0.36), rawLed];
+    } else {
+      const bp = resolveV51BarObj(design.progressBar).stops.slice(0, -1).map(s => s.c);
+      if (bp.length >= 3) slCols = bp;
+    }
+
+    const cSlClip = id('v51-slc');
+    defs.push('<clipPath id="' + cSlClip + '"><rect x="' + f2(slX) + '" y="' + f2(slY) + '" width="' + f2(slW) + '" height="' + f2(slH) + '" rx="' + f2(slRx) + '"/></clipPath>');
+
+    const slMode = SL.mode || 'leds';
+    let slPeriod = 180, slFillPaint = '', slExtraOver = '';
+    if (slMode === 'leds') {
+      const cell = Math.max(18, Math.round(slH * 3.0));
+      slPeriod = cell * slCols.length;
+      const pillW = cell * 0.62, pillH = Math.max(2.2, slH * 0.68);
+      const py = (slH - pillH) * 0.5, coreH = Math.max(1.1, pillH * 0.36);
+      const pLeds = id('v51-slp');
+      const itemsXml = slCols.map((c, idx) => {
+        const lx = idx * cell + (cell - pillW) * 0.5;
+        return '<rect x="' + f2(lx - 1.3) + '" y="' + f2(py - 0.9) + '" width="' + f2(pillW + 2.6) + '" height="' + f2(pillH + 1.8) + '" rx="' + f2((pillH + 1.8) * 0.5) + '" fill="' + c + '" fill-opacity="0.38"/>' +
+          '<rect x="' + f2(lx) + '" y="' + f2(py) + '" width="' + f2(pillW) + '" height="' + f2(pillH) + '" rx="' + f2(pillH * 0.5) + '" fill="' + c + '"/>' +
+          '<rect x="' + f2(lx + pillW * 0.16) + '" y="' + f2(py + pillH * 0.18) + '" width="' + f2(pillW * 0.68) + '" height="' + f2(coreH) + '" rx="' + f2(coreH * 0.5) + '" fill="#ffffff" fill-opacity="0.90"/>';
+      }).join('');
+      defs.push('<pattern id="' + pLeds + '" x="' + f2(slX) + '" y="' + f2(slY) + '" width="' + slPeriod + '" height="' + f2(slH) + '" patternUnits="userSpaceOnUse">' + itemsXml + '</pattern>');
+      slFillPaint = 'url(#' + pLeds + ')';
+    } else if (slMode === 'comet') {
+      slPeriod = Math.max(120, Math.round(slW * 1.15));
+      const c1 = slCols[0], c2 = slCols[1] || c1, c3 = slCols[2] || c2;
+      const gCm = id('v51-slg');
+      defs.push(
+        '<linearGradient id="' + gCm + '" gradientUnits="userSpaceOnUse" x1="' + f2(slX) + '" y1="0" x2="' + f2(slX + slPeriod) + '" y2="0" spreadMethod="repeat">' +
+          '<stop offset="0%" stop-color="' + c1 + '" stop-opacity="0.06"/>' +
+          '<stop offset="40%" stop-color="' + c1 + '" stop-opacity="0.15"/>' +
+          '<stop offset="70%" stop-color="' + c3 + '" stop-opacity="0.82"/>' +
+          '<stop offset="84%" stop-color="' + c2 + '" stop-opacity="1"/>' +
+          '<stop offset="89%" stop-color="#ffffff" stop-opacity="1"/>' +
+          '<stop offset="94%" stop-color="' + c2 + '" stop-opacity="0.22"/>' +
+          '<stop offset="100%" stop-color="' + c1 + '" stop-opacity="0.06"/></linearGradient>'
+      );
+      slFillPaint = 'url(#' + gCm + ')';
+    } else if (slMode === 'microTube') {
+      slPeriod = 50; // (10^2 + 20^2) / 10 = 50 exact integer X-period!
+      const gMt = id('v51-slg');
+      const stps = slCols.concat([slCols[0]]).map((c, i, a) => '<stop offset="' + Math.round((i / (a.length - 1)) * 100) + '%" stop-color="' + c + '"/>').join('');
+      defs.push('<linearGradient id="' + gMt + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="10" y2="20" spreadMethod="repeat">' + stps + '</linearGradient>');
+      slFillPaint = 'url(#' + gMt + ')';
+      slExtraOver = '<rect x="' + f2(slX + 2) + '" y="' + f2(slY + slH * 0.16) + '" width="' + f2(Math.max(4, slW - 4)) + '" height="' + f2(Math.max(1, slH * 0.22)) + '" rx="1" fill="#ffffff" fill-opacity="0.75"/>';
+    } else {
+      slPeriod = 190;
+      const gGr = id('v51-slg');
+      const stps = slCols.concat([slCols[0]]).map((c, i, a) => '<stop offset="' + Math.round((i / (a.length - 1)) * 100) + '%" stop-color="' + c + '"/>').join('');
+      defs.push('<linearGradient id="' + gGr + '" gradientUnits="userSpaceOnUse" x1="' + f2(slX) + '" y1="0" x2="' + f2(slX + slPeriod) + '" y2="0" spreadMethod="repeat">' + stps + '</linearGradient>');
+      slFillPaint = 'url(#' + gGr + ')';
+      slExtraOver = '<rect x="' + f2(slX) + '" y="' + f2(slY) + '" width="' + f2(slW) + '" height="' + f2(slH * 0.35) + '" fill="#ffffff" fill-opacity="0.24"/>';
+    }
+
+    let slFlowCls = '';
+    const slSpd = num(SL.speedSec, 1.85);
+    if (!opts.noAnim && slSpd > 0.05) {
+      const kfSl = id('kf-v51sl'), clSl = id('cl-v51sl');
+      const dSl = -(((performance.now() - APP_T0) / 1000) % slSpd).toFixed(3) + 's';
+      animStyle += '@keyframes ' + kfSl + '{from{transform:translate(0px,0px);}to{transform:translate(' + slPeriod + 'px,0px);}}.' + clSl + '{animation:' + kfSl + ' ' + slSpd.toFixed(2) + 's linear ' + dSl + ' infinite;}';
+      slFlowCls = ' class="' + clSl + '"';
+    }
+
+    const trOp = clamp(num(SL.troughPct, 42), 0, 85) / 100;
+    v51StatusLineXml = '<g clip-path="url(#' + vClipId + ')" pointer-events="none">' +
+      (trOp > 0.005 ? '<rect x="' + f2(slX - 1) + '" y="' + f2(slY - 1) + '" width="' + f2(slW + 2) + '" height="' + f2(slH + 2) + '" rx="' + f2(slRx + 1) + '" fill="#060912" fill-opacity="' + f2(trOp) + '" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.8"/>' : '') +
+      '<g clip-path="url(#' + cSlClip + ')">' +
+        '<g' + slFlowCls + '><rect x="' + f2(slX - slPeriod) + '" y="' + f2(slY) + '" width="' + f2(slW + slPeriod * 2) + '" height="' + f2(slH) + '" fill="' + slFillPaint + '"/></g>' +
+        slExtraOver +
+      '</g></g>';
+
+    if (trackBounds) {
+      stageHits.statusLine = {
+        id: 'statusLine', cx: slX + slW * 0.5, cy: slY + slH * 0.5,
+        w: Math.max(36, slW), h: Math.max(18, slH + 8), rot: 0, canRot: false,
+        vBoxY: vBox.y, vBoxH: vBox.h, slH: slH,
+        label: '💡 Pasek Stanu LED',
+        meta: 'Y:' + Math.round(num(SL.yPct, 90)) + '% • ' + Math.round(num(SL.widthPct, 78)) + '%'
+      };
+    }
+  }
+
+  // 3. GŁÓWNY WKLĘSŁY ROWEK POSTĘPU + RURKA/GRADIENT + KULKA + LICZNIK
+  const PB = design.progressBar || {};
+  if (PB.on) {
+    const pct = clamp(num(PB.pct, 68), 0, 100);
+    const barPal = resolveV51BarObj(PB);
+    const barFin = opts.barFinishOv || PB.barFinish || 'glossy';
+    const dotObj = resolveV51DotObj(PB);
+    const gh = clamp(num(PB.heightPx, 42), 16, Math.max(20, vBox.h - 24));
+    const gw = clamp(vBox.w * (clamp(num(PB.widthPct, 60), 22, 94) / 100), 56, Math.max(60, vBox.w - 16));
+    const gx = CX - gw * 0.5 + num(PB.ox, 0);
+    const minGy = vBox.y + 12;
+    const maxGy = Math.max(minGy, vBox.y + vBox.h - gh - 10);
+    const normGy = (clamp(num(PB.yPct, 65), 15, 88) - 15) / (88 - 15);
+    const gy = minGy + normGy * (maxGy - minGy);
+    const grx = gh * 0.5, gcy = gy + grx;
+    const dotR = gh * 0.543;
+
+    // Derive groove 3D shading from active tile base
+    let tMidHex = isGlassOn ? (GT.hex || '#d2aef6') : basePlateCol;
+    const rgbTm = hexToRgb(tMidHex);
+    const isDkTile = (0.299 * rgbTm.r + 0.587 * rgbTm.g + 0.114 * rgbTm.b) / 255 < 0.38;
+    const gShadHex = (isGlassOn && GT.gShadow) ? GT.gShadow : mix(tMidHex, '#06080e', isDkTile ? 0.58 : 0.32);
+    const gMidHex  = (isGlassOn && GT.gMid)    ? GT.gMid    : mix(tMidHex, '#0f172a', isDkTile ? 0.22 : 0.08);
+    const gLgtHex  = (isGlassOn && GT.gLight)  ? GT.gLight  : mix(tMidHex, '#ffffff', isDkTile ? 0.14 : 0.44);
+
+    const padB = 1.5;
+    const tubeX = gx + padB, tubeY = gy + padB;
+    const tubeMaxW = Math.max(8, gw - padB * 2), tubeH = Math.max(6, gh - padB * 2), tubeR = tubeH * 0.5;
+    const minCx = gx + grx, maxCx = Math.max(minCx + 1, gx + gw - grx);
+    const ballCx = minCx + (pct / 100) * (maxCx - minCx);
+    const tubeW = PB.dotFinish === 'none' ? ((pct / 100) * tubeMaxW) : Math.max(0, ballCx - tubeX);
+
+    const isCleanB = (PB.barMode || 'clean') === 'clean';
+    const pbPeriod = isCleanB ? 340 : 112; // (13.104^2 + 35.9994^2) / 13.104 = 112.000 exact!
+    const gradVec = isCleanB
+      ? ('x1="' + f2(tubeX) + '" y1="0" x2="' + f2(tubeX + 340) + '" y2="0"')
+      : 'x1="0" y1="0" x2="13.104" y2="35.9994"';
+    const barStopsXml = barPal.stops.map(s => '<stop offset="' + s.o + '" stop-color="' + s.c + '"/>').join('');
+
+    const cGrvClip = id('v51-pbgc'), cBarClip = id('v51-pbbc'), fGrvAo = id('v51-pbgao'), fDotSh = id('v51-pbdsh');
+    const gGrvBg = id('v51-pbgbg'), gGrvStr = id('v51-pbgst'), gBarFl = id('v51-pbbfl'), gBarCt = id('v51-pbbct');
+    const gDotFl = id('v51-pbdf'), gDotMr = id('v51-pbdmr');
+
+    defs.push(
+      '<clipPath id="' + cGrvClip + '"><rect x="' + f2(gx) + '" y="' + f2(gy) + '" width="' + f2(gw) + '" height="' + f2(gh) + '" rx="' + f2(grx) + '"/></clipPath>' +
+      '<clipPath id="' + cBarClip + '"><rect data-pb-bclip="1" x="' + f2(tubeX) + '" y="' + f2(tubeY) + '" width="' + f2(tubeW) + '" height="' + f2(tubeH) + '" rx="' + f2(tubeR) + '"/></clipPath>' +
+      '<filter id="' + fGrvAo + '" x="-10%" y="-35%" width="120%" height="185%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.5"/></filter>' +
+      '<filter id="' + fDotSh + '" x="-45%" y="-40%" width="190%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="2.5" stdDeviation="2.8" flood-color="' + dotObj.shadow + '" flood-opacity="0.35"/></filter>' +
+      '<linearGradient id="' + gGrvBg + '" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="' + gShadHex + '"/><stop offset="46%" stop-color="' + gMidHex + '"/><stop offset="100%" stop-color="' + gLgtHex + '"/></linearGradient>' +
+      '<linearGradient id="' + gGrvStr + '" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="' + gShadHex + '" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffffff" stop-opacity="' + (isDkTile ? '0.26' : '0.78') + '"/></linearGradient>' +
+      '<linearGradient id="' + gBarFl + '" gradientUnits="userSpaceOnUse" ' + gradVec + ' spreadMethod="repeat">' + barStopsXml + '</linearGradient>' +
+      (barFin === 'glossy'
+        ? '<linearGradient id="' + gBarCt + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="' + barPal.topRim + '" stop-opacity="' + (isCleanB ? '0.44' : '0.75') + '"/><stop offset="17%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="34%" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="88%" stop-color="#ffffff" stop-opacity="0.42"/><stop offset="100%" stop-color="' + barPal.botRim + '" stop-opacity="0.44"/></linearGradient>'
+        : '<linearGradient id="' + gBarCt + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/><stop offset="42%" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="100%" stop-color="' + barPal.botRim + '" stop-opacity="0.24"/></linearGradient>') +
+      '<linearGradient id="' + gDotFl + '" x1="42%" y1="0%" x2="58%" y2="100%"><stop offset="0%" stop-color="' + dotObj.top + '"/><stop offset="52%" stop-color="' + dotObj.mid + '"/><stop offset="100%" stop-color="' + dotObj.bot + '"/></linearGradient>' +
+      '<linearGradient id="' + gDotMr + '" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="100%" stop-color="#000000" stop-opacity="0.22"/></linearGradient>'
+    );
+
+    let pbFlowCls = '';
+    const pbSpd = num(PB.speedSec, 2.2);
+    if (!opts.noAnim && pbSpd > 0.05) {
+      const kfPb = id('kf-v51pb'), clPb = id('cl-v51pb');
+      const dPb = -(((performance.now() - APP_T0) / 1000) % pbSpd).toFixed(3) + 's';
+      animStyle += '@keyframes ' + kfPb + '{from{transform:translate(0px,0px);}to{transform:translate(' + pbPeriod + 'px,0px);}}.' + clPb + '{animation:' + kfPb + ' ' + pbSpd.toFixed(2) + 's linear ' + dPb + ' infinite;}';
+      pbFlowCls = ' class="' + clPb + '"';
+    }
+
+    const tubeLaserXml = barFin === 'glossy'
+      ? '<rect x="' + f2(tubeX + 4) + '" y="' + f2(tubeY + tubeH * 0.165) + '" width="' + f2(Math.max(2, tubeMaxW - 8)) + '" height="' + f2(tubeH * 0.11) + '" rx="2.2" fill="#ffffff" fill-opacity="0.88"/>'
+      : '';
+
+    let counterXml = '';
+    if (PB.counterOn) {
+      const totU = Math.max(1, Math.round(num(PB.totalUnits, 19)));
+      const doneU = Math.round((pct / 100) * totU);
+      const cPillW = clamp(gh * 3.55, 118, 162), cPillH = clamp(gh * 0.90, 28, 42);
+      const cPillX = gx + gw + 14;
+      const cPillY = gcy - cPillH * 0.5;
+      const cTxtMain = isDkTile ? '#f8fafc' : '#181e2e';
+      const cPillFill = isDkTile ? 'rgba(255,255,255,0.11)' : 'rgba(255,255,255,0.56)';
+      const cPillStr = isDkTile ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.86)';
+      counterXml = '<g pointer-events="none">' +
+        '<rect x="' + f2(cPillX) + '" y="' + f2(cPillY) + '" width="' + f2(cPillW) + '" height="' + f2(cPillH) + '" rx="' + f2(cPillH * 0.5) + '" fill="' + cPillFill + '" stroke="' + cPillStr + '" stroke-width="1.3"/>' +
+        '<text data-pb-counter="1" x="' + f2(cPillX + cPillW * 0.5) + '" y="' + f2(gcy + cPillH * 0.13) + '" text-anchor="middle" fill="' + cTxtMain + '" font-family="'JetBrains Mono',monospace" font-size="' + f2(clamp(cPillH * 0.34, 10, 15)) + '" font-weight="800">' + doneU + ' / ' + totU + ' gotowe</text>' +
+      '</g>';
+    }
+
+    const kSc = dotR / 22.8;
+    const knobXml = PB.dotFinish !== 'none' ? (
+      '<g data-pb-knob="1" class="v51-pb-knob" transform="translate(' + f2(ballCx) + ',' + f2(gcy) + ')" filter="url(#' + fDotSh + ')">' +
+        '<circle cx="0" cy="0" r="' + f2(dotR) + '" fill="url(#' + gDotFl + ')" stroke="' + dotObj.border + '" stroke-width="' + (PB.dotFinish === 'matte' ? '1.55' : '1.35') + '"/>' +
+        (PB.dotFinish === 'matte'
+          ? '<circle cx="0" cy="0" r="' + f2(Math.max(1, dotR - 1.3)) + '" fill="none" stroke="url(#' + gDotMr + ')" stroke-width="1.8"/>'
+          : ('<circle cx="0" cy="0" r="' + f2(dotR * 0.91) + '" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4"/>' +
+             (dotObj.glint === 'double'
+               ? ('<ellipse cx="' + f2(-dotR * 0.56) + '" cy="' + f2(-dotR * 0.62) + '" rx="' + f2(3.7 * kSc) + '" ry="' + f2(1.95 * kSc) + '" transform="rotate(-38 ' + f2(-dotR * 0.56) + ' ' + f2(-dotR * 0.62) + ')" fill="#ffffff" fill-opacity="0.95"/>' +
+                  '<ellipse cx="' + f2(dotR * 0.60) + '" cy="' + f2(-dotR * 0.60) + '" rx="' + f2(2.1 * kSc) + '" ry="' + f2(1.15 * kSc) + '" transform="rotate(38 ' + f2(dotR * 0.60) + ' ' + f2(-dotR * 0.60) + ')" fill="#ffffff" fill-opacity="0.80"/>')
+               : (dotObj.glint === 'single'
+                   ? '<ellipse cx="' + f2(-dotR * 0.46) + '" cy="' + f2(-dotR * 0.58) + '" rx="' + f2(4.7 * kSc) + '" ry="' + f2(2.6 * kSc) + '" transform="rotate(-34 ' + f2(-dotR * 0.46) + ' ' + f2(-dotR * 0.58) + ')" fill="#ffffff" fill-opacity="0.94"/>'
+                   : '')))) +
+      '</g>'
+    ) : '';
+
+    v51ProgressBarXml =
+      '<g id="' + id('v51-pbar') + '">' +
+        '<rect x="' + f2(gx) + '" y="' + f2(gy) + '" width="' + f2(gw) + '" height="' + f2(gh) + '" rx="' + f2(grx) + '" fill="url(#' + gGrvBg + ')"/>' +
+        '<g clip-path="url(#' + cGrvClip + ')" pointer-events="none">' +
+          '<rect x="' + f2(gx - 2) + '" y="' + f2(gy + 2.5) + '" width="' + f2(gw + 4) + '" height="' + f2(gh + 6) + '" rx="' + f2(grx) + '" fill="none" stroke="' + gShadHex + '" stroke-opacity="' + (isDkTile ? '0.88' : '0.68') + '" stroke-width="6" filter="url(#' + fGrvAo + ')"/>' +
+        '</g>' +
+        '<rect x="' + f2(gx) + '" y="' + f2(gy) + '" width="' + f2(gw) + '" height="' + f2(gh) + '" rx="' + f2(grx) + '" fill="none" stroke="url(#' + gGrvStr + ')" stroke-width="1.3" pointer-events="none"/>' +
+        '<g clip-path="url(#' + cGrvClip + ')" pointer-events="none">' +
+          '<g data-pb-twrap="1" clip-path="url(#' + cBarClip + ')" style="display:' + (tubeW < 1 ? 'none' : 'inline') + ';">' +
+            '<g' + pbFlowCls + '><rect x="' + f2(tubeX - pbPeriod) + '" y="' + f2(tubeY) + '" width="' + f2(tubeMaxW + pbPeriod * 2) + '" height="' + f2(tubeH) + '" fill="url(#' + gBarFl + ')"/></g>' +
+            '<rect x="' + f2(tubeX) + '" y="' + f2(tubeY) + '" width="' + f2(tubeMaxW) + '" height="' + f2(tubeH) + '" fill="url(#' + gBarCt + ')"/>' +
+            tubeLaserXml +
+            '<rect data-pb-trim="1" x="' + f2(tubeX) + '" y="' + f2(tubeY) + '" width="' + f2(tubeW) + '" height="' + f2(tubeH) + '" rx="' + f2(tubeR) + '" fill="none" stroke="#ffffff" stroke-opacity="' + (barFin === 'glossy' ? '0.48' : '0.24') + '" stroke-width="0.95"/>' +
+          '</g>' +
+        '</g>' +
+        (trackBounds ? '<rect data-pb-track="1" class="v51-pb-track" x="' + f2(gx - 10) + '" y="' + f2(gy - 8) + '" width="' + f2(gw + 20) + '" height="' + f2(gh + 16) + '" rx="' + f2(grx + 6) + '" fill="transparent"/>' : '') +
+        knobXml +
+        counterXml +
+      '</g>';
+
+    if (trackBounds) {
+      stageHits.progressBar = {
+        id: 'progressBar', cx: gx + gw * 0.5, cy: gcy,
+        w: gw, h: Math.max(gh, dotR * 2), rot: 0, canRot: false,
+        minCx: minCx, maxCx: maxCx, tubeX: tubeX, tubeMaxW: tubeMaxW, gcy: gcy,
+        knobCx: ballCx, knobCy: gcy, knobR: Math.max(16, dotR + 5),
+        vBoxY: vBox.y, vBoxH: vBox.h, gh: gh,
+        label: '🎚 Pasek Postępu',
+        meta: Math.round(pct) + '% • Y:' + Math.round(num(PB.yPct, 65)) + '%'
+      };
+    }
+  }
+
+  // 4. KAPSUŁA STATUSU „W TOKU” Z DIODĄ LED RGB
+  const WB = design.wtokuBadge || {};
+  if (WB.on) {
+    const scW = clamp(num(WB.scalePct, 100) / 100, 0.55, 1.75);
+    const labelW = (String(WB.text || 'W TOKU').trim().toUpperCase() || 'W TOKU').slice(0, 16);
+    const bh = 27 * scW;
+    const bw = clamp((44 + labelW.length * 8.2) * scW, 82 * scW, 174 * scW);
+    const crn = WB.corner || 'topRight';
+    let bx = ox0 + W - bw - 18, by = oy0 + 14;
+    if (crn === 'topLeft') { bx = ox0 + 18; by = oy0 + 14; }
+    else if (crn === 'botRight') { bx = ox0 + W - bw - 18; by = oy0 + H - bh - 14; }
+    else if (crn === 'botLeft') { bx = ox0 + 18; by = oy0 + H - bh - 14; }
+    bx += num(WB.ox, 0);
+    by += num(WB.oy, 0);
+    const brx = bh * 0.5;
+    const lcx = bx + bh * 0.54, lcy = by + bh * 0.50, lr = bh * 0.20;
+    const monoMap = { green: '#22c55e', amber: '#f59e0b', sapphire: '#38bdf8' };
+    const isRgb = (WB.ledMode || 'rgb') === 'rgb';
+    const baseCol = monoMap[WB.ledMode] || '#22c55e';
+
+    let wtCoreCls = '', wtHaloCls = '';
+    if (!opts.noAnim) {
+      const kfC = id('kf-v51wtc'), kfH = id('kf-v51wth');
+      const clC = id('cl-v51wtc'), clH = id('cl-v51wth');
+      if (isRgb) {
+        const dRgb = -(((performance.now() - APP_T0) / 1000) % 2.5).toFixed(3) + 's';
+        animStyle +=
+          '@keyframes ' + kfC + '{0%,100%{fill:#22c55e;opacity:1}16%{fill:#06b6d4;opacity:0.45}33%{fill:#3b82f6;opacity:1}50%{fill:#a855f7;opacity:0.45}68%{fill:#ec4899;opacity:1}84%{fill:#f59e0b;opacity:0.48}}' +
+          '@keyframes ' + kfH + '{0%,100%{fill:#22c55e;opacity:0.65}16%{fill:#06b6d4;opacity:0.16}33%{fill:#3b82f6;opacity:0.68}50%{fill:#a855f7;opacity:0.16}68%{fill:#ec4899;opacity:0.72}84%{fill:#f59e0b;opacity:0.18}}' +
+          '.' + clC + '{animation:' + kfC + ' 2.5s linear ' + dRgb + ' infinite;}.' + clH + '{animation:' + kfH + ' 2.5s linear ' + dRgb + ' infinite;}';
+      } else {
+        const dMn = -(((performance.now() - APP_T0) / 1000) % 1.35).toFixed(3) + 's';
+        animStyle +=
+          '@keyframes ' + kfC + '{0%,100%{opacity:1}50%{opacity:0.28}}' +
+          '@keyframes ' + kfH + '{0%,100%{opacity:0.62}50%{opacity:0.10}}' +
+          '.' + clC + '{animation:' + kfC + ' 1.35s ease-in-out ' + dMn + ' infinite;}.' + clH + '{animation:' + kfH + ' 1.35s ease-in-out ' + dMn + ' infinite;}';
+      }
+      wtCoreCls = ' class="' + clC + '"';
+      wtHaloCls = ' class="' + clH + '"';
+    }
+
+    v51WtokuBadgeXml =
+      '<g id="' + id('v51-wtoku') + '" pointer-events="none">' +
+        '<rect x="' + f2(bx) + '" y="' + f2(by + 1.5) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="' + f2(brx) + '" fill="#03060c" fill-opacity="0.36"/>' +
+        '<rect x="' + f2(bx) + '" y="' + f2(by) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="' + f2(brx) + '" fill="#0c1524" fill-opacity="0.90" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.15"/>' +
+        '<circle' + wtHaloCls + ' cx="' + f2(lcx) + '" cy="' + f2(lcy) + '" r="' + f2(lr * 2.05) + '" fill="' + baseCol + '"' + (opts.noAnim ? ' opacity="0.55"' : '') + '/>' +
+        '<circle' + wtCoreCls + ' cx="' + f2(lcx) + '" cy="' + f2(lcy) + '" r="' + f2(lr) + '" fill="' + baseCol + '"/>' +
+        '<circle cx="' + f2(lcx - lr * 0.28) + '" cy="' + f2(lcy - lr * 0.30) + '" r="' + f2(lr * 0.34) + '" fill="#ffffff" fill-opacity="0.90"/>' +
+        '<text x="' + f2(bx + bh * 0.92 + (bw - bh * 1.12) * 0.5) + '" y="' + f2(by + bh * 0.67) + '" text-anchor="middle" fill="#f8fafc" font-family="'Inter',sans-serif" font-size="' + f2(bh * 0.43) + '" font-weight="900" letter-spacing="0.5">' + esc(labelW) + '</text>' +
+      '</g>';
+
+    if (trackBounds) {
+      stageHits.wtokuBadge = {
+        id: 'wtokuBadge', cx: bx + bw * 0.5, cy: by + bh * 0.5,
+        w: bw, h: bh, rot: 0, canRot: false,
+        label: '🟢 ' + labelW,
+        meta: 'X:' + Math.round(num(WB.ox, 0)) + ' Y:' + Math.round(num(WB.oy, 0))
+      };
+    }
+  }
+}
+
 return '<svg xmlns="http://www.w3.org/2000/svg"' + (trackBounds ? ' data-stage-main="1"' : '') + ' viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
 '<defs>' +
 ((fontImport || animStyle) ? '<style>' + fontImport + animStyle + '</style>' : '') +
@@ -10259,6 +11054,11 @@ outerHaloXml +
         : '') +
       '<image id="' + id('readypng-img') + '" href="' + rpHref + '" x="' + f2(rcx - rw * 0.5) + '" y="' + f2(rcy - rh * 0.5) + '" width="' + f2(rw) + '" height="' + f2(rh) + '" preserveAspectRatio="' + parRp + '"' + rpFlt + '/>' +
       rpOverlayTypo +
+      v51StatusLineXml +
+      v51SweepUnderXml +
+      v51SweepOverXml +
+      v51ProgressBarXml +
+      v51WtokuBadgeXml +
       '</g>' + rpGizmo;
   }
 
@@ -10337,16 +11137,21 @@ outerHaloXml +
   return (isFrostOn && frostSubBlurAttr ? ('<g' + frostSubBlurAttr + '>' + ledLayersUnderXml + '</g>') : ledLayersUnderXml) +
     (artIsPopOut ? innerBezelOverXml : '') +
     machineArtUnderXml +
+    v51SweepUnderXml +
     pictoUnderFrostXml +
     typoUnderFrostXml +
     frostedOverlayXml +
     pictoOverFrostXml +
     typoOverFrostXml +
     machineArtOverXml +
+    v51StatusLineXml +
+    v51SweepOverXml +
     ledLayersOverTextXml +
     (!artIsPopOut ? innerBezelOverXml : '') +
     ((!isFullGlass || GT.showLedOnGlass) ? ledXml : '') +
     ledLayersOverFrameXml +
+    v51ProgressBarXml +
+    v51WtokuBadgeXml +
     (() => {
       if (!trackBounds) return '';
       lastStageBounds = stageHits;
@@ -10910,7 +11715,11 @@ plateEdge: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'plate', domIds: ['f
 outerGlow: { tab: 2, sec: 't2_s3', subKey: 't2_s3', subVal: 'outer', domIds: ['fx-target-outerGlow'], label: 'Poświata Zewnętrzna' },
 rimGlow: { tab: 4, sec: 't4_s4', subKey: '', subVal: '', domIds: ['fx-target-rimGlow'], label: 'Kontur 360° Szczeliny' },
 layers: { tab: 2, sec: 't2_s4', subKey: 't2_s4', subVal: 'shape', domIds: ['fx-target-layers', 'fx-target-layers-sh'], label: 'Dodatkowe Kształty LED' },
-snDot: { tab: 5, sec: 't5_s1', subKey: 't5_s1', subVal: 'font', domIds: ['typo-sn-dot-card'], label: 'Diodka LED koło SN' }
+snDot: { tab: 5, sec: 't5_s1', subKey: 't5_s1', subVal: 'font', domIds: ['typo-sn-dot-card'], label: 'Diodka LED koło SN' },
+sweep45: { tab: 2, sec: 't2_s5', subKey: '', subVal: '', domIds: ['sec-t2_s5'], label: 'Smuga Aktywności 45° (Prędkość i Częstotliwość)' },
+statusLine: { tab: 2, sec: 't2_s6', subKey: '', subVal: '', domIds: ['sec-t2_s6'], label: 'Poziomy Pasek Stanu LED (WŁ/WYŁ i Wysokość Y)' },
+progressBar: { tab: 2, sec: 't2_s7', subKey: '', subVal: '', domIds: ['sec-t2_s7'], label: 'Wklęsły Pasek Postępu i Kropka' },
+wtokuBadge: { tab: 2, sec: 't2_s7', subKey: '', subVal: '', domIds: ['v51-wtoku-card', 'sec-t2_s7'], label: 'Kapsuła Statusu W TOKU RGB' }
 };
 function isAllPulseSynced(s) {
 if (!s) return false;
@@ -11091,7 +11900,7 @@ const bOnly30 = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-em
 bOnly30.type = 'button';
 bOnly30.addEventListener('click', () => {
 ['main', 'hot', 'wall', 'halo', 'pulse'].forEach(k => setLedFxOn(st, k, true));
-['beam', 'burn', 'frameGlow', 'plateEdge', 'outerGlow', 'rimGlow', 'layers', 'snDot'].forEach(k => setLedFxOn(st, k, false));
+['beam', 'burn', 'frameGlow', 'plateEdge', 'outerGlow', 'rimGlow', 'layers', 'snDot', 'sweep45', 'statusLine', 'progressBar', 'wtokuBadge'].forEach(k => setLedFxOn(st, k, false));
 syncUI(); schedulePreview();
 toast('Zostawiono czystą bazę LED #30 (dodatki wyłączone)');
 });
@@ -11193,8 +12002,12 @@ const GLOBAL_SEARCH_HINTS = [
   { tab: 4, sec: 't4_s1', lbl: '📐 Wymiary W×H×R i Narożniki', kw: 'ksztalt szerokosc wysokosc promien zaokraglenie kwadrat kapsula faza 45' },
   { tab: 4, sec: 't4_s4', lbl: '⚡ Kontur 360° i Szczelina', kw: 'kontur 360 szczelina obwodowy neon' },
   { tab: 4, sec: 't4_s5', lbl: '🌑 Tło Sceny i Cień pod Ikoną', kw: 'tlo cien drop shadow pod ikona grafit' },
+  { tab: 1, sec: 't1_sv51', lbl: '🌈 Wzorce V51: Smuga 45°, Pasek Postępu i LED', kw: 'v51 kino kolobrzeg smuga pasek postepu stanu w toku aktywne' },
+  { tab: 2, sec: 't2_s5', lbl: '🌈 Smuga Aktywności 45° (Prędkość i Częstotliwość)', kw: 'smuga 45 predkosc czestotliwosc przerwa tecza candy pryzmat cien parkuj zatrzymaj' },
+  { tab: 2, sec: 't2_s6', lbl: '💡 Poziomy Pasek Stanu LED (WŁ/WYŁ i Wysokość Y)', kw: 'poziomy pasek stanu led wysokosc y przelatujace diody kometa gradient mikro rurka' },
+  { tab: 2, sec: 't2_s7', lbl: '🎚 Pasek Postępu, Kulka i Kapsuła W TOKU RGB', kw: 'pasek postepu rowek kulka kropka szklista satynowa matowa skrecana rurka w toku rgb' },
   { tab: 5, sec: 't5_s1', lbl: '🔤 Napisy Wielokolorowe 3D i SN', kw: 'napis tekst czcionka balon wielokolorowe litery sn diodka' },
-  { tab: 5, sec: 't5_s2', lbl: '⬇ Eksport i Pobieranie .SVG', kw: 'pobierz eksport svg waga krzywe czcionki iphone' }
+  { tab: 5, sec: 't5_s2', lbl: '⬇ Eksport i Pobieranie .SVG', kw: 'pobierz eksport svg waga krzywe czcionki iphone json v51' }
 ];
 
 function applyWorkspaceOptionFilter(rawQ) {
@@ -11720,7 +12533,19 @@ function buildStageGizmoXml(hits) {
 function renderStage() {
 const box = document.getElementById('stage-svg-box');
 if (ui.cam === '2col') {
-if (refBaselineState) {
+if (ui.compareBarFinish && st.progressBar && st.progressBar.on) {
+  box.innerHTML =
+    '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
+      '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
+        compileSvg(st, { uid: 'c1', barFinishOv: 'glossy', interactiveStage: true }) +
+        '<span class="absolute bottom-0.5 left-1.5 px-1.5 py-0.5 rounded bg-sky-950/90 border border-sky-400/50 text-[9.5px] font-bold text-sky-200 pointer-events-none">✨ Pasek SZKLISTY</span>' +
+      '</div>' +
+      '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
+        compileSvg(st, { uid: 'c2', barFinishOv: 'satin' }) +
+        '<span class="absolute bottom-0.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/90 border border-slate-400/50 text-[9.5px] font-bold text-slate-200 pointer-events-none">🌫 Pasek SATYNOWY</span>' +
+      '</div>' +
+    '</div>';
+} else if (refBaselineState) {
   box.innerHTML =
     '<div class="w-full h-full grid grid-cols-2 gap-2 items-center">' +
       '<div class="relative w-full h-full flex items-center justify-center overflow-hidden">' +
@@ -11766,6 +12591,7 @@ targets.forEach(k => { st.sides[k][prop] = val; });
 }
 const TAB_SECTIONS_META = {
 1: [
+{ id: 't1_sv51', short: '🌈 00. Wzorce V51' },
 { id: 't1_sg', short: '🫧 0A. Szkliste V41' },
 { id: 't1_s0', short: '📸 0B. Foto 1:1' },
 { id: 't1_s1', short: '🏭 1. Fabryczne' },
@@ -11775,7 +12601,10 @@ const TAB_SECTIONS_META = {
 { id: 't2_s1', short: '💡 1. Dioda i Klosz' },
 { id: 't2_s2', short: '📐 2. 4 Boki' },
 { id: 't2_s3', short: '✨ 3. Optyka' },
-{ id: 't2_s4', short: '★ 4. +Kształty' }
+{ id: 't2_s4', short: '★ 4. +Kształty' },
+{ id: 't2_s5', short: '🌈 5. Smuga 45°' },
+{ id: 't2_s6', short: '💡 6. Pasek LED' },
+{ id: 't2_s7', short: '🎚 7. Postęp & W TOKU' }
 ],
 3: [
 { id: 't3_s0', short: '🫧 0A.Mat/Szkło' },
@@ -11807,6 +12636,7 @@ resetSyncHooks();
 host.appendChild(makeQuickNavBar(TAB_SECTIONS_META[ui.tab] || []));
 setTimeout(updateScrollRail, 50);
 if (ui.tab === 1) {
+host.appendChild(createV51TemplatesSection00());
 host.appendChild(createGlassTemplatesSectionV40());
 host.appendChild(createPhotoTemplatesSection0());
 host.appendChild(createTemplatesSection1());
@@ -13189,6 +14019,7 @@ body.insertBefore(makeSubTabBar('t2_s4', [
 ]), shCard);
 body.appendChild(makeSecResetRow('s4', '↺ Resetuj sekcję 4 (+Kształty)'));
 }));
+appendV51Tab2Sections(host);
 return;
 }
 if (ui.tab === 3) {
@@ -13348,6 +14179,54 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
   });
   qShapeBox.appendChild(qShapeRow);
   colCard.appendChild(qShapeBox);
+
+  const v51BaseBox = el('div', 'subcard p-2.5 space-y-2 border border-pink-400/45');
+  const v51BaseTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+  v51BaseTop.appendChild(el('span', 'text-[11px] font-extrabold text-pink-200', '🌈 18 Baz Kafelków V51 (4× Ultra-Szkło 3D + 6× Pastel Muse + 8× Mat & iPhone Tytan):'));
+  const v51CatTabs = el('div', 'flex items-center gap-1');
+  [
+    { id: 'ultra3d', lbl: '✨ Ultra-Szkło (4)' },
+    { id: 'muse',    lbl: '🫧 Pastel Muse (6)' },
+    { id: 'studio',  lbl: '📱 Mat & iPhone (8)' }
+  ].forEach(ct => {
+    const cb = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-extrabold border cursor-pointer', esc(ct.lbl));
+    cb.type = 'button';
+    cb.addEventListener('click', () => { ui.v51TileCat = ct.id; syncUI(); });
+    onSync(() => {
+      const act = (ui.v51TileCat || 'ultra3d') === ct.id;
+      cb.style.borderColor = act ? '#f472b6' : '#1e293b';
+      cb.style.background = act ? 'rgba(244,114,182,0.22)' : '#0d131c';
+      cb.style.color = act ? '#fdf2f8' : '#94a3b8';
+    });
+    v51CatTabs.appendChild(cb);
+  });
+  v51BaseTop.appendChild(v51CatTabs);
+  v51BaseBox.appendChild(v51BaseTop);
+
+  const v51BasesGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+  V51_TILE_BASES_18.forEach(tb => {
+    const b = el('button', 'p-1.5 rounded-xl border text-left flex items-center gap-2 cursor-pointer transition-all');
+    b.type = 'button';
+    const d = el('span', 'w-5 h-5 rounded-lg shrink-0 border block');
+    d.style.borderColor = tb.border;
+    d.style.background = 'linear-gradient(180deg,' + tb.top + ',' + tb.mid + ',' + tb.bot + ')';
+    b.append(d, el('span', 'text-[10.5px] font-bold text-slate-100 truncate', esc(tb.name)));
+    b.addEventListener('click', () => {
+      st.factoryId = 'custom';
+      applyV51TileBaseToState(st, tb.id, true);
+      syncUI(); schedulePreview();
+      toast('💎 Baza V51: ' + tb.name);
+    });
+    onSync(() => {
+      b.style.display = (ui.v51TileCat || 'ultra3d') === tb.cat ? 'flex' : 'none';
+      const act = GT.on && GT.v51BaseId === tb.id;
+      b.style.borderColor = act ? '#60a5fa' : '#1b2636';
+      b.style.background = act ? 'rgba(37,99,235,0.24)' : '#0d131c';
+    });
+    v51BasesGrid.appendChild(b);
+  });
+  v51BaseBox.appendChild(v51BasesGrid);
+  colCard.appendChild(v51BaseBox);
 
   colCard.appendChild(el('div', 'text-[11px] font-bold text-[#f3dfc0] pt-1', '🫧 Szkliste Odcienie Pastelowe:'));
   const swGrid = el('div', 'grid grid-cols-2 sm:grid-cols-5 gap-1.5');
@@ -17908,6 +18787,913 @@ packGrid.appendChild(b);
 body.appendChild(packGrid);
 }));
 }
+
+const V51_TEMPLATES_8 = [
+  {
+    id: 'v51_kino_pink', name: 'V51 Karta Punktu: Kino Kołobrzeg (Róż 3D + Pasek 68% + Smuga Candy)',
+    sub: '560×198 R36 • Cukierkowy Róż 3D • Pasek Candy 68% + Kulka Szafir + W TOKU RGB', dot: '#ff7eb9',
+    apply: s => {
+      s.shape = { id: 'v51_venue', w: 560, h: 198, r: 36, chamfer45: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false, rTL: 36, rTR: 36, rBR: 36, rBL: 36 };
+      applyV51TileBaseToState(s, 'ultra-pink', true);
+      Object.assign(s.typo, {
+        on: true, presetId: 'cleanAppUi', style: 'solid', fontId: 'baloo2', fontId2: 'inter',
+        align: 'left', align2: 'left', l1: 'Kino Kołobrzeg', l2: '● 19 gru 2026 • 100% El Dorado', badge: '',
+        l1On: true, l2On: true, s1: 25, s2: 12.5, weight: 800, weight2: 700,
+        color: '#181e2e', useSnColor: true, snColor: '#334155', ox: 4, oy: -42, ox2: 5, oy2: -40,
+        fxGlowOn: false, fxShadowOn: false, fxBacklightOn: false, fxTexOn: false
+      });
+      Object.assign(s.sweep45, { on: true, parked: false, presetId: 'sw-candy-prism', shape: 'prismCore', angle: 45, widthPct: 36, opacityPct: 68, blurPx: 4, durationSec: 1.30, pauseSec: 1.50, phasePct: 0, blend: 'normal', zOrder: 'overAll' });
+      Object.assign(s.statusLine, { on: false });
+      Object.assign(s.progressBar, { on: true, pct: 68, totalUnits: 19, counterOn: true, yPct: 72, ox: -80, widthPct: 60, heightPx: 42, barMode: 'clean', barFinish: 'glossy', barId: 'cl-rainbow-candy', speedSec: 2.2, dotFinish: 'glass', dotId: 'dot-sapphire', dotTonePct: 0 });
+      Object.assign(s.wtokuBadge, { on: true, ledMode: 'rgb', text: 'W TOKU', corner: 'topRight', scalePct: 100, ox: 0, oy: 0 });
+    }
+  },
+  {
+    id: 'v51_kino_cobalt', name: 'V51 Karta Punktu: Królewski Kobalt 3D + Pasek Mięta-Błękit',
+    sub: '560×198 R36 • Kobalt 3D • Pasek Miętowo-Błękitny + Smuga Srebrna iOS', dot: '#5285ea',
+    apply: s => {
+      V51_TEMPLATES_8[0].apply(s);
+      applyV51TileBaseToState(s, 'ultra-cobalt', true);
+      Object.assign(s.typo, { color: '#f8fafc', snColor: '#cbd5e1' });
+      Object.assign(s.sweep45, { presetId: 'sw-silver-ios', opacityPct: 58, durationSec: 1.15, pauseSec: 1.80 });
+      Object.assign(s.progressBar, { barMode: 'clean', barId: 'cl-mint-blue', dotFinish: 'glass', dotId: 'dot-rose-pearl' });
+    }
+  },
+  {
+    id: 'v51_kino_titanium', name: 'V51 Karta Punktu: iPhone Naturalny Tytan + Skręcana Rurka',
+    sub: '560×198 R36 • Tytan iOS • Skręcana Rurka Szampan + Matowa Nakładka', dot: '#cfc9bf',
+    apply: s => {
+      V51_TEMPLATES_8[0].apply(s);
+      applyV51TileBaseToState(s, 'ios-nat-ti', true);
+      Object.assign(s.typo, { fontId: 'jakarta', color: '#1e222b', snColor: '#475569' });
+      Object.assign(s.sweep45, { presetId: 'sw-shadow-glint', shape: 'glassCut', opacityPct: 54, durationSec: 1.40, pauseSec: 2.00 });
+      Object.assign(s.progressBar, { barMode: 'twisted', barFinish: 'satin', barId: 'tw-champagne-ti', dotFinish: 'matte', dotId: 'dot-cool-ti', dotTonePct: -10 });
+    }
+  },
+  {
+    id: 'v51_kino_stealth', name: 'V51 Karta Punktu: Stealth Czarna Anoda 4K + Grafitowy Chrom',
+    sub: '560×198 R36 • Czarna Anoda 4K • Czysty Gradient Grafit + Smuga El Dorado', dot: '#f59e0b',
+    apply: s => {
+      V51_TEMPLATES_8[0].apply(s);
+      applyV51TileBaseToState(s, 'cnc-stealth-4k', true);
+      Object.assign(s.typo, { fontId: 'jakarta', color: '#f8fafc', snColor: '#94a3b8' });
+      Object.assign(s.sweep45, { presetId: 'sw-eldorado', shape: 'prismCore', opacityPct: 56, durationSec: 1.25, pauseSec: 1.70 });
+      Object.assign(s.progressBar, { barMode: 'clean', barFinish: 'glossy', barId: 'cl-silver-graphite', dotFinish: 'matte', dotId: 'dot-dark-graphite', dotTonePct: 0 });
+      Object.assign(s.wtokuBadge, { ledMode: 'amber', text: 'AKTYWNY' });
+    }
+  },
+  {
+    id: 'v51_mach_winner', name: 'V51 Automat: Winner Time (Róż 3D + Tęcza 45° + Pasek Diod LED)',
+    sub: '360×360 R72 • Smuga Tęcza Candy + Przelatujące Diody LED Y:90% + W TOKU RGB', dot: '#ff92c7',
+    apply: s => {
+      s.shape = { id: 'v51_sq', w: 360, h: 360, r: 72, chamfer45: false, cornerStyle: 'round', cornerMask: 'all', chamferPct: 78, indepCorners: false, rTL: 72, rTR: 72, rBR: 72, rBL: 72 };
+      applyV51TileBaseToState(s, 'ultra-pink', true);
+      Object.assign(s.pictogram, { on: true, mode: 'preset', presetId: 'clock', layout: 'top', scalePct: 30, ox: 0, oy: -20 });
+      Object.assign(s.typo, {
+        on: true, presetId: 'cleanAppUi', style: 'solid', fontId: 'baloo2', fontId2: 'jbmono',
+        align: 'center', align2: 'center', l1: 'Winner Time', l2: 'SN: WT-01', badge: '',
+        l1On: true, l2On: true, s1: 38, s2: 14, weight: 800, weight2: 700,
+        color: '#831843', useSnColor: true, snColor: '#4c0519', ox: 0, oy: 38, ox2: 0, oy2: 40,
+        fxGlowOn: false, fxShadowOn: false, fxBacklightOn: false, fxTexOn: false
+      });
+      Object.assign(s.sweep45, { on: true, parked: false, presetId: 'sw-candy-prism', shape: 'prismCore', angle: 45, widthPct: 38, opacityPct: 70, blurPx: 4, durationSec: 1.30, pauseSec: 1.50, phasePct: 0, blend: 'normal', zOrder: 'overAll' });
+      Object.assign(s.statusLine, { on: true, yPct: 90, xOffPx: 0, heightPx: 11, widthPct: 78, troughPct: 42, mode: 'leds', colorSource: 'bar', speedSec: 1.85 });
+      Object.assign(s.progressBar, { on: false });
+      Object.assign(s.wtokuBadge, { on: true, ledMode: 'rgb', text: 'W TOKU', corner: 'topRight', scalePct: 95, ox: -4, oy: 2 });
+    }
+  },
+  {
+    id: 'v51_mach_spinwin', name: 'V51 Automat: Spin Win (Kobalt 3D + Neon RGB 45° + Kometa LED)',
+    sub: '360×360 R72 • Kobalt 3D • Smuga Neon RGB + Kometa Skaner LED Y:90%', dot: '#38bdf8',
+    apply: s => {
+      V51_TEMPLATES_8[4].apply(s);
+      applyV51TileBaseToState(s, 'ultra-cobalt', true);
+      Object.assign(s.pictogram, { presetId: 'wheel' });
+      Object.assign(s.typo, { l1: 'Spin Win', l2: 'SN: SPW-01', color: '#ffffff', snColor: '#dbeafe' });
+      Object.assign(s.sweep45, { presetId: 'sw-neon-rgb', shape: 'twin', durationSec: 1.10, pauseSec: 1.40 });
+      Object.assign(s.statusLine, { mode: 'comet', colorSource: 'sweep', speedSec: 1.50 });
+    }
+  },
+  {
+    id: 'v51_mach_teddy', name: 'V51 Automat: Teddy2Go (Lawenda Muse + Fala Refrakcji + Gradient LED)',
+    sub: '360×360 R72 • Pastel Muse • Smuga Mięta-Lawenda + Płynący Gradient LED', dot: '#d8b4fe',
+    apply: s => {
+      V51_TEMPLATES_8[4].apply(s);
+      applyV51TileBaseToState(s, 'muse-lavender', true);
+      Object.assign(s.pictogram, { presetId: 'teddy' });
+      Object.assign(s.typo, { l1: 'Teddy2Go', l2: 'SN: T2G-01', color: '#4c1d95', snColor: '#581c87' });
+      Object.assign(s.sweep45, { presetId: 'sw-mint-lav', shape: 'soft', durationSec: 1.45, pauseSec: 1.60 });
+      Object.assign(s.statusLine, { mode: 'gradient', colorSource: 'bar', speedSec: 2.00 });
+    }
+  },
+  {
+    id: 'v51_mach_luckystar', name: 'V51 Automat: Lucky Star (Perłowy Mat #1 + Cień 45° Muse + Mikro-Rurka)',
+    sub: '360×360 R72 • Perłowy Mat iOS • Ukośny Cień 45° Muse + Mikro Skręcana Rurka', dot: '#ecebef',
+    apply: s => {
+      V51_TEMPLATES_8[4].apply(s);
+      applyV51TileBaseToState(s, 'mat-pearl-1', true);
+      Object.assign(s.pictogram, { presetId: 'star' });
+      Object.assign(s.typo, { fontId: 'jakarta', l1: 'Lucky Star', l2: 'SN: LS-01', color: '#1e293b', snColor: '#475569' });
+      Object.assign(s.sweep45, { presetId: 'sw-muse-shadow', shape: 'soft', opacityPct: 55, durationSec: 1.35, pauseSec: 1.80 });
+      Object.assign(s.statusLine, { mode: 'microTube', colorSource: 'bar', speedSec: 1.90 });
+    }
+  }
+];
+
+function buildStudioV51JsonPayload(s) {
+  const SW = s.sweep45 || {};
+  const SL = s.statusLine || {};
+  const PB = s.progressBar || {};
+  const WB = s.wtokuBadge || {};
+  const swObj = resolveV51SweepObj(SW);
+  return JSON.stringify({
+    module: 'LuckyCash_ProgressAndActivity_V51',
+    studioVersion: 'V51_Merged',
+    exportedAt: new Date().toISOString(),
+    fullStudioState: clone(s),
+    progressPct: Math.round(num(PB.pct, 68)),
+    sweep45: {
+      enabled: Boolean(SW.on),
+      parked: Boolean(SW.parked),
+      presetId: SW.presetId || 'sw-candy-prism',
+      colors: swObj.colors,
+      shape: SW.shape || 'prismCore',
+      angleDeg: num(SW.angle, 45),
+      widthPct: num(SW.widthPct, 36),
+      opacityPct: num(SW.opacityPct, 68),
+      blurPx: num(SW.blurPx, 4),
+      durationSec: num(SW.durationSec, 1.30),
+      pauseSec: num(SW.pauseSec, 1.50),
+      cycleSec: Number((num(SW.durationSec, 1.30) + num(SW.pauseSec, 1.50)).toFixed(2)),
+      phasePct: num(SW.phasePct, 0),
+      blendMode: SW.blend || 'normal'
+    },
+    horizontalStatusLineLed: {
+      enabled: Boolean(SL.on),
+      positionYPct: num(SL.yPct, 90),
+      heightPx: num(SL.heightPx, 8),
+      widthPct: num(SL.widthPct, 78),
+      darkTroughPct: num(SL.troughPct, 42),
+      mode: SL.mode || 'leds',
+      speedSec: num(SL.speedSec, 1.85)
+    },
+    mainGrooveBar: {
+      enabled: Boolean(PB.on),
+      positionYPct: num(PB.yPct, 65),
+      barMode: PB.barMode || 'clean',
+      barFinish: PB.barFinish || 'glossy',
+      palette: resolveV51BarObj(PB),
+      speedSec: num(PB.speedSec, 2.2)
+    },
+    leadingDot: {
+      finish: PB.dotFinish || 'glass',
+      toneShiftPct: num(PB.dotTonePct, 0),
+      palette: resolveV51DotObj(PB)
+    },
+    statusBadge: {
+      enabled: Boolean(WB.on),
+      ledMode: WB.ledMode || 'rgb',
+      text: WB.text || 'W TOKU'
+    }
+  }, null, 2);
+}
+
+function importStudioV51JsonPayload(obj) {
+  if (!obj || typeof obj !== 'object') return false;
+  const prevSnap = captureLedSnapObj(st);
+  if (obj.fullStudioState && typeof obj.fullStudioState === 'object') {
+    st = mergeState(obj.fullStudioState);
+    pushExplicitHistoryStep(prevSnap);
+    buildActiveTab();
+    renderStage();
+    return true;
+  }
+  if (obj.module === 'LuckyCash_ProgressAndActivity_V51' || obj.sweep45 || obj.horizontalStatusLineLed || obj.mainGrooveBar) {
+    if (obj.tileBase && obj.tileBase.id && V51_TILE_BASES_18.some(x => x.id === obj.tileBase.id)) {
+      applyV51TileBaseToState(st, obj.tileBase.id, true);
+    }
+    if (obj.sweep45) {
+      const sw = obj.sweep45;
+      const dur = sw.durationSec !== undefined ? num(sw.durationSec, 1.3) : Number((num(sw.cycleSec, 2.8) * 0.46).toFixed(2));
+      const pau = sw.pauseSec !== undefined ? num(sw.pauseSec, 1.5) : Number((num(sw.cycleSec, 2.8) * 0.54).toFixed(2));
+      Object.assign(st.sweep45, {
+        on: sw.enabled !== false,
+        parked: Boolean(sw.parked),
+        presetId: sw.presetId || st.sweep45.presetId,
+        shape: sw.shape || st.sweep45.shape,
+        angle: num(sw.angleDeg, 45),
+        widthPct: num(sw.widthPct, 36),
+        opacityPct: num(sw.opacityPct, 68),
+        blurPx: num(sw.blurPx, 4),
+        durationSec: dur,
+        pauseSec: pau,
+        blend: sw.blendMode || 'normal'
+      });
+      if (Array.isArray(sw.colors) && sw.colors.length >= 3 && sw.presetId === 'sw-custom-3') {
+        st.sweep45.hex1 = sw.colors[0]; st.sweep45.hex2 = sw.colors[1]; st.sweep45.hex3 = sw.colors[2];
+      }
+    }
+    if (obj.horizontalStatusLineLed) {
+      const sl = obj.horizontalStatusLineLed;
+      Object.assign(st.statusLine, {
+        on: Boolean(sl.enabled),
+        yPct: num(sl.positionYPct, 90),
+        heightPx: num(sl.heightPx, 8),
+        widthPct: num(sl.widthPct, 78),
+        troughPct: num(sl.darkTroughPct, 42),
+        mode: sl.mode || 'leds'
+      });
+    }
+    if (obj.mainGrooveBar) {
+      const gb = obj.mainGrooveBar;
+      Object.assign(st.progressBar, {
+        on: Boolean(gb.enabled),
+        pct: num(obj.progressPct, 68),
+        yPct: num(gb.positionYPct, 65),
+        barMode: gb.barMode || 'clean',
+        barFinish: gb.barFinish || 'glossy',
+        barId: (gb.palette && gb.palette.id) || st.progressBar.barId,
+        speedSec: num(gb.speedSec, 2.2)
+      });
+    }
+    if (obj.leadingDot) {
+      st.progressBar.dotFinish = obj.leadingDot.finish || 'glass';
+      st.progressBar.dotTonePct = num(obj.leadingDot.toneShiftPct, 0);
+      if (obj.leadingDot.palette && obj.leadingDot.palette.id) st.progressBar.dotId = obj.leadingDot.palette.id;
+    }
+    if (obj.statusBadge) {
+      Object.assign(st.wtokuBadge, {
+        on: Boolean(obj.statusBadge.enabled),
+        ledMode: obj.statusBadge.ledMode || 'rgb',
+        text: obj.statusBadge.text || 'W TOKU'
+      });
+    }
+    SWEEP_T0 = performance.now();
+    pushExplicitHistoryStep(prevSnap);
+    buildActiveTab();
+    renderStage();
+    return true;
+  }
+  return false;
+}
+
+function copyStudioV51JsonToClipboard() {
+  const json = buildStudioV51JsonPayload(st);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(json).then(() => {
+      toast('📋 Skopiowano konfigurację JSON V51 do schowka!');
+    }).catch(() => {});
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = json; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('📋 Skopiowano konfigurację JSON V51 do schowka!'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+let pbAutoTestRaf = 0, pbAutoDir = 1, pbAutoPrevT = 0;
+function stopPbAutoTest() {
+  ui.pbAutoTest = false;
+  if (pbAutoTestRaf) { cancelAnimationFrame(pbAutoTestRaf); pbAutoTestRaf = 0; }
+}
+function togglePbAutoTest() {
+  if (ui.pbAutoTest) {
+    stopPbAutoTest();
+    syncUI();
+    return;
+  }
+  st.progressBar.on = true;
+  ui.pbAutoTest = true;
+  pbAutoPrevT = performance.now();
+  const stepFn = now => {
+    if (!ui.pbAutoTest) return;
+    const dt = Math.min(0.06, Math.max(0, (now - pbAutoPrevT) / 1000));
+    pbAutoPrevT = now;
+    let nxt = num(st.progressBar.pct, 68) + pbAutoDir * dt * 32;
+    if (nxt >= 100) { nxt = 100; pbAutoDir = -1; }
+    else if (nxt <= 0) { nxt = 0; pbAutoDir = 1; }
+    st.progressBar.pct = Number(nxt.toFixed(1));
+    syncUI();
+    renderStage();
+    pbAutoTestRaf = requestAnimationFrame(stepFn);
+  };
+  pbAutoTestRaf = requestAnimationFrame(stepFn);
+  syncUI();
+}
+
+function createV51TemplatesSection00() {
+  return makeAccordion('t1_sv51', '🌈 00. Wzorce V51: Karta Punktu z Paskiem Postępu, Smuga 45° i Pasek Stanu LED (8 Wzorców)', () => {
+    const f = V51_TEMPLATES_8.find(x => x.id === st.factoryId);
+    return f ? 'V51 Aktywny' : '8 Wzorców V51';
+  }, body => {
+    const topBar = el('div', 'flex flex-wrap items-center justify-between gap-1.5 pb-1');
+    topBar.appendChild(el('span', 'text-[11px] text-pink-200 font-semibold', 'Gotowe karty punktów i aktywne ikonki automatów z Modułu V51 (z osobną Prędkością i Częstotliwością smugi 45°):'));
+    const rightTools = el('div', 'flex flex-wrap items-center gap-1');
+    const bKeepV51 = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]');
+    bKeepV51.type = 'button';
+    bKeepV51.addEventListener('click', () => { ui.keepV51Fx = !ui.keepV51Fx; syncUI(); });
+    onSync(() => {
+      bKeepV51.textContent = ui.keepV51Fx ? '🔒 Zachowaj efekty V51 przy zmianie szablonu' : '🔓 Efekty V51 wg szablonu';
+      bKeepV51.classList.toggle('gold-on', Boolean(ui.keepV51Fx));
+    });
+    const bJumpSw = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-pink-500/20 border border-pink-400/50 text-pink-100 cursor-pointer', '✎ Edytuj Smugę & Paski');
+    bJumpSw.type = 'button';
+    bJumpSw.addEventListener('click', () => jumpToLedFxEditor('sweep45'));
+    rightTools.append(bKeepV51, bJumpSw);
+    topBar.appendChild(rightTools);
+    body.appendChild(topBar);
+
+    const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    V51_TEMPLATES_8.forEach(vt => {
+      const card = el('button', 'p-2 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer transition-all');
+      card.type = 'button';
+      const prevState = createDefaultState();
+      vt.apply(prevState);
+      const thumb = el('div', 'w-24 h-14 rounded-lg bg-[#070b12] border border-white/10 flex items-center justify-center p-1 shrink-0 overflow-hidden');
+      thumb.innerHTML = compileSvg(prevState, { uid: 'thv51_' + vt.id, noAnim: true });
+      const info = el('div', 'min-w-0 flex-1');
+      info.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(vt.name) + '</div><div class="text-[10.5px] text-slate-400 truncate">' + esc(vt.sub) + '</div>';
+      card.append(thumb, info);
+      card.addEventListener('click', () => {
+        const keepArt = (ui.keepMachineArt && st.machineArt) ? clone(st.machineArt) : null;
+        const prevSnap = captureLedSnapObj(st);
+        st = createDefaultState();
+        st.factoryId = vt.id;
+        vt.apply(st);
+        if (keepArt && keepArt.uri) st.machineArt = keepArt;
+        SWEEP_T0 = performance.now();
+        pushExplicitHistoryStep(prevSnap);
+        syncUI(); schedulePreview();
+        toast('🌈 Załadowano wzorzec V51: ' + vt.name);
+      });
+      onSync(() => {
+        const act = st.factoryId === vt.id;
+        card.style.borderColor = act ? '#f472b6' : '#1b2636';
+        card.style.background = act ? '#241328' : '#0b1018';
+      });
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  });
+}
+
+function appendV51Tab2Sections(host) {
+  // =========================================================================
+  // SEKCJA 5: SMUGA AKTYWNOŚCI 45° (OSOBNA PRĘDKOŚĆ I CZĘSTOTLIWOŚĆ!)
+  // =========================================================================
+  host.appendChild(makeAccordion('t2_s5', '🌈 5. Smuga Aktywności 45° — Osobna Prędkość, Częstotliwość, Tęcza Candy i Kształt', () => {
+    const sw = st.sweep45 || {};
+    if (!sw.on) return 'WYŁ';
+    if (sw.parked) return '📌 ŚRODEK';
+    const d = num(sw.durationSec, 1.3), p = num(sw.pauseSec, 1.5);
+    return d.toFixed(2) + 's / co ' + (d + p).toFixed(1) + 's';
+  }, body => {
+    if (!st.sweep45) st.sweep45 = createDefaultState().sweep45;
+    const SW = st.sweep45;
+    const ensureSw = () => { st.factoryId = 'custom'; SW.on = true; };
+
+    body.appendChild(makeFxCheckHeader('🌈 Włącz Smugę Aktywności 45° (Ukośny Cień / Tęcza Candy)', 'sweep45'));
+
+    // Parkowanie na środku + Puść przelot teraz
+    const parkRow = el('div', 'subcard p-2 flex flex-wrap items-center gap-2 border border-amber-400/45');
+    const bPark = el('button', 'flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold border cursor-pointer transition-all');
+    bPark.type = 'button';
+    bPark.addEventListener('click', () => {
+      ensureSw();
+      SW.parked = !SW.parked;
+      if (!SW.parked) SW.on = true;
+      SWEEP_T0 = performance.now();
+      syncUI(); schedulePreview();
+      toast(SW.parked ? '📌 Smuga zatrzymana na środku kafelka (podgląd edycji)!' : '▶ Wznowiono przelot smugi 45°.');
+    });
+    onSync(() => {
+      const pk = Boolean(SW.on && SW.parked);
+      bPark.textContent = pk ? '▶ Wznów ruch smugi (obecnie stoi na środku)' : '📌 Zatrzymaj smugę na środku (Podgląd edycji)';
+      bPark.style.background = pk ? 'linear-gradient(135deg, #d97706 0%, #fbbf24 100%)' : '#131c2c';
+      bPark.style.borderColor = pk ? '#fef3c7' : 'rgba(251,191,36,0.45)';
+      bPark.style.color = pk ? '#090d16' : '#fde68a';
+    });
+
+    const bFire = el('button', 'py-2.5 px-3.5 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/55 text-sky-100 cursor-pointer shrink-0', '⚡ Puść przelot');
+    bFire.type = 'button';
+    bFire.addEventListener('click', () => {
+      ensureSw();
+      SW.parked = false;
+      SWEEP_T0 = performance.now();
+      syncUI(); renderStage();
+    });
+    parkRow.append(bPark, bFire);
+    body.appendChild(parkRow);
+
+    // DWA ROZDZIELONE CZASY: PRĘDKOŚĆ (CZAS PRZELOTU) + CZĘSTOTLIWOŚĆ (PRZERWA)
+    const timingCard = el('div', 'subcard p-2.5 space-y-2 border border-pink-400/55 bg-[#160f24]');
+    const tmHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+    tmHead.appendChild(el('span', 'text-xs font-extrabold text-pink-200', '⚡⏱ Rozdzielona Prędkość Przelotu i Częstotliwość (Przerwa) Smugi:'));
+    const tmSummary = el('span', 'mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-200 border border-pink-400/35');
+    onSync(() => {
+      const d = num(SW.durationSec, 1.3), p = num(SW.pauseSec, 1.5);
+      tmSummary.textContent = p <= 0.02 ? ('Przelot ' + d.toFixed(2) + 's • Ciągle') : ('Przelot ' + d.toFixed(2) + 's • Co ' + (d + p).toFixed(1) + 's');
+    });
+    tmHead.appendChild(tmSummary);
+    timingCard.appendChild(tmHead);
+
+    const tmSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    tmSliders.append(
+      makeSlider({
+        label: '⚡ Prędkość (czas przelotu smugi)', min: 0.25, max: 4.00, step: 0.05, hi: true,
+        get: () => num(SW.durationSec, 1.30),
+        set: v => {
+          const now = performance.now();
+          const oldDur = Math.max(0.15, num(SW.durationSec, 1.30));
+          const oldTot = oldDur + Math.max(0, num(SW.pauseSec, 1.50));
+          const curT = ((now - SWEEP_T0) / 1000) % oldTot;
+          ensureSw();
+          SW.durationSec = v;
+          if (SW.parked) {
+            SW.parked = false;
+            SWEEP_T0 = now;
+          } else if (curT <= oldDur) {
+            SWEEP_T0 = now - ((curT / oldDur) * v) * 1000;
+          } else {
+            SWEEP_T0 = now;
+          }
+        },
+        format: v => Number(v).toFixed(2) + ' s'
+      }),
+      makeSlider({
+        label: '⏱ Częstotliwość (przerwa między przelotami)', min: 0, max: 10.0, step: 0.1, hi: true,
+        get: () => num(SW.pauseSec, 1.50),
+        set: v => {
+          const now = performance.now();
+          const dur = Math.max(0.15, num(SW.durationSec, 1.30));
+          const oldTot = dur + Math.max(0, num(SW.pauseSec, 1.50));
+          const curT = ((now - SWEEP_T0) / 1000) % oldTot;
+          ensureSw();
+          SW.pauseSec = v;
+          if (SW.parked) {
+            SW.parked = false;
+            SWEEP_T0 = now;
+          } else if (curT >= dur + v) {
+            SWEEP_T0 = now;
+          }
+        },
+        format: v => v <= 0.02 ? '0 s (ciągle)' : (Number(v).toFixed(1) + ' s (co ' + (num(SW.durationSec, 1.3) + v).toFixed(1) + ' s)')
+      })
+    );
+    timingCard.appendChild(tmSliders);
+    body.appendChild(timingCard);
+
+    // 9 Stylów Koloru Smugi + 3 własne pickery HEX
+    const colCard = el('div', 'subcard p-2.5 space-y-2 border border-white/10');
+    colCard.appendChild(el('div', 'text-xs font-extrabold text-slate-200', '🎨 Wybierz Kolor Przelatującej Smugi (9 Stylów + Własne 3 HEX):'));
+    const swGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+    V51_SWEEP_PRESETS_9.forEach(p => {
+      const b = el('button', 'p-2 rounded-xl border text-left flex items-center gap-2 cursor-pointer transition-all');
+      b.type = 'button';
+      const samp = el('span', 'w-7 h-5 rounded-md shrink-0 border border-white/30 block');
+      samp.style.background = p.sample;
+      b.append(samp, el('span', 'text-[11px] font-extrabold text-white truncate', esc(p.name)));
+      b.addEventListener('click', () => {
+        ensureSw(); SW.presetId = p.id;
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        const act = SW.on && (SW.presetId || 'sw-candy-prism') === p.id;
+        b.style.borderColor = act ? '#f472b6' : '#1b2636';
+        b.style.background = act ? 'rgba(244,114,182,0.20)' : '#0d131c';
+      });
+      swGrid.appendChild(b);
+    });
+    colCard.appendChild(swGrid);
+
+    const swHexRow = el('div', 'flex flex-wrap items-center gap-2 pt-0.5');
+    swHexRow.append(
+      makeColorChip('Kolor 1', () => SW.hex1 || '#ff7eb9', hx => { ensureSw(); SW.presetId = 'sw-custom-3'; SW.hex1 = hx; }, () => SW.presetId === 'sw-custom-3'),
+      makeColorChip('Środek',  () => SW.hex2 || '#fde047', hx => { ensureSw(); SW.presetId = 'sw-custom-3'; SW.hex2 = hx; }, () => SW.presetId === 'sw-custom-3'),
+      makeColorChip('Kolor 2', () => SW.hex3 || '#38bdf8', hx => { ensureSw(); SW.presetId = 'sw-custom-3'; SW.hex3 = hx; }, () => SW.presetId === 'sw-custom-3')
+    );
+    colCard.appendChild(swHexRow);
+    body.appendChild(colCard);
+
+    // 4 Kształty Przekroju Smugi
+    body.appendChild(el('div', 'text-[11px] font-bold text-pink-200', '💎 Kształt / Wygląd Przekroju Smugi (4 Profile):'));
+    const shpGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'soft',      lbl: '🌫 Miękka Fala (Soft)' },
+      { id: 'glassCut',  lbl: '💎 Ostra Szyba (Glass Cut)' },
+      { id: 'twin',      lbl: '⚡ Podwójna Smuga (Twin)' },
+      { id: 'prismCore', lbl: '🔮 Pryzmat z Białym Rdzeniem' }
+    ].forEach(sh => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(sh.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureSw(); SW.shape = sh.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', (SW.shape || 'prismCore') === sh.id));
+      shpGrid.appendChild(b);
+    });
+    body.appendChild(shpGrid);
+
+    // Suwaki geometrii smugi
+    const geomSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    geomSliders.append(
+      makeSlider({ label: 'Kąt Smugi (domyślnie 45°)', min: -75, max: 75, step: 1, hi: true, get: () => num(SW.angle, 45), set: v => { ensureSw(); SW.angle = v; }, unit: '°' }),
+      makeSlider({ label: 'Szerokość Smugi', min: 12, max: 65, step: 1, hi: true, get: () => num(SW.widthPct, 36), set: v => { ensureSw(); SW.widthPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Moc / Krycie Smugi', min: 10, max: 100, step: 1, hi: true, get: () => num(SW.opacityPct, 68), set: v => { ensureSw(); SW.opacityPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Rozmycie Brzegów (Blur)', min: 0, max: 24, step: 0.5, get: () => num(SW.blurPx, 4), set: v => { ensureSw(); SW.blurPx = v; }, unit: ' px' }),
+      makeSlider({ label: 'Przesunięcie Fazy Startu (Asynchronia)', min: 0, max: 95, step: 5, get: () => num(SW.phasePct, 0), set: v => { ensureSw(); SW.phasePct = v; }, unit: '%' })
+    );
+    body.appendChild(geomSliders);
+
+    // Tryb mieszania + Poziom warstwy
+    const bldRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'normal',   lbl: 'Mieszanie: Naturalny' },
+      { id: 'overlay',  lbl: 'Kontrast Overlay' },
+      { id: 'screen',   lbl: 'Jasny Screen' },
+      { id: 'multiply', lbl: 'Cień Multiply' }
+    ].forEach(bm => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(bm.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureSw(); SW.blend = bm.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('gold-on', (SW.blend || 'normal') === bm.id));
+      bldRow.appendChild(b);
+    });
+    body.appendChild(bldRow);
+
+    const zSwRow = el('div', 'grid grid-cols-2 gap-1.5');
+    [
+      { id: 'overAll',   lbl: '⬆ Smuga Nad Napisem i Kafelkiem (1:1 V51)' },
+      { id: 'underText', lbl: '⬇ Smuga Pod Napisem (Tylko po Tle)' }
+    ].forEach(zo => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(zo.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureSw(); SW.zOrder = zo.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', (SW.zOrder || 'overAll') === zo.id));
+      zSwRow.appendChild(b);
+    });
+    body.appendChild(zSwRow);
+  }));
+
+  // =========================================================================
+  // SEKCJA 6: POZIOMY PASEK STANU LED (WŁ/WYŁ + WYSOKOŚĆ Y + 4 TRYBY DIOD)
+  // =========================================================================
+  host.appendChild(makeAccordion('t2_s6', '💡 6. Poziomy Pasek Stanu LED — WŁ/WYŁ, Wysokość w Pionie Y i Przelatujące Diody', () => {
+    const sl = st.statusLine || {};
+    return sl.on ? ('WŁ • Y: ' + Math.round(num(sl.yPct, 90)) + '%') : 'WYŁ';
+  }, body => {
+    if (!st.statusLine) st.statusLine = createDefaultState().statusLine;
+    const SL = st.statusLine;
+    const ensureSl = () => { st.factoryId = 'custom'; SL.on = true; };
+
+    body.appendChild(makeFxCheckHeader('👁 Poziomy Pasek Stanu LED na Kafelku / Ikonce', 'statusLine'));
+
+    // Szybkie przyciski wysokości Y
+    const yQuickRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { y: 12, lbl: '⬆ Góra (12%)' },
+      { y: 52, lbl: '⬍ Środek (52%)' },
+      { y: 80, lbl: '⬇ Nisko (80%)' },
+      { y: 90, lbl: '⬇ Sam dół (90%)' }
+    ].forEach(qp => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(qp.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureSl(); SL.yPct = qp.y; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', SL.on && Math.round(num(SL.yPct, 90)) === qp.y));
+      yQuickRow.appendChild(b);
+    });
+    body.appendChild(yQuickRow);
+
+    // 4 tryby przelotu w poziomym pasku
+    body.appendChild(el('div', 'text-[11px] font-bold text-emerald-300', '⚡ Co ma przelatywać w poziomym pasku stanu (4 tryby):'));
+    const modeGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'leds',      lbl: '💡 Przelatujące Diody LED' },
+      { id: 'gradient',  lbl: '🌊 Czysty Płynący Gradient' },
+      { id: 'comet',     lbl: '☄️ Kometa Skaner LED' },
+      { id: 'microTube', lbl: '🌀 Mikro Skręcana Rurka' }
+    ].forEach(md => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(md.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureSl(); SL.mode = md.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('gold-on', (SL.mode || 'leds') === md.id));
+      modeGrid.appendChild(b);
+    });
+    body.appendChild(modeGrid);
+
+    const slSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    slSliders.append(
+      makeSlider({ label: '↕ Wysokość / Pozycja w Pionie (Y)', min: 6, max: 92, step: 1, hi: true, get: () => num(SL.yPct, 90), set: v => { ensureSl(); SL.yPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Grubość Paska Stanu LED', min: 3, max: 22, step: 0.5, hi: true, get: () => num(SL.heightPx, 8), set: v => { ensureSl(); SL.heightPx = v; }, unit: ' px' }),
+      makeSlider({ label: 'Szerokość Paska Stanu', min: 25, max: 96, step: 1, hi: true, get: () => num(SL.widthPct, 78), set: v => { ensureSl(); SL.widthPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Ciemne Korytko pod Diodami', min: 0, max: 85, step: 1, get: () => num(SL.troughPct, 42), set: v => { ensureSl(); SL.troughPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Prędkość Przepływu Diod (0 = Stop)', min: 0, max: 5.0, step: 0.1, get: () => num(SL.speedSec, 1.85), set: v => { ensureSl(); SL.speedSec = v; }, format: v => v <= 0.05 ? 'Stop' : (Number(v).toFixed(2) + ' s') }),
+      makeSlider({ label: 'Przesunięcie w Poziomie (X)', min: -160, max: 160, step: 1, get: () => num(SL.xOffPx, 0), set: v => { ensureSl(); SL.xOffPx = v; }, unit: ' px' })
+    );
+    body.appendChild(slSliders);
+
+    // Źródło kolorów paska stanu LED
+    const srcRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-1');
+    [
+      { id: 'bar',     lbl: '🎨 Kolory z Paska / Tęczy' },
+      { id: 'sweep',   lbl: '🌈 Sync ze Smugą 45°' },
+      { id: 'led',     lbl: '💡 Sync z Główną Diodą LED' },
+      { id: 'custom3', lbl: '🖌 Własne 3 Kolory HEX' }
+    ].forEach(cs => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(cs.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureSl(); SL.colorSource = cs.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', (SL.colorSource || 'bar') === cs.id));
+      srcRow.appendChild(b);
+    });
+    srcRow.append(
+      makeColorChip('Dioda 1', () => SL.hex1 || '#ff7eb9', hx => { ensureSl(); SL.colorSource = 'custom3'; SL.hex1 = hx; }, () => SL.colorSource === 'custom3'),
+      makeColorChip('Dioda 2', () => SL.hex2 || '#fde047', hx => { ensureSl(); SL.colorSource = 'custom3'; SL.hex2 = hx; }, () => SL.colorSource === 'custom3'),
+      makeColorChip('Dioda 3', () => SL.hex3 || '#38bdf8', hx => { ensureSl(); SL.colorSource = 'custom3'; SL.hex3 = hx; }, () => SL.colorSource === 'custom3')
+    );
+    body.appendChild(srcRow);
+  }));
+
+  // =========================================================================
+  // SEKCJA 7: WKLĘSŁY ROWEK POSTĘPU + KULKA + KAPSUŁA „W TOKU” RGB + JSON V51
+  // =========================================================================
+  host.appendChild(makeAccordion('t2_s7', '🎚 7. Wklęsły Pasek Postępu, Kropka Szklista/Matowa i Kapsuła „W TOKU” RGB', () => {
+    const pb = st.progressBar || {};
+    const wb = st.wtokuBadge || {};
+    if (pb.on) return Math.round(num(pb.pct, 68)) + '%' + (wb.on ? ' + W TOKU' : '');
+    return wb.on ? ('🟢 ' + (wb.text || 'W TOKU')) : 'WYŁ';
+  }, body => {
+    if (!st.progressBar) st.progressBar = createDefaultState().progressBar;
+    if (!st.wtokuBadge) st.wtokuBadge = createDefaultState().wtokuBadge;
+    const PB = st.progressBar;
+    const WB = st.wtokuBadge;
+    const ensurePb = () => { st.factoryId = 'custom'; PB.on = true; };
+
+    body.appendChild(makeFxCheckHeader('🎚 Główny Wklęsły Rowek Paska Postępu z Kulką (Przeciągaj kulkę na podglądzie!)', 'progressBar'));
+
+    // Szybkie % + Auto-Test + Porównanie Szklisty vs Satynowy
+    const qPctRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+    const qBtns = el('div', 'flex flex-wrap items-center gap-1');
+    [0, 21, 53, 68, 100].forEach(qp => {
+      const b = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#111927] border border-white/15 text-slate-200 cursor-pointer', qp + '%');
+      b.type = 'button';
+      b.addEventListener('click', () => { stopPbAutoTest(); ensurePb(); PB.pct = qp; syncUI(); schedulePreview(); });
+      qBtns.appendChild(b);
+    });
+    const rTools = el('div', 'flex flex-wrap items-center gap-1');
+    const bAuto = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold border cursor-pointer');
+    bAuto.type = 'button';
+    bAuto.addEventListener('click', togglePbAutoTest);
+    onSync(() => {
+      bAuto.textContent = ui.pbAutoTest ? '⏸ Stop Auto-Test' : '▶ Auto-Test %';
+      bAuto.style.borderColor = ui.pbAutoTest ? '#34d399' : 'rgba(52,211,153,0.45)';
+      bAuto.style.background = ui.pbAutoTest ? 'rgba(16,185,120,0.28)' : '#111927';
+      bAuto.style.color = '#a7f3d0';
+    });
+
+    const bCmp = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold border cursor-pointer');
+    bCmp.type = 'button';
+    bCmp.addEventListener('click', () => {
+      ensurePb();
+      ui.compareBarFinish = !ui.compareBarFinish;
+      ui.cam = ui.compareBarFinish ? '2col' : '1to1';
+      syncUI(); renderStage();
+    });
+    onSync(() => {
+      const cOn = Boolean(ui.compareBarFinish && ui.cam === '2col');
+      bCmp.textContent = cOn ? '👁 Wróć 1:1' : '⚖️ Szklisty vs Satynowy';
+      bCmp.style.borderColor = cOn ? '#38bdf8' : 'rgba(56,189,248,0.45)';
+      bCmp.style.background = cOn ? 'rgba(56,189,248,0.24)' : '#111927';
+      bCmp.style.color = '#e0f2fe';
+    });
+    rTools.append(bAuto, bCmp);
+    qPctRow.append(qBtns, rTools);
+    body.appendChild(qPctRow);
+
+    const pbSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    pbSliders.append(
+      makeSlider({
+        label: '🎯 Wysunięcie Paska i Kulki (%)', min: 0, max: 100, step: 0.5, hi: true,
+        get: () => num(PB.pct, 68),
+        set: v => { stopPbAutoTest(); ensurePb(); PB.pct = v; },
+        format: v => Math.round(v) + '% (' + Math.round((v / 100) * Math.max(1, num(PB.totalUnits, 19))) + '/' + Math.max(1, Math.round(num(PB.totalUnits, 19))) + ')'
+      }),
+      makeSlider({ label: 'Pozycja Pionowa Rowka (Y)', min: 15, max: 88, step: 1, hi: true, get: () => num(PB.yPct, 65), set: v => { ensurePb(); PB.yPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Szerokość Rowka (% Kafelka)', min: 25, max: 92, step: 1, get: () => num(PB.widthPct, 60), set: v => { ensurePb(); PB.widthPct = v; }, unit: '%' }),
+      makeSlider({ label: 'Wysokość / Grubość Rowka', min: 18, max: 64, step: 1, get: () => num(PB.heightPx, 42), set: v => { ensurePb(); PB.heightPx = v; }, unit: ' px' }),
+      makeSlider({ label: 'Przesunięcie Poziome Rowka (X)', min: -200, max: 200, step: 2, get: () => num(PB.ox, 0), set: v => { ensurePb(); PB.ox = v; }, unit: ' px' }),
+      makeSlider({ label: 'Prędkość Przepływu Gradientu', min: 0, max: 5.0, step: 0.2, get: () => num(PB.speedSec, 2.2), set: v => { ensurePb(); PB.speedSec = v; }, format: v => v <= 0.05 ? 'Stop' : (Number(v).toFixed(1) + ' s') })
+    );
+    body.appendChild(pbSliders);
+
+    // Pigułka licznika "13 / 19 gotowe"
+    const cntRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 items-center');
+    cntRow.append(
+      makeCheckTile(
+        '🔢 Pokaż Pigułkę Licznika obok Rowka (np. 13 / 19 gotowe)',
+        () => Boolean(PB.counterOn),
+        val => {
+          ensurePb(); PB.counterOn = Boolean(val);
+          if (val && Math.abs(num(PB.ox, 0)) < 10 && num(PB.widthPct, 60) > 55) PB.ox = -76;
+          else if (!val && num(PB.ox, 0) === -76) PB.ox = 0;
+        },
+        () => PB.counterOn ? 'LICZNIK WŁ' : 'TYLKO ROWEK'
+      ),
+      makeSlider({ label: 'Liczba Automatów na Punkcie', min: 1, max: 60, step: 1, get: () => num(PB.totalUnits, 19), set: v => { ensurePb(); PB.counterOn = true; PB.totalUnits = Math.round(v); }, unit: ' szt.' })
+    );
+    body.appendChild(cntRow);
+
+    // Wnętrze rowka: Czysty Gradient vs Skręcana Rurka + Szklisty vs Satynowy + Palety
+    const barCard = el('div', 'subcard p-2.5 space-y-2 border border-indigo-400/45');
+    barCard.appendChild(el('div', 'text-xs font-extrabold text-indigo-200', '🌀 Wnętrze Paska Postępu (Czysty Gradient / Skręcana Rurka • Szklisty / Satynowy):'));
+    const bmRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { kind: 'mode', id: 'clean',   lbl: '🌊 Czysty Gradient' },
+      { kind: 'mode', id: 'twisted', lbl: '🌀 Skręcana Rurka' },
+      { kind: 'fin',  id: 'glossy',  lbl: '✨ Wersja Szklista' },
+      { kind: 'fin',  id: 'satin',   lbl: '🌫 Wersja Satynowa' }
+    ].forEach(it => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(it.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        ensurePb();
+        if (it.kind === 'mode') {
+          PB.barMode = it.id;
+          const pool = it.id === 'clean' ? V51_CLEAN_BAR_PALETTES_6 : V51_TWISTED_BAR_PALETTES_6;
+          if (PB.barId !== 'custom-bar' && !pool.some(x => x.id === PB.barId)) PB.barId = pool[0].id;
+        } else {
+          PB.barFinish = it.id;
+        }
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        if (it.kind === 'mode') b.classList.toggle('on', (PB.barMode || 'clean') === it.id);
+        else b.classList.toggle('gold-on', (PB.barFinish || 'glossy') === it.id);
+      });
+      bmRow.appendChild(b);
+    });
+    barCard.appendChild(bmRow);
+
+    const palGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+    V51_CLEAN_BAR_PALETTES_6.concat(V51_TWISTED_BAR_PALETTES_6).forEach(p => {
+      const isCl = p.id.startsWith('cl-');
+      const cssStops = p.stops.map(s => s.c + ' ' + s.o).join(',');
+      const b = el('button', 'p-2 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer');
+      b.type = 'button';
+      b.innerHTML =
+        '<div class="flex items-center gap-2 min-w-0">' +
+          '<span class="w-9 h-3.5 rounded-full shrink-0 border border-white/25 block" style="background:linear-gradient(' + (isCl ? '90deg' : '115deg') + ',' + cssStops + ');"></span>' +
+          '<span class="text-[11px] font-extrabold text-slate-100 truncate">' + esc(p.name) + '</span>' +
+        '</div>' +
+        '<span class="mono text-[9.5px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400 shrink-0">' + esc(p.tag) + '</span>';
+      b.addEventListener('click', () => {
+        ensurePb(); PB.barId = p.id;
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        const vis = isCl ? ((PB.barMode || 'clean') === 'clean') : (PB.barMode === 'twisted');
+        b.style.display = vis ? 'flex' : 'none';
+        const act = PB.barId === p.id;
+        b.style.borderColor = act ? '#60a5fa' : '#1b2636';
+        b.style.background = act ? 'rgba(37,99,235,0.22)' : '#0d131c';
+      });
+      palGrid.appendChild(b);
+    });
+    barCard.appendChild(palGrid);
+
+    const barHexRow = el('div', 'flex flex-wrap items-center gap-2');
+    barHexRow.append(
+      makeColorChip('Pasek HEX 1', () => PB.custom1 || '#ec4899', hx => { ensurePb(); PB.barId = 'custom-bar'; PB.custom1 = hx; }, () => PB.barId === 'custom-bar'),
+      makeColorChip('Pasek HEX 2', () => PB.custom2 || '#facc15', hx => { ensurePb(); PB.barId = 'custom-bar'; PB.custom2 = hx; }, () => PB.barId === 'custom-bar'),
+      makeColorChip('Pasek HEX 3', () => PB.custom3 || '#38bdf8', hx => { ensurePb(); PB.barId = 'custom-bar'; PB.custom3 = hx; }, () => PB.barId === 'custom-bar')
+    );
+    barCard.appendChild(barHexRow);
+    body.appendChild(barCard);
+
+    // Kropka na czele paska (Szklista / Matowa / Bez kropki + 12 palet + Ton -45%..+25%)
+    const dotCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/45');
+    dotCard.appendChild(el('div', 'text-xs font-extrabold text-amber-200', '⚪ Kropka na Czele Paska (4 Szkliste Soczewki + 8 Matowych Nakładek + Ton):'));
+    const dfRow = el('div', 'grid grid-cols-3 gap-1.5');
+    [
+      { id: 'glass', lbl: '✨ Szklista Soczewka' },
+      { id: 'matte', lbl: '🧱 Matowa Nakładka' },
+      { id: 'none',  lbl: '🚫 Bez Kropki' }
+    ].forEach(df => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(df.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensurePb(); PB.dotFinish = df.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', (PB.dotFinish || 'glass') === df.id));
+      dfRow.appendChild(b);
+    });
+    dotCard.appendChild(dfRow);
+
+    const dotsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+    V51_DOT_PALETTES_12.forEach(d => {
+      const b = el('button', 'p-1.5 rounded-xl border text-left flex items-center gap-2 cursor-pointer');
+      b.type = 'button';
+      b.innerHTML =
+        '<span class="w-5 h-5 rounded-full shrink-0 border block shadow" style="border-color:' + d.border + ';background:linear-gradient(160deg,' + d.top + ',' + d.mid + ',' + d.bot + ');"></span>' +
+        '<span class="text-[10.5px] font-bold text-slate-100 truncate">' + esc(d.name) + '</span>';
+      b.addEventListener('click', () => {
+        ensurePb(); PB.dotId = d.id; PB.dotFinish = d.defFin; PB.dotTonePct = 0;
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        const act = PB.dotFinish !== 'none' && PB.dotId === d.id;
+        b.style.borderColor = act ? '#fbbf24' : '#1b2636';
+        b.style.background = act ? 'rgba(245,158,11,0.20)' : '#0d131c';
+      });
+      dotsGrid.appendChild(b);
+    });
+    dotCard.appendChild(dotsGrid);
+
+    const dotExtraRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 items-center');
+    dotExtraRow.append(
+      makeColorChip('🎨 Własny Kolor Kropki HEX', () => PB.dotCustomHex || '#94a3b8', hx => {
+        ensurePb(); PB.dotCustomHex = hx; PB.dotId = 'custom-dot';
+        if (PB.dotFinish === 'none') PB.dotFinish = 'matte';
+      }, () => PB.dotId === 'custom-dot'),
+      makeSlider({
+        label: 'Ton / Przyciemnienie Kropki (-45% do +25%)', min: -45, max: 25, step: 1,
+        get: () => num(PB.dotTonePct, 0),
+        set: v => { ensurePb(); PB.dotTonePct = v; },
+        format: v => (v > 0 ? '+' : '') + v + '%'
+      })
+    );
+    dotCard.appendChild(dotExtraRow);
+    body.appendChild(dotCard);
+
+    // Kapsuła Statusu „W TOKU” z diodą RGB
+    const wtCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/50');
+    wtCard.id = 'v51-wtoku-card';
+    wtCard.appendChild(makeFxCheckHeader('🟢 Kapsuła Statusu „W TOKU” z Migającą Diodą LED RGB', 'wtokuBadge'));
+
+    const wtLedRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'rgb',      lbl: '🌈 Migająca RGB' },
+      { id: 'green',    lbl: '🟢 Zielony Puls' },
+      { id: 'amber',    lbl: '🟠 Bursztyn' },
+      { id: 'sapphire', lbl: '🔵 Szafir' }
+    ].forEach(lm => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(lm.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { WB.on = true; WB.ledMode = lm.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', (WB.ledMode || 'rgb') === lm.id));
+      wtLedRow.appendChild(b);
+    });
+    wtCard.appendChild(wtLedRow);
+
+    const wtTxtRow = el('div', 'flex flex-wrap items-center gap-1.5');
+    const wtInp = document.createElement('input');
+    wtInp.type = 'text'; wtInp.maxLength = 16; wtInp.value = WB.text || 'W TOKU';
+    wtInp.className = 'flex-1 min-w-[130px] px-2.5 py-1.5 rounded-xl bg-[#0d1420] border border-white/15 text-xs font-extrabold text-white uppercase tracking-wider outline-none';
+    wtInp.addEventListener('input', () => { WB.on = true; WB.text = wtInp.value.toUpperCase(); syncUI(); schedulePreview(); });
+    onSync(() => { if (document.activeElement !== wtInp) wtInp.value = WB.text || 'W TOKU'; });
+    wtTxtRow.appendChild(wtInp);
+    ['W TOKU', 'AKTYWNY', 'GOTOWE'].forEach(pr => {
+      const b = el('button', 'px-2.5 py-1.5 rounded-lg text-[10.5px] font-extrabold bg-[#131d2e] border border-white/15 text-slate-200 cursor-pointer', pr);
+      b.type = 'button';
+      b.addEventListener('click', () => { WB.on = true; WB.text = pr; wtInp.value = pr; syncUI(); schedulePreview(); });
+      wtTxtRow.appendChild(b);
+    });
+    wtCard.appendChild(wtTxtRow);
+
+    const wtCornerRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'topRight', lbl: '↗ Prawy-Góra' },
+      { id: 'topLeft',  lbl: '↖ Lewy-Góra' },
+      { id: 'botRight', lbl: '↘ Prawy-Dół' },
+      { id: 'botLeft',  lbl: '↙ Lewy-Dół' }
+    ].forEach(cr => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(cr.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { WB.on = true; WB.corner = cr.id; WB.ox = 0; WB.oy = 0; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('gold-on', (WB.corner || 'topRight') === cr.id));
+      wtCornerRow.appendChild(b);
+    });
+    wtCard.appendChild(wtCornerRow);
+
+    const wtSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+    wtSliders.append(
+      makeSlider({ label: 'Skala Kapsuły W TOKU', min: 60, max: 160, step: 2, get: () => num(WB.scalePct, 100), set: v => { WB.on = true; WB.scalePct = v; }, unit: '%' }),
+      makeSlider({ label: 'Korekta X', min: -260, max: 260, step: 1, get: () => num(WB.ox, 0), set: v => { WB.on = true; WB.ox = v; }, unit: ' px' }),
+      makeSlider({ label: 'Korekta Y', min: -180, max: 180, step: 1, get: () => num(WB.oy, 0), set: v => { WB.on = true; WB.oy = v; }, unit: ' px' })
+    );
+    wtCard.appendChild(wtSliders);
+    body.appendChild(wtCard);
+
+    // Przyciski eksportu / importu JSON V51
+    const v51IoRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1');
+    const bCpJ = el('button', 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-500/20 border border-emerald-400/55 text-emerald-100 cursor-pointer', '📋 Kopiuj JSON Konfiguracji V51');
+    bCpJ.type = 'button';
+    bCpJ.addEventListener('click', copyStudioV51JsonToClipboard);
+    const bInJ = el('button', 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/55 text-sky-100 cursor-pointer', '📂 Wczytaj Plik JSON V51 z Dysku');
+    bInJ.type = 'button';
+    bInJ.addEventListener('click', () => document.getElementById('json-file-in').click());
+    v51IoRow.append(bCpJ, bInJ);
+    body.appendChild(v51IoRow);
+  }));
+}
+
 function createGlassTemplatesSectionV40() {
 return makeAccordion('t1_sg', '0A. Matowe Poduszki Soft-Matte, Frosted Glass & Szkliste Kafelki 3D (20 Wzorców V43)', () => {
   const g = GLASS_TEMPLATES_12.find(x => x.id === st.factoryId);
@@ -18217,7 +20003,7 @@ body.appendChild(listWrap);
 function mergeState(raw) {
 const base = createDefaultState();
 if (!raw || typeof raw !== 'object') return base;
-['shape', 'led', 'pulse', 'steel', 'brushMask', 'frame', 'typo', 'stageBg', 'glassTile', 'frostedGlass', 'machineArt', 'pictogram', 'readyPng'].forEach(k => {
+['shape', 'led', 'pulse', 'steel', 'brushMask', 'frame', 'typo', 'stageBg', 'glassTile', 'frostedGlass', 'machineArt', 'pictogram', 'readyPng', 'sweep45', 'statusLine', 'progressBar', 'wtokuBadge'].forEach(k => {
 if (raw[k]) Object.assign(base[k], clone(raw[k]));
 });
 if (base.stageBg) base.stageBg.bgInSvg = false;
@@ -18271,6 +20057,11 @@ masterOn: raw.ledLayers.masterOn !== false,
 activeIdx: clamp(Math.round(num(raw.ledLayers.activeIdx, 0)), 0, Math.max(0, raw.ledLayers.items.length - 1)),
 items: raw.ledLayers.items.map(it => createLedLayer(clone(it)))
 };
+}
+if (raw.sweep45 && raw.sweep45.durationSec === undefined && raw.sweep45.cycleSec !== undefined) {
+  const cycOld = clamp(num(raw.sweep45.cycleSec, 2.8), 0.8, 14);
+  base.sweep45.durationSec = Number((cycOld * 0.46).toFixed(2));
+  base.sweep45.pauseSec = Number((cycOld * 0.54).toFixed(2));
 }
 if (raw.factoryId) base.factoryId = raw.factoryId;
 base.ring360 = Boolean(raw.ring360);
@@ -18402,7 +20193,7 @@ document.body.removeChild(ta);
 });
 }
 function resetCamera1to1() {
-ui.cam = '1to1'; ui.zoom = 1; ui.panX = 0; ui.panY = 0; ui.zoneIdx = -1;
+ui.cam = '1to1'; ui.compareBarFinish = false; ui.zoom = 1; ui.panX = 0; ui.panY = 0; ui.zoneIdx = -1;
 renderStage();
 }
 function stepZoomBy(factor) {
@@ -18467,6 +20258,10 @@ function isLayerPresentOnTile(layerId) {
   if (layerId === 'picto') return Boolean(st.pictogram && st.pictogram.on);
   if (layerId === 'ledLayer') return Boolean(st.ledLayers && st.ledLayers.masterOn !== false && Array.isArray(st.ledLayers.items) && st.ledLayers.items.some(x => x && x.on));
   if (layerId === 'readyPng') return Boolean(st.readyPng && st.readyPng.on && st.readyPng.uri);
+  if (layerId === 'sweep45') return Boolean(st.sweep45 && st.sweep45.on);
+  if (layerId === 'statusLine') return Boolean(st.statusLine && st.statusLine.on);
+  if (layerId === 'progressBar') return Boolean(st.progressBar && st.progressBar.on);
+  if (layerId === 'wtokuBadge') return Boolean(st.wtokuBadge && st.wtokuBadge.on);
   return false;
 }
 
@@ -18545,6 +20340,30 @@ function toggleStageLayerVisibility(layerId) {
     if (st.readyPng.on) ui.stageLayer = 'readyPng';
     else if (ui.stageLayer === 'readyPng') ui.stageLayer = 'cam';
     toast(st.readyPng.on ? '👁 Pokazano Gotowiec PSD' : '🙈 Ukryto Gotowiec PSD');
+  } else if (layerId === 'sweep45') {
+    if (!st.sweep45) st.sweep45 = createDefaultState().sweep45;
+    st.sweep45.on = !st.sweep45.on;
+    if (st.sweep45.on) { SWEEP_T0 = performance.now(); ui.stageLayer = 'sweep45'; }
+    else { st.sweep45.parked = false; if (ui.stageLayer === 'sweep45') ui.stageLayer = 'cam'; }
+    toast(st.sweep45.on ? '🌈 Włączono Smugę Aktywności 45°' : '🙈 Wyłączono Smugę 45°');
+  } else if (layerId === 'statusLine') {
+    if (!st.statusLine) st.statusLine = createDefaultState().statusLine;
+    st.statusLine.on = !st.statusLine.on;
+    if (st.statusLine.on) ui.stageLayer = 'statusLine';
+    else if (ui.stageLayer === 'statusLine') ui.stageLayer = 'cam';
+    toast(st.statusLine.on ? '💡 Włączono Poziomy Pasek Stanu LED' : '🙈 Wyłączono Poziomy Pasek Stanu LED');
+  } else if (layerId === 'progressBar') {
+    if (!st.progressBar) st.progressBar = createDefaultState().progressBar;
+    st.progressBar.on = !st.progressBar.on;
+    if (st.progressBar.on) ui.stageLayer = 'progressBar';
+    else { stopPbAutoTest(); if (ui.stageLayer === 'progressBar') ui.stageLayer = 'cam'; }
+    toast(st.progressBar.on ? '🎚 Włączono Wklęsły Pasek Postępu (przeciągaj kulkę myszką!)' : '🙈 Wyłączono Pasek Postępu');
+  } else if (layerId === 'wtokuBadge') {
+    if (!st.wtokuBadge) st.wtokuBadge = createDefaultState().wtokuBadge;
+    st.wtokuBadge.on = !st.wtokuBadge.on;
+    if (st.wtokuBadge.on) ui.stageLayer = 'wtokuBadge';
+    else if (ui.stageLayer === 'wtokuBadge') ui.stageLayer = 'cam';
+    toast(st.wtokuBadge.on ? '🟢 Włączono Kapsułę Statusu W TOKU RGB' : '🙈 Wyłączono Kapsułę W TOKU');
   }
   recordLedHistoryStep();
   syncUI();
@@ -18588,8 +20407,12 @@ function jumpToLayerInspector(layerId, flashCards) {
     typo1:    { tab: 5, sec: 't5_s1',     subKey: '',        subVal: '',       flash: ['sec-t5_s1'] },
     typo2:    { tab: 5, sec: 't5_s1',     subKey: 't5_s1',   subVal: 'font',   flash: ['pos-l2-sn-card', 'sec-t5_s1'] },
     picto:    { tab: 5, sec: 't5_spicto', subKey: '',        subVal: '',       flash: ['sec-t5_spicto'] },
-    ledLayer: { tab: 2, sec: 't2_s4',     subKey: 't2_s4',   subVal: 'pos',    flash: ['sec-t2_s4'] },
-    readyPng: { tab: 3, sec: 't3_sready', subKey: '',        subVal: '',       flash: ['sec-t3_sready'] }
+    ledLayer:    { tab: 2, sec: 't2_s4',     subKey: 't2_s4',   subVal: 'pos',    flash: ['sec-t2_s4'] },
+    readyPng:    { tab: 3, sec: 't3_sready', subKey: '',        subVal: '',       flash: ['sec-t3_sready'] },
+    sweep45:     { tab: 2, sec: 't2_s5',     subKey: '',        subVal: '',       flash: ['sec-t2_s5'] },
+    statusLine:  { tab: 2, sec: 't2_s6',     subKey: '',        subVal: '',       flash: ['sec-t2_s6'] },
+    progressBar: { tab: 2, sec: 't2_s7',     subKey: '',        subVal: '',       flash: ['sec-t2_s7'] },
+    wtokuBadge:  { tab: 2, sec: 't2_s7',     subKey: '',        subVal: '',       flash: ['v51-wtoku-card', 'sec-t2_s7'] }
   };
   const cfg = map[layerId];
   if (!cfg) return;
@@ -18651,6 +20474,18 @@ function selectStageLayer(layerId, opts = {}) {
       if (!st.readyPng) st.readyPng = createDefaultState().readyPng;
       if (st.readyPng.uri) st.readyPng.on = true;
       else if (opts.promptUploadIfEmpty) document.getElementById('readypng-file-in').click();
+    } else if (layerId === 'sweep45') {
+      if (!st.sweep45) st.sweep45 = createDefaultState().sweep45;
+      if (!st.sweep45.on) { st.sweep45.on = true; SWEEP_T0 = performance.now(); }
+    } else if (layerId === 'statusLine') {
+      if (!st.statusLine) st.statusLine = createDefaultState().statusLine;
+      st.statusLine.on = true;
+    } else if (layerId === 'progressBar') {
+      if (!st.progressBar) st.progressBar = createDefaultState().progressBar;
+      st.progressBar.on = true;
+    } else if (layerId === 'wtokuBadge') {
+      if (!st.wtokuBadge) st.wtokuBadge = createDefaultState().wtokuBadge;
+      st.wtokuBadge.on = true;
     }
   }
   if (ui.stageLayer !== 'cam' && (opts.jumpPanel || (opts.autoJump && ui.autoJumpLayerPanel))) {
@@ -18679,6 +20514,12 @@ function centerSelectedStageLayer() {
     if (ly) { ly.ox = 0; ly.oy = 0; ly.rot = 0; }
   } else if (lid === 'readyPng' && st.readyPng) {
     st.readyPng.ox = 0; st.readyPng.oy = 0;
+  } else if (lid === 'statusLine' && st.statusLine) {
+    st.statusLine.xOffPx = 0; st.statusLine.yPct = 90;
+  } else if (lid === 'progressBar' && st.progressBar) {
+    st.progressBar.ox = 0; st.progressBar.yPct = 65;
+  } else if (lid === 'wtokuBadge' && st.wtokuBadge) {
+    st.wtokuBadge.ox = 0; st.wtokuBadge.oy = 0;
   }
   recordLedHistoryStep();
   syncUI();
@@ -18709,6 +20550,14 @@ function stepSelectedLayerScale(dir) {
     }
   } else if (lid === 'readyPng' && st.readyPng) {
     st.readyPng.scalePct = clamp(Math.round(num(st.readyPng.scalePct, 100) + dir * 4), 25, 200);
+  } else if (lid === 'sweep45' && st.sweep45) {
+    st.sweep45.widthPct = clamp(Math.round(num(st.sweep45.widthPct, 36) + dir * 2), 12, 65);
+  } else if (lid === 'statusLine' && st.statusLine) {
+    st.statusLine.widthPct = clamp(Math.round(num(st.statusLine.widthPct, 78) + dir * 3), 25, 96);
+  } else if (lid === 'progressBar' && st.progressBar) {
+    st.progressBar.widthPct = clamp(Math.round(num(st.progressBar.widthPct, 60) + dir * 3), 25, 92);
+  } else if (lid === 'wtokuBadge' && st.wtokuBadge) {
+    st.wtokuBadge.scalePct = clamp(Math.round(num(st.wtokuBadge.scalePct, 100) + dir * 5), 60, 160);
   }
   recordLedHistoryStep();
   syncUI();
@@ -18742,6 +20591,15 @@ function nudgeSelectedStageLayer(dx, dy) {
   } else if (lid === 'readyPng' && st.readyPng) {
     st.readyPng.ox = clamp(Math.round(num(st.readyPng.ox, 0) + dx), -260, 260);
     st.readyPng.oy = clamp(Math.round(num(st.readyPng.oy, 0) + dy), -200, 200);
+  } else if (lid === 'statusLine' && st.statusLine) {
+    st.statusLine.xOffPx = clamp(Math.round(num(st.statusLine.xOffPx, 0) + dx), -160, 160);
+    st.statusLine.yPct = clamp(Math.round(num(st.statusLine.yPct, 90) + dy * 0.5), 6, 92);
+  } else if (lid === 'progressBar' && st.progressBar) {
+    st.progressBar.ox = clamp(Math.round(num(st.progressBar.ox, 0) + dx), -200, 200);
+    st.progressBar.yPct = clamp(Math.round(num(st.progressBar.yPct, 65) + dy * 0.5), 15, 88);
+  } else if (lid === 'wtokuBadge' && st.wtokuBadge) {
+    st.wtokuBadge.ox = clamp(Math.round(num(st.wtokuBadge.ox, 0) + dx), -260, 260);
+    st.wtokuBadge.oy = clamp(Math.round(num(st.wtokuBadge.oy, 0) + dy), -180, 180);
   }
   recordLedHistoryStep();
   syncUI();
@@ -18819,8 +20677,17 @@ function nudgeSelectedStageLayer(dx, dy) {
 
   function hitTestTopmostLayer(pt) {
     const h = lastStageBounds || {};
-    if (h.readyPng) return pointHitsBox(pt, h.readyPng, 6) ? { layer: 'readyPng', box: h.readyPng } : null;
     const order = [];
+    if (h.wtokuBadge) order.push({ layer: 'wtokuBadge', box: h.wtokuBadge });
+    if (h.progressBar) order.push({ layer: 'progressBar', box: h.progressBar });
+    if (h.statusLine) order.push({ layer: 'statusLine', box: h.statusLine });
+    if (h.readyPng) {
+      order.push({ layer: 'readyPng', box: h.readyPng });
+      for (let i = 0; i < order.length; i++) {
+        if (pointHitsBox(pt, order[i].box, 6)) return order[i];
+      }
+      return null;
+    }
     if (Array.isArray(h.ledLayerItems)) {
       for (let i = h.ledLayerItems.length - 1; i >= 0; i--) {
         const it = h.ledLayerItems[i];
@@ -18874,6 +20741,18 @@ function nudgeSelectedStageLayer(dx, dy) {
     if (lid === 'readyPng') {
       const r = st.readyPng || {};
       return { ox: num(r.ox, 0), oy: num(r.oy, 0), scale: num(r.scalePct, 100), rot: 0 };
+    }
+    if (lid === 'statusLine') {
+      const s = st.statusLine || {};
+      return { ox: num(s.xOffPx, 0), yPct: num(s.yPct, 90), scale: num(s.widthPct, 78), rot: 0 };
+    }
+    if (lid === 'progressBar') {
+      const p = st.progressBar || {};
+      return { ox: num(p.ox, 0), yPct: num(p.yPct, 65), scale: num(p.widthPct, 60), rot: 0 };
+    }
+    if (lid === 'wtokuBadge') {
+      const w = st.wtokuBadge || {};
+      return { ox: num(w.ox, 0), oy: num(w.oy, 0), scale: num(w.scalePct, 100), rot: 0 };
     }
     return { ox: 0, oy: 0, scale: 100, rot: 0 };
   }
@@ -18941,7 +20820,20 @@ function nudgeSelectedStageLayer(dx, dy) {
     let activeBox = curBox;
     let switchedLayer = false;
 
-    if (!forceCam) {
+    const pbHitBox = (lastStageBounds && lastStageBounds.progressBar) ? lastStageBounds.progressBar : null;
+    const hitPbKnobDom = (!forceCam && e.target && e.target.closest) ? Boolean(e.target.closest('[data-pb-knob]')) : false;
+    const hitPbTrackDom = (!forceCam && e.target && e.target.closest) ? Boolean(e.target.closest('[data-pb-track]')) : false;
+    const nearPbKnob = Boolean(!forceCam && pbHitBox && st.progressBar && st.progressBar.dotFinish !== 'none' && Math.hypot(svgPt.x - pbHitBox.knobCx, svgPt.y - pbHitBox.knobCy) <= pbHitBox.knobR);
+
+    if (!forceCam && pbHitBox && (hitPbKnobDom || nearPbKnob || (hitPbTrackDom && curLid !== 'progressBar'))) {
+      stopPbAutoTest();
+      action = 'scrubProgress';
+      targetLid = 'progressBar';
+      activeBox = pbHitBox;
+      st.progressBar.pct = Number(clamp(((svgPt.x - pbHitBox.minCx) / Math.max(1, pbHitBox.maxCx - pbHitBox.minCx)) * 100, 0, 100).toFixed(1));
+      ledScrubbing = true;
+      scheduleStageDragRender();
+    } else if (!forceCam) {
       if (curBox && handleKind && handleKind !== 'move') {
         action = handleKind === 'rot' ? 'rotate' : 'scale';
       } else if (curBox && (handleKind === 'move' || pointHitsBox(svgPt, curBox, 8))) {
@@ -19022,6 +20914,15 @@ function nudgeSelectedStageLayer(dx, dy) {
     const iv = pSession.initVals;
     const lid = pSession.targetLid;
 
+    if (pSession.action === 'scrubProgress') {
+      const pbB = (lastStageBounds && lastStageBounds.progressBar) ? lastStageBounds.progressBar : null;
+      if (pbB && st.progressBar) {
+        st.progressBar.pct = Number(clamp(((curPt.x - pbB.minCx) / Math.max(1, pbB.maxCx - pbB.minCx)) * 100, 0, 100).toFixed(1));
+      }
+      scheduleStageDragRender();
+      return;
+    }
+
     if (pSession.action === 'move') {
       if (lid === 'art' && st.machineArt) {
         st.machineArt.ox = clamp(Math.round(iv.ox + dxSvg), -420, 420);
@@ -19042,6 +20943,19 @@ function nudgeSelectedStageLayer(dx, dy) {
       } else if (lid === 'readyPng' && st.readyPng) {
         st.readyPng.ox = clamp(Math.round(iv.ox + dxSvg), -260, 260);
         st.readyPng.oy = clamp(Math.round(iv.oy + dySvg), -200, 200);
+      } else if (lid === 'statusLine' && st.statusLine) {
+        const sb = (lastStageBounds && lastStageBounds.statusLine) || { vBoxH: 200, slH: 8 };
+        const spanY = Math.max(30, sb.vBoxH - sb.slH - 10);
+        st.statusLine.xOffPx = clamp(Math.round(iv.ox + dxSvg), -160, 160);
+        st.statusLine.yPct = clamp(Math.round(iv.yPct + (dySvg / spanY) * 86), 6, 92);
+      } else if (lid === 'progressBar' && st.progressBar) {
+        const pb = (lastStageBounds && lastStageBounds.progressBar) || { vBoxH: 200, gh: 42 };
+        const spanY = Math.max(30, pb.vBoxH - pb.gh - 22);
+        st.progressBar.ox = clamp(Math.round(iv.ox + dxSvg), -200, 200);
+        st.progressBar.yPct = clamp(Math.round(iv.yPct + (dySvg / spanY) * 73), 15, 88);
+      } else if (lid === 'wtokuBadge' && st.wtokuBadge) {
+        st.wtokuBadge.ox = clamp(Math.round(iv.ox + dxSvg), -260, 260);
+        st.wtokuBadge.oy = clamp(Math.round(iv.oy + dySvg), -180, 180);
       }
     } else if (pSession.action === 'scale') {
       const curDist = Math.max(6, Math.hypot(curPt.x - pSession.boxCx, curPt.y - pSession.boxCy));
@@ -19060,6 +20974,12 @@ function nudgeSelectedStageLayer(dx, dy) {
         ly.hPct = clamp(Number((iv.hPct * ratio).toFixed(1)), 2, 125);
       } else if (lid === 'readyPng' && st.readyPng) {
         st.readyPng.scalePct = clamp(Math.round(iv.scale * ratio), 25, 200);
+      } else if (lid === 'statusLine' && st.statusLine) {
+        st.statusLine.widthPct = clamp(Math.round(iv.scale * ratio), 25, 96);
+      } else if (lid === 'progressBar' && st.progressBar) {
+        st.progressBar.widthPct = clamp(Math.round(iv.scale * ratio), 25, 92);
+      } else if (lid === 'wtokuBadge' && st.wtokuBadge) {
+        st.wtokuBadge.scalePct = clamp(Math.round(iv.scale * ratio), 60, 160);
       }
     } else if (pSession.action === 'rotate') {
       const curAng = Math.atan2(curPt.y - pSession.boxCy, curPt.x - pSession.boxCx) * 180 / Math.PI;
@@ -19804,6 +21724,12 @@ const rd = new FileReader();
 rd.onload = e => {
 try {
 const arr = JSON.parse(String(e.target.result || '[]'));
+if (arr && !Array.isArray(arr) && typeof arr === 'object') {
+  if (importStudioV51JsonPayload(arr)) {
+    toast('📂 Wczytano konfigurację JSON Modułu V51!');
+    return;
+  }
+}
 if (Array.isArray(arr)) {
 arr.forEach(item => {
 if (item && item.data) {
@@ -20093,6 +22019,22 @@ function formatShapeTag(s) {
 function buildStarterCatalog12() {
   return [
     {
+      id: 'cat_v51_venue_kino', name: 'V51 Karta Punktu + Pasek 68%', cat: 'card', kind: 'studio', psd: '560×198 • R36', isUser: true,
+      state: (() => { const s = createDefaultState(); V51_TEMPLATES_8[0].apply(s); return s; })()
+    },
+    {
+      id: 'cat_v51_mach_candy', name: 'V51 Automat Smuga 45° + LED', cat: 'tile', kind: 'studio', psd: '360×360 • R72', isUser: true,
+      state: (() => { const s = createDefaultState(); V51_TEMPLATES_8[4].apply(s); return s; })()
+    },
+    {
+      id: 'cat_v51_mach_cobalt', name: 'V51 Kobalt 3D + Kometa LED', cat: 'tile', kind: 'studio', psd: '360×360 • R72', isUser: true,
+      state: (() => { const s = createDefaultState(); V51_TEMPLATES_8[5].apply(s); return s; })()
+    },
+    {
+      id: 'cat_v51_titanium_bar', name: 'V51 iPhone Tytan + Rurka', cat: 'card', kind: 'studio', psd: '560×198 • R36', isUser: true,
+      state: (() => { const s = createDefaultState(); V51_TEMPLATES_8[2].apply(s); return s; })()
+    },
+    {
       id: 'cat_candy_mint_sq', name: 'Pastel Mięta Kwadrat', cat: 'tile', kind: 'studio', psd: '380×392 • R66',
       state: makeStudioPresetState(s => {
         applyGlassPresetHelper(s, 'softArch', '#a7f3d0', '#6ee7b7', 380, 392, 66, false);
@@ -20356,6 +22298,7 @@ function createDefaultMockupProject(themeVariant) {
     selectedSlotId: 'm_spinwin',
     pasteMode: 'readyPng',
     machineGridMode: 'native', // 'native' (Kształt 1:1 z Warsztatu — DOMYŚLNY!) | 'square' | 'horiz'
+    liveAnimOn: true,
     machineCols: 2, // 1 | 2 | 3
     machineGapPx: 10,
     machineOrder: DEFAULT_MACHINE_ORDER.slice(),
@@ -20500,19 +22443,30 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
   }
 
   const uidSafe = 'mks_' + slotId.replace(/[^a-zA-Z0-9]/g, '');
+  const liveAnim = mkProj.liveAnimOn !== false;
+  let sweepPhaseOv;
+  if (liveAnim && grp === 'machines' && sCopy.sweep45 && sCopy.sweep45.on && num(sCopy.sweep45.phasePct, 0) === 0) {
+    const mOrd = Array.isArray(mkProj.machineOrder) ? mkProj.machineOrder : DEFAULT_MACHINE_ORDER;
+    const mIdx = Math.max(0, mOrd.indexOf(slotId));
+    sweepPhaseOv = (mIdx * 16) % 96;
+  }
   const sig = [
-    uidSafe, catItem.id, catItem.ver || 0,
+    uidSafe, catItem.id, catItem.ver || 0, liveAnim ? 'A1' : 'A0', sweepPhaseOv || 0,
     Math.round(sCopy.shape.w), Math.round(sCopy.shape.h), f2(sCopy.shape.r),
     isFullWorkshop1to1 ? 1 : 0,
     sCopy.typo.on ? 1 : 0, sCopy.typo.l1On ? 1 : 0, sCopy.typo.l2On ? 1 : 0,
     sCopy.typo.l1, sCopy.typo.l2, sCopy.typo.badge,
+    sCopy.sweep45 && sCopy.sweep45.on ? (sCopy.sweep45.presetId + ':' + sCopy.sweep45.durationSec + ':' + sCopy.sweep45.pauseSec + ':' + (sCopy.sweep45.parked ? 1 : 0)) : 'sw0',
+    sCopy.statusLine && sCopy.statusLine.on ? (sCopy.statusLine.mode + ':' + sCopy.statusLine.yPct) : 'sl0',
+    sCopy.progressBar && sCopy.progressBar.on ? (sCopy.progressBar.barId + ':' + sCopy.progressBar.pct) : 'pb0',
+    sCopy.wtokuBadge && sCopy.wtokuBadge.on ? (sCopy.wtokuBadge.ledMode + ':' + sCopy.wtokuBadge.text) : 'wt0',
     sl.hideWorkshopArt ? 1 : 0, (sl.slotArtUri || '').length,
     sl.picOvOn ? (sl.picMode + ':' + sl.picPreset + ':' + (sl.picUri || '').length) : 'wsPic'
   ].join('|');
 
-  if (mkThumbSvgCache.has(sig)) return mkThumbSvgCache.get(sig);
+  if (!liveAnim && mkThumbSvgCache.has(sig)) return mkThumbSvgCache.get(sig);
   const svgCls = useNativeAspect ? 'w-full h-auto block' : 'w-full h-full block';
-  const svg = compileSvg(sCopy, { uid: uidSafe, noAnim: true, forceTight: true, svgCls });
+  const svg = compileSvg(sCopy, { uid: uidSafe, noAnim: !liveAnim, sweepPhaseOv, forceTight: true, svgCls });
   if (mkThumbSvgCache.size > 220) mkThumbSvgCache.clear();
   mkThumbSvgCache.set(sig, svg);
   return svg;
@@ -21144,6 +23098,14 @@ function renderMockupPhoneScreen() {
   if (bColsToggle) {
     const colsN = clamp(Math.round(num(mkProj.machineCols, 2)), 1, 3);
     bColsToggle.textContent = colsN === 1 ? '▭ 1 Kol. (Szerokie)' : ('▦ ' + colsN + ' Kol.');
+  }
+  const bAnimV51 = document.getElementById('mk-toggle-v51-anim');
+  if (bAnimV51) {
+    const aOn = mkProj.liveAnimOn !== false;
+    bAnimV51.textContent = aOn ? '✨ Animacje V51: WŁ' : '⏸ Animacje V51: WYŁ';
+    bAnimV51.className = aOn
+      ? 'px-2 py-1 rounded-lg text-[11px] font-extrabold bg-pink-500/25 border border-pink-400 text-pink-100 cursor-pointer'
+      : 'px-2 py-1 rounded-lg text-[11px] font-bold bg-[#131d2e] border border-slate-500/45 text-slate-300 cursor-pointer';
   }
 
   content.innerHTML = '';
@@ -21966,7 +23928,7 @@ function exportLuckyCashThemePackage() {
   });
 
   const pkg = {
-    format: 'LUCKY_CASH_UI_THEME_V50',
+    format: 'LUCKY_CASH_UI_THEME_V51',
     exportedAt: new Date().toISOString(),
     themeName: mkProj.themeName,
     layoutConfig: {
@@ -22050,7 +24012,58 @@ function exportLuckyCashThemePackage() {
       bRp.style.borderColor = rOn ? '#f472b6' : 'rgba(244,114,182,0.38)';
       bRp.style.background = rOn ? 'rgba(244,114,182,0.24)' : '#111927';
     }
+    const bSw = document.getElementById('pcd-btn-sweep');
+    const bPk = document.getElementById('pcd-btn-swpark');
+    const bSl = document.getElementById('pcd-btn-sline');
+    const bPb = document.getElementById('pcd-btn-pbar');
+    const bWt = document.getElementById('pcd-btn-wtoku');
+    if (bSw) {
+      const on = Boolean(st.sweep45 && st.sweep45.on);
+      bSw.textContent = on ? ('🌈 Smuga ' + Number(num(st.sweep45.durationSec, 1.3)).toFixed(2) + 's ✓') : '🌈 Smuga 45°';
+      bSw.style.background = on ? 'rgba(244,114,182,0.25)' : '#111927';
+      bSw.style.borderColor = on ? '#f472b6' : 'rgba(244,114,182,0.38)';
+    }
+    if (bPk) {
+      const pk = Boolean(st.sweep45 && st.sweep45.on && st.sweep45.parked);
+      bPk.textContent = pk ? '▶ Puść' : '📌 Środek';
+      bPk.style.background = pk ? 'rgba(245,158,11,0.32)' : '#111927';
+      bPk.style.borderColor = pk ? '#fbbf24' : 'rgba(251,191,36,0.38)';
+    }
+    if (bSl) {
+      const on = Boolean(st.statusLine && st.statusLine.on);
+      bSl.textContent = on ? ('💡 Pasek Y:' + Math.round(num(st.statusLine.yPct, 90)) + '% ✓') : '💡 Pasek LED';
+      bSl.style.background = on ? 'rgba(16,185,120,0.24)' : '#111927';
+      bSl.style.borderColor = on ? '#34d399' : 'rgba(52,211,153,0.38)';
+    }
+    if (bPb) {
+      const on = Boolean(st.progressBar && st.progressBar.on);
+      bPb.textContent = on ? ('🎚 Postęp ' + Math.round(num(st.progressBar.pct, 68)) + '% ✓') : '🎚 Postęp';
+      bPb.style.background = on ? 'rgba(56,189,248,0.24)' : '#111927';
+      bPb.style.borderColor = on ? '#38bdf8' : 'rgba(56,189,248,0.38)';
+    }
+    if (bWt) {
+      const on = Boolean(st.wtokuBadge && st.wtokuBadge.on);
+      bWt.textContent = on ? ('🟢 ' + (st.wtokuBadge.text || 'W TOKU') + ' ✓') : '🟢 W TOKU';
+      bWt.style.background = on ? 'rgba(20,184,166,0.24)' : '#111927';
+      bWt.style.borderColor = on ? '#2dd4bf' : 'rgba(45,212,191,0.38)';
+    }
   };
+  document.getElementById('pcd-btn-sweep').addEventListener('click', () => jumpToWsSection(2, 't2_s5'));
+  document.getElementById('pcd-btn-swpark').addEventListener('click', () => {
+    if (!st.sweep45) st.sweep45 = createDefaultState().sweep45;
+    st.sweep45.on = true;
+    st.sweep45.parked = !st.sweep45.parked;
+    SWEEP_T0 = performance.now();
+    syncUI(); schedulePreview();
+    toast(st.sweep45.parked ? '📌 Smuga 45° zatrzymana na środku kafelka!' : '▶ Wznowiono przelot smugi 45°');
+  });
+  document.getElementById('pcd-btn-sline').addEventListener('click', () => jumpToWsSection(2, 't2_s6'));
+  document.getElementById('pcd-btn-pbar').addEventListener('click', () => jumpToWsSection(2, 't2_s7'));
+  document.getElementById('pcd-btn-wtoku').addEventListener('click', () => {
+    jumpToWsSection(2, 't2_s7');
+    scrollAndFlashTargets(['v51-wtoku-card']);
+  });
+  document.getElementById('pcd-btn-v51json').addEventListener('click', copyStudioV51JsonToClipboard);
 
   document.getElementById('picto-file-in').addEventListener('change', ev => {
     const f = ev.target.files && ev.target.files[0];
@@ -22230,6 +24243,14 @@ function exportLuckyCashThemePackage() {
       ? '📐 Tryb 1:1 z Warsztatu — każdy kafelek zachowuje swoje prawdziwe W×H×R!'
       : (mkProj.machineGridMode === 'square' ? '⬜ Podgląd wymuszonych kwadratów' : '▭ Podgląd wymuszonych poziomych belek CNC');
     toast(msg);
+  });
+
+  document.getElementById('mk-toggle-v51-anim').addEventListener('click', () => {
+    mkProj.liveAnimOn = mkProj.liveAnimOn === false ? true : false;
+    mkThumbSvgCache.clear();
+    persistMockupState();
+    renderMockupPhoneScreen();
+    toast(mkProj.liveAnimOn ? '✨ Włączono animacje V51 na żywo na ekranie iPhone'a!' : '⏸ Zatrzymano animacje na Makiecie');
   });
 
   document.getElementById('mk-toggle-grid-cols').addEventListener('click', () => {
