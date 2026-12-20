@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Lucky Cash & Spin Win — Studio SVG V51 (Smuga 45° Prędkość & Częstotliwość + Pasek Stanu LED + Pasek Postępu + W TOKU RGB + Makieta 1:1)</title>
+<title>Lucky Cash & Spin Win — Studio SVG V53 (Strzałka Wyboru Punktów + Płynne Logo Lucky Cash & Rząd Ikonek + Głowica Paska LED)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -256,6 +256,16 @@ background-image:
 radial-gradient(circle at 20% 25%, rgba(16,185,120,0.40) 0%, transparent 48%),
 radial-gradient(circle at 80% 25%, rgba(212,180,131,0.36) 0%, transparent 48%),
 repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 15px);
+}
+.bg-stage-checker {
+background-color: #0e141f;
+background-image:
+linear-gradient(45deg, #182234 25%, transparent 25%),
+linear-gradient(-45deg, #182234 25%, transparent 25%),
+linear-gradient(45deg, transparent 75%, #182234 75%),
+linear-gradient(-45deg, transparent 75%, #182234 75%);
+background-size: 20px 20px;
+background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
 }
 .corner-pill {
 background: rgba(11, 15, 22, 0.84);
@@ -1469,6 +1479,19 @@ body.mode-ios #mk-inspector-pane {
   display: block;
   object-fit: contain;
 }
+.mk-slot.mk-top-ico-slot .mk-native-media {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-slot.mk-top-ico-slot .mk-native-media > img,
+.mk-slot.mk-top-ico-slot .mk-native-media > svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
 
 /* Karta w Szufladzie Katalogu — Prawdziwe proporcje W×H×R 1:1 */
 .cat-item-card {
@@ -1537,6 +1560,8 @@ body.mode-ios #mk-inspector-pane {
 <input id="mk-bg-file-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-logo-file-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-frameov-file-in" type="file" accept="image/*,.svg" class="hidden" />
+<input id="pb-head-picto-in" type="file" accept="image/*,.svg" class="hidden" />
+<input id="mk-venue-head-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-showcase-file-in" type="file" accept="image/*,.svg" class="hidden" />
 <input id="mk-theme-json-in" type="file" accept=".json,application/json" class="hidden" />
 <!-- Pasek autostartu 100% pełnego ekranu (znika po 1 kliknięciu) -->
@@ -1622,6 +1647,10 @@ body.mode-ios #mk-inspector-pane {
         <div class="slayer-item" data-slayer-wrap="typo2">
           <button type="button" data-slayer-eye="typo2" class="slayer-eye" title="Pokaż / Ukryj sam Numer SN (niezależnie od Napisu 1)">👁</button>
           <button type="button" data-slayer="typo2" class="slayer-btn" title="Zaznacz i przesuwaj Numer SN oraz ustaw jego czcionkę">🔢 Napis SN</button>
+        </div>
+        <div class="slayer-item" data-slayer-wrap="snDot">
+          <button type="button" data-slayer-eye="snDot" class="slayer-eye" title="Włącz / Wyłącz zieloną migającą Diodkę kontrolną przy SN">👁</button>
+          <button type="button" data-slayer="snDot" class="slayer-btn" title="Edytuj lub wyłącz Diodkę LED przy SN">🟢 Diodka SN</button>
         </div>
         <div class="slayer-item" data-slayer-wrap="picto">
           <button type="button" data-slayer-eye="picto" class="slayer-eye" title="Pokaż / Ukryj Piktogram obok napisu">👁</button>
@@ -2528,8 +2557,11 @@ const VECTOR_PICTOGRAMS_20 = [
   { id: 'history',  lbl: '↺ Kopie / Czas', vb: '0 0 64 64', svg: (c1, c2) => '<path d="M14 26 A19 19 0 1 1 17 44 M13 15 V27 H25" fill="none" stroke="'+c1+'" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 23 V33 L39 37" fill="none" stroke="'+c2+'" stroke-width="4.2" stroke-linecap="round"/>' },
   { id: 'plus',     lbl: '➕ Dodaj Automat',vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="32" r="21" fill="none" stroke="'+c2+'" stroke-width="4"/><path d="M32 20 V44 M20 32 H44" stroke="'+c1+'" stroke-width="5.2" stroke-linecap="round"/>' },
   { id: 'pin',      lbl: '📍 Punkt / Mapa',vb: '0 0 64 64', svg: (c1, c2) => '<path d="M32 54 C32 54 49 38 49 25 A17 17 0 1 0 15 25 C15 38 32 54 32 54 Z" fill="none" stroke="'+c1+'" stroke-width="4.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="6" fill="'+c2+'"/>' },
-  { id: 'speaker',  lbl: '🔊 Dźwięk',      vb: '0 0 64 64', svg: (c1, c2) => '<path d="M14 26 H23 L35 16 V48 L23 38 H14 Z" fill="'+c1+'" stroke="'+c1+'" stroke-width="3" stroke-linejoin="round"/><path d="M42 23 A13 13 0 0 1 42 41 M48 17 A21 21 0 0 1 48 47" fill="none" stroke="'+c2+'" stroke-width="4.2" stroke-linecap="round"/>' },
-  { id: 'gear',     lbl: '⚙ Ustawienia',   vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="32" r="10" fill="none" stroke="'+c1+'" stroke-width="4.8"/><circle cx="32" cy="32" r="18" fill="none" stroke="'+c2+'" stroke-width="5.5" stroke-dasharray="6 7.5" stroke-linecap="round"/>' }
+  { id: 'bell',        lbl: '🔔 Dzwoneczek',     vb: '0 0 64 64', svg: (c1, c2) => '<path d="M32 10 C22 10 17 18 17 28 V38 L12 44 H52 L47 38 V28 C47 18 42 10 32 10 Z" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 45 A6 6 0 0 0 38 45" fill="'+c2+'" stroke="#1e1b2e" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="9" r="3" fill="'+c2+'" stroke="#1e1b2e" stroke-width="2.5"/>' },
+  { id: 'speaker',     lbl: '🔊 Dźwięk',         vb: '0 0 64 64', svg: (c1, c2) => '<path d="M14 26 H23 L35 16 V48 L23 38 H14 Z" fill="'+c1+'" stroke="'+c1+'" stroke-width="3" stroke-linejoin="round"/><path d="M42 23 A13 13 0 0 1 42 41 M48 17 A21 21 0 0 1 48 47" fill="none" stroke="'+c2+'" stroke-width="4.2" stroke-linecap="round"/>' },
+  { id: 'gear',        lbl: '⚙ Ustawienia',      vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="32" r="10" fill="none" stroke="'+c1+'" stroke-width="4.8"/><circle cx="32" cy="32" r="18" fill="none" stroke="'+c2+'" stroke-width="5.5" stroke-dasharray="6 7.5" stroke-linecap="round"/>' },
+  { id: 'chevronDown', lbl: '▾ Strzałka Punktu', vb: '0 0 64 64', svg: (c1, c2) => '<path d="M15 24 L32 41 L49 24" fill="none" stroke="'+c1+'" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { id: 'arrowRight',  lbl: '➔ Strzałka Paska',  vb: '0 0 64 64', svg: (c1, c2) => '<path d="M12 24 H34 V14 L54 32 L34 50 V40 H12 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="3.6" stroke-linejoin="round"/>' }
 ];
 
 let SWEEP_T0 = performance.now();
@@ -2620,6 +2652,37 @@ function applyV51ToneShift(hexCol, tonePct) {
   return mix(hexCol, '#ffffff', clamp(tn / 55, 0, 0.78));
 }
 
+function getV51SweepTiming(swCfg) {
+  const sw = swCfg || {};
+  const d = clamp(num(sw.durationSec, 1.30), 0.20, 6.0);
+  const p = clamp(num(sw.pauseSec, 1.50), 0, 15.0);
+  const isBounce = sw.motionMode === 'bounce';
+  const actDur = isBounce ? (d * 2) : d;
+  const totDur = (isBounce && p <= 0.02) ? (d * 2) : (actDur + p);
+  return { d, p, isBounce, actDur, totDur };
+}
+
+function describeV51SweepDir(swCfg) {
+  const sw = swCfg || {};
+  const swRot = -num(sw.angle, 45) + (sw.reverseDir ? 180 : 0);
+  const rad = (swRot * Math.PI) / 180;
+  const dx = Math.cos(rad), dy = Math.sin(rad);
+  if (sw.motionMode === 'bounce') {
+    if (Math.abs(dx) < 0.22) return '⬍ Sufit↔Podłoga';
+    if (Math.abs(dy) < 0.22) return '⬌ Lewo↔Prawo';
+    return (dx * dy) > 0 ? '⤡ Skos ↖↔↘' : '⤢ Skos ↙↔↗';
+  }
+  const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+  if (deg >= -22.5 && deg < 22.5) return '➡ L➔P';
+  if (deg >= 22.5 && deg < 67.5) return '↘ Góra-L➔Dół-P';
+  if (deg >= 67.5 && deg < 112.5) return '⬇ Góra➔Dół';
+  if (deg >= 112.5 && deg < 157.5) return '↙ Góra-P➔Dół-L';
+  if (deg >= 157.5 || deg < -157.5) return '⬅ P➔L';
+  if (deg >= -157.5 && deg < -112.5) return '↖ Dół-P➔Góra-L';
+  if (deg >= -112.5 && deg < -67.5) return '⬆ Dół➔Góra';
+  return '↗ Dół-L➔Góra-P';
+}
+
 function resolveV51SweepObj(swCfg) {
   const cfg = swCfg || {};
   const p = V51_SWEEP_PRESETS_9.find(x => x.id === cfg.presetId) || V51_SWEEP_PRESETS_9[0];
@@ -2640,6 +2703,46 @@ function resolveV51BarObj(pbCfg) {
   }
   const pool = isClean ? V51_CLEAN_BAR_PALETTES_6 : V51_TWISTED_BAR_PALETTES_6;
   return pool.find(b => b.id === cfg.barId) || pool[0];
+}
+
+const V51_WTOKU_PALETTES_12 = [
+  { id: 'rgb',         name: '🌈 Tęcza RGB (6 barw)',      sample: 'linear-gradient(90deg,#22c55e,#06b6d4,#3b82f6,#a855f7,#ec4899,#f59e0b)', colors: ['#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899', '#f59e0b'] },
+  { id: 'candyPastel', name: '🍬 Candy Pastel',            sample: 'linear-gradient(90deg,#ff7eb9,#fde047,#6ee7b7,#60a5fa,#c084fc)', colors: ['#ff7eb9', '#fde047', '#6ee7b7', '#60a5fa', '#c084fc'] },
+  { id: 'eldorado',    name: '👑 Złoto-Ogień El Dorado',   sample: 'linear-gradient(90deg,#fde047,#f59e0b,#fb923c,#ef4444)', colors: ['#fde047', '#f59e0b', '#fb923c', '#ef4444'] },
+  { id: 'cyberNeon',   name: '⚡ Cyber Róż-Cyjan-Fiolet',  sample: 'linear-gradient(90deg,#ec4899,#22d3ee,#a855f7)', colors: ['#ec4899', '#22d3ee', '#a855f7'] },
+  { id: 'syncLed',     name: '💡 Sync z Główną Diodą LED', sample: 'linear-gradient(90deg,#1cb892,#a7f3d0)' },
+  { id: 'syncSweep',   name: '🌈 Sync z Kolorem Smugi',    sample: 'linear-gradient(90deg,#ff7eb9,#fde047,#38bdf8)' },
+  { id: 'syncBar',     name: '🎚 Sync z Paskiem Postępu',  sample: 'linear-gradient(90deg,#ec4899,#facc15,#34d399,#38bdf8)' },
+  { id: 'green',       name: '🟢 Zielony Online',          sample: '#22c55e', colors: ['#22c55e'] },
+  { id: 'amber',       name: '🟠 Bursztyn',                sample: '#f59e0b', colors: ['#f59e0b'] },
+  { id: 'sapphire',    name: '🔵 Szafir / Błękit',         sample: '#38bdf8', colors: ['#38bdf8'] },
+  { id: 'ruby',        name: '🔴 Rubin / Alarm',           sample: '#f43f5e', colors: ['#f43f5e'] },
+  { id: 'custom',      name: '🎨 Własne Kolory (1-3 HEX)', sample: 'linear-gradient(90deg,#22c55e,#f59e0b,#38bdf8)' }
+];
+
+function resolveV51WtokuPalette(design, rawLedFb) {
+  const d = design || {};
+  const WB = d.wtokuBadge || {};
+  const mode = WB.ledMode || 'rgb';
+  if (mode === 'syncLed') {
+    return [rawLedFb || (d.led && d.led.hex) || '#1cb892'];
+  }
+  if (mode === 'syncSweep') {
+    const sc = resolveV51SweepObj(d.sweep45).colors;
+    return (Array.isArray(sc) && sc.length) ? sc.slice() : ['#ff7eb9', '#fde047', '#38bdf8'];
+  }
+  if (mode === 'syncBar') {
+    const stps = resolveV51BarObj(d.progressBar).stops || [];
+    const bc = (stps.length > 2 ? stps.slice(0, -1) : stps).map(s => s.c);
+    return bc.length ? bc : ['#ec4899', '#facc15', '#38bdf8'];
+  }
+  if (mode === 'custom') {
+    const cnt = clamp(Math.round(num(WB.customCount, 2)), 1, 3);
+    const c1 = WB.hex1 || '#22c55e', c2 = WB.hex2 || '#f59e0b', c3 = WB.hex3 || '#38bdf8';
+    return cnt === 1 ? [c1] : (cnt === 2 ? [c1, c2] : [c1, c2, c3]);
+  }
+  const found = V51_WTOKU_PALETTES_12.find(x => x.id === mode);
+  return (found && found.colors) ? found.colors.slice() : ['#22c55e'];
 }
 
 function resolveV51DotObj(pbCfg) {
@@ -5161,6 +5264,74 @@ function detectArtAlphaInfo(rawUri, im) {
     return { hasAlpha: false, cornerHex: '#ffffff', w: im.naturalWidth || 0, h: im.naturalHeight || 0 };
   }
 }
+const trimmedAlphaCache = new Map();
+function getTrimmedAlphaDataUri(rawUri) {
+  const cleanUri = fixDataUriMime(rawUri);
+  if (!cleanUri || !cleanUri.startsWith('data:image/') || cleanUri.startsWith('data:image/svg+xml')) return cleanUri;
+  if (trimmedAlphaCache.has(cleanUri)) return trimmedAlphaCache.get(cleanUri);
+  const im = imgObjCache.get(cleanUri);
+  if (!im || !im.complete || !im.naturalWidth || !im.naturalHeight) {
+    preloadCustomImage(cleanUri);
+    return cleanUri;
+  }
+  try {
+    const nw = im.naturalWidth, nh = im.naturalHeight;
+    const maxScan = 512;
+    const sc = Math.max(nw, nh) > maxScan ? (maxScan / Math.max(nw, nh)) : 1;
+    const sw = Math.max(8, Math.round(nw * sc)), sh = Math.max(8, Math.round(nh * sc));
+    const cv = document.createElement('canvas');
+    cv.width = sw; cv.height = sh;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.drawImage(im, 0, 0, sw, sh);
+    const d = ctx.getImageData(0, 0, sw, sh).data;
+    let minX = sw, minY = sh, maxX = -1, maxY = -1, hasTrans = false;
+    for (let y = 0; y < sh; y++) {
+      const rowOff = y * sw * 4;
+      for (let x = 0; x < sw; x++) {
+        const a = d[rowOff + x * 4 + 3];
+        if (a < 245) hasTrans = true;
+        if (a > 10) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (!hasTrans || maxX < minX || maxY < minY) {
+      trimmedAlphaCache.set(cleanUri, cleanUri);
+      return cleanUri;
+    }
+    const bw = maxX - minX + 1, bh = maxY - minY + 1;
+    if (bw >= sw * 0.92 && bh >= sh * 0.92) {
+      trimmedAlphaCache.set(cleanUri, cleanUri);
+      return cleanUri;
+    }
+    const padS = Math.max(1, Math.round(Math.max(bw, bh) * 0.025));
+    const sx0 = Math.max(0, Math.floor((minX - padS) / sc));
+    const sy0 = Math.max(0, Math.floor((minY - padS) / sc));
+    const sx1 = Math.min(nw, Math.ceil((maxX + 1 + padS) / sc));
+    const sy1 = Math.min(nh, Math.ceil((maxY + 1 + padS) / sc));
+    const cw = Math.max(4, sx1 - sx0), ch = Math.max(4, sy1 - sy0);
+    const outCv = document.createElement('canvas');
+    outCv.width = cw; outCv.height = ch;
+    const outCtx = outCv.getContext('2d');
+    outCtx.clearRect(0, 0, cw, ch);
+    outCtx.drawImage(im, sx0, sy0, cw, ch, 0, 0, cw, ch);
+    const outUri = outCv.toDataURL('image/png');
+    if (trimmedAlphaCache.size > 40) trimmedAlphaCache.delete(trimmedAlphaCache.keys().next().value);
+    trimmedAlphaCache.set(cleanUri, outUri);
+    if (!imgObjCache.has(outUri)) {
+      const imOut = new Image();
+      imOut.onload = () => { imgObjCache.set(outUri, imOut); };
+      imOut.src = outUri;
+    }
+    return outUri;
+  } catch (e) {
+    return cleanUri;
+  }
+}
 function processMachineArtBgSync(srcUri, maCfg, opts) {
   const cleanUri = fixDataUriMime(srcUri);
   const mode = (maCfg && maCfg.bgRemoveMode) || 'none';
@@ -5316,6 +5487,9 @@ detectImageAccentColor(uri, im);
 detectArtAlphaInfo(uri, im);
 if (typeof syncUI === 'function') syncUI();
 if (typeof renderStage === 'function') renderStage();
+if (typeof mkThumbSvgCache !== 'undefined' && mkThumbSvgCache && typeof mkThumbSvgCache.clear === 'function') {
+  mkThumbSvgCache.clear();
+}
 if (typeof ui !== 'undefined' && ui.mainView === 'mockup' && typeof renderMockupPhoneScreen === 'function') {
   renderMockupCatalog();
   renderMockupPhoneScreen();
@@ -5670,11 +5844,18 @@ return bm === 'sync' ? 'SYNC' : (bm === 'static' ? 'STAŁA' : (bm === 'heartbeat
 }
 if (key === 'sweep45') {
 if (s.sweep45.parked) return 'ŚRODEK';
-return Number(num(s.sweep45.durationSec, 1.3)).toFixed(2) + 's/' + Number(num(s.sweep45.durationSec, 1.3) + num(s.sweep45.pauseSec, 1.5)).toFixed(1) + 's';
+const stSw = getV51SweepTiming(s.sweep45);
+const pref = stSw.isBounce ? '⬍ ' : '';
+return stSw.p <= 0.02 ? (pref + stSw.d.toFixed(2) + 's CIĄGLE') : (pref + stSw.d.toFixed(2) + 's/' + stSw.totDur.toFixed(1) + 's');
 }
 if (key === 'statusLine') return 'Y:' + Math.round(num(s.statusLine.yPct, 90)) + '%';
 if (key === 'progressBar') return Math.round(num(s.progressBar.pct, 68)) + '%';
-if (key === 'wtokuBadge') return (s.wtokuBadge.text || 'W TOKU').slice(0, 8);
+if (key === 'wtokuBadge') {
+const wb = s.wtokuBadge || {};
+const pm = wb.pulseMode || 'breathe';
+const tag = pm === 'sync' ? 'SYNC' : (pm === 'static' ? 'STAŁA' : (pm === 'colorFlow' ? 'FALA' : (num(wb.speedSec, 1.2).toFixed(1) + 's')));
+return (wb.pillStyle === 'dotOnly' ? 'DIODA ' : ((wb.text || 'W TOKU').slice(0, 6) + ' ')) + tag;
+}
 return 'WŁ';
 }
 function setLedFxOn(s, key, nextOn) {
@@ -6124,6 +6305,10 @@ bgDefringe: 35
 },
 pictogram: {
 on: false,
+soloCleanBg: false,
+soloShowTypo: false,
+autoTrimAlpha: true,
+clipToTile: false,
 mode: 'preset',
 presetId: 'clock',
 uri: '',
@@ -6133,13 +6318,13 @@ color2: '#38bdf8',
 twoTone: true,
 layout: 'left',
 zOrder: 'overFrost',
-scalePct: 46,
+scalePct: 58,
 ox: 0,
 oy: 0,
 rot: 0,
 opacity: 100,
-shadowOn: true,
-shadowOp: 52,
+shadowOn: false,
+shadowOp: 0,
 shadowBlur: 8,
 shadowY: 4,
 glowSyncLed: false
@@ -6153,8 +6338,8 @@ scalePct: 100,
 ox: 0,
 oy: 0,
 showTypoOverlay: false,
-shadowOn: true,
-shadowOp: 42,
+shadowOn: false,
+shadowOp: 0,
 shadowBlur: 12,
 shadowY: 6
 },
@@ -6260,7 +6445,7 @@ align2: 'sync',
 ox2: 0,
 oy2: 4,
 snDotOn: false,
-snDotAlways: true,
+snDotAlways: false,
 snDotSide: 'left', 
 snDotSize: 5.6, 
 snDotGap: 6.5, 
@@ -6277,6 +6462,8 @@ snDotBlinkMin: 14
 sweep45: {
 on: false,
 parked: false,
+motionMode: 'oneWay',
+reverseDir: false,
 presetId: 'sw-candy-prism',
 hex1: '#ff7eb9',
 hex2: '#fde047',
@@ -6325,11 +6512,33 @@ speedSec: 2.2,
 dotFinish: 'glass',
 dotId: 'dot-sapphire',
 dotCustomHex: '#94a3b8',
-dotTonePct: 0
+dotTonePct: 0,
+headPictoMode: 'preset',
+headPictoPreset: 'arrowRight',
+headPictoUri: '',
+headPictoName: '',
+headPictoScalePct: 115,
+headPictoOx: 0,
+headPictoOy: 0,
+headPictoRot: 0,
+headPictoTrimAlpha: true
 },
 wtokuBadge: {
 on: false,
 ledMode: 'rgb',
+customCount: 2,
+hex1: '#22c55e',
+hex2: '#f59e0b',
+hex3: '#38bdf8',
+pulseMode: 'breathe',
+speedSec: 1.20,
+pauseSec: 0,
+minGlowPct: 24,
+dotSizePct: 100,
+haloPowerPct: 100,
+haloSpreadPct: 100,
+pillStyle: 'dark',
+dotSide: 'left',
 text: 'W TOKU',
 corner: 'topRight',
 scalePct: 100,
@@ -6814,7 +7023,8 @@ const period = 1 / hz;
 const hasSyncLayers = Boolean(design.ledLayers && design.ledLayers.masterOn !== false && Array.isArray(design.ledLayers.items) && design.ledLayers.items.some(x => x && x.on && (x.animMode || 'sync') === 'sync'));
 const hasSyncSnDot = Boolean(T && T.snDotOn && (T.on || T.snDotAlways !== false) && (T.snDotBlinkMode || 'sync') === 'sync');
 const hasSyncTypoFx = Boolean(T && T.on && ((T.fxGlowOn && num(T.fxGlowPwr, 0) > 0 && T.fxGlowPulse !== false) || (T.fxBacklightOn && num(T.fxBacklightPwr, 0) > 0 && T.fxBacklightPulse !== false)));
-const hasAnyGlowForAnim = pwrK > 0.01 || (F.rimGlowOn !== false && num(F.rimGlow, 0) > 0) || (F.plateRimSyncLed && num(F.plateRimHi, 0) > 0) || hasSyncLayers || hasSyncSnDot || hasSyncTypoFx;
+const hasSyncWtoku = Boolean(design.wtokuBadge && design.wtokuBadge.on && design.wtokuBadge.pulseMode === 'sync');
+const hasAnyGlowForAnim = pwrK > 0.01 || (F.rimGlowOn !== false && num(F.rimGlow, 0) > 0) || (F.plateRimSyncLed && num(F.plateRimHi, 0) > 0) || hasSyncLayers || hasSyncSnDot || hasSyncTypoFx || hasSyncWtoku;
 const isAnim = !opts.noAnim && P.pulseOn !== false && P.mode !== 'static' && P.minGlow < 99 && hasAnyGlowForAnim;
 const clsBody = isAnim ? ' class="' + id('ab') + '"' : '';
 const clsPeak = isAnim ? ' class="' + id('ap') + '"' : '';
@@ -10604,34 +10814,63 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
     }
 
     const swCx = vBox.x + vBox.w * 0.5, swCy = vBox.y + vBox.h * 0.5;
-    const swRot = -num(SW.angle, 45);
-    const swSpan = diag * 0.66 + halfW + 22;
+    const swRot = -num(SW.angle, 45) + (SW.reverseDir ? 180 : 0);
+    const swRad = (swRot * Math.PI) / 180;
+    const uxSw = Math.abs(Math.cos(swRad)), uySw = Math.abs(Math.sin(swRad));
+    const rEffSw = clamp((isFullGlass || isRpMode) ? R : Math.max(2, R - insPlate), 0, Math.min(vBox.w, vBox.h) * 0.5);
+    const tileProj = (vBox.w * 0.5 - rEffSw) * uxSw + (vBox.h * 0.5 - rEffSw) * uySw + rEffSw;
+    const clearHalf = tileProj + halfW + blurPx * 1.8 + 4;
     const fltA = blurPx > 0.15 ? (' filter="url(#' + fSwBlur + ')"') : '';
     const bldA = (SW.blend && SW.blend !== 'normal') ? (' style="mix-blend-mode:' + esc(SW.blend) + ';"') : '';
+    const oneWaveXml = '<g' + fltA + '>' + swRects + '</g>';
 
-    let swAnimCls = '', swStaticOp = '';
+    let swAnimCls = '', swStaticOp = '', swInnerXml = oneWaveXml;
     if (SW.parked) {
       swStaticOp = ' opacity="1"';
     } else if (opts.noAnim) {
       swStaticOp = ' opacity="0.76"';
     } else {
-      const durS = clamp(num(SW.durationSec, 1.30), 0.20, 6.0);
-      const pauseS = clamp(num(SW.pauseSec, 1.50), 0, 15.0);
-      const totS = durS + pauseS;
-      const actPct = (durS / totS) * 100;
+      const swTm = getV51SweepTiming(SW);
+      const durS = swTm.d, pauseS = swTm.p, totS = swTm.totDur;
       const kfSw = id('kf-v51sw'), clsSw = id('cl-v51sw');
-      const samples = [0, 0.08, 0.16, 0.25, 0.36, 0.50, 0.64, 0.75, 0.84, 0.92, 1.0];
       let kfSteps = '';
-      samples.forEach(u => {
-        const p = (u * actPct).toFixed(2);
-        const ease = u < 0.5 ? (2 * u * u) : (1 - Math.pow(-2 * u + 2, 2) / 2);
-        const tx = -swSpan + ease * (2 * swSpan);
-        const fd = u < 0.10 ? (u / 0.10) : (u > 0.88 ? ((1 - u) / 0.12) : 1);
-        kfSteps += p + '%{transform:translate(' + f2(tx) + 'px,0px);opacity:' + f2(clamp(fd, 0, 1)) + ';}';
-      });
-      if (pauseS > 0.015) {
-        const pOff = Math.min(99.95, actPct + 0.04).toFixed(2);
-        kfSteps += pOff + '%,100%{transform:translate(' + f2(swSpan) + 'px,0px);opacity:0;}';
+      if (swTm.isBounce) {
+        const bounceLim = Math.max(tileProj * 0.72, tileProj - Math.min(halfW * 0.22, 18));
+        if (pauseS <= 0.02) {
+          kfSteps =
+            '0%{transform:translate(' + f2(-bounceLim) + 'px,0px);opacity:1;animation-timing-function:cubic-bezier(0.37,0,0.63,1);}' +
+            '50%{transform:translate(' + f2(bounceLim) + 'px,0px);opacity:1;animation-timing-function:cubic-bezier(0.37,0,0.63,1);}' +
+            '100%{transform:translate(' + f2(-bounceLim) + 'px,0px);opacity:1;}';
+        } else {
+          const midPct = (durS / totS) * 100;
+          const endPct = Math.min(99.9, ((durS * 2) / totS) * 100);
+          const offPct = Math.min(99.96, endPct + 0.04);
+          kfSteps =
+            '0%{transform:translate(' + f2(-clearHalf) + 'px,0px);opacity:1;animation-timing-function:cubic-bezier(0.22,0.1,0.58,1);}' +
+            midPct.toFixed(2) + '%{transform:translate(' + f2(bounceLim) + 'px,0px);opacity:1;animation-timing-function:cubic-bezier(0.42,0,0.78,0.9);}' +
+            endPct.toFixed(2) + '%{transform:translate(' + f2(-clearHalf) + 'px,0px);opacity:1;}' +
+            offPct.toFixed(2) + '%,100%{transform:translate(' + f2(-clearHalf) + 'px,0px);opacity:0;}';
+        }
+      } else {
+        const contPitch = Math.max(2 * (tileProj - rEffSw * 0.08), bandW * 1.22);
+        const visTouch = (tileProj - rEffSw * 0.08) + halfW * (SW.shape === 'glassCut' ? 0.92 : 0.76);
+        const ramp = pauseS > 0 ? Math.min(1, pauseS / 0.15) : 0;
+        const baseSpan = contPitch + (2 * visTouch - contPitch) * ramp;
+        const swPitch = baseSpan * (totS / durS);
+        if (swPitch < 2 * clearHalf) {
+          swInnerXml =
+            '<g transform="translate(' + f2(-swPitch) + ',0)">' + oneWaveXml + '</g>' +
+            oneWaveXml +
+            '<g transform="translate(' + f2(swPitch) + ',0)">' + oneWaveXml + '</g>';
+          kfSteps = '0%{transform:translate(' + f2(-swPitch * 0.5) + 'px,0px);}100%{transform:translate(' + f2(swPitch * 0.5) + 'px,0px);}';
+        } else {
+          const actPct = Math.min(99.9, (2 * clearHalf / swPitch) * 100);
+          const pOff = Math.min(99.96, actPct + 0.04);
+          kfSteps =
+            '0%{transform:translate(' + f2(-clearHalf) + 'px,0px);opacity:1;}' +
+            actPct.toFixed(2) + '%{transform:translate(' + f2(clearHalf) + 'px,0px);opacity:1;}' +
+            pOff.toFixed(2) + '%,100%{transform:translate(' + f2(clearHalf) + 'px,0px);opacity:0;}';
+        }
       }
       const phFrac = clamp((opts.sweepPhaseOv !== undefined ? opts.sweepPhaseOv : num(SW.phasePct, 0)) / 100, 0, 0.99);
       const elap = (((performance.now() - SWEEP_T0) / 1000) + phFrac * totS) % totS;
@@ -10641,7 +10880,7 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
 
     const swXml = '<g clip-path="url(#' + vClipId + ')" pointer-events="none">' +
       '<g' + bldA + ' transform="translate(' + f2(swCx) + ',' + f2(swCy) + ') rotate(' + f2(swRot) + ')">' +
-        '<g' + swAnimCls + swStaticOp + fltA + '>' + swRects + '</g>' +
+        '<g' + swAnimCls + swStaticOp + '>' + swInnerXml + '</g>' +
       '</g></g>';
 
     if (SW.zOrder === 'underText') v51SweepUnderXml = swXml;
@@ -10840,8 +11079,35 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
     }
 
     const kSc = dotR / 22.8;
-    const knobXml = PB.dotFinish !== 'none' ? (
-      '<g data-pb-knob="1" class="v51-pb-knob" transform="translate(' + f2(ballCx) + ',' + f2(gcy) + ')" filter="url(#' + fDotSh + ')">' +
+    let knobXml = '';
+    if (PB.dotFinish === 'picto') {
+      const hpSc = clamp(num(PB.headPictoScalePct, 115), 40, 260) / 100;
+      const hpSz = Math.max(12, dotR * 2 * hpSc);
+      const hpCx = ballCx + num(PB.headPictoOx, 0);
+      const hpCy = gcy + num(PB.headPictoOy, 0);
+      const hpRot = num(PB.headPictoRot, 0);
+      let hpInner = '';
+      if (PB.headPictoMode === 'png' && PB.headPictoUri) {
+        const rawHp = fixDataUriMime(PB.headPictoUri);
+        if (!imgObjCache.get(rawHp)) preloadCustomImage(rawHp);
+        const trimHp = PB.headPictoTrimAlpha !== false ? getTrimmedAlphaDataUri(rawHp) : rawHp;
+        let hpHref = trimHp;
+        if (opts.isExport) {
+          const epHp = getActiveExportParams(opts);
+          if (epHp.mode === 'notex') hpHref = '';
+          else if (epHp.mode !== 'orig') hpHref = getOptimizedCustomTexSync(trimHp, Math.max(256, epHp.maxPx), Math.max(84, epHp.qual), '__KEEP_ALPHA__');
+        }
+        if (hpHref) {
+          hpInner = '<image id="' + id('pbhead-img') + '" href="' + hpHref + '" x="' + f2(-hpSz * 0.5) + '" y="' + f2(-hpSz * 0.5) + '" width="' + f2(hpSz) + '" height="' + f2(hpSz) + '" preserveAspectRatio="xMidYMid meet"/>';
+        }
+      }
+      if (!hpInner) {
+        const vpHp = VECTOR_PICTOGRAMS_20.find(x => x.id === (PB.headPictoPreset || 'arrowRight')) || VECTOR_PICTOGRAMS_20[0];
+        hpInner = '<svg x="' + f2(-hpSz * 0.5) + '" y="' + f2(-hpSz * 0.5) + '" width="' + f2(hpSz) + '" height="' + f2(hpSz) + '" viewBox="' + vpHp.vb + '">' + vpHp.svg(dotObj.top || '#ffffff', dotObj.mid || '#38bdf8') + '</svg>';
+      }
+      knobXml = '<g data-pb-knob="1" class="v51-pb-knob" transform="translate(' + f2(hpCx) + ',' + f2(hpCy) + ')' + (Math.abs(hpRot) > 0.2 ? ' rotate(' + f2(hpRot) + ')' : '') + '" filter="url(#' + fDotSh + ')">' + hpInner + '</g>';
+    } else if (PB.dotFinish !== 'none') {
+      knobXml = '<g data-pb-knob="1" class="v51-pb-knob" transform="translate(' + f2(ballCx) + ',' + f2(gcy) + ')" filter="url(#' + fDotSh + ')">' +
         '<circle cx="0" cy="0" r="' + f2(dotR) + '" fill="url(#' + gDotFl + ')" stroke="' + dotObj.border + '" stroke-width="' + (PB.dotFinish === 'matte' ? '1.55' : '1.35') + '"/>' +
         (PB.dotFinish === 'matte'
           ? '<circle cx="0" cy="0" r="' + f2(Math.max(1, dotR - 1.3)) + '" fill="none" stroke="url(#' + gDotMr + ')" stroke-width="1.8"/>'
@@ -10852,8 +11118,8 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
                : (dotObj.glint === 'single'
                    ? '<ellipse cx="' + f2(-dotR * 0.46) + '" cy="' + f2(-dotR * 0.58) + '" rx="' + f2(4.7 * kSc) + '" ry="' + f2(2.6 * kSc) + '" transform="rotate(-34 ' + f2(-dotR * 0.46) + ' ' + f2(-dotR * 0.58) + ')" fill="#ffffff" fill-opacity="0.94"/>'
                    : '')))) +
-      '</g>'
-    ) : '';
+      '</g>';
+    }
 
     v51ProgressBarXml =
       '<g id="' + id('v51-pbar') + '">' +
@@ -10888,13 +11154,29 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
     }
   }
 
-  // 4. KAPSUŁA STATUSU „W TOKU” Z DIODĄ LED RGB
+  // 4. KAPSUŁA STATUSU „W TOKU” Z PERSONALIZOWANĄ DIODĄ LED / RGB
   const WB = design.wtokuBadge || {};
   if (WB.on) {
+    const wtCols = resolveV51WtokuPalette(design, rawLed);
+    const baseCol = wtCols[0] || '#22c55e';
     const scW = clamp(num(WB.scalePct, 100) / 100, 0.55, 1.75);
+    const dotSc = clamp(num(WB.dotSizePct, 100) / 100, 0.55, 2.0);
+    const haloPwrK = clamp(num(WB.haloPowerPct, 100) / 100, 0, 2.2);
+    const haloSprK = clamp(num(WB.haloSpreadPct, 100) / 100, 0.45, 2.4);
+    const pStyle = WB.pillStyle || 'dark';
+    const isDotOnly = pStyle === 'dotOnly';
+    const isLightPill = pStyle === 'glassLight';
+    const isSyncRim = pStyle === 'syncRim';
     const labelW = (String(WB.text || 'W TOKU').trim().toUpperCase() || 'W TOKU').slice(0, 16);
-    const bh = 27 * scW;
-    const bw = clamp((44 + labelW.length * 8.2) * scW, 82 * scW, 174 * scW);
+
+    const bhBase = 27 * scW;
+    const lr = isDotOnly ? (bhBase * 0.26 * dotSc) : (bhBase * 0.20 * dotSc);
+    const extraDot = isDotOnly ? 0 : Math.max(0, (dotSc - 1) * bhBase * 0.36);
+    const bw = isDotOnly
+      ? Math.max(20 * scW, lr * 4.0)
+      : clamp((44 + labelW.length * 8.2) * scW + extraDot * 2, 82 * scW, 186 * scW);
+    const bh = isDotOnly ? bw : bhBase;
+
     const crn = WB.corner || 'topRight';
     let bx = ox0 + W - bw - 18, by = oy0 + 14;
     if (crn === 'topLeft') { bx = ox0 + 18; by = oy0 + 14; }
@@ -10902,48 +11184,169 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
     else if (crn === 'botLeft') { bx = ox0 + 18; by = oy0 + H - bh - 14; }
     bx += num(WB.ox, 0);
     by += num(WB.oy, 0);
-    const brx = bh * 0.5;
-    const lcx = bx + bh * 0.54, lcy = by + bh * 0.50, lr = bh * 0.20;
-    const monoMap = { green: '#22c55e', amber: '#f59e0b', sapphire: '#38bdf8' };
-    const isRgb = (WB.ledMode || 'rgb') === 'rgb';
-    const baseCol = monoMap[WB.ledMode] || '#22c55e';
 
-    let wtCoreCls = '', wtHaloCls = '';
-    if (!opts.noAnim) {
-      const kfC = id('kf-v51wtc'), kfH = id('kf-v51wth');
-      const clC = id('cl-v51wtc'), clH = id('cl-v51wth');
-      if (isRgb) {
-        const dRgb = -(((performance.now() - APP_T0) / 1000) % 2.5).toFixed(3) + 's';
-        animStyle +=
-          '@keyframes ' + kfC + '{0%,100%{fill:#22c55e;opacity:1}16%{fill:#06b6d4;opacity:0.45}33%{fill:#3b82f6;opacity:1}50%{fill:#a855f7;opacity:0.45}68%{fill:#ec4899;opacity:1}84%{fill:#f59e0b;opacity:0.48}}' +
-          '@keyframes ' + kfH + '{0%,100%{fill:#22c55e;opacity:0.65}16%{fill:#06b6d4;opacity:0.16}33%{fill:#3b82f6;opacity:0.68}50%{fill:#a855f7;opacity:0.16}68%{fill:#ec4899;opacity:0.72}84%{fill:#f59e0b;opacity:0.18}}' +
-          '.' + clC + '{animation:' + kfC + ' 2.5s linear ' + dRgb + ' infinite;}.' + clH + '{animation:' + kfH + ' 2.5s linear ' + dRgb + ' infinite;}';
-      } else {
-        const dMn = -(((performance.now() - APP_T0) / 1000) % 1.35).toFixed(3) + 's';
-        animStyle +=
-          '@keyframes ' + kfC + '{0%,100%{opacity:1}50%{opacity:0.28}}' +
-          '@keyframes ' + kfH + '{0%,100%{opacity:0.62}50%{opacity:0.10}}' +
-          '.' + clC + '{animation:' + kfC + ' 1.35s ease-in-out ' + dMn + ' infinite;}.' + clH + '{animation:' + kfH + ' 1.35s ease-in-out ' + dMn + ' infinite;}';
-      }
-      wtCoreCls = ' class="' + clC + '"';
-      wtHaloCls = ' class="' + clH + '"';
+    const brx = bh * 0.5;
+    const isRightDot = !isDotOnly && WB.dotSide === 'right';
+    const lcx = isDotOnly ? (bx + bw * 0.5) : (isRightDot ? (bx + bw - bh * 0.54 - extraDot) : (bx + bh * 0.54 + extraDot));
+    const lcy = by + bh * 0.50;
+    const txtCx = isRightDot
+      ? (bx + bh * 0.20 + (bw - bh * 1.12 - extraDot) * 0.5)
+      : (bx + bh * 0.92 + extraDot + (bw - bh * 1.12 - extraDot) * 0.5);
+
+    const fWtHalo = id('v51-wthb');
+    if (haloPwrK > 0.01) {
+      const hStd = clamp(lr * 0.52 * haloSprK, 0.8, 12);
+      defs.push('<filter id="' + fWtHalo + '" x="-95%" y="-95%" width="290%" height="290%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(hStd) + '"/></filter>');
     }
+
+    const pMode = WB.pulseMode || 'breathe';
+    const maxHaloOp = clamp(0.74 * haloPwrK, 0, 1);
+    let wtCoreCls = '', wtHaloCls = '', wtRimCls = '', wtGlintCls = '';
+    const staticHaloOp = f2(opts.noAnim ? Math.min(0.6, maxHaloOp) : maxHaloOp);
+
+    if (!opts.noAnim && pMode !== 'static') {
+      let effMode = pMode;
+      let effSpeed = clamp(num(WB.speedSec, 1.20), 0.20, 8.0);
+      let effPause = clamp(num(WB.pauseSec, 0), 0, 10.0);
+      let effMinPct = clamp(num(WB.minGlowPct, 24), 0, 95);
+
+      if (pMode === 'sync') {
+        const mainPer = 1 / clamp(num(P.hz, 0.31), 0.2, 3.5);
+        if (P.pulseOn === false || P.mode === 'static' || num(P.minGlow, 45) >= 99) {
+          if (wtCols.length <= 1) effMode = 'static';
+          else { effMode = 'colorFlow'; effSpeed = mainPer * wtCols.length; effPause = 0; }
+        } else {
+          effSpeed = mainPer;
+          effPause = 0;
+          effMinPct = clamp(num(P.minGlow, 45), 4, 94);
+        }
+      }
+
+      if (effMode !== 'static') {
+        const kfC = id('kf-v51wtc'), kfH = id('kf-v51wth'), kfR = id('kf-v51wtr'), kfG = id('kf-v51wtg');
+        const clC = id('cl-v51wtc'), clH = id('cl-v51wth'), clR = id('cl-v51wtr'), clG = id('cl-v51wtg');
+        const minC = clamp(effMinPct / 100, 0, 0.95);
+        const minH = clamp(minC * 0.40 * haloPwrK, 0, 0.9);
+        let stepsC = '', stepsH = '', stepsR = '', stepsG = '', totWtS = effSpeed, easeWt = 'linear';
+
+        if (effMode === 'colorFlow') {
+          const cyc = wtCols.length > 1 ? wtCols.concat([wtCols[0]]) : [baseCol, mix(baseCol, '#ffffff', 0.48), baseCol];
+          totWtS = effSpeed + effPause;
+          const actFrac = effSpeed / totWtS;
+          cyc.forEach((col, idx) => {
+            const p = ((idx / (cyc.length - 1)) * actFrac * 100).toFixed(2);
+            stepsC += p + '%{fill:' + col + ';opacity:1}';
+            stepsH += p + '%{fill:' + col + ';opacity:' + f2(maxHaloOp) + '}';
+            if (isSyncRim) stepsR += p + '%{stroke:' + col + ';stroke-opacity:0.82}';
+          });
+          if (effPause > 0.02) {
+            stepsC += '100%{fill:' + cyc[0] + ';opacity:1}';
+            stepsH += '100%{fill:' + cyc[0] + ';opacity:' + f2(maxHaloOp) + '}';
+            if (isSyncRim) stepsR += '100%{stroke:' + cyc[0] + ';stroke-opacity:0.82}';
+          }
+        } else {
+          const nCols = Math.max(1, wtCols.length);
+          const unitTot = effSpeed + effPause;
+          totWtS = unitTot * nCols;
+          const actRatio = effSpeed / unitTot;
+          const singleNoPause = (nCols === 1 && effPause <= 0.02);
+          let env;
+          if (pMode === 'sync') {
+            if (P.mode === 'double') env = [[0, 0], [0.32, 0.94], [0.52, 0.48], [0.76, 1], [1, 0]];
+            else if (P.mode === 'even') env = [[0, 0], [0.45, 1], [0.55, 1], [1, 0]];
+            else env = singleNoPause ? [[0, 0], [0.5, 1], [1, 0]] : [[0, 0], [0.20, 0.35], [0.50, 1], [0.80, 0.35], [1, 0]];
+          } else if (effMode === 'blink') {
+            env = [[0, 0], [0.08, 1], [0.54, 1], [0.64, 0], [1, 0]];
+          } else if (effMode === 'heartbeat') {
+            env = [[0, 0], [0.14, 1], [0.28, 0.12], [0.44, 0.96], [0.62, 0], [1, 0]];
+          } else if (effMode === 'strobe') {
+            env = [[0, 0], [0.05, 1], [0.18, 1], [0.28, 0], [1, 0]];
+          } else {
+            env = singleNoPause ? [[0, 0], [0.5, 1], [1, 0]] : [[0, 0], [0.20, 0.35], [0.50, 1], [0.80, 0.35], [1, 0]];
+          }
+
+          wtCols.forEach((col, ci) => {
+            const sStart = (ci / nCols) * 100;
+            const sSpan = (1 / nCols) * 100;
+            env.forEach((pt, ei) => {
+              let p = sStart + (pt[0] * actRatio) * sSpan;
+              if (ci > 0 && ei === 0) p += 0.03;
+              const isFinalPt = (ci === nCols - 1 && ei === env.length - 1 && effPause <= 0.02);
+              const pStr = (isFinalPt ? 100 : Math.min(99.96, p)).toFixed(2);
+              const val = pt[1];
+              const opC = f2(minC + val * (1 - minC));
+              const opH = f2(minH + val * (maxHaloOp - minH));
+              const opG = f2(minC * 0.70 + val * (0.92 - minC * 0.70));
+              stepsC += pStr + '%{fill:' + col + ';opacity:' + opC + '}';
+              stepsH += pStr + '%{fill:' + col + ';opacity:' + opH + '}';
+              stepsG += pStr + '%{opacity:' + opG + '}';
+              if (isSyncRim) stepsR += pStr + '%{stroke:' + col + ';stroke-opacity:' + f2(0.22 + val * 0.66) + '}';
+            });
+            if (effPause > 0.02) {
+              const pEnd = (ci === nCols - 1 ? 100 : Math.min(99.97, sStart + sSpan - 0.02)).toFixed(2);
+              stepsC += pEnd + '%{fill:' + col + ';opacity:' + f2(minC) + '}';
+              stepsH += pEnd + '%{fill:' + col + ';opacity:' + f2(minH) + '}';
+              stepsG += pEnd + '%{opacity:' + f2(minC * 0.70) + '}';
+              if (isSyncRim) stepsR += pEnd + '%{stroke:' + col + ';stroke-opacity:0.22}';
+            }
+          });
+
+          if (singleNoPause && (effMode === 'breathe' || (pMode === 'sync' && P.mode !== 'even' && P.mode !== 'double'))) {
+            easeWt = 'cubic-bezier(0.45,0.05,0.55,0.95)';
+          } else if (singleNoPause && pMode === 'sync' && P.mode === 'even') {
+            easeWt = 'ease-in-out';
+          }
+        }
+
+        const dWt = -(((performance.now() - APP_T0) / 1000) % totWtS).toFixed(3) + 's';
+        animStyle +=
+          '@keyframes ' + kfC + '{' + stepsC + '}' +
+          '.' + clC + '{animation:' + kfC + ' ' + totWtS.toFixed(2) + 's ' + easeWt + ' ' + dWt + ' infinite;}' +
+          (haloPwrK > 0.01 ? ('@keyframes ' + kfH + '{' + stepsH + '}.' + clH + '{animation:' + kfH + ' ' + totWtS.toFixed(2) + 's ' + easeWt + ' ' + dWt + ' infinite;}') : '') +
+          (stepsG ? ('@keyframes ' + kfG + '{' + stepsG + '}.' + clG + '{animation:' + kfG + ' ' + totWtS.toFixed(2) + 's ' + easeWt + ' ' + dWt + ' infinite;}') : '') +
+          (isSyncRim && stepsR ? ('@keyframes ' + kfR + '{' + stepsR + '}.' + clR + '{animation:' + kfR + ' ' + totWtS.toFixed(2) + 's ' + easeWt + ' ' + dWt + ' infinite;}') : '');
+
+        wtCoreCls = ' class="' + clC + '"';
+        wtHaloCls = ' class="' + clH + '"';
+        if (stepsG) wtGlintCls = ' class="' + clG + '"';
+        if (isSyncRim && stepsR) wtRimCls = ' class="' + clR + '"';
+      }
+    }
+
+    const pillFill = isLightPill ? '#f8fafc' : '#0c1524';
+    const pillFillOp = isLightPill ? '0.84' : '0.90';
+    const pillStr = isSyncRim ? baseCol : (isLightPill ? '#0f172a' : '#ffffff');
+    const pillStrOp = isSyncRim ? '0.78' : (isLightPill ? '0.18' : '0.25');
+    const txtFill = isLightPill ? '#0f172a' : '#f8fafc';
+    const haloCircleXml = haloPwrK > 0.01
+      ? '<circle' + wtHaloCls + ' cx="' + f2(lcx) + '" cy="' + f2(lcy) + '" r="' + f2(lr * 1.95 * haloSprK) + '" fill="' + baseCol + '" filter="url(#' + fWtHalo + ')"' + (!wtHaloCls ? (' opacity="' + staticHaloOp + '"') : '') + '/>'
+      : '';
+
+    const capsuleBgXml = isDotOnly ? '' : (
+      '<rect x="' + f2(bx) + '" y="' + f2(by + 1.5) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="' + f2(brx) + '" fill="#03060c" fill-opacity="' + (isLightPill ? '0.18' : '0.36') + '"/>' +
+      '<rect' + wtRimCls + ' x="' + f2(bx) + '" y="' + f2(by) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="' + f2(brx) + '" fill="' + pillFill + '" fill-opacity="' + pillFillOp + '" stroke="' + pillStr + '" stroke-opacity="' + pillStrOp + '" stroke-width="' + (isSyncRim ? '1.45' : '1.15') + '"/>'
+    );
+
+    const capsuleTxtXml = isDotOnly ? '' : (
+      '<text x="' + f2(txtCx) + '" y="' + f2(by + bh * 0.67) + '" text-anchor="middle" fill="' + txtFill + '" font-family="\'Inter\',sans-serif" font-size="' + f2(bh * 0.43) + '" font-weight="900" letter-spacing="0.5">' + esc(labelW) + '</text>'
+    );
 
     v51WtokuBadgeXml =
       '<g id="' + id('v51-wtoku') + '" pointer-events="none">' +
-        '<rect x="' + f2(bx) + '" y="' + f2(by + 1.5) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="' + f2(brx) + '" fill="#03060c" fill-opacity="0.36"/>' +
-        '<rect x="' + f2(bx) + '" y="' + f2(by) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="' + f2(brx) + '" fill="#0c1524" fill-opacity="0.90" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.15"/>' +
-        '<circle' + wtHaloCls + ' cx="' + f2(lcx) + '" cy="' + f2(lcy) + '" r="' + f2(lr * 2.05) + '" fill="' + baseCol + '"' + (opts.noAnim ? ' opacity="0.55"' : '') + '/>' +
+        capsuleBgXml +
+        '<circle cx="' + f2(lcx) + '" cy="' + f2(lcy) + '" r="' + f2(lr + 0.8) + '" fill="#05080f" fill-opacity="0.86"/>' +
+        '<circle cx="' + f2(lcx - lr * 0.28) + '" cy="' + f2(lcy - lr * 0.30) + '" r="' + f2(lr * 0.28) + '" fill="#ffffff" fill-opacity="0.16"/>' +
+        haloCircleXml +
         '<circle' + wtCoreCls + ' cx="' + f2(lcx) + '" cy="' + f2(lcy) + '" r="' + f2(lr) + '" fill="' + baseCol + '"/>' +
-        '<circle cx="' + f2(lcx - lr * 0.28) + '" cy="' + f2(lcy - lr * 0.30) + '" r="' + f2(lr * 0.34) + '" fill="#ffffff" fill-opacity="0.90"/>' +
-        '<text x="' + f2(bx + bh * 0.92 + (bw - bh * 1.12) * 0.5) + '" y="' + f2(by + bh * 0.67) + '" text-anchor="middle" fill="#f8fafc" font-family="\'Inter\',sans-serif" font-size="' + f2(bh * 0.43) + '" font-weight="900" letter-spacing="0.5">' + esc(labelW) + '</text>' +
+        '<circle' + wtGlintCls + ' cx="' + f2(lcx - lr * 0.28) + '" cy="' + f2(lcy - lr * 0.30) + '" r="' + f2(lr * 0.34) + '" fill="#ffffff" fill-opacity="0.90"/>' +
+        capsuleTxtXml +
       '</g>';
 
     if (trackBounds) {
       stageHits.wtokuBadge = {
         id: 'wtokuBadge', cx: bx + bw * 0.5, cy: by + bh * 0.5,
         w: bw, h: bh, rot: 0, canRot: false,
-        label: '🟢 ' + labelW,
+        label: isDotOnly ? '🟢 Dioda LED' : ('🟢 ' + labelW),
         meta: 'X:' + Math.round(num(WB.ox, 0)) + ' Y:' + Math.round(num(WB.oy, 0))
       };
     }
@@ -10965,7 +11368,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg"' + (trackBounds ? ' data-stage-m
 defs.join('') +
 '</defs>' +
 svgBackdropXml +
-(((opts.readyPngOv || design.readyPng || {}).on && (opts.readyPngOv || design.readyPng || {}).uri) ? '' : (
+((((opts.readyPngOv || design.readyPng || {}).on && (opts.readyPngOv || design.readyPng || {}).uri) || ((opts.pictoOv || design.pictogram || {}).on && (opts.pictoOv || design.pictogram || {}).soloCleanBg)) ? '' : (
 dropShadowXml +
 outerHaloXml +
 ((!isFullGlass || GT.showLedOnGlass) ? haloXml : '') +
@@ -11034,7 +11437,8 @@ outerHaloXml +
     const rcx = CX + num(RP.ox, 0), rcy = CY + num(RP.oy, 0);
     const parRp = RP.fitMode === 'stretch' ? 'none' : (RP.fitMode === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet');
     let rpFlt = '';
-    if (RP.shadowOn !== false && num(RP.shadowOp, 42) > 0) {
+    const rpShadAct = Boolean(RP.shadowOn === true && num(RP.shadowOp, 0) > 0);
+    if (rpShadAct) {
       const fRpId = id('frp-shd');
       rpFlt = ' filter="url(#' + fRpId + ')"';
     }
@@ -11049,8 +11453,8 @@ outerHaloXml +
     const rpGizmo = (trackBounds && typeof buildStageGizmoXml === 'function') ? buildStageGizmoXml(stageHits) : '';
     const rpOverlayTypo = RP.showTypoOverlay ? (typoUnderFrostXml + typoOverFrostXml) : '';
     return '<g id="' + id('gotowiec-psd') + '">' +
-      (RP.shadowOn !== false && num(RP.shadowOp, 42) > 0
-        ? '<defs><filter id="' + id('frp-shd') + '" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="' + f2(num(RP.shadowY, 6)) + '" stdDeviation="' + f2(clamp(num(RP.shadowBlur, 12) * 0.5, 0.5, 22)) + '" flood-color="#05070c" flood-opacity="' + f2(clamp(num(RP.shadowOp, 42) / 100, 0, 0.95)) + '"/></filter></defs>'
+      (rpShadAct
+        ? '<defs><filter id="' + id('frp-shd') + '" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="' + f2(num(RP.shadowY, 6)) + '" stdDeviation="' + f2(clamp(num(RP.shadowBlur, 12) * 0.5, 0.5, 22)) + '" flood-color="#05070c" flood-opacity="' + f2(clamp(num(RP.shadowOp, 0) / 100, 0, 0.95)) + '"/></filter></defs>'
         : '') +
       '<image id="' + id('readypng-img') + '" href="' + rpHref + '" x="' + f2(rcx - rw * 0.5) + '" y="' + f2(rcy - rh * 0.5) + '" width="' + f2(rw) + '" height="' + f2(rh) + '" preserveAspectRatio="' + parRp + '"' + rpFlt + '/>' +
       rpOverlayTypo +
@@ -11065,11 +11469,12 @@ outerHaloXml +
   let pictoUnderFrostXml = '', pictoOverFrostXml = '';
   const PC = opts.pictoOv || design.pictogram || {};
   if (PC && PC.on) {
-    const boxP = isFullGlass ? { x: ox0, y: oy0, w: W, h: H } : pBox;
+    const isSoloPic = Boolean(PC.soloCleanBg);
+    const boxP = (isSoloPic || isFullGlass) ? { x: ox0, y: oy0, w: W, h: H } : pBox;
     const minSide = Math.min(boxP.w, boxP.h);
-    const pSize = clamp(minSide * (clamp(num(PC.scalePct, 46), 10, 180) / 100), 14, Math.max(W, H) * 1.15);
+    const pSize = clamp(minSide * (clamp(num(PC.scalePct, isSoloPic ? 82 : 58), 10, 220) / 100), 12, Math.max(W, H) * 1.65);
     let defPx = CX, defPy = CY;
-    const lay = PC.layout || 'left';
+    const lay = isSoloPic ? 'free' : (PC.layout || 'left');
     if (lay === 'left') { defPx = boxP.x + Math.max(pSize * 0.62 + 12, boxP.w * 0.17); defPy = CY; }
     else if (lay === 'right') { defPx = boxP.x + boxP.w - Math.max(pSize * 0.62 + 12, boxP.w * 0.17); defPy = CY; }
     else if (lay === 'top') { defPx = CX; defPy = boxP.y + boxP.h * 0.34; }
@@ -11079,13 +11484,14 @@ outerHaloXml +
     const opP = f2(clamp(num(PC.opacity, 100) / 100, 0.05, 1));
     let pBody = '';
     if (PC.mode === 'png' && PC.uri) {
-      const cleanPu = fixDataUriMime(PC.uri);
-      if (!imgObjCache.get(cleanPu)) preloadCustomImage(cleanPu);
+      const rawPu = fixDataUriMime(PC.uri);
+      if (!imgObjCache.get(rawPu)) preloadCustomImage(rawPu);
+      const cleanPu = PC.autoTrimAlpha !== false ? getTrimmedAlphaDataUri(rawPu) : rawPu;
       let pHref = cleanPu;
       if (opts.isExport) {
         const epP = getActiveExportParams(opts);
         if (epP.mode === 'notex') pHref = '';
-        else if (epP.mode !== 'orig') pHref = getOptimizedCustomTexSync(cleanPu, Math.max(320, epP.maxPx), Math.max(82, epP.qual), '__KEEP_ALPHA__');
+        else if (epP.mode !== 'orig') pHref = getOptimizedCustomTexSync(cleanPu, Math.max(512, epP.maxPx), Math.max(84, epP.qual), '__KEEP_ALPHA__');
       }
       if (pHref) {
         pBody = '<image id="' + id('picto-img') + '" href="' + pHref + '" x="' + f2(-pSize * 0.5) + '" y="' + f2(-pSize * 0.5) + '" width="' + f2(pSize) + '" height="' + f2(pSize) + '" preserveAspectRatio="xMidYMid meet"/>';
@@ -11098,21 +11504,27 @@ outerHaloXml +
     }
     if (pBody) {
       let pShadDef = '', pFltAttr = '';
-      if (PC.shadowOn !== false && num(PC.shadowOp, 52) > 0) {
+      if (PC.shadowOn === true && num(PC.shadowOp, 0) > 0) {
         const fPid = id('fpic-shd');
         const shC = PC.glowSyncLed ? rawLed : '#070810';
-        pShadDef = '<defs><filter id="' + fPid + '" x="-35%" y="-35%" width="170%" height="175%"><feDropShadow dx="0" dy="' + f2(num(PC.shadowY, 4)) + '" stdDeviation="' + f2(clamp(num(PC.shadowBlur, 8) * 0.5, 0.4, 20)) + '" flood-color="' + shC + '" flood-opacity="' + f2(clamp(num(PC.shadowOp, 52) / 100, 0, 0.95)) + '"/></filter></defs>';
+        pShadDef = '<defs><filter id="' + fPid + '" x="-35%" y="-35%" width="170%" height="175%"><feDropShadow dx="0" dy="' + f2(num(PC.shadowY, 4)) + '" stdDeviation="' + f2(clamp(num(PC.shadowBlur, 8) * 0.5, 0.4, 20)) + '" flood-color="' + shC + '" flood-opacity="' + f2(clamp(num(PC.shadowOp, 0) / 100, 0, 0.95)) + '"/></filter></defs>';
         pFltAttr = ' filter="url(#' + fPid + ')"';
       }
       if (trackBounds) {
         stageHits.picto = {
           id: 'picto', cx: pcx, cy: pcy, w: Math.max(22, pSize), h: Math.max(22, pSize), rot: rotP, canRot: true,
-          label: '🕒 Piktogram',
-          meta: 'X:' + Math.round(num(PC.ox, 0)) + ' Y:' + Math.round(num(PC.oy, 0)) + ' • ' + Math.round(num(PC.scalePct, 46)) + '%' + (Math.abs(rotP) > 0.4 ? (' • ' + Math.round(rotP) + '°') : '')
+          label: isSoloPic ? '🧼 Czysty Piktogram' : '🕒 Piktogram',
+          meta: 'X:' + Math.round(num(PC.ox, 0)) + ' Y:' + Math.round(num(PC.oy, 0)) + ' • ' + Math.round(num(PC.scalePct, isSoloPic ? 82 : 58)) + '%' + (Math.abs(rotP) > 0.4 ? (' • ' + Math.round(rotP) + '°') : '')
         };
       }
+      const pInner = '<g id="' + id('piktogram') + '" transform="translate(' + f2(pcx) + ',' + f2(pcy) + ')' + (Math.abs(rotP) > 0.2 ? ' rotate(' + f2(rotP) + ')' : '') + '" opacity="' + opP + '"' + pFltAttr + '>' + pBody + '</g>';
+      if (isSoloPic) {
+        if (trackBounds) lastStageBounds = stageHits;
+        const soloGizmo = (trackBounds && typeof buildStageGizmoXml === 'function') ? buildStageGizmoXml(stageHits) : '';
+        return '<g id="' + id('czysty-piktogram-solo') + '">' + pShadDef + pInner + (PC.soloShowTypo ? (typoUnderFrostXml + typoOverFrostXml) : '') + '</g>' + soloGizmo;
+      }
       const pClp = isFullGlass ? id('cglass') : id('cplate');
-      const pNode = pShadDef + '<g clip-path="url(#' + pClp + ')" pointer-events="none"><g id="' + id('piktogram') + '" transform="translate(' + f2(pcx) + ',' + f2(pcy) + ')' + (Math.abs(rotP) > 0.2 ? ' rotate(' + f2(rotP) + ')' : '') + '" opacity="' + opP + '"' + pFltAttr + '>' + pBody + '</g></g>';
+      const pNode = pShadDef + (PC.clipToTile ? ('<g clip-path="url(#' + pClp + ')" pointer-events="none">' + pInner + '</g>') : ('<g pointer-events="none">' + pInner + '</g>'));
       if (PC.zOrder === 'underFrost' || PC.zOrder === 'underGlass') {
         pictoUnderFrostXml = (isFrostOn && frostSubBlurAttr) ? ('<g' + frostSubBlurAttr + '>' + pNode + '</g>') : pNode;
       } else {
@@ -11209,6 +11621,9 @@ if (snap.pictogram && snap.pictogram.uri) {
 if (snap.readyPng && snap.readyPng.uri) {
   snap.readyPng.uri = stashHeavyUri(s.readyPng.uri);
 }
+if (snap.progressBar && snap.progressBar.headPictoUri) {
+  snap.progressBar.headPictoUri = stashHeavyUri(s.progressBar.headPictoUri);
+}
 if (snap.typo && snap.typo.customFontUri) {
   snap.typo.customFontUri = stashHeavyUri(s.typo.customFontUri);
 }
@@ -11236,6 +11651,9 @@ if (snap.fullProject && snap.state) {
   }
   if (rest.readyPng && rest.readyPng.uri) {
     rest.readyPng.uri = unstashHeavyUri(rest.readyPng.uri);
+  }
+  if (rest.progressBar && rest.progressBar.headPictoUri) {
+    rest.progressBar.headPictoUri = unstashHeavyUri(rest.progressBar.headPictoUri);
   }
   if (rest.typo && rest.typo.customFontUri) {
     rest.typo.customFontUri = unstashHeavyUri(rest.typo.customFontUri);
@@ -11729,6 +12147,7 @@ if (s.frame && s.frame.rimPulseSync === false) return false;
 if (s.typo && (s.typo.snDotBlinkMode || 'sync') !== 'sync') return false;
 if (s.typo && (s.typo.fxGlowPulse === false || s.typo.fxBacklightPulse === false)) return false;
 if (s.ledLayers && Array.isArray(s.ledLayers.items) && s.ledLayers.items.some(x => x && (x.animMode || 'sync') !== 'sync')) return false;
+if (s.wtokuBadge && s.wtokuBadge.on && (s.wtokuBadge.pulseMode || 'breathe') !== 'sync') return false;
 return true;
 }
 function syncAllGlowingElements() {
@@ -11750,6 +12169,7 @@ st.typo.fxBacklightPulse = true;
 if (st.ledLayers && Array.isArray(st.ledLayers.items)) {
 st.ledLayers.items.forEach(ly => { if (ly) ly.animMode = 'sync'; });
 }
+if (st.wtokuBadge) st.wtokuBadge.pulseMode = 'sync';
 APP_T0 = performance.now();
 recordLedHistoryStep();
 syncUI();
@@ -12003,9 +12423,9 @@ const GLOBAL_SEARCH_HINTS = [
   { tab: 4, sec: 't4_s4', lbl: '⚡ Kontur 360° i Szczelina', kw: 'kontur 360 szczelina obwodowy neon' },
   { tab: 4, sec: 't4_s5', lbl: '🌑 Tło Sceny i Cień pod Ikoną', kw: 'tlo cien drop shadow pod ikona grafit' },
   { tab: 1, sec: 't1_sv51', lbl: '🌈 Wzorce V51: Smuga 45°, Pasek Postępu i LED', kw: 'v51 kino kolobrzeg smuga pasek postepu stanu w toku aktywne' },
-  { tab: 2, sec: 't2_s5', lbl: '🌈 Smuga Aktywności 45° (Prędkość i Częstotliwość)', kw: 'smuga 45 predkosc czestotliwosc przerwa tecza candy pryzmat cien parkuj zatrzymaj' },
+  { tab: 2, sec: 't2_s5', lbl: '🌈 Smuga Aktywności (Kąt 360°, 90° Pion, Odbicie, Ciągle)', kw: 'smuga 45 90 pionowo gora dol kierunek odbicie ping pong sufit podloga ciagle predkosc czestotliwosc przerwa tecza candy pryzmat cien parkuj zatrzymaj' },
   { tab: 2, sec: 't2_s6', lbl: '💡 Poziomy Pasek Stanu LED (WŁ/WYŁ i Wysokość Y)', kw: 'poziomy pasek stanu led wysokosc y przelatujace diody kometa gradient mikro rurka' },
-  { tab: 2, sec: 't2_s7', lbl: '🎚 Pasek Postępu, Kulka i Kapsuła W TOKU RGB', kw: 'pasek postepu rowek kulka kropka szklista satynowa matowa skrecana rurka w toku rgb' },
+  { tab: 2, sec: 't2_s7', lbl: '🎚 Pasek Postępu, Kulka i Dioda W TOKU (Puls & Kolory)', kw: 'pasek postepu rowek kulka kropka szklista satynowa matowa skrecana rurka w toku rgb dioda miganie pulsowanie halo przerwa kapsula' },
   { tab: 5, sec: 't5_s1', lbl: '🔤 Napisy Wielokolorowe 3D i SN', kw: 'napis tekst czcionka balon wielokolorowe litery sn diodka' },
   { tab: 5, sec: 't5_s2', lbl: '⬇ Eksport i Pobieranie .SVG', kw: 'pobierz eksport svg waga krzywe czcionki iphone json v51' }
 ];
@@ -12322,6 +12742,10 @@ if (effMode === 'graphite') {
   cEdge = hslToHex(215, 18, lE);
   isLight = true;
   label = 'Jasne Foto';
+} else if (effMode === 'checker') {
+  cCenter = '#182234';
+  cEdge = '#0e141f';
+  label = '🏁 Szachownica PNG';
 } else if (effMode === 'mesh') {
   cCenter = '#0d1729';
   cEdge = '#09101d';
@@ -12340,7 +12764,7 @@ if (effMode === 'graphite') {
   cEdge = '#05070a';
   label = 'Tło: Czarne';
 }
-if (effMode === 'mesh') {
+if (effMode === 'mesh' || effMode === 'checker') {
   cssBg = '';
 } else {
   cssBg = 'radial-gradient(122% 96% at 50% 45%, ' + cCenter + ' 0%, ' + cEdge + ' 88%)';
@@ -12412,10 +12836,13 @@ function applyStageBackdropToDom() {
 const stg = document.getElementById('top-stage');
 if (!stg) return;
 const info = resolveBackdropAndShadow(st);
-stg.classList.remove('bg-stage-dark', 'bg-stage-graphite', 'bg-stage-mesh', 'bg-stage-photo');
+stg.classList.remove('bg-stage-dark', 'bg-stage-graphite', 'bg-stage-mesh', 'bg-stage-checker', 'bg-stage-photo');
 if (info.effMode === 'mesh') {
   stg.style.background = '';
   stg.classList.add('bg-stage-mesh');
+} else if (info.effMode === 'checker') {
+  stg.style.background = '';
+  stg.classList.add('bg-stage-checker');
 } else {
   stg.style.background = info.cssBg;
 }
@@ -14448,7 +14875,7 @@ host.appendChild(makeAccordion('t3_sready', '🎨 0C. Gotowy Przycisk / Kafelek 
   const rpSl = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
   rpSl.append(
     makeSlider({ label: 'Skala Gotowca PNG', min: 30, max: 180, step: 1, hi: true, get: () => num(RP.scalePct, 100), set: v => { RP.scalePct = v; if (RP.uri) RP.on = true; }, unit: '%' }),
-    makeSlider({ label: 'Miękki Cień pod Przyciskiem PNG', min: 0, max: 95, step: 2, hi: true, get: () => RP.shadowOn !== false ? num(RP.shadowOp, 42) : 0, set: v => { RP.shadowOp = v; RP.shadowOn = v > 0; }, unit: '%' }),
+    makeSlider({ label: 'Miękki Cień pod Przyciskiem PNG (0% = Czysty PNG)', min: 0, max: 95, step: 2, hi: true, get: () => RP.shadowOn === true ? num(RP.shadowOp, 0) : 0, set: v => { RP.shadowOp = v; RP.shadowOn = v > 0; }, unit: '%' }),
     makeSlider({ label: 'Przesunięcie X', min: -180, max: 180, step: 1, get: () => num(RP.ox, 0), set: v => { RP.ox = v; }, unit: ' px' }),
     makeSlider({ label: 'Przesunięcie Y', min: -140, max: 140, step: 1, get: () => num(RP.oy, 0), set: v => { RP.oy = v; }, unit: ' px' })
   );
@@ -16279,6 +16706,7 @@ host.appendChild(makeAccordion('t4_s5', '5. Tło Sceny i Cień Zewnętrznej Ramk
     { id: 'autoSteel', lbl: '🔩 Auto: Pod Stal' },
     { id: 'graphite', lbl: '🌑 Grafit Studyjny' },
     { id: 'dark', lbl: '⬛ Czarny OLED' },
+    { id: 'checker', lbl: '🏁 Szachownica PNG' },
     { id: 'light', lbl: '⬜ Jasny Foto' },
     { id: 'mesh', lbl: '🎛 Deseń iOS' },
     { id: 'custom', lbl: '🖌 Własny Kolor' }
@@ -16480,32 +16908,101 @@ host.appendChild(makeAccordion('t4_s5', '5. Tło Sceny i Cień Zewnętrznej Ramk
 return;
 }
 
-host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor na Ikonce (Zegar, Licznik, Nagroda, Funkcje obok Napisu)', () => {
+host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor — Tryb Czystego Tła 1:1, Rozmiar do 200% i Wymiary GIMP', () => {
   if (!st.pictogram || !st.pictogram.on) return 'WYŁ';
-  return st.pictogram.mode === 'png' ? ('PNG: ' + (st.pictogram.name || 'Własny')) : ('Ikona: ' + st.pictogram.presetId);
+  const tag = st.pictogram.soloCleanBg ? '🧼 CZYSTE TŁO • ' : '';
+  return tag + (st.pictogram.mode === 'png' ? ('PNG: ' + (st.pictogram.name || 'Własny')) : ('Ikona: ' + st.pictogram.presetId));
 }, body => {
   if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
   const PC = st.pictogram;
   const ensurePic = () => { PC.on = true; };
 
+  const soloBar = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/55 bg-[#0c1820]');
+  const soloBtns = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+  const bSoloToggle = el('button', 'py-2.5 px-3 rounded-xl text-xs font-extrabold border cursor-pointer transition-all');
+  bSoloToggle.type = 'button';
+  bSoloToggle.addEventListener('click', () => {
+    ensurePic();
+    PC.soloCleanBg = !PC.soloCleanBg;
+    if (PC.soloCleanBg) {
+      PC.layout = 'free'; PC.ox = 0; PC.oy = 0;
+      if (num(PC.scalePct, 58) < 72) PC.scalePct = 84;
+      PC.shadowOn = false; PC.shadowOp = 0;
+      if (st.typo) st.typo.snDotOn = false;
+      if (st.wtokuBadge) st.wtokuBadge.on = false;
+      ui.bg = 'checker';
+      if (st.stageBg) st.stageBg.mode = 'stage';
+      toast('🧼 Włączono Czyste Tło (szachownica PNG) — brak szablonu, cienia i diod!');
+    } else {
+      toast('▣ Przywrócono widok kafelka pod piktogramem');
+    }
+    syncUI(); schedulePreview();
+  });
+  onSync(() => {
+    const on = Boolean(PC.on && PC.soloCleanBg);
+    bSoloToggle.textContent = on ? '🧼 Czyste Tło (Sam Piktogram): WŁ ✓' : '🧼 Ukryj Szablon (Sam Piktogram)';
+    bSoloToggle.style.background = on ? 'linear-gradient(180deg, rgba(16,185,120,0.34) 0%, rgba(10,42,34,0.95) 100%)' : '#111927';
+    bSoloToggle.style.borderColor = on ? '#34d399' : 'rgba(52,211,153,0.45)';
+    bSoloToggle.style.color = '#ecfdf5';
+  });
+
+  const bSquareFrame = el('button', 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/50 text-sky-100 cursor-pointer');
+  bSquareFrame.type = 'button';
+  bSquareFrame.textContent = '⬜ Kadr 1:1 + Czyste Tło';
+  bSquareFrame.title = 'Ustawia kwadratowy kadr 1:1 na szachownicy PNG idealny do eksportu samego piktogramu do Makiety';
+  bSquareFrame.addEventListener('click', () => {
+    ensurePic();
+    PC.soloCleanBg = true;
+    PC.layout = 'free'; PC.ox = 0; PC.oy = 0; PC.scalePct = 88;
+    PC.shadowOn = false; PC.shadowOp = 0;
+    st.shape.w = 400; st.shape.h = 400; st.shape.r = 60;
+    if (st.typo) st.typo.snDotOn = false;
+    if (st.wtokuBadge) st.wtokuBadge.on = false;
+    ui.bg = 'checker';
+    if (st.stageBg) st.stageBg.mode = 'stage';
+    syncUI(); schedulePreview();
+    toast('⬜ Ustawiono kwadratowy kadr 1:1 na czystym tle — wgraj PNG i kliknij „📥 Do Katalogu”!');
+  });
+
+  const bKillDiodes = el('button', 'py-2.5 px-3 rounded-xl text-xs font-extrabold border cursor-pointer transition-all');
+  bKillDiodes.type = 'button';
+  bKillDiodes.addEventListener('click', () => {
+    if (st.typo) st.typo.snDotOn = false;
+    if (st.wtokuBadge) st.wtokuBadge.on = false;
+    if (st.statusLine) st.statusLine.on = false;
+    syncUI(); schedulePreview();
+    toast('🚫 Wyłączono migające zielone diody (SN + W TOKU)!');
+  });
+  onSync(() => {
+    const anyDiode = Boolean((st.typo && st.typo.snDotOn) || (st.wtokuBadge && st.wtokuBadge.on));
+    bKillDiodes.textContent = anyDiode ? '🚫 Wyłącz Zieloną Diodę (WŁ!)' : '✓ Zielone Diody Wyłączone';
+    bKillDiodes.style.background = anyDiode ? 'rgba(244,63,94,0.26)' : '#111927';
+    bKillDiodes.style.borderColor = anyDiode ? '#fb7185' : '#243247';
+    bKillDiodes.style.color = anyDiode ? '#ffe4e6' : '#94a3b8';
+  });
+  soloBtns.append(bSoloToggle, bSquareFrame, bKillDiodes);
+  soloBar.appendChild(soloBtns);
+  body.appendChild(soloBar);
+
   const applyPictoSmartLayout = lay => {
     ensurePic();
+    PC.soloCleanBg = false;
     PC.layout = lay;
     PC.ox = 0; PC.oy = 0;
     st.typo.on = true;
     if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
     if (lay === 'left') {
-      PC.scalePct = 46;
+      PC.scalePct = 56;
       st.typo.align = 'left';
       st.typo.ox = Math.round(clamp(st.shape.w * 0.21, 56, 138));
       st.typo.oy = 4;
     } else if (lay === 'top') {
-      PC.scalePct = 44;
+      PC.scalePct = 54;
       st.typo.align = 'center';
       st.typo.ox = 0;
       st.typo.oy = Math.round(clamp(st.shape.h * 0.22, 30, 92));
     } else if (lay === 'right') {
-      PC.scalePct = 46;
+      PC.scalePct = 56;
       st.typo.align = 'left';
       st.typo.ox = 6;
       st.typo.oy = 4;
@@ -16514,7 +17011,7 @@ host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor na
   };
 
   const topRow = el('div', 'flex flex-wrap items-center gap-1.5');
-  const bUpPic = el('button', 'flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-b from-[#38bdf8] to-[#0284c7] text-[#04121d] cursor-pointer', '📂 Wgraj Piktogram w PNG / SVG z Dysku');
+  const bUpPic = el('button', 'flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-b from-[#38bdf8] to-[#0284c7] text-[#04121d] cursor-pointer', '📂 Wgraj Piktogram w PNG / SVG z GIMP-a');
   bUpPic.type = 'button';
   bUpPic.addEventListener('click', () => { ui.pasteTarget = 'pictogram'; document.getElementById('picto-file-in').click(); });
 
@@ -16523,36 +17020,40 @@ host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor na
   bPastePic.addEventListener('click', () => {
     ui.pasteTarget = 'pictogram';
     syncUI();
-    toast('Skopiuj piktogram w Photoshopie i naciśnij Ctrl+V — wpadnie obok napisu!');
+    toast('Skopiuj piktogram w GIMP-ie / Photoshopie i naciśnij Ctrl+V!');
   });
   onSync(() => bPastePic.classList.toggle('is-on', ui.pasteTarget === 'pictogram'));
 
   const bOffPic = el('button', 'py-2.5 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 cursor-pointer', '✕ Ukryj');
   bOffPic.type = 'button';
-  bOffPic.addEventListener('click', () => { PC.on = false; ui.pasteTarget = 'art'; syncUI(); schedulePreview(); });
+  bOffPic.addEventListener('click', () => { PC.on = false; PC.soloCleanBg = false; ui.pasteTarget = 'art'; syncUI(); schedulePreview(); });
   topRow.append(bUpPic, bPastePic, bOffPic);
   body.appendChild(topRow);
 
-  body.appendChild(el('div', 'text-[11px] font-extrabold text-[#f3dfc0]', '⚡ Szybki Układ „Piktogram + Napis” (Automatycznie ustawia miejsce piktogramu i napisu):'));
+  body.appendChild(el('div', 'text-[11px] font-extrabold text-[#f3dfc0]', '⚡ Szybki Układ i Skala Piktogramu:'));
   const layGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
   [
-    { id: 'left',  lbl: '⬅ [🕒 Ikona | Napis]' },
-    { id: 'top',   lbl: '⬆ [🕒 u Góry / Napis Dół]' },
-    { id: 'right', lbl: '➡ [Napis | Ikona 🕒]' },
-    { id: 'free',  lbl: '✋ Swobodnie Suwakami X/Y' }
+    { id: 'left',   lbl: '⬅ [🕒 Ikona | Napis]' },
+    { id: 'top',    lbl: '⬆ [🕒 Góra / Napis Dół]' },
+    { id: 'right',  lbl: '➡ [Napis | Ikona 🕒]' },
+    { id: 'center', lbl: '⊕ Duży na Środku (85%)' }
   ].forEach(ly => {
     const b = el('button', 'pill-btn !text-[11px]', esc(ly.lbl));
     b.type = 'button';
     b.addEventListener('click', () => {
-      if (ly.id === 'free') { ensurePic(); PC.layout = 'free'; syncUI(); schedulePreview(); }
-      else applyPictoSmartLayout(ly.id);
+      if (ly.id === 'center') {
+        ensurePic(); PC.layout = 'free'; PC.ox = 0; PC.oy = 0; PC.scalePct = 85;
+        syncUI(); schedulePreview();
+      } else {
+        applyPictoSmartLayout(ly.id);
+      }
     });
-    onSync(() => b.classList.toggle('on', PC.on && (PC.layout || 'left') === ly.id));
+    onSync(() => b.classList.toggle('on', PC.on && !PC.soloCleanBg && ((ly.id === 'center' && PC.layout === 'free') || PC.layout === ly.id)));
     layGrid.appendChild(b);
   });
   body.appendChild(layGrid);
 
-  body.appendChild(el('div', 'text-[11px] font-bold text-sky-300', '🎯 Lub kliknij gotowy piktogram testowy (20 ikon Lucky Cash: Automaty, Liczniki, Rozliczenie, Nagrody):'));
+  body.appendChild(el('div', 'text-[11px] font-bold text-sky-300', '🎯 Lub kliknij gotowy piktogram testowy (20 ikon Lucky Cash):'));
   const vecGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
   VECTOR_PICTOGRAMS_20.forEach(vp => {
     const b = el('button', 'pill-btn !py-1.5 !px-2 !text-[10.5px] !text-left truncate', esc(vp.lbl));
@@ -16568,23 +17069,42 @@ host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor na
   });
   body.appendChild(vecGrid);
 
+  const picOptsRow = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+  picOptsRow.append(
+    makeCheckTile('✂ Auto-kadruj puste brzegi PNG', () => PC.autoTrimAlpha !== false, v => { ensurePic(); PC.autoTrimAlpha = Boolean(v); }, () => PC.autoTrimAlpha !== false ? 'KADRUJ 1:1' : 'SUROWY'),
+    makeCheckTile('✂ Przytnij do rantu kafelka', () => Boolean(PC.clipToTile), v => { ensurePic(); PC.clipToTile = Boolean(v); }, () => PC.clipToTile ? 'PRZYCIĘTY' : 'PEŁNY (POP-OUT)'),
+    makeCheckTile('🌫 Zatop pod Matową Szybką', () => PC.zOrder === 'underFrost', v => { ensurePic(); PC.zOrder = v ? 'underFrost' : 'overFrost'; }, () => PC.zOrder === 'underFrost' ? 'POD SZYBKĄ' : 'OSTRY')
+  );
+  body.appendChild(picOptsRow);
+
   const picColRow = el('div', 'flex flex-wrap items-center gap-2');
+  const bZeroShad = el('button', 'px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-800 border border-white/15 text-slate-200 cursor-pointer', '🧼 Cień: 0% (Bez Cienia)');
+  bZeroShad.type = 'button';
+  bZeroShad.addEventListener('click', () => { PC.shadowOn = false; PC.shadowOp = 0; syncUI(); schedulePreview(); });
   picColRow.append(
     makeCheckTile('🕒 Pokaż Piktogram', () => Boolean(PC.on), v => { PC.on = Boolean(v); }, () => PC.on ? 'WŁ' : 'WYŁ'),
     makeColorChip('Kolor 1 Ikony', () => PC.color || '#ffffff', hx => { ensurePic(); PC.mode = 'preset'; PC.color = hx; }),
     makeColorChip('Akcent Ikony', () => PC.color2 || st.led.hex, hx => { ensurePic(); PC.mode = 'preset'; PC.twoTone = true; PC.color2 = hx; }),
-    makeCheckTile('🌫 Zatop pod Matową Szybką', () => PC.zOrder === 'underFrost', v => { ensurePic(); PC.zOrder = v ? 'underFrost' : 'overFrost'; }, () => PC.zOrder === 'underFrost' ? 'POD SZYBKĄ' : 'OSTRY NA WIERZCHU')
+    bZeroShad
   );
   body.appendChild(picColRow);
 
   const picSl = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
   picSl.append(
-    makeSlider({ label: 'Wielkość Piktogramu', min: 14, max: 140, step: 1, hi: true, get: () => num(PC.scalePct, 46), set: v => { ensurePic(); PC.scalePct = v; }, unit: '%' }),
-    makeSlider({ label: 'Cień / Poświata pod Piktogramem', min: 0, max: 95, step: 2, hi: true, get: () => PC.shadowOn !== false ? num(PC.shadowOp, 52) : 0, set: v => { ensurePic(); PC.shadowOp = v; PC.shadowOn = v > 0; }, unit: '%' }),
+    makeSlider({ label: 'Wielkość Piktogramu (10% – 200%)', min: 10, max: 200, step: 1, hi: true, get: () => num(PC.scalePct, 58), set: v => { ensurePic(); PC.scalePct = v; }, unit: '%' }),
+    makeSlider({ label: 'Cień pod Piktogramem (0% = Czysty PNG)', min: 0, max: 95, step: 2, hi: true, get: () => PC.shadowOn === true ? num(PC.shadowOp, 0) : 0, set: v => { ensurePic(); PC.shadowOp = v; PC.shadowOn = v > 0; }, unit: '%' }),
     makeSlider({ label: 'Korekta Pozycji Piktogramu X', min: -260, max: 260, step: 1, get: () => num(PC.ox, 0), set: v => { ensurePic(); PC.ox = v; }, unit: ' px' }),
     makeSlider({ label: 'Korekta Pozycji Piktogramu Y', min: -180, max: 180, step: 1, get: () => num(PC.oy, 0), set: v => { ensurePic(); PC.oy = v; }, unit: ' px' })
   );
   body.appendChild(picSl);
+
+  const gimpBox = el('div', 'subcard p-2.5 space-y-1 border border-sky-400/35 bg-[#0a121e] text-[11px] text-slate-300');
+  gimpBox.innerHTML =
+    '<div class="font-extrabold text-sky-300">📐 Jakie wymiary tworzyć w GIMP-ie (Obraz ➔ Kadruj do zawartości):</div>' +
+    '<div>• <b>Sam Piktogram PNG</b> (zegar, prezent, klucz — na każdy kafelek i guzik): <b class="mono text-emerald-300">512 × 512 px</b> (przezroczyste tło)</div>' +
+    '<div>• <b>Wycięta maszyna / postać 3D PNG</b>: <b class="mono text-emerald-300">800 × 800 px</b> • <b>Cały kafelek automatu</b>: <b class="mono text-emerald-300">520 × 520</b> lub <b class="mono text-emerald-300">520 × 402 px</b></div>' +
+    '<div>• <b>Małe okrągłe kółko u góry ekranu</b> (cały okrągły guzik): <b class="mono text-emerald-300">240 × 240 px</b> <i>(160×160 px dotyczyło wyłącznie tych 6 małych kółek 38 px u góry)</i></div>';
+  body.appendChild(gimpBox);
 }));
 
 host.appendChild(makeAccordion('t5_s1', '1. Edytor Napisów, Czcionki i Wzorce (Osobny Napis 1 + Osobny Numer SN)', () => isTypoLine1Visible(st) ? st.typo.l1 : (isTypoLine2Visible(st) ? ('SN: ' + st.typo.l2) : 'Czysty #30'), body => {
@@ -18497,6 +19017,10 @@ if (val && !String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
 () => st.typo.snDotOn ? 'AKTYWNA' : 'WYŁ'
 );
 snDotMainChk.classList.add('flex-1');
+const bJumpWtokuFromSn = el('button', 'chk-edit-btn !py-2 !px-2.5 shrink-0', '🟢 Dioda W TOKU ➔');
+bJumpWtokuFromSn.type = 'button';
+bJumpWtokuFromSn.title = 'Przejdź do personalizacji kapsuły i diody statusu W TOKU';
+bJumpWtokuFromSn.addEventListener('click', () => jumpToLedFxEditor('wtokuBadge'));
 const bBackLedSn = el('button', 'chk-edit-btn !py-2 !px-2.5 shrink-0', '↩ 💡 LED');
 bBackLedSn.type = 'button';
 bBackLedSn.title = 'Wróć do tablicy Ptaszków LED';
@@ -18506,7 +19030,7 @@ document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('
 buildActiveTab();
 document.getElementById('workspace').scrollTo({ top: 0, behavior: 'smooth' });
 });
-snDotTopRow.append(snDotMainChk, bBackLedSn);
+snDotTopRow.append(snDotMainChk, bJumpWtokuFromSn, bBackLedSn);
 snDotCard.appendChild(snDotTopRow);
 snDotCard.appendChild(makeCheckTile(
 '📌 Świeć Diodką Kontrolną także na Czystej Bazie (gdy Napisy są WYŁ)',
@@ -18915,6 +19439,8 @@ function buildStudioV51JsonPayload(s) {
     sweep45: {
       enabled: Boolean(SW.on),
       parked: Boolean(SW.parked),
+      motionMode: SW.motionMode || 'oneWay',
+      reverseDir: Boolean(SW.reverseDir),
       presetId: SW.presetId || 'sw-candy-prism',
       colors: swObj.colors,
       shape: SW.shape || 'prismCore',
@@ -18924,7 +19450,7 @@ function buildStudioV51JsonPayload(s) {
       blurPx: num(SW.blurPx, 4),
       durationSec: num(SW.durationSec, 1.30),
       pauseSec: num(SW.pauseSec, 1.50),
-      cycleSec: Number((num(SW.durationSec, 1.30) + num(SW.pauseSec, 1.50)).toFixed(2)),
+      cycleSec: Number(getV51SweepTiming(SW).totDur.toFixed(2)),
       phasePct: num(SW.phasePct, 0),
       blendMode: SW.blend || 'normal'
     },
@@ -18953,7 +19479,25 @@ function buildStudioV51JsonPayload(s) {
     statusBadge: {
       enabled: Boolean(WB.on),
       ledMode: WB.ledMode || 'rgb',
-      text: WB.text || 'W TOKU'
+      customCount: clamp(Math.round(num(WB.customCount, 2)), 1, 3),
+      colors: resolveV51WtokuPalette(s, s.led && s.led.hex),
+      hex1: WB.hex1 || '#22c55e',
+      hex2: WB.hex2 || '#f59e0b',
+      hex3: WB.hex3 || '#38bdf8',
+      pulseMode: WB.pulseMode || 'breathe',
+      speedSec: num(WB.speedSec, 1.20),
+      pauseSec: num(WB.pauseSec, 0),
+      minGlowPct: num(WB.minGlowPct, 24),
+      dotSizePct: num(WB.dotSizePct, 100),
+      haloPowerPct: num(WB.haloPowerPct, 100),
+      haloSpreadPct: num(WB.haloSpreadPct, 100),
+      pillStyle: WB.pillStyle || 'dark',
+      dotSide: WB.dotSide || 'left',
+      text: WB.text || 'W TOKU',
+      corner: WB.corner || 'topRight',
+      scalePct: num(WB.scalePct, 100),
+      ox: num(WB.ox, 0),
+      oy: num(WB.oy, 0)
     }
   }, null, 2);
 }
@@ -18979,6 +19523,8 @@ function importStudioV51JsonPayload(obj) {
       Object.assign(st.sweep45, {
         on: sw.enabled !== false,
         parked: Boolean(sw.parked),
+        motionMode: sw.motionMode || 'oneWay',
+        reverseDir: Boolean(sw.reverseDir),
         presetId: sw.presetId || st.sweep45.presetId,
         shape: sw.shape || st.sweep45.shape,
         angle: num(sw.angleDeg, 45),
@@ -19022,10 +19568,28 @@ function importStudioV51JsonPayload(obj) {
       if (obj.leadingDot.palette && obj.leadingDot.palette.id) st.progressBar.dotId = obj.leadingDot.palette.id;
     }
     if (obj.statusBadge) {
+      const sb = obj.statusBadge;
       Object.assign(st.wtokuBadge, {
-        on: Boolean(obj.statusBadge.enabled),
-        ledMode: obj.statusBadge.ledMode || 'rgb',
-        text: obj.statusBadge.text || 'W TOKU'
+        on: Boolean(sb.enabled),
+        ledMode: sb.ledMode || 'rgb',
+        customCount: sb.customCount !== undefined ? clamp(Math.round(num(sb.customCount, 2)), 1, 3) : st.wtokuBadge.customCount,
+        hex1: sb.hex1 || st.wtokuBadge.hex1,
+        hex2: sb.hex2 || st.wtokuBadge.hex2,
+        hex3: sb.hex3 || st.wtokuBadge.hex3,
+        pulseMode: sb.pulseMode || st.wtokuBadge.pulseMode || 'breathe',
+        speedSec: sb.speedSec !== undefined ? num(sb.speedSec, 1.20) : st.wtokuBadge.speedSec,
+        pauseSec: sb.pauseSec !== undefined ? num(sb.pauseSec, 0) : st.wtokuBadge.pauseSec,
+        minGlowPct: sb.minGlowPct !== undefined ? num(sb.minGlowPct, 24) : st.wtokuBadge.minGlowPct,
+        dotSizePct: sb.dotSizePct !== undefined ? num(sb.dotSizePct, 100) : st.wtokuBadge.dotSizePct,
+        haloPowerPct: sb.haloPowerPct !== undefined ? num(sb.haloPowerPct, 100) : st.wtokuBadge.haloPowerPct,
+        haloSpreadPct: sb.haloSpreadPct !== undefined ? num(sb.haloSpreadPct, 100) : st.wtokuBadge.haloSpreadPct,
+        pillStyle: sb.pillStyle || st.wtokuBadge.pillStyle || 'dark',
+        dotSide: sb.dotSide || st.wtokuBadge.dotSide || 'left',
+        text: sb.text || 'W TOKU',
+        corner: sb.corner || st.wtokuBadge.corner || 'topRight',
+        scalePct: sb.scalePct !== undefined ? num(sb.scalePct, 100) : st.wtokuBadge.scalePct,
+        ox: sb.ox !== undefined ? num(sb.ox, 0) : st.wtokuBadge.ox,
+        oy: sb.oy !== undefined ? num(sb.oy, 0) : st.wtokuBadge.oy
       });
     }
     SWEEP_T0 = performance.now();
@@ -19142,18 +19706,19 @@ function appendV51Tab2Sections(host) {
   // =========================================================================
   // SEKCJA 5: SMUGA AKTYWNOŚCI 45° (OSOBNA PRĘDKOŚĆ I CZĘSTOTLIWOŚĆ!)
   // =========================================================================
-  host.appendChild(makeAccordion('t2_s5', '🌈 5. Smuga Aktywności 45° — Osobna Prędkość, Częstotliwość, Tęcza Candy i Kształt', () => {
+  host.appendChild(makeAccordion('t2_s5', '🌈 5. Smuga Aktywności — Prędkość, Częstotliwość, Kąt 360° (90° Pion) i Odbicie', () => {
     const sw = st.sweep45 || {};
     if (!sw.on) return 'WYŁ';
     if (sw.parked) return '📌 ŚRODEK';
-    const d = num(sw.durationSec, 1.3), p = num(sw.pauseSec, 1.5);
-    return d.toFixed(2) + 's / co ' + (d + p).toFixed(1) + 's';
+    const tm = getV51SweepTiming(sw);
+    const pref = tm.isBounce ? '⬍ ' : '';
+    return tm.p <= 0.02 ? (pref + tm.d.toFixed(2) + 's • Ciągle') : (pref + tm.d.toFixed(2) + 's / co ' + tm.totDur.toFixed(1) + 's');
   }, body => {
     if (!st.sweep45) st.sweep45 = createDefaultState().sweep45;
     const SW = st.sweep45;
     const ensureSw = () => { st.factoryId = 'custom'; SW.on = true; };
 
-    body.appendChild(makeFxCheckHeader('🌈 Włącz Smugę Aktywności 45° (Ukośny Cień / Tęcza Candy)', 'sweep45'));
+    body.appendChild(makeFxCheckHeader('🌈 Włącz Smugę Aktywności (Skos 45°, Pion 90° Góra↔Dół, Odbicie, Tęcza Candy)', 'sweep45'));
 
     // Parkowanie na środku + Puść przelot teraz
     const parkRow = el('div', 'subcard p-2 flex flex-wrap items-center gap-2 border border-amber-400/45');
@@ -19165,7 +19730,7 @@ function appendV51Tab2Sections(host) {
       if (!SW.parked) SW.on = true;
       SWEEP_T0 = performance.now();
       syncUI(); schedulePreview();
-      toast(SW.parked ? '📌 Smuga zatrzymana na środku kafelka (podgląd edycji)!' : '▶ Wznowiono przelot smugi 45°.');
+      toast(SW.parked ? '📌 Smuga zatrzymana na środku kafelka (podgląd edycji)!' : '▶ Wznowiono ruch smugi.');
     });
     onSync(() => {
       const pk = Boolean(SW.on && SW.parked);
@@ -19186,14 +19751,87 @@ function appendV51Tab2Sections(host) {
     parkRow.append(bPark, bFire);
     body.appendChild(parkRow);
 
+    // KARTA KIERUNKU, KĄTA 360° (W TYM 90° PIONOWO GÓRA->DÓŁ) ORAZ ODBICIA SUFIT <-> PODŁOGA
+    const dirCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/55 bg-[#0d1626]');
+    const dirHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+    dirHead.appendChild(el('span', 'text-xs font-extrabold text-sky-200', '🧭 Tryb Ruchu, Strona Startu i Odbicie (Sufit ↔ Podłoga):'));
+    const dirLiveBadge = el('span', 'mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-100 border border-sky-400/40');
+    onSync(() => {
+      dirLiveBadge.textContent = num(SW.angle, 45) + '° • ' + describeV51SweepDir(SW);
+    });
+    dirHead.appendChild(dirLiveBadge);
+    dirCard.appendChild(dirHead);
+
+    const motionGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+    [
+      { id: 'oneWay', lbl: '➡ Przelot w Jedną Stronę', apply: () => { SW.motionMode = 'oneWay'; } },
+      { id: 'bounce', lbl: '⬍ Odbicie Sufit ↔ Podłoga', apply: () => { SW.motionMode = 'bounce'; } },
+      { id: 'flip',   lbl: '⇄ Odwróć Stronę (180°)',    apply: () => { SW.reverseDir = !SW.reverseDir; } }
+    ].forEach(mm => {
+      const b = el('button', 'pill-btn !text-[11px]', esc(mm.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        ensureSw();
+        SW.parked = false;
+        mm.apply();
+        SWEEP_T0 = performance.now();
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        if (mm.id === 'flip') {
+          b.classList.toggle('gold-on', Boolean(SW.reverseDir));
+          b.textContent = SW.reverseDir ? '⇄ Strona: Odwrócona ✓' : '⇄ Odwróć Stronę (180°)';
+        } else {
+          b.classList.toggle('on', (SW.motionMode || 'oneWay') === mm.id);
+        }
+      });
+      motionGrid.appendChild(b);
+    });
+    dirCard.appendChild(motionGrid);
+
+    const quickAngGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-0.5');
+    [
+      { ang: 45,  rot: 315, lbl: '↗ Skos 45° (Domyślny)' },
+      { ang: -45, rot: 45,  lbl: '↘ Skos -45°' },
+      { ang: -90, rot: 90,  lbl: '⬇ Pion: Góra ➔ Dół' },
+      { ang: 90,  rot: 270, lbl: '⬆ Pion: Dół ➔ Góra' },
+      { ang: 0,   rot: 0,   lbl: '➡ Poziom: Lewo ➔ Prawo' },
+      { ang: 180, rot: 180, lbl: '⬅ Poziom: Prawo ➔ Lewo' }
+    ].forEach(qa => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(qa.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        ensureSw();
+        SW.angle = qa.ang;
+        SW.reverseDir = false;
+        SWEEP_T0 = performance.now();
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        const effRot = (((-num(SW.angle, 45) + (SW.reverseDir ? 180 : 0)) % 360) + 360) % 360;
+        b.classList.toggle('gold-on', Math.abs(effRot - qa.rot) < 0.6);
+      });
+      quickAngGrid.appendChild(b);
+    });
+    dirCard.appendChild(quickAngGrid);
+    body.appendChild(dirCard);
+
     // DWA ROZDZIELONE CZASY: PRĘDKOŚĆ (CZAS PRZELOTU) + CZĘSTOTLIWOŚĆ (PRZERWA)
     const timingCard = el('div', 'subcard p-2.5 space-y-2 border border-pink-400/55 bg-[#160f24]');
     const tmHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
     tmHead.appendChild(el('span', 'text-xs font-extrabold text-pink-200', '⚡⏱ Rozdzielona Prędkość Przelotu i Częstotliwość (Przerwa) Smugi:'));
     const tmSummary = el('span', 'mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-200 border border-pink-400/35');
     onSync(() => {
-      const d = num(SW.durationSec, 1.3), p = num(SW.pauseSec, 1.5);
-      tmSummary.textContent = p <= 0.02 ? ('Przelot ' + d.toFixed(2) + 's • Ciągle') : ('Przelot ' + d.toFixed(2) + 's • Co ' + (d + p).toFixed(1) + 's');
+      const tm = getV51SweepTiming(SW);
+      if (tm.isBounce) {
+        tmSummary.textContent = tm.p <= 0.02
+          ? ('⬍ Odbicie ' + tm.d.toFixed(2) + 's • Ciągle')
+          : ('⬍ Odbicie 2×' + tm.d.toFixed(2) + 's • Co ' + tm.totDur.toFixed(1) + 's');
+      } else {
+        tmSummary.textContent = tm.p <= 0.02
+          ? ('Przelot ' + tm.d.toFixed(2) + 's • Ciągle')
+          : ('Przelot ' + tm.d.toFixed(2) + 's • Co ' + tm.totDur.toFixed(1) + 's');
+      }
     });
     tmHead.appendChild(tmSummary);
     timingCard.appendChild(tmHead);
@@ -19201,20 +19839,20 @@ function appendV51Tab2Sections(host) {
     const tmSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
     tmSliders.append(
       makeSlider({
-        label: '⚡ Prędkość (czas przelotu smugi)', min: 0.25, max: 4.00, step: 0.05, hi: true,
+        label: '⚡ Prędkość (czas 1 przelotu smugi)', min: 0.25, max: 4.00, step: 0.05, hi: true,
         get: () => num(SW.durationSec, 1.30),
         set: v => {
           const now = performance.now();
-          const oldDur = Math.max(0.15, num(SW.durationSec, 1.30));
-          const oldTot = oldDur + Math.max(0, num(SW.pauseSec, 1.50));
-          const curT = ((now - SWEEP_T0) / 1000) % oldTot;
+          const oldTm = getV51SweepTiming(SW);
+          const curT = ((now - SWEEP_T0) / 1000) % oldTm.totDur;
           ensureSw();
           SW.durationSec = v;
+          const newTm = getV51SweepTiming(SW);
           if (SW.parked) {
             SW.parked = false;
             SWEEP_T0 = now;
-          } else if (curT <= oldDur) {
-            SWEEP_T0 = now - ((curT / oldDur) * v) * 1000;
+          } else if (curT <= oldTm.actDur) {
+            SWEEP_T0 = now - ((curT / Math.max(0.15, oldTm.actDur)) * newTm.actDur) * 1000;
           } else {
             SWEEP_T0 = now;
           }
@@ -19222,23 +19860,27 @@ function appendV51Tab2Sections(host) {
         format: v => Number(v).toFixed(2) + ' s'
       }),
       makeSlider({
-        label: '⏱ Częstotliwość (przerwa między przelotami)', min: 0, max: 10.0, step: 0.1, hi: true,
+        label: '⏱ Częstotliwość (0 s = ciągła fala bez przerwy)', min: 0, max: 10.0, step: 0.1, hi: true,
         get: () => num(SW.pauseSec, 1.50),
         set: v => {
           const now = performance.now();
-          const dur = Math.max(0.15, num(SW.durationSec, 1.30));
-          const oldTot = dur + Math.max(0, num(SW.pauseSec, 1.50));
-          const curT = ((now - SWEEP_T0) / 1000) % oldTot;
+          const oldTm = getV51SweepTiming(SW);
+          const curT = ((now - SWEEP_T0) / 1000) % oldTm.totDur;
           ensureSw();
           SW.pauseSec = v;
+          const newTm = getV51SweepTiming(SW);
           if (SW.parked) {
             SW.parked = false;
             SWEEP_T0 = now;
-          } else if (curT >= dur + v) {
+          } else if (curT >= newTm.totDur) {
             SWEEP_T0 = now;
           }
         },
-        format: v => v <= 0.02 ? '0 s (ciągle)' : (Number(v).toFixed(1) + ' s (co ' + (num(SW.durationSec, 1.3) + v).toFixed(1) + ' s)')
+        format: v => {
+          if (v <= 0.02) return '0 s (ciągle)';
+          const tmF = getV51SweepTiming(Object.assign({}, SW, { pauseSec: v }));
+          return Number(v).toFixed(1) + ' s (co ' + tmF.totDur.toFixed(1) + ' s)';
+        }
       })
     );
     timingCard.appendChild(tmSliders);
@@ -19296,7 +19938,7 @@ function appendV51Tab2Sections(host) {
     // Suwaki geometrii smugi
     const geomSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
     geomSliders.append(
-      makeSlider({ label: 'Kąt Smugi (domyślnie 45°)', min: -75, max: 75, step: 1, hi: true, get: () => num(SW.angle, 45), set: v => { ensureSw(); SW.angle = v; }, unit: '°' }),
+      makeSlider({ label: 'Kąt Smugi (-180° do +180°, ±90° = Pion)', min: -180, max: 180, step: 1, hi: true, get: () => num(SW.angle, 45), set: v => { ensureSw(); SW.angle = v; }, format: v => v + '° (' + describeV51SweepDir(Object.assign({}, SW, { angle: v })) + ')' }),
       makeSlider({ label: 'Szerokość Smugi', min: 12, max: 65, step: 1, hi: true, get: () => num(SW.widthPct, 36), set: v => { ensureSw(); SW.widthPct = v; }, unit: '%' }),
       makeSlider({ label: 'Moc / Krycie Smugi', min: 10, max: 100, step: 1, hi: true, get: () => num(SW.opacityPct, 68), set: v => { ensureSw(); SW.opacityPct = v; }, unit: '%' }),
       makeSlider({ label: 'Rozmycie Brzegów (Blur)', min: 0, max: 24, step: 0.5, get: () => num(SW.blurPx, 4), set: v => { ensureSw(); SW.blurPx = v; }, unit: ' px' }),
@@ -19569,14 +20211,15 @@ function appendV51Tab2Sections(host) {
     barCard.appendChild(barHexRow);
     body.appendChild(barCard);
 
-    // Kropka na czele paska (Szklista / Matowa / Bez kropki + 12 palet + Ton -45%..+25%)
+    // Kropka na czele paska (Domyślna Kropka Szklista / Matowa + Opcjonalny Piktogram / Strzałka PNG)
     const dotCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/45');
-    dotCard.appendChild(el('div', 'text-xs font-extrabold text-amber-200', '⚪ Kropka na Czele Paska (4 Szkliste Soczewki + 8 Matowych Nakładek + Ton):'));
-    const dfRow = el('div', 'grid grid-cols-3 gap-1.5');
+    dotCard.appendChild(el('div', 'text-xs font-extrabold text-amber-200', '⚪ Kropka na Czele Paska (Domyślna Kropka 3D lub Opcjonalny Piktogram / Strzałka PNG):'));
+    const dfRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
     [
-      { id: 'glass', lbl: '✨ Szklista Soczewka' },
-      { id: 'matte', lbl: '🧱 Matowa Nakładka' },
-      { id: 'none',  lbl: '🚫 Bez Kropki' }
+      { id: 'glass', lbl: '✨ Szklista Kropka' },
+      { id: 'matte', lbl: '🧱 Matowa Kropka' },
+      { id: 'picto', lbl: '🖼 Piktogram / Strzałka' },
+      { id: 'none',  lbl: '🚫 Bez Głowicy' }
     ].forEach(df => {
       const b = el('button', 'pill-btn !text-[10.5px]', esc(df.lbl));
       b.type = 'button';
@@ -19585,6 +20228,44 @@ function appendV51Tab2Sections(host) {
       dfRow.appendChild(b);
     });
     dotCard.appendChild(dfRow);
+
+    const pbPictoBox = el('div', 'subcard p-2 space-y-2 border border-sky-400/45');
+    const pbPicUpRow = el('div', 'flex flex-wrap items-center gap-1.5');
+    const bUpPbHead = el('button', 'flex-1 py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-sky-500/25 border border-sky-400/55 text-sky-100 cursor-pointer', '📂 Wgraj Piktogram / Strzałkę PNG na Pasek LED');
+    bUpPbHead.type = 'button';
+    bUpPbHead.addEventListener('click', () => document.getElementById('pb-head-picto-in').click());
+    const bClrPbHead = el('button', 'py-2 px-2.5 rounded-xl text-[11px] font-bold bg-amber-500/20 text-amber-100 border border-amber-400/45 cursor-pointer', '⚪ Wróć do Kropki');
+    bClrPbHead.type = 'button';
+    bClrPbHead.addEventListener('click', () => { PB.dotFinish = 'glass'; syncUI(); schedulePreview(); });
+    pbPicUpRow.append(bUpPbHead, bClrPbHead);
+    pbPictoBox.appendChild(pbPicUpRow);
+
+    const pbVecRow = el('div', 'grid grid-cols-4 gap-1');
+    ['arrowRight', 'chevronDown', 'star', 'wheel'].forEach(vid => {
+      const vp = VECTOR_PICTOGRAMS_20.find(x => x.id === vid) || VECTOR_PICTOGRAMS_20[0];
+      const b = el('button', 'px-2 py-1 rounded-lg text-[10px] font-bold border cursor-pointer truncate', esc(vp.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensurePb(); PB.dotFinish = 'picto'; PB.headPictoMode = 'preset'; PB.headPictoPreset = vid; syncUI(); schedulePreview(); });
+      onSync(() => {
+        const act = PB.dotFinish === 'picto' && PB.headPictoMode !== 'png' && (PB.headPictoPreset || 'arrowRight') === vid;
+        b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+        b.style.background = act ? 'rgba(56,189,248,0.22)' : '#0d1420';
+        b.style.color = act ? '#e0f2fe' : '#94a3b8';
+      });
+      pbVecRow.appendChild(b);
+    });
+    pbPictoBox.appendChild(pbVecRow);
+
+    const pbPicSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    pbPicSliders.append(
+      makeSlider({ label: 'Wielkość Piktogramu na Pasku', min: 45, max: 250, step: 5, hi: true, get: () => num(PB.headPictoScalePct, 115), set: v => { ensurePb(); PB.dotFinish = 'picto'; PB.headPictoScalePct = v; }, unit: '%' }),
+      makeSlider({ label: 'Obrót Piktogramu', min: -180, max: 180, step: 5, get: () => num(PB.headPictoRot, 0), set: v => { ensurePb(); PB.dotFinish = 'picto'; PB.headPictoRot = v; }, unit: '°' }),
+      makeSlider({ label: 'Korekta Przód / Tył (X)', min: -40, max: 40, step: 1, get: () => num(PB.headPictoOx, 0), set: v => { ensurePb(); PB.dotFinish = 'picto'; PB.headPictoOx = v; }, unit: ' px' }),
+      makeSlider({ label: 'Korekta Góra / Dół (Y)', min: -40, max: 40, step: 1, get: () => num(PB.headPictoOy, 0), set: v => { ensurePb(); PB.dotFinish = 'picto'; PB.headPictoOy = v; }, unit: ' px' })
+    );
+    pbPictoBox.appendChild(pbPicSliders);
+    onSync(() => { pbPictoBox.style.display = PB.dotFinish === 'picto' ? 'block' : 'none'; });
+    dotCard.appendChild(pbPictoBox);
 
     const dotsGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
     V51_DOT_PALETTES_12.forEach(d => {
@@ -19622,37 +20303,211 @@ function appendV51Tab2Sections(host) {
     dotCard.appendChild(dotExtraRow);
     body.appendChild(dotCard);
 
-    // Kapsuła Statusu „W TOKU” z diodą RGB
-    const wtCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/50');
+    // Kapsuła Statusu „W TOKU” z pełną personalizacją pulsowania i kolorystyki diody LED
+    const wtCard = el('div', 'subcard p-2.5 space-y-2.5 border border-emerald-400/55');
     wtCard.id = 'v51-wtoku-card';
-    wtCard.appendChild(makeFxCheckHeader('🟢 Kapsuła Statusu „W TOKU” z Migającą Diodą LED RGB', 'wtokuBadge'));
+    const ensureWb = () => { st.factoryId = 'custom'; WB.on = true; };
 
-    const wtLedRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
-    [
-      { id: 'rgb',      lbl: '🌈 Migająca RGB' },
-      { id: 'green',    lbl: '🟢 Zielony Puls' },
-      { id: 'amber',    lbl: '🟠 Bursztyn' },
-      { id: 'sapphire', lbl: '🔵 Szafir' }
-    ].forEach(lm => {
-      const b = el('button', 'pill-btn !text-[10.5px]', esc(lm.lbl));
+    const wtTopHdr = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+    const wtMainChk = makeFxCheckHeader('🟢 Kapsuła „W TOKU” i Personalizacja Diody LED / RGB', 'wtokuBadge');
+    wtMainChk.classList.add('flex-1');
+    const bJumpSnDot = el('button', 'chk-edit-btn !py-2 !px-2.5 shrink-0', '🔢 Diodka przy SN ➔');
+    bJumpSnDot.type = 'button';
+    bJumpSnDot.title = 'Przejdź do drugiej, osobnej diodki umieszczanej obok numeru SN';
+    bJumpSnDot.addEventListener('click', () => jumpToLedFxEditor('snDot'));
+    wtTopHdr.append(wtMainChk, bJumpSnDot);
+    wtCard.appendChild(wtTopHdr);
+
+    // A. KOLORYSTYKA DIODY (12 TRYBÓW + WŁASNE 1-3 KOLORY HEX)
+    const wtColCard = el('div', 'subcard p-2.5 space-y-2 border border-white/10');
+    wtColCard.appendChild(el('div', 'text-xs font-extrabold text-emerald-200', '🎨 1. Kolorystyka Diody (Palety Wielokolorowe, Sync ze Studiem lub Własne 1-3 HEX):'));
+    const wtLedGrid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+    V51_WTOKU_PALETTES_12.forEach(pm => {
+      const b = el('button', 'p-1.5 rounded-xl border text-left flex items-center gap-2 cursor-pointer transition-all');
       b.type = 'button';
-      b.addEventListener('click', () => { WB.on = true; WB.ledMode = lm.id; syncUI(); schedulePreview(); });
-      onSync(() => b.classList.toggle('on', (WB.ledMode || 'rgb') === lm.id));
-      wtLedRow.appendChild(b);
+      const sw = el('span', 'w-5 h-5 rounded-full shrink-0 border border-white/30 block');
+      sw.style.background = pm.sample;
+      b.append(sw, el('span', 'text-[10.5px] font-extrabold text-white truncate', esc(pm.name)));
+      b.addEventListener('click', () => {
+        ensureWb(); WB.ledMode = pm.id;
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        if (pm.id === 'syncLed') sw.style.background = st.led.hex || '#1cb892';
+        else if (pm.id === 'custom') {
+          const cols = resolveV51WtokuPalette(st, st.led.hex);
+          sw.style.background = cols.length > 1 ? ('linear-gradient(90deg,' + cols.join(',') + ')') : cols[0];
+        }
+        const act = (WB.ledMode || 'rgb') === pm.id;
+        b.style.borderColor = act ? '#34d399' : '#1b2636';
+        b.style.background = act ? 'rgba(16,185,120,0.22)' : '#0d131c';
+      });
+      wtLedGrid.appendChild(b);
     });
-    wtCard.appendChild(wtLedRow);
+    wtColCard.appendChild(wtLedGrid);
+
+    const wtCustomRow = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10');
+    const wtCntBtns = el('div', 'flex items-center gap-1');
+    [
+      { n: 1, lbl: '1 Kolor' },
+      { n: 2, lbl: '2 Kolory (A↔B)' },
+      { n: 3, lbl: '3 Kolory (A➔B➔C)' }
+    ].forEach(ct => {
+      const b = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border cursor-pointer', esc(ct.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        ensureWb(); WB.ledMode = 'custom'; WB.customCount = ct.n;
+        syncUI(); schedulePreview();
+      });
+      onSync(() => {
+        const act = WB.ledMode === 'custom' && clamp(Math.round(num(WB.customCount, 2)), 1, 3) === ct.n;
+        b.style.borderColor = act ? '#fbbf24' : '#1e293b';
+        b.style.background = act ? 'rgba(245,158,11,0.22)' : '#0d131c';
+        b.style.color = act ? '#fef3c7' : '#94a3b8';
+      });
+      wtCntBtns.appendChild(b);
+    });
+
+    const wtHexPickers = el('div', 'flex flex-wrap items-center gap-1.5');
+    wtHexPickers.append(
+      makeColorChip('Kolor 1', () => WB.hex1 || '#22c55e', hx => { ensureWb(); WB.ledMode = 'custom'; WB.hex1 = hx; }, () => WB.ledMode === 'custom'),
+      makeColorChip('Kolor 2', () => WB.hex2 || '#f59e0b', hx => { ensureWb(); WB.ledMode = 'custom'; if (num(WB.customCount, 2) < 2) WB.customCount = 2; WB.hex2 = hx; }, () => WB.ledMode === 'custom' && num(WB.customCount, 2) >= 2),
+      makeColorChip('Kolor 3', () => WB.hex3 || '#38bdf8', hx => { ensureWb(); WB.ledMode = 'custom'; WB.customCount = 3; WB.hex3 = hx; }, () => WB.ledMode === 'custom' && num(WB.customCount, 2) >= 3)
+    );
+    wtCustomRow.append(wtCntBtns, wtHexPickers);
+    wtColCard.appendChild(wtCustomRow);
+    wtCard.appendChild(wtColCard);
+
+    // B. STYL PULSOWANIA, PRĘDKOŚĆ, PRZERWA I POŚWIATA HALO
+    const wtPulseCard = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/45 bg-[#0c1524]');
+    const wtPulseHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+    wtPulseHead.appendChild(el('span', 'text-xs font-extrabold text-sky-200', '⚡ 2. Tryb Pulsowania, Prędkość, Przerwa i Poświata Diody:'));
+    const wtLiveSummary = el('span', 'mono text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-100 border border-sky-400/35');
+    onSync(() => {
+      const pm = WB.pulseMode || 'breathe';
+      const cols = resolveV51WtokuPalette(st, st.led.hex);
+      const sp = num(WB.speedSec, 1.2), pa = num(WB.pauseSec, 0);
+      if (pm === 'static') wtLiveSummary.textContent = 'Stałe światło (0% migania)';
+      else if (pm === 'sync') wtLiveSummary.textContent = 'Sync 1:1 z głównym LED (' + (1 / clamp(num(st.pulse.hz, 0.31), 0.2, 3.5)).toFixed(1) + 's)';
+      else if (pm === 'colorFlow') wtLiveSummary.textContent = 'Fala ' + cols.length + ' barw: ' + sp.toFixed(2) + 's' + (pa > 0.02 ? (' + ' + pa.toFixed(1) + 's przerwy') : ' • Ciągle');
+      else wtLiveSummary.textContent = 'Puls ' + sp.toFixed(2) + 's' + (pa > 0.02 ? (' + ' + pa.toFixed(1) + 's przerwy') : '') + (cols.length > 1 ? (' • ' + cols.length + ' kol.') : ' • Ciągle');
+    });
+    wtPulseHead.appendChild(wtLiveSummary);
+    wtPulseCard.appendChild(wtPulseHead);
+
+    const wtPulseGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'breathe',   lbl: '🌊 Płynny Oddech' },
+      { id: 'colorFlow', lbl: '🌈 Płynna Fala Barw (100%)' },
+      { id: 'blink',     lbl: '⚡ Miganie Kontrolki' },
+      { id: 'heartbeat', lbl: '💓 Podwójny Błysk (2×)' },
+      { id: 'strobe',    lbl: '🚨 Krótki Impuls' },
+      { id: 'sync',      lbl: '🔗 Sync 1:1 z Głównym LED' },
+      { id: 'static',    lbl: '⏹ Stałe Światło (Stop)' }
+    ].forEach(pm => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(pm.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        ensureWb(); WB.pulseMode = pm.id;
+        syncUI(); schedulePreview();
+      });
+      onSync(() => b.classList.toggle('on', (WB.pulseMode || 'breathe') === pm.id));
+      wtPulseGrid.appendChild(b);
+    });
+    wtPulseCard.appendChild(wtPulseGrid);
+    wtPulseCard.appendChild(makeMasterSyncBtn(true));
+
+    const wtTimingSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    wtTimingSliders.append(
+      makeSlider({
+        label: '⚡ Prędkość (czas 1 pulsu / fali barw)', min: 0.25, max: 6.00, step: 0.05, hi: true,
+        get: () => num(WB.speedSec, 1.20),
+        set: v => {
+          ensureWb(); WB.speedSec = v;
+          if (WB.pulseMode === 'static' || WB.pulseMode === 'sync') WB.pulseMode = 'breathe';
+        },
+        format: v => Number(v).toFixed(2) + ' s (' + (1 / Math.max(0.2, v)).toFixed(2) + ' Hz)'
+      }),
+      makeSlider({
+        label: '⏱ Przerwa między błyskami / cyklami', min: 0, max: 8.0, step: 0.1, hi: true,
+        get: () => num(WB.pauseSec, 0),
+        set: v => {
+          ensureWb(); WB.pauseSec = v;
+          if (WB.pulseMode === 'static' || WB.pulseMode === 'sync') WB.pulseMode = 'breathe';
+        },
+        format: v => v <= 0.02 ? '0 s (ciągle)' : (Number(v).toFixed(1) + ' s przerwy')
+      }),
+      makeSlider({
+        label: '🌑 Minimalny Żar przy Przygasaniu', min: 0, max: 92, step: 2, hi: true,
+        get: () => num(WB.minGlowPct, 24),
+        set: v => {
+          ensureWb(); WB.minGlowPct = v;
+          if (WB.pulseMode === 'static' || WB.pulseMode === 'colorFlow') WB.pulseMode = 'breathe';
+        },
+        format: v => v === 0 ? '0% (Gaśnie do zera)' : (v + '%')
+      }),
+      makeSlider({
+        label: '● Wielkość Samej Diody LED', min: 60, max: 190, step: 5,
+        get: () => num(WB.dotSizePct, 100),
+        set: v => { ensureWb(); WB.dotSizePct = v; },
+        unit: '%'
+      }),
+      makeSlider({
+        label: '✨ Moc Poświaty (Halo) Wokół Diody', min: 0, max: 200, step: 5,
+        get: () => num(WB.haloPowerPct, 100),
+        set: v => { ensureWb(); WB.haloPowerPct = v; },
+        unit: '%'
+      }),
+      makeSlider({
+        label: '☁️ Zasięg / Rozmycie Poświaty Diody', min: 50, max: 220, step: 5,
+        get: () => num(WB.haloSpreadPct, 100),
+        set: v => { ensureWb(); WB.haloSpreadPct = v; },
+        unit: '%'
+      })
+    );
+    wtPulseCard.appendChild(wtTimingSliders);
+    wtCard.appendChild(wtPulseCard);
+
+    // C. WYGLĄD KAPSUŁY, STRONA DIODY, NAPIS I POZYCJA
+    const wtStyleRow = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+    [
+      { id: 'dark',       lbl: '🌑 Ciemna Kapsuła' },
+      { id: 'syncRim',    lbl: '✨ Świecący Obrys' },
+      { id: 'glassLight', lbl: '🫧 Jasna Szklista' },
+      { id: 'dotOnly',    lbl: '● Sama Dioda LED' }
+    ].forEach(ps => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(ps.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureWb(); WB.pillStyle = ps.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('gold-on', (WB.pillStyle || 'dark') === ps.id));
+      wtStyleRow.appendChild(b);
+    });
+    wtCard.appendChild(wtStyleRow);
+
+    const wtSideRow = el('div', 'grid grid-cols-2 gap-1.5');
+    [
+      { id: 'left',  lbl: '● Dioda po Lewej (● W TOKU)' },
+      { id: 'right', lbl: 'Dioda po Prawej (W TOKU ●)' }
+    ].forEach(ds => {
+      const b = el('button', 'pill-btn !text-[10.5px]', esc(ds.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => { ensureWb(); if (WB.pillStyle === 'dotOnly') WB.pillStyle = 'dark'; WB.dotSide = ds.id; syncUI(); schedulePreview(); });
+      onSync(() => b.classList.toggle('on', (WB.dotSide || 'left') === ds.id && WB.pillStyle !== 'dotOnly'));
+      wtSideRow.appendChild(b);
+    });
+    wtCard.appendChild(wtSideRow);
 
     const wtTxtRow = el('div', 'flex flex-wrap items-center gap-1.5');
     const wtInp = document.createElement('input');
     wtInp.type = 'text'; wtInp.maxLength = 16; wtInp.value = WB.text || 'W TOKU';
     wtInp.className = 'flex-1 min-w-[130px] px-2.5 py-1.5 rounded-xl bg-[#0d1420] border border-white/15 text-xs font-extrabold text-white uppercase tracking-wider outline-none';
-    wtInp.addEventListener('input', () => { WB.on = true; WB.text = wtInp.value.toUpperCase(); syncUI(); schedulePreview(); });
+    wtInp.addEventListener('input', () => { ensureWb(); if (WB.pillStyle === 'dotOnly') WB.pillStyle = 'dark'; WB.text = wtInp.value.toUpperCase(); syncUI(); schedulePreview(); });
     onSync(() => { if (document.activeElement !== wtInp) wtInp.value = WB.text || 'W TOKU'; });
     wtTxtRow.appendChild(wtInp);
     ['W TOKU', 'AKTYWNY', 'GOTOWE'].forEach(pr => {
       const b = el('button', 'px-2.5 py-1.5 rounded-lg text-[10.5px] font-extrabold bg-[#131d2e] border border-white/15 text-slate-200 cursor-pointer', pr);
       b.type = 'button';
-      b.addEventListener('click', () => { WB.on = true; WB.text = pr; wtInp.value = pr; syncUI(); schedulePreview(); });
+      b.addEventListener('click', () => { ensureWb(); if (WB.pillStyle === 'dotOnly') WB.pillStyle = 'dark'; WB.text = pr; wtInp.value = pr; syncUI(); schedulePreview(); });
       wtTxtRow.appendChild(b);
     });
     wtCard.appendChild(wtTxtRow);
@@ -19666,7 +20521,7 @@ function appendV51Tab2Sections(host) {
     ].forEach(cr => {
       const b = el('button', 'pill-btn !text-[10.5px]', esc(cr.lbl));
       b.type = 'button';
-      b.addEventListener('click', () => { WB.on = true; WB.corner = cr.id; WB.ox = 0; WB.oy = 0; syncUI(); schedulePreview(); });
+      b.addEventListener('click', () => { ensureWb(); WB.corner = cr.id; WB.ox = 0; WB.oy = 0; syncUI(); schedulePreview(); });
       onSync(() => b.classList.toggle('gold-on', (WB.corner || 'topRight') === cr.id));
       wtCornerRow.appendChild(b);
     });
@@ -19674,9 +20529,9 @@ function appendV51Tab2Sections(host) {
 
     const wtSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
     wtSliders.append(
-      makeSlider({ label: 'Skala Kapsuły W TOKU', min: 60, max: 160, step: 2, get: () => num(WB.scalePct, 100), set: v => { WB.on = true; WB.scalePct = v; }, unit: '%' }),
-      makeSlider({ label: 'Korekta X', min: -260, max: 260, step: 1, get: () => num(WB.ox, 0), set: v => { WB.on = true; WB.ox = v; }, unit: ' px' }),
-      makeSlider({ label: 'Korekta Y', min: -180, max: 180, step: 1, get: () => num(WB.oy, 0), set: v => { WB.on = true; WB.oy = v; }, unit: ' px' })
+      makeSlider({ label: 'Skala Kapsuły W TOKU', min: 60, max: 160, step: 2, get: () => num(WB.scalePct, 100), set: v => { ensureWb(); WB.scalePct = v; }, unit: '%' }),
+      makeSlider({ label: 'Korekta X', min: -260, max: 260, step: 1, get: () => num(WB.ox, 0), set: v => { ensureWb(); WB.ox = v; }, unit: ' px' }),
+      makeSlider({ label: 'Korekta Y', min: -180, max: 180, step: 1, get: () => num(WB.oy, 0), set: v => { ensureWb(); WB.oy = v; }, unit: ' px' })
     );
     wtCard.appendChild(wtSliders);
     body.appendChild(wtCard);
@@ -20040,6 +20895,10 @@ if (base.readyPng && base.readyPng.uri) {
 base.readyPng.uri = fixDataUriMime(base.readyPng.uri);
 preloadCustomImage(base.readyPng.uri);
 }
+if (base.progressBar && base.progressBar.headPictoUri) {
+base.progressBar.headPictoUri = fixDataUriMime(base.progressBar.headPictoUri);
+preloadCustomImage(base.progressBar.headPictoUri);
+}
 if (base.typo && base.typo.customFontUri) {
 registerCustomFontInDom(base.typo.customFontUri, base.typo.customFontFamily);
 }
@@ -20255,6 +21114,7 @@ function isLayerPresentOnTile(layerId) {
   if (layerId === 'art') return Boolean(st.machineArt && st.machineArt.on && st.machineArt.uri);
   if (layerId === 'typo1') return isTypoLine1Visible(st);
   if (layerId === 'typo2') return isTypoLine2Visible(st);
+  if (layerId === 'snDot') return Boolean(st.typo && st.typo.snDotOn && (st.typo.on || st.typo.snDotAlways !== false));
   if (layerId === 'picto') return Boolean(st.pictogram && st.pictogram.on);
   if (layerId === 'ledLayer') return Boolean(st.ledLayers && st.ledLayers.masterOn !== false && Array.isArray(st.ledLayers.items) && st.ledLayers.items.some(x => x && x.on));
   if (layerId === 'readyPng') return Boolean(st.readyPng && st.readyPng.on && st.readyPng.uri);
@@ -20309,6 +21169,11 @@ function toggleStageLayerVisibility(layerId) {
       ui.stageLayer = 'typo2';
       toast('👁 Pokazano Numer SN' + (!st.typo.l1On ? ' (bez głównego napisu)' : ''));
     }
+  } else if (layerId === 'snDot') {
+    st.typo.snDotOn = !st.typo.snDotOn;
+    if (st.typo.snDotOn) st.typo.snDotAlways = true;
+    if (ui.stageLayer === 'snDot' && !st.typo.snDotOn) ui.stageLayer = 'cam';
+    toast(st.typo.snDotOn ? '🟢 Włączono Diodkę kontrolną SN' : '🙈 Wyłączono zieloną Diodkę SN');
   } else if (layerId === 'picto') {
     if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
     st.pictogram.on = !st.pictogram.on;
@@ -20406,6 +21271,7 @@ function jumpToLayerInspector(layerId, flashCards) {
     art:      { tab: 3, sec: 't3_spng',   subKey: 't3_spng', subVal: 'layout', flash: ['sec-t3_spng'] },
     typo1:    { tab: 5, sec: 't5_s1',     subKey: '',        subVal: '',       flash: ['sec-t5_s1'] },
     typo2:    { tab: 5, sec: 't5_s1',     subKey: 't5_s1',   subVal: 'font',   flash: ['pos-l2-sn-card', 'sec-t5_s1'] },
+    snDot:    { tab: 5, sec: 't5_s1',     subKey: 't5_s1',   subVal: 'font',   flash: ['typo-sn-dot-card', 'sec-t5_s1'] },
     picto:    { tab: 5, sec: 't5_spicto', subKey: '',        subVal: '',       flash: ['sec-t5_spicto'] },
     ledLayer:    { tab: 2, sec: 't2_s4',     subKey: 't2_s4',   subVal: 'pos',    flash: ['sec-t2_s4'] },
     readyPng:    { tab: 3, sec: 't3_sready', subKey: '',        subVal: '',       flash: ['sec-t3_sready'] },
@@ -20457,6 +21323,8 @@ function selectStageLayer(layerId, opts = {}) {
       if (st.typo.presetId === 'none') st.typo.presetId = 'ios';
       if (!String(st.typo.l2 || '').trim()) st.typo.l2 = 'SN: SPW-01';
       if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
+    } else if (layerId === 'snDot') {
+      st.typo.snDotOn = true; st.typo.snDotAlways = true;
     } else if (layerId === 'picto') {
       if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
       st.pictogram.on = true;
@@ -20541,7 +21409,7 @@ function stepSelectedLayerScale(dir) {
   } else if (lid === 'typo2' && st.typo) {
     st.typo.s2 = clamp(Number((num(st.typo.s2, 14.5) + dir * 1).toFixed(1)), 9, 56);
   } else if (lid === 'picto' && st.pictogram) {
-    st.pictogram.scalePct = clamp(Math.round(num(st.pictogram.scalePct, 46) + dir * 4), 12, 160);
+    st.pictogram.scalePct = clamp(Math.round(num(st.pictogram.scalePct, 58) + dir * 5), 10, 200);
   } else if (lid === 'ledLayer' && st.ledLayers && st.ledLayers.items.length) {
     const ly = st.ledLayers.items[clamp(st.ledLayers.activeIdx, 0, st.ledLayers.items.length - 1)];
     if (ly) {
@@ -21414,7 +22282,7 @@ window.addEventListener('keydown', e => {
   }
 });
 document.getElementById('pill-bg').addEventListener('click', () => {
-const order = ['dark', 'graphite', 'autoDark', 'autoLight', 'mesh', 'photo'];
+const order = ['dark', 'checker', 'graphite', 'autoDark', 'autoLight', 'mesh', 'photo'];
 const curBg = (!st.stageBg || st.stageBg.mode === 'stage') ? ui.bg : st.stageBg.mode;
 const nextBg = order[(order.indexOf(curBg) + 1) % order.length];
 ui.bg = nextBg;
@@ -21559,21 +22427,28 @@ window.addEventListener('paste', ev => {
         if (ui.pasteTarget === 'pictogram') {
           if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
           st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = uri; st.pictogram.name = 'Schowek-Piktogram.png';
+          st.pictogram.autoTrimAlpha = true; st.pictogram.shadowOn = false; st.pictogram.shadowOp = 0;
+          if (!isTypoLine1Visible(st) && !isTypoLine2Visible(st)) {
+            st.pictogram.layout = 'free'; st.pictogram.ox = 0; st.pictogram.oy = 0;
+            if (num(st.pictogram.scalePct, 58) < 72) st.pictogram.scalePct = 82;
+            if (st.typo) st.typo.snDotOn = false;
+          }
           ui.stageLayer = 'picto'; ui.showLayerGizmo = true;
           if (ui.autoJumpLayerPanel) jumpToLayerInspector('picto', false);
           preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
           syncUI(); schedulePreview();
-          toast('📋 Wklejono Piktogram PNG — złap myszką na kafelku, aby go przesuwać!');
+          toast('📋 Wklejono czysty Piktogram PNG (0% sztucznego cienia, auto-kadrowanie WŁ)!');
           return;
         }
         if (ui.pasteTarget === 'readyPng') {
           if (!st.readyPng) st.readyPng = createDefaultState().readyPng;
           st.readyPng.on = true; st.readyPng.uri = uri; st.readyPng.name = 'Schowek-Gotowiec.png';
+          st.readyPng.shadowOn = false; st.readyPng.shadowOp = 0;
           ui.stageLayer = 'readyPng'; ui.showLayerGizmo = true;
           if (ui.autoJumpLayerPanel) jumpToLayerInspector('readyPng', false);
           preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
           syncUI(); schedulePreview();
-          toast('📋 Wklejono Gotowy Przycisk PNG — złap myszką na podglądzie, aby ustawić!');
+          toast('📋 Wklejono czysty Gotowiec PNG (bez podwójnego cienia)!');
           return;
         }
         ingestMachineArtDataUri(uri, 'Photoshop-Schowek.png', '📋 Wklejono ze schowka: ');
@@ -21989,8 +22864,10 @@ const PSD_DIMENSIONS_GUIDE = [
   { grp: 'Tło główne ekranu (pod kafelkami)', dim: '1170 × 2532 px', note: 'Pełny ekran iPhone Retina 3x (PNG / WebP)' },
   { grp: 'Ramka ozdobna brzegowa (nakładka)', dim: '1170 × 2532 px', note: 'Środek przezroczysty, leży nad ekranem' },
   { grp: 'Logo / Szyld LUCKY CASH', dim: '960 × 230 px', note: 'Lub kompaktowy 520 × 120 px obok 6 kółek' },
-  { grp: '6 okrągłych ikonek nagłówka', dim: '160 × 160 px', note: '1:1 z marginesem 10 px na cień' },
+  { grp: 'Sam Piktogram PNG (uniwersalny z GIMP-a)', dim: '512 × 512 px', note: 'Przezroczyste tło (Kadruj do zawartości) — ostry na każdym kafelku i guziku!' },
+  { grp: '6 małych okrągłych ikonek nagłówka (38px)', dim: '240 × 240 px', note: 'Cały okrągły guzik u góry obok logo Lucky Cash' },
   { grp: 'Duża karta punktu (Kino Kołobrzeg)', dim: '1080 × 350 px', note: 'Miejsce na nazwę punktu, datę i suwak postępu' },
+  { grp: 'Strzałka wyboru punktów (nad Gotowe)', dim: '512 × 512 px', note: 'Przezroczysty PNG — osobny slot w prawym górnym rogu karty punktu' },
   { grp: '3 kafelki statusów (Wpisz/Odczytaj/Gotowe)', dim: '360 × 196 px', note: 'Lub pigułka 360 × 130 px • Licznik w prawym rogu' },
   { grp: 'Kafelek automatu — Poduszka / Kwadrat', dim: '520 × 402 lub 520 × 540 px', note: 'Zachowuje 1:1 promień R, grafikę PNG i napis 3D z Warsztatu' },
   { grp: 'Kafelek automatu — Poziomy CNC (Ciemny)', dim: '560 × 264 px', note: 'Zgodny 1:1 ze Studiem SVG' },
@@ -22156,11 +23033,12 @@ const LUCKY_SLOTS_SCHEMA = {
   top_ico_1: { grp: 'top_icons', screen: 'home', name: 'Ikona 1: Motyw / Cukierek', psd: '160 × 160 px', defPic: 'star', l1: '', l2: '', bdg: '' },
   top_ico_2: { grp: 'top_icons', screen: 'home', name: 'Ikona 2: Historia / Kopie', psd: '160 × 160 px', defPic: 'history', l1: '', l2: '', bdg: '' },
   top_ico_3: { grp: 'top_icons', screen: 'home', name: 'Ikona 3: Pobierz / Eksport', psd: '160 × 160 px', defPic: 'download', l1: '', l2: '', bdg: '•' },
-  top_ico_4: { grp: 'top_icons', screen: 'home', name: 'Ikona 4: Punkty / Folder', psd: '160 × 160 px', defPic: 'plus', l1: '', l2: '', bdg: '•' },
-  top_ico_5: { grp: 'top_icons', screen: 'home', name: 'Ikona 5: Dźwięk', psd: '160 × 160 px', defPic: 'speaker', l1: '', l2: '', bdg: '•' },
-  top_ico_6: { grp: 'top_icons', screen: 'home', name: 'Ikona 6: Ustawienia', psd: '160 × 160 px', defPic: 'gear', l1: '', l2: '', bdg: '' },
+  top_ico_4: { grp: 'top_icons', screen: 'home', name: 'Ikona 4: Dzwoneczek / Alert', psd: '160 × 160 px', defPic: 'bell', l1: '', l2: '', bdg: '•' },
+  top_ico_5: { grp: 'top_icons', screen: 'home', name: 'Ikona 5: Dźwięk / Głośnik', psd: '160 × 160 px', defPic: 'speaker', l1: '', l2: '', bdg: '•' },
+  top_ico_6: { grp: 'top_icons', screen: 'home', name: 'Ikona 6: Ustawienia / Zębatka', psd: '160 × 160 px', defPic: 'gear', l1: '', l2: '', bdg: '' },
 
-  venue_card: { grp: 'venue', screen: 'home', name: 'Karta Punktu (Kino Kołobrzeg)', psd: '1080 × 350 px', defPic: '', l1: 'Kino Kołobrzeg', l2: '19 gru 2026 • 100%', bdg: '3 / 19 gotowe' },
+  venue_card:  { grp: 'venue', screen: 'home', name: 'Karta Punktu (Kino Kołobrzeg)', psd: '1080 × 350 px', defPic: '', l1: 'Kino Kołobrzeg', l2: '19 gru 2026 • 100%', bdg: '3 / 19 gotowe' },
+  venue_arrow: { grp: 'venue_arrow', screen: 'home', name: 'Strzałka Wyboru Punktów (nad Gotowe)', psd: '512 × 512 px PNG', defPic: 'chevronDown', l1: '', l2: '', bdg: '' },
 
   qact_edit:   { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: Edytuj', psd: '350 × 126 px', defPic: 'edit', l1: 'Edytuj', l2: '', bdg: '' },
   qact_add:    { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: + Automat', psd: '350 × 126 px', defPic: 'plus', l1: '+ Automat', l2: '', bdg: '' },
@@ -22217,6 +23095,7 @@ const DEFAULT_MACHINE_ORDER = ['m_winnertime', 'm_spinwin', 'm_luckystar', 'm_sk
 const GROUP_LABELS_PL = {
   top_icons: '6 Okrągłych Ikonek Nagłówka',
   venue: 'Karta Punktu',
+  venue_arrow: 'Strzałka Wyboru Punktów (nad Gotowe)',
   quick_pills: '3 Szybkie Pigułki Akcji',
   status_tabs: '3 Kafelki Statusów (Start/Odczytaj/Gotowe)',
   machines: 'Wszystkie Automaty na Liście (7 szt.)',
@@ -22285,7 +23164,13 @@ function createDefaultMockupProject(themeVariant) {
       picUri: '',
       picName: '',
       picSizePx: meta.grp === 'machines' ? (isDark ? 0 : 50) : (meta.grp === 'top_icons' ? 20 : 22),
-      fontSizePx: meta.grp === 'machines' ? 14 : 12
+      picCustomSzOn: false,
+      fontSizePx: meta.grp === 'machines' ? 14 : 12,
+      arrowSizePx: 30,
+      arrowOffsetX: 12,
+      arrowOffsetY: 10,
+      arrowRotDeg: 0,
+      arrowBgMode: 'pill'
     };
   });
 
@@ -22317,8 +23202,31 @@ function createDefaultMockupProject(themeVariant) {
       headerStyle: isDark ? 'goldSerif' : 'candy3d',
       logoUri: '',
       logoName: '',
+      logoTrimAlpha: true,
       logoHeightPx: 44,
+      logoFontSizePx: 20,
+      logoOffsetX: 0,
       logoOffsetY: 0,
+      topIconSizePx: 38,
+      topIconPictoPct: 56,
+      topIconGapPx: 6,
+      topIconsOffsetX: 0,
+      topIconsOffsetY: 0,
+      topIconsBareMode: false,
+      venueDoneCount: 3,
+      venueTotalCount: 19,
+      venueAutoBadgeSync: true,
+      venueSyncV51Bar: true,
+      venueBarHeightPx: 12,
+      venueHeadMode: 'dot',
+      venueHeadDotColor: '#ffffff',
+      venueHeadPicUri: '',
+      venueHeadPicName: '',
+      venueHeadPicPreset: 'arrowRight',
+      venueHeadSizePx: 18,
+      venueHeadOffsetX: 0,
+      venueHeadOffsetY: 0,
+      venueHeadRotDeg: 0,
       frameOverlayUri: '',
       frameOverlayName: '',
       frameOverlayOp: 100,
@@ -22425,21 +23333,57 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
       sCopy.typo.on = false;
     }
 
-    // Piktogram: domyślnie dokładnie taki jak w Warsztacie (gdy w Warsztacie był WYŁ, nie rysuje czarnego koła na helikopterze!)
+    if (sl.killSlotDiodes) {
+      if (sCopy.typo) sCopy.typo.snDotOn = false;
+      if (sCopy.wtokuBadge) sCopy.wtokuBadge.on = false;
+    }
+    // Piktogram: domyślnie dokładnie taki jak w Warsztacie + pełna regulacja skali i cienia w slocie Makiety
     if (sl.picOvOn) {
       if (!sCopy.pictogram) sCopy.pictogram = createDefaultState().pictogram;
-      if (sl.picMode === 'none' || num(sl.picSizePx, 0) <= 2) {
+      if (sl.picMode === 'none' || (!isFullWorkshop1to1 && num(sl.picSizePx, 0) <= 2)) {
         sCopy.pictogram.on = false;
       } else if (sl.picMode === 'png' && sl.picUri) {
         sCopy.pictogram.on = true; sCopy.pictogram.mode = 'png'; sCopy.pictogram.uri = sl.picUri;
       } else if (sl.picMode === 'preset') {
         sCopy.pictogram.on = true; sCopy.pictogram.mode = 'preset'; sCopy.pictogram.presetId = sl.picPreset || 'clock';
       }
+      if (sl.picScalePct !== undefined) sCopy.pictogram.scalePct = clamp(num(sl.picScalePct, 58), 10, 200);
+      if (sl.picLayout) sCopy.pictogram.layout = sl.picLayout;
+      if (sl.picOx !== undefined) sCopy.pictogram.ox = num(sl.picOx, 0);
+      if (sl.picOy !== undefined) sCopy.pictogram.oy = num(sl.picOy, 0);
+      sCopy.pictogram.autoTrimAlpha = sl.picTrimAlpha !== false;
+      sCopy.pictogram.shadowOn = Boolean(sl.picShadowOn);
+      sCopy.pictogram.shadowOp = sl.picShadowOn ? 45 : 0;
     }
   } else {
     // Tryb czystej bazy (tekst i piktogram nakładane przez makietę HTML)
     sCopy.typo.on = false;
     sCopy.pictogram.on = false;
+  }
+
+  if (slotId === 'venue_card' && sCopy.progressBar && sCopy.progressBar.on && mkProj.layers && mkProj.layers.venueSyncV51Bar !== false) {
+    const L = mkProj.layers;
+    const totM = Math.max(1, Math.round(num(L.venueTotalCount, 19)));
+    const doneM = clamp(Math.round(num(L.venueDoneCount, 3)), 0, totM);
+    sCopy.progressBar.totalUnits = totM;
+    sCopy.progressBar.pct = clamp((doneM / totM) * 100, 0, 100);
+    if (L.venueHeadMode === 'png' && L.venueHeadPicUri) {
+      sCopy.progressBar.dotFinish = 'picto';
+      sCopy.progressBar.headPictoMode = 'png';
+      sCopy.progressBar.headPictoUri = L.venueHeadPicUri;
+      sCopy.progressBar.headPictoRot = num(L.venueHeadRotDeg, 0);
+      sCopy.progressBar.headPictoOx = num(L.venueHeadOffsetX, 0);
+      sCopy.progressBar.headPictoOy = num(L.venueHeadOffsetY, 0);
+    } else if (L.venueHeadMode === 'preset') {
+      sCopy.progressBar.dotFinish = 'picto';
+      sCopy.progressBar.headPictoMode = 'preset';
+      sCopy.progressBar.headPictoPreset = L.venueHeadPicPreset || 'arrowRight';
+      sCopy.progressBar.headPictoRot = num(L.venueHeadRotDeg, 0);
+      sCopy.progressBar.headPictoOx = num(L.venueHeadOffsetX, 0);
+      sCopy.progressBar.headPictoOy = num(L.venueHeadOffsetY, 0);
+    } else if (L.venueHeadMode === 'none') {
+      sCopy.progressBar.dotFinish = 'none';
+    }
   }
 
   const uidSafe = 'mks_' + slotId.replace(/[^a-zA-Z0-9]/g, '');
@@ -22456,12 +23400,13 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
     isFullWorkshop1to1 ? 1 : 0,
     sCopy.typo.on ? 1 : 0, sCopy.typo.l1On ? 1 : 0, sCopy.typo.l2On ? 1 : 0,
     sCopy.typo.l1, sCopy.typo.l2, sCopy.typo.badge,
-    sCopy.sweep45 && sCopy.sweep45.on ? (sCopy.sweep45.presetId + ':' + sCopy.sweep45.durationSec + ':' + sCopy.sweep45.pauseSec + ':' + (sCopy.sweep45.parked ? 1 : 0)) : 'sw0',
+    sCopy.sweep45 && sCopy.sweep45.on ? (sCopy.sweep45.presetId + ':' + sCopy.sweep45.durationSec + ':' + sCopy.sweep45.pauseSec + ':' + num(sCopy.sweep45.angle, 45) + ':' + (sCopy.sweep45.motionMode || 'oneWay') + ':' + (sCopy.sweep45.reverseDir ? 1 : 0) + ':' + num(sCopy.sweep45.widthPct, 36) + ':' + (sCopy.sweep45.shape || 'prismCore') + ':' + (sCopy.sweep45.parked ? 1 : 0)) : 'sw0',
     sCopy.statusLine && sCopy.statusLine.on ? (sCopy.statusLine.mode + ':' + sCopy.statusLine.yPct) : 'sl0',
-    sCopy.progressBar && sCopy.progressBar.on ? (sCopy.progressBar.barId + ':' + sCopy.progressBar.pct) : 'pb0',
-    sCopy.wtokuBadge && sCopy.wtokuBadge.on ? (sCopy.wtokuBadge.ledMode + ':' + sCopy.wtokuBadge.text) : 'wt0',
+    sCopy.progressBar && sCopy.progressBar.on ? (sCopy.progressBar.barId + ':' + sCopy.progressBar.pct + ':' + sCopy.progressBar.totalUnits + ':' + sCopy.progressBar.dotFinish + ':' + (sCopy.progressBar.headPictoUri || '').length + ':' + sCopy.progressBar.headPictoPreset + ':' + num(sCopy.progressBar.headPictoRot, 0)) : 'pb0',
+    sCopy.wtokuBadge && sCopy.wtokuBadge.on ? JSON.stringify(sCopy.wtokuBadge) : 'wt0',
     sl.hideWorkshopArt ? 1 : 0, (sl.slotArtUri || '').length,
-    sl.picOvOn ? (sl.picMode + ':' + sl.picPreset + ':' + (sl.picUri || '').length) : 'wsPic'
+    sl.picOvOn ? [sl.picMode, sl.picPreset, (sl.picUri || '').length, sl.picScalePct, sl.picLayout, sl.picOx, sl.picOy, sl.picShadowOn ? 1 : 0, sl.picTrimAlpha !== false ? 1 : 0].join(':') : 'wsPic',
+    sl.killSlotDiodes ? 'kd1' : 'kd0'
   ].join('|');
 
   if (!liveAnim && mkThumbSvgCache.has(sig)) return mkThumbSvgCache.get(sig);
@@ -22504,6 +23449,8 @@ function persistMockupState() {
         }
       });
       if (projFull.layers.bgUri) projFull.layers.bgUri = compressField(projFull.layers.bgUri);
+      if (projFull.layers.logoUri) projFull.layers.logoUri = compressField(projFull.layers.logoUri);
+      if (projFull.layers.venueHeadPicUri) projFull.layers.venueHeadPicUri = compressField(projFull.layers.venueHeadPicUri);
       if (projFull.layers.frameOverlayUri) projFull.layers.frameOverlayUri = compressField(projFull.layers.frameOverlayUri);
       safeSet(MK_STORAGE_KEY, JSON.stringify({ proj: projFull, userCat: userCatFull }));
     }
@@ -22557,6 +23504,8 @@ function loadPersistedMockupState() {
       const wasPreV50 = !parsed.proj.v50NativeReady;
       mkProj = Object.assign(def, parsed.proj);
       mkProj.layers = Object.assign(def.layers, parsed.proj.layers || {});
+      if (mkProj.layers.logoUri) preloadCustomImage(mkProj.layers.logoUri);
+      if (mkProj.layers.venueHeadPicUri) preloadCustomImage(mkProj.layers.venueHeadPicUri);
       Object.keys(def.slots).forEach(sid => {
         mkProj.slots[sid] = Object.assign(clone(def.slots[sid]), (parsed.proj.slots && parsed.proj.slots[sid]) || {});
       });
@@ -22588,31 +23537,39 @@ function updateCatalogCountBadge() {
 
 function addCurrentWorkshopToCatalog(switchAfter) {
   const isReady = Boolean(st.readyPng && st.readyPng.on && st.readyPng.uri);
+  const isSoloPicto = Boolean(!isReady && st.pictogram && st.pictogram.on && st.pictogram.soloCleanBg);
   const l1Vis = isTypoLine1Visible(st);
   const l2Vis = isTypoLine2Visible(st);
   const defaultName = isReady
     ? (st.readyPng.name || 'Gotowiec PSD #' + (mkCatalog.length + 1))
-    : (l1Vis ? st.typo.l1 : (l2Vis ? st.typo.l2 : ((st.machineArt && st.machineArt.on && st.machineArt.name) ? st.machineArt.name.replace(/\.[a-z0-9]+$/i, '') : ('Element #' + (mkCatalog.length + 1)))));
-  const w = Math.round(st.shape.w), h = Math.round(st.shape.h);
-  let autoCat = 'tile';
-  if (Math.abs(w - h) < 25 && st.shape.r >= 80 && w <= 280) autoCat = 'icon';
-  else if (w / Math.max(1, h) > 2.4) autoCat = 'btn';
+    : (isSoloPicto
+        ? ((st.pictogram.mode === 'png' && st.pictogram.name) ? st.pictogram.name : ('Piktogram: ' + (st.pictogram.presetId || 'Ikona')))
+        : (l1Vis ? st.typo.l1 : (l2Vis ? st.typo.l2 : ((st.machineArt && st.machineArt.on && st.machineArt.name) ? st.machineArt.name.replace(/\.[a-z0-9]+$/i, '') : ('Element #' + (mkCatalog.length + 1))))));
+  const stSaved = clone(st);
+  if (isSoloPicto) {
+    stSaved.shape.w = 360; stSaved.shape.h = 360; stSaved.shape.r = 48;
+  }
+  const w = Math.round(stSaved.shape.w), h = Math.round(stSaved.shape.h);
+  let autoCat = isSoloPicto ? 'icon' : 'tile';
+  if (!isSoloPicto && Math.abs(w - h) < 25 && stSaved.shape.r >= 80 && w <= 280) autoCat = 'icon';
+  else if (!isSoloPicto && w / Math.max(1, h) > 2.4) autoCat = 'btn';
 
   const newItem = {
     id: 'ucat_' + Date.now() + '_' + Math.floor(Math.random() * 999),
     name: defaultName,
     cat: autoCat,
     kind: isReady ? 'readyPng' : 'studio',
+    isSoloPicto,
     pngUri: isReady ? st.readyPng.uri : '',
-    psd: isReady ? 'Gotowiec PNG 1:1' : formatShapeTag(st),
+    psd: isReady ? 'Gotowiec PNG 1:1' : (isSoloPicto ? 'Czysty Piktogram 1:1' : formatShapeTag(stSaved)),
     isUser: true,
     ver: 1,
-    carryText: Boolean(st.typo && st.typo.on),
+    carryText: Boolean(!isSoloPicto && st.typo && st.typo.on),
     l1: st.typo ? st.typo.l1 : '',
     l2: st.typo ? st.typo.l2 : '',
     badge: st.typo ? st.typo.badge : '',
     picto: st.pictogram ? clone(st.pictogram) : null,
-    state: clone(st)
+    state: stSaved
   };
   mkCatalog.unshift(newItem);
   updateCatalogCountBadge();
@@ -22627,13 +23584,15 @@ function addCurrentWorkshopToCatalog(switchAfter) {
 }
 
 function renderSlotPictoHtml(sl, sizePx) {
-  const sz = clamp(sizePx || sl.picSizePx || 24, 14, 110);
+  const sz = clamp(sizePx || sl.picSizePx || 24, 10, 180);
   if (!sl || sl.picMode === 'none' || sz <= 2) return '';
+  const shCss = sl.picShadowOn ? 'filter:drop-shadow(0 3px 5px rgba(0,0,0,0.28));' : '';
   if (sl.picMode === 'png' && sl.picUri) {
-    return '<img src="' + sl.picUri + '" style="width:' + sz + 'px;height:' + sz + 'px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.28));" class="shrink-0 pointer-events-none" alt=""/>';
+    const srcU = sl.picTrimAlpha !== false ? getTrimmedAlphaDataUri(sl.picUri) : sl.picUri;
+    return '<img src="' + srcU + '" style="width:' + sz + 'px;height:' + sz + 'px;object-fit:contain;' + shCss + '" class="shrink-0 pointer-events-none" alt=""/>';
   }
   const vp = VECTOR_PICTOGRAMS_20.find(x => x.id === (sl.picPreset || 'clock')) || VECTOR_PICTOGRAMS_20[0];
-  return '<svg viewBox="' + vp.vb + '" style="width:' + sz + 'px;height:' + sz + 'px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.24));" class="shrink-0 pointer-events-none">' + vp.svg('#ffffff', '#f59e0b') + '</svg>';
+  return '<svg viewBox="' + vp.vb + '" style="width:' + sz + 'px;height:' + sz + 'px;' + shCss + '" class="shrink-0 pointer-events-none">' + vp.svg('#ffffff', '#f59e0b') + '</svg>';
 }
 
 function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
@@ -22674,6 +23633,9 @@ function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
     }
   }
 
+  if (slotId === 'venue_arrow') {
+    sl.arrowBgMode = (ci.kind === 'readyPng' && ci.pngUri) ? 'bare' : (ci.isUser ? 'catalog' : 'pill');
+  }
   mkProj.selectedSlotId = slotId;
   mkThumbSvgCache.clear();
   persistMockupState();
@@ -22883,6 +23845,7 @@ function bindInteractiveSlotEvents(domNode, slotId) {
         sl.readyPngUri = uri;
         sl.readyPngName = f.name;
         sl.showOverlayOnPng = false;
+        if (slotId === 'venue_arrow') sl.arrowBgMode = 'bare';
         mkProj.selectedSlotId = slotId;
         preloadCustomImage(uri);
         persistMockupState();
@@ -22906,45 +23869,53 @@ function buildSlotVisualBox(slotId, boxW, boxH, extraCls, layoutKind) {
     ? (sl.shapeFit !== 'slotBox')
     : (sl.shapeFit !== 'slotBox' && !(meta.grp === 'machines' && (mkProj.machineGridMode === 'square' || mkProj.machineGridMode === 'horiz') && !isWs1to1));
 
-  const wrap = el('div', 'relative ' + (useNativeAspect ? 'is-native-shape ' : 'is-box-shape overflow-hidden ') + (extraCls || ''));
+  const isTopIco = meta.grp === 'top_icons';
+  const wrap = el('div', 'relative ' + (useNativeAspect ? 'is-native-shape ' : 'is-box-shape overflow-hidden ') + (isTopIco ? 'mk-top-ico-slot ' : '') + (extraCls || ''));
 
   // Pełna szerokość rzędu (col-span-full) oraz indywidualna skala % przy zachowaniu proporcji 1:1
-  if (sl.colSpan === 'full') {
+  if (sl.colSpan === 'full' && !isTopIco) {
     wrap.style.gridColumn = '1 / -1';
   }
-  const scPct = clamp(num(sl.scalePct, 100), 40, 140);
-  if (Math.abs(scPct - 100) > 0.5 && meta.grp !== 'top_icons') {
+  const scPct = clamp(num(sl.scalePct, 100), 40, 160);
+  if (Math.abs(scPct - 100) > 0.5 && !isTopIco) {
     wrap.style.width = scPct + '%';
     wrap.style.marginLeft = 'auto';
     wrap.style.marginRight = 'auto';
-  } else if (meta.grp === 'top_icons') {
-    const icoPx = Math.round(38 * (scPct / 100));
+  } else if (isTopIco) {
+    const baseTopPx = clamp(num(mkProj.layers.topIconSizePx, 38), 16, 72);
+    const icoPx = Math.round(baseTopPx * (scPct / 100));
     wrap.style.width = icoPx + 'px';
-    if (!useNativeAspect) wrap.style.height = icoPx + 'px';
+    wrap.style.height = icoPx + 'px';
   }
 
-  if (!useNativeAspect) {
+  if (!useNativeAspect && !isTopIco) {
     wrap.style.minHeight = boxH + 'px';
   }
 
   // WARSTWA TŁA / PEŁNEJ IKONKI 1:1 Z WARSZTATU LUB PSD
-  if (useNativeAspect) {
-    const mediaBox = el('div', 'mk-native-media relative w-full pointer-events-none');
-    mediaBox.style.filter = 'drop-shadow(0 6px 13px rgba(0, 0, 0, 0.28))';
-    if (isReadyPng) {
-      mediaBox.innerHTML = '<img src="' + sl.readyPngUri + '" alt=""/>';
+  const skipCircleBg = Boolean(isTopIco && mkProj.layers.topIconsBareMode && !isReadyPng && !isWs1to1);
+  const wantSlotShad = (sl.slotShadowOn !== undefined) ? Boolean(sl.slotShadowOn) : !(isReadyPng || (ci && ci.isSoloPicto) || skipCircleBg);
+  if (!skipCircleBg) {
+    if (useNativeAspect) {
+      const mediaBox = el('div', 'mk-native-media relative w-full pointer-events-none');
+      mediaBox.style.filter = wantSlotShad ? 'drop-shadow(0 6px 13px rgba(0, 0, 0, 0.28))' : 'none';
+      if (isReadyPng) {
+        const rpSrc = sl.picTrimAlpha !== false ? getTrimmedAlphaDataUri(sl.readyPngUri) : sl.readyPngUri;
+        mediaBox.innerHTML = '<img src="' + rpSrc + '" alt=""/>';
+      } else {
+        mediaBox.innerHTML = compileSlotStudioSvg(slotId, sl, ci, boxW, boxH, isWs1to1, true);
+      }
+      wrap.appendChild(mediaBox);
     } else {
-      mediaBox.innerHTML = compileSlotStudioSvg(slotId, sl, ci, boxW, boxH, isWs1to1, true);
+      const bgBox = el('div', 'mk-bg-fill absolute inset-0 pointer-events-none flex items-center justify-center');
+      if (isReadyPng) {
+        const rpSrc = sl.picTrimAlpha !== false ? getTrimmedAlphaDataUri(sl.readyPngUri) : sl.readyPngUri;
+        bgBox.innerHTML = '<img src="' + rpSrc + '" class="w-full h-full object-contain pointer-events-none"' + (wantSlotShad ? ' style="filter:drop-shadow(0 5px 12px rgba(0,0,0,0.38));"' : '') + ' alt=""/>';
+      } else {
+        bgBox.innerHTML = compileSlotStudioSvg(slotId, sl, ci, boxW, boxH, isWs1to1, false);
+      }
+      wrap.appendChild(bgBox);
     }
-    wrap.appendChild(mediaBox);
-  } else {
-    const bgBox = el('div', 'mk-bg-fill absolute inset-0 pointer-events-none flex items-center justify-center');
-    if (isReadyPng) {
-      bgBox.innerHTML = '<img src="' + sl.readyPngUri + '" class="w-full h-full object-contain pointer-events-none" style="filter:drop-shadow(0 5px 12px rgba(0,0,0,0.38));" alt=""/>';
-    } else {
-      bgBox.innerHTML = compileSlotStudioSvg(slotId, sl, ci, boxW, boxH, isWs1to1, false);
-    }
-    wrap.appendChild(bgBox);
   }
 
   // WARSTWA ETYKIET HTML MAKIETY:
@@ -22963,24 +23934,54 @@ function buildSlotVisualBox(slotId, boxW, boxH, extraCls, layoutKind) {
     const bdgTxt = sl.badgeOn !== false ? sl.badge : '';
 
     if (layoutKind === 'circleIcon') {
-      fg.className += ' items-center justify-center p-1';
-      fg.innerHTML = renderSlotPictoHtml(sl, sl.picSizePx || 20);
+      const baseTopPx = clamp(num(mkProj.layers.topIconSizePx, 38), 16, 72);
+      const icoPx = Math.round(baseTopPx * (scPct / 100));
+      const picPct = clamp(num(mkProj.layers.topIconPictoPct, mkProj.layers.topIconsBareMode ? 88 : 56), 25, 125) / 100;
+      const effPicPx = sl.picCustomSzOn ? clamp(num(sl.picSizePx, 20), 8, 96) : clamp(Math.round(icoPx * picPct), 8, 96);
+      fg.className += ' items-center justify-center p-0.5';
+      fg.innerHTML = renderSlotPictoHtml(sl, effPicPx);
       if (bdgTxt) {
         fg.innerHTML += '<span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-black/50"></span>';
       }
     } else if (layoutKind === 'venueCard') {
+      const L = mkProj.layers;
+      const totM = Math.max(1, Math.round(num(L.venueTotalCount, 19)));
+      const doneM = clamp(Math.round(num(L.venueDoneCount, 3)), 0, totM);
+      const pctV = clamp((doneM / totM) * 100, 0, 100);
+      const barH = clamp(num(L.venueBarHeightPx, 12), 6, 26);
+      const headSz = clamp(num(L.venueHeadSizePx, Math.round(barH * 1.48)), 10, 58);
+      const hMode = L.venueHeadMode || 'dot';
+      const hTr = 'translate(-50%, -50%) translate(' + num(L.venueHeadOffsetX, 0) + 'px, ' + num(L.venueHeadOffsetY, 0) + 'px) rotate(' + num(L.venueHeadRotDeg, 0) + 'deg)';
+      const dotCol = L.venueHeadDotColor || '#ffffff';
+      let headHtml = '';
+      if (hMode === 'dot') {
+        headHtml = '<span style="position:absolute;left:calc(6px + (100% - 12px) * ' + (pctV / 100).toFixed(4) + ');top:50%;width:' + headSz + 'px;height:' + headSz + 'px;transform:' + hTr + ';border-radius:9999px;background:radial-gradient(circle at 34% 30%, #ffffff 0%, ' + dotCol + ' 55%, #64748b 100%);border:1.5px solid rgba(255,255,255,0.92);box-shadow:0 2px 6px rgba(0,0,0,0.42), inset 0 1px 2px #ffffff;"></span>';
+      } else if (hMode === 'png' && L.venueHeadPicUri) {
+        const hSrc = getTrimmedAlphaDataUri(L.venueHeadPicUri);
+        headHtml = '<img src="' + hSrc + '" style="position:absolute;left:calc(6px + (100% - 12px) * ' + (pctV / 100).toFixed(4) + ');top:50%;width:' + headSz + 'px;height:' + headSz + 'px;object-fit:contain;transform:' + hTr + ';" alt=""/>';
+      } else if (hMode === 'preset' || (hMode === 'png' && !L.venueHeadPicUri)) {
+        const vpH = VECTOR_PICTOGRAMS_20.find(x => x.id === (L.venueHeadPicPreset || 'arrowRight')) || VECTOR_PICTOGRAMS_20[0];
+        headHtml = '<svg viewBox="' + vpH.vb + '" style="position:absolute;left:calc(6px + (100% - 12px) * ' + (pctV / 100).toFixed(4) + ');top:50%;width:' + headSz + 'px;height:' + headSz + 'px;transform:' + hTr + ';">' + vpH.svg('#ffffff', '#f59e0b') + '</svg>';
+      }
+      const rightCounterTxt = (L.venueAutoBadgeSync !== false) ? (doneM + ' / ' + totM + ' gotowe') : bdgTxt;
       fg.className += ' flex-col justify-between p-3.5 gap-1.5';
       fg.innerHTML =
         '<div class="flex items-start justify-between gap-2">' +
-          '<div class="min-w-0">' +
+          '<div class="min-w-0 pr-10">' +
             (txt1 ? '<div style="color:' + tc + ';font-size:17px;font-weight:900;line-height:1.15;" class="truncate">' + esc(txt1) + '</div>' : '') +
             (txt2 ? '<div style="color:' + sc + ';font-size:11.5px;font-weight:700;margin-top:2px;" class="truncate">● ' + esc(txt2) + '</div>' : '') +
           '</div>' +
-          '<span class="px-2.5 py-1 rounded-xl bg-black/15 border border-white/25 text-xs font-extrabold shrink-0" style="color:' + tc + '">⬍</span>' +
         '</div>' +
         '<div class="flex items-center gap-2.5">' +
-          '<div class="flex-1 h-2.5 rounded-full bg-black/20 overflow-hidden p-0.5"><div class="h-full w-1/3 rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400"></div></div>' +
-          (bdgTxt ? '<span style="color:' + tc + ';font-size:11px;font-weight:800;" class="shrink-0">' + esc(bdgTxt) + '</span>' : '') +
+          '<div style="height:' + barH + 'px;" class="relative flex-1 rounded-full bg-black/25 shadow-inner">' +
+            '<div class="absolute inset-[1.5px] rounded-full overflow-hidden">' +
+              '<div style="width:' + pctV.toFixed(1) + '%;" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400 relative">' +
+                '<div class="absolute inset-x-1 top-[1px] h-[30%] rounded-full bg-white/55"></div>' +
+              '</div>' +
+            '</div>' +
+            headHtml +
+          '</div>' +
+          (rightCounterTxt ? '<span style="color:' + tc + ';font-size:11px;font-weight:800;" class="shrink-0">' + esc(rightCounterTxt) + '</span>' : '') +
         '</div>';
     } else if (layoutKind === 'statusTab') {
       fg.className += ' flex-col items-center justify-center p-2 gap-1 text-center';
@@ -23117,44 +24118,106 @@ function renderMockupPhoneScreen() {
 
   if (mkProj.activeScreen === 'home') {
     const buildLogoNode = () => {
-      const lw = el('div', 'flex items-center cursor-pointer rounded-xl px-1 transition-all hover:outline hover:outline-1 hover:outline-sky-400');
-      lw.style.transform = 'translateY(' + num(L.logoOffsetY, 0) + 'px)';
-      lw.title = 'Kliknij, aby wgrać własny PNG logo LUCKY CASH lub zmienić jego rozmiar';
-      lw.addEventListener('click', () => {
+      const lw = el('div', 'flex items-center shrink-0 overflow-visible cursor-pointer rounded-xl px-1 transition-all hover:outline hover:outline-2 hover:outline-amber-400');
+      lw.style.transform = 'translate(' + num(L.logoOffsetX, 0) + 'px, ' + num(L.logoOffsetY, 0) + 'px)';
+      lw.style.zIndex = '4';
+      lw.title = 'Kliknij, aby płynnie regulować wielkość i pozycję X/Y LUCKY CASH';
+      lw.addEventListener('click', e => {
+        e.stopPropagation();
         mkProj.inspTab = 'layers';
+        if (!isEffectivePcMode()) document.body.classList.remove('mk-ios-cat', 'mk-ios-fullphone');
         renderMockupInspector();
+        const lc = document.getElementById('mk-logo-cfg-card');
+        if (lc) lc.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
+      const defTxtSz = L.headerLayout === 'compact' ? 20 : 30;
+      const txtSz = clamp(num(L.logoFontSizePx, defTxtSz), 12, 72);
       if (L.logoUri) {
-        lw.innerHTML = '<img src="' + L.logoUri + '" style="height:' + clamp(num(L.logoHeightPx, 44), 18, 120) + 'px;object-fit:contain;" alt="LUCKY CASH"/>';
+        const lSrc = L.logoTrimAlpha !== false ? getTrimmedAlphaDataUri(L.logoUri) : L.logoUri;
+        lw.innerHTML = '<img src="' + lSrc + '" style="height:' + clamp(num(L.logoHeightPx, 44), 16, 180) + 'px;width:auto;max-width:none;object-fit:contain;display:block;" alt="LUCKY CASH"/>';
       } else if (L.headerStyle === 'goldSerif') {
-        lw.innerHTML = '<span style="font-family:\'Cinzel\',serif;font-weight:900;font-size:18px;letter-spacing:1px;background:linear-gradient(180deg,#fff3c4,#d4a644);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.6));">' + esc(L.headerText || 'LUCKY CASH') + '</span>';
+        lw.innerHTML = '<span style="white-space:nowrap;line-height:1.05;font-family:\'Cinzel\',serif;font-weight:900;font-size:' + txtSz + 'px;letter-spacing:1px;background:linear-gradient(180deg,#fff3c4,#d4a644);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.6));">' + esc(L.headerText || 'LUCKY CASH') + '</span>';
       } else {
         const word = String(L.headerText || 'LUCKY CASH');
         const cols = ['#f472b6', '#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#fb7185'];
         const spans = Array.from(word).map((ch, idx) => ch === ' ' ? '&nbsp;' : '<span style="color:' + cols[idx % cols.length] + ';text-shadow:0 2px 0 rgba(0,0,0,0.18);">' + esc(ch) + '</span>').join('');
-        lw.innerHTML = '<span style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:' + (L.headerLayout === 'banner' ? '30px' : '18px') + ';letter-spacing:0.5px;">' + spans + '</span>';
+        lw.innerHTML = '<span style="white-space:nowrap;line-height:1.05;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:' + txtSz + 'px;letter-spacing:0.5px;">' + spans + '</span>';
       }
       return lw;
     };
 
-    const iconsRow = el('div', 'flex items-center gap-1.5');
+    const iconsRow = el('div', 'flex flex-nowrap items-center shrink-0');
+    iconsRow.style.gap = clamp(num(L.topIconGapPx, 6), 0, 22) + 'px';
+    iconsRow.style.transform = 'translate(' + num(L.topIconsOffsetX, 0) + 'px, ' + num(L.topIconsOffsetY, 0) + 'px)';
+    iconsRow.style.zIndex = '5';
+    const baseTopIcoPx = clamp(num(L.topIconSizePx, 38), 16, 72);
     ['top_ico_1', 'top_ico_2', 'top_ico_3', 'top_ico_4', 'top_ico_5', 'top_ico_6'].forEach(idIco => {
-      appendSlotIfVisible(iconsRow, buildSlotVisualBox(idIco, 38, 38, 'shrink-0', 'circleIcon'));
+      appendSlotIfVisible(iconsRow, buildSlotVisualBox(idIco, baseTopIcoPx, baseTopIcoPx, 'shrink-0', 'circleIcon'));
     });
 
     if (L.headerLayout === 'banner') {
-      const topIconsWrap = el('div', 'flex items-center justify-end');
+      const topIconsWrap = el('div', 'flex items-center justify-end overflow-visible');
       topIconsWrap.appendChild(iconsRow);
-      const bannerLogoWrap = el('div', 'flex items-center justify-center py-1');
+      const bannerLogoWrap = el('div', 'flex items-center justify-center py-1 overflow-visible');
       bannerLogoWrap.appendChild(buildLogoNode());
       content.append(topIconsWrap, bannerLogoWrap);
+    } else if (L.headerLayout === 'bannerTop') {
+      const bannerLogoWrap = el('div', 'flex items-center justify-center py-1 overflow-visible');
+      bannerLogoWrap.appendChild(buildLogoNode());
+      const topIconsWrap = el('div', 'flex items-center justify-end overflow-visible');
+      topIconsWrap.appendChild(iconsRow);
+      content.append(bannerLogoWrap, topIconsWrap);
     } else {
-      const hdrRow = el('div', 'flex items-center justify-between gap-1.5');
+      const hdrRow = el('div', 'flex flex-nowrap items-center justify-between gap-1.5 overflow-visible');
       hdrRow.append(buildLogoNode(), iconsRow);
       content.appendChild(hdrRow);
     }
 
-    appendSlotIfVisible(content, buildSlotVisualBox('venue_card', 360, 102, 'w-full', 'venueCard'));
+    const vCardNode = buildSlotVisualBox('venue_card', 360, 102, 'w-full', 'venueCard');
+    if (vCardNode) {
+      const venueWrap = el('div', 'relative w-full');
+      venueWrap.appendChild(vCardNode);
+      const va = mkProj.slots.venue_arrow;
+      if (va && !va.hidden) {
+        const aSz = clamp(num(va.arrowSizePx, 30), 14, 88);
+        const ciA = getCatalogItemById(va.catId);
+        const bgMode = (va.mode === 'readyPng' && va.readyPngUri) ? 'bare' : (va.arrowBgMode || 'pill');
+        const arrowSlot = el('div', 'flex items-center justify-center');
+        arrowSlot.style.position = 'absolute';
+        arrowSlot.style.top = num(va.arrowOffsetY, 10) + 'px';
+        arrowSlot.style.right = num(va.arrowOffsetX, 12) + 'px';
+        arrowSlot.style.width = aSz + 'px';
+        arrowSlot.style.height = aSz + 'px';
+        arrowSlot.style.zIndex = '7';
+        arrowSlot.title = 'Strzałka wyboru punktów (nad „Gotowe”) — kliknij lub wklej swój piktogram PNG';
+        if (bgMode === 'pill') {
+          arrowSlot.style.borderRadius = '12px';
+          arrowSlot.style.background = 'rgba(0, 0, 0, 0.16)';
+          arrowSlot.style.border = '1px solid rgba(255, 255, 255, 0.28)';
+        } else if (bgMode === 'catalog') {
+          const isUserCatA = Boolean(ciA && ciA.isUser);
+          arrowSlot.innerHTML = '<div class="absolute inset-0 pointer-events-none">' + compileSlotStudioSvg('venue_arrow', va, ciA, aSz, aSz, isUserCatA, false) + '</div>';
+        }
+        const rotCss = 'transform:rotate(' + num(va.arrowRotDeg, 0) + 'deg);';
+        const hasFullUserArt = Boolean(bgMode === 'catalog' && ciA && ciA.isUser && ciA.isSoloPicto && !va.picOvOn);
+        if (va.mode === 'readyPng' && va.readyPngUri) {
+          const aSrc = va.picTrimAlpha !== false ? getTrimmedAlphaDataUri(va.readyPngUri) : va.readyPngUri;
+          arrowSlot.innerHTML += '<img src="' + aSrc + '" style="width:100%;height:100%;object-fit:contain;' + rotCss + '" class="relative z-[2] pointer-events-none" alt=""/>';
+        } else if (va.picMode === 'png' && va.picUri) {
+          const pSrc = va.picTrimAlpha !== false ? getTrimmedAlphaDataUri(va.picUri) : va.picUri;
+          const inSz = bgMode === 'bare' ? aSz : Math.round(aSz * 0.72);
+          arrowSlot.innerHTML += '<img src="' + pSrc + '" style="width:' + inSz + 'px;height:' + inSz + 'px;object-fit:contain;' + rotCss + '" class="relative z-[2] pointer-events-none" alt=""/>';
+        } else if (!hasFullUserArt && va.picMode !== 'none') {
+          const inSz = bgMode === 'bare' ? Math.round(aSz * 0.86) : Math.round(aSz * 0.64);
+          const vpA = VECTOR_PICTOGRAMS_20.find(x => x.id === (va.picPreset || 'chevronDown')) || VECTOR_PICTOGRAMS_20[0];
+          const cStr = (mkProj.slots.venue_card && mkProj.slots.venue_card.textColor) || '#181824';
+          arrowSlot.innerHTML += '<svg viewBox="' + vpA.vb + '" style="width:' + inSz + 'px;height:' + inSz + 'px;' + rotCss + '" class="relative z-[2] pointer-events-none">' + vpA.svg(cStr, '#f59e0b') + '</svg>';
+        }
+        bindInteractiveSlotEvents(arrowSlot, 'venue_arrow');
+        venueWrap.appendChild(arrowSlot);
+      }
+      content.appendChild(venueWrap);
+    }
 
     if (mkProj.showQuickPillsRow) {
       const qRow = el('div', 'grid grid-cols-3 gap-2 items-start');
@@ -23365,6 +24428,29 @@ function renderMockupInspector() {
   });
   host.innerHTML = '';
 
+  const mkRangeRow = (labelTxt, minV, maxV, stepV, curV, unitTxt, onVal) => {
+    const box = el('div', 'subcard p-2 space-y-1');
+    const top = el('div', 'flex items-center justify-between gap-2 text-[11px] font-bold text-slate-200');
+    const valSp = el('span', 'mono text-emerald-300 shrink-0', curV + unitTxt);
+    top.append(el('span', 'truncate', esc(labelTxt)), valSp);
+    const rng = document.createElement('input');
+    rng.type = 'range';
+    rng.min = String(minV);
+    rng.max = String(maxV);
+    rng.step = String(stepV);
+    rng.value = String(curV);
+    rng.className = 'w-full accent-emerald-400 cursor-pointer';
+    rng.addEventListener('input', () => {
+      const v = Number(rng.value);
+      valSp.textContent = v + unitTxt;
+      onVal(v);
+      renderMockupPhoneScreen();
+    });
+    rng.addEventListener('change', () => persistMockupState());
+    box.append(top, rng);
+    return box;
+  };
+
   if (mkProj.inspTab === 'slot') {
     const sid = mkProj.selectedSlotId || 'm_spinwin';
     const sl = mkProj.slots[sid];
@@ -23403,6 +24489,122 @@ function renderMockupInspector() {
     }
     headCard.appendChild(actBtns);
     host.appendChild(headCard);
+
+    if (sid === 'venue_arrow') {
+      const vaCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/60 bg-[#141218]');
+      const vaTop = el('div', 'flex items-center justify-between gap-1.5');
+      vaTop.appendChild(el('span', 'text-xs font-extrabold text-amber-200', '🔽 Strzałka Wyboru Punktów (nad „Gotowe”):'));
+      const bFlip180 = el('button', 'px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-500/25 border border-amber-400/55 text-amber-100 cursor-pointer', '🔄 0° / 180°');
+      bFlip180.type = 'button';
+      bFlip180.addEventListener('click', () => {
+        sl.arrowRotDeg = Math.abs(num(sl.arrowRotDeg, 0)) >= 90 ? 0 : 180;
+        persistMockupState(); renderMockupAll();
+      });
+      vaTop.appendChild(bFlip180);
+      vaCard.appendChild(vaTop);
+
+      const bgRow = el('div', 'grid grid-cols-3 gap-1');
+      [
+        { id: 'bare',    lbl: '🧼 Czysty PNG' },
+        { id: 'pill',    lbl: '🫧 Kapsułka' },
+        { id: 'catalog', lbl: '🎨 Z Katalogu' }
+      ].forEach(bm => {
+        const curBg = (sl.mode === 'readyPng' && sl.readyPngUri) ? 'bare' : (sl.arrowBgMode || 'pill');
+        const b = el('button', 'pill-btn !text-[10px] ' + (curBg === bm.id ? 'on' : ''), esc(bm.lbl));
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          if (bm.id !== 'bare' && sl.mode === 'readyPng') sl.mode = 'studio';
+          sl.arrowBgMode = bm.id;
+          persistMockupState(); renderMockupAll();
+        });
+        bgRow.appendChild(b);
+      });
+      vaCard.appendChild(bgRow);
+      vaCard.append(
+        mkRangeRow('Wielkość Strzałki', 14, 88, 1, num(sl.arrowSizePx, 30), ' px', v => { sl.arrowSizePx = v; }),
+        mkRangeRow('Odstęp od Prawej (X)', -30, 130, 1, num(sl.arrowOffsetX, 12), ' px', v => { sl.arrowOffsetX = v; }),
+        mkRangeRow('Pozycja Góra / Dół nad „Gotowe” (Y)', -20, 80, 1, num(sl.arrowOffsetY, 10), ' px', v => { sl.arrowOffsetY = v; }),
+        mkRangeRow('Obrót Strzałki (180° = Rozwinięta)', -180, 180, 5, num(sl.arrowRotDeg, 0), '°', v => { sl.arrowRotDeg = v; })
+      );
+      host.appendChild(vaCard);
+    }
+
+    if (sid === 'venue_card') {
+      const L = mkProj.layers;
+      const vcBarCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/55 bg-[#0c191e]');
+      vcBarCard.appendChild(el('div', 'text-xs font-extrabold text-emerald-300', '🎚 Pasek Postępu LED Punktu + Strzałka Wyboru Punktów:'));
+      const bJumpArrow = el('button', 'w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-amber-500/25 border border-amber-400/60 text-amber-100 cursor-pointer', '🔽 Edytuj Piktogram Strzałki Wyboru Punktów (nad „Gotowe”) ➔');
+      bJumpArrow.type = 'button';
+      bJumpArrow.addEventListener('click', () => { mkProj.selectedSlotId = 'venue_arrow'; renderMockupAll(); });
+      vcBarCard.appendChild(bJumpArrow);
+
+      vcBarCard.append(
+        mkRangeRow('Rozliczone Automaty (przesuwa pasek %)', 0, Math.max(1, num(L.venueTotalCount, 19)), 1, num(L.venueDoneCount, 3), ' szt.', v => {
+          L.venueDoneCount = v;
+          mkThumbSvgCache.clear();
+        }),
+        mkRangeRow('Wszystkie Automaty na Punkcie', 1, 60, 1, num(L.venueTotalCount, 19), ' szt.', v => {
+          L.venueTotalCount = v;
+          if (num(L.venueDoneCount, 3) > v) L.venueDoneCount = v;
+          mkThumbSvgCache.clear();
+        }),
+        mkRangeRow('Grubość Paska LED', 6, 26, 1, num(L.venueBarHeightPx, 12), ' px', v => { L.venueBarHeightPx = v; })
+      );
+
+      vcBarCard.appendChild(el('div', 'text-[11px] font-bold text-amber-200 pt-1', '⚪ Wskaźnik Postępu na Czele Paska LED (Domyślnie Kropka + Opcja PNG):'));
+      const hmRow = el('div', 'grid grid-cols-3 gap-1');
+      [
+        { id: 'dot',  lbl: '⚪ Kropka 3D (Optymalna)' },
+        { id: 'png',  lbl: '🖼 Piktogram PNG' },
+        { id: 'none', lbl: '🚫 Bez Głowicy' }
+      ].forEach(hm => {
+        const curHm = L.venueHeadMode === 'preset' ? 'png' : (L.venueHeadMode || 'dot');
+        const b = el('button', 'pill-btn !text-[10px] ' + (curHm === hm.id ? 'on' : ''), esc(hm.lbl));
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          L.venueHeadMode = (hm.id === 'png' && !L.venueHeadPicUri) ? 'preset' : hm.id;
+          mkThumbSvgCache.clear();
+          persistMockupState(); renderMockupAll();
+        });
+        hmRow.appendChild(b);
+      });
+      vcBarCard.appendChild(hmRow);
+
+      if (L.venueHeadMode === 'png' || L.venueHeadMode === 'preset') {
+        const bUpHead = el('button', 'w-full py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-sky-500/25 border border-sky-400/55 text-sky-100 cursor-pointer', '📂 Wgraj Własną Strzałkę / Piktogram PNG na Pasek LED');
+        bUpHead.type = 'button';
+        bUpHead.addEventListener('click', () => document.getElementById('mk-venue-head-in').click());
+        vcBarCard.appendChild(bUpHead);
+      }
+      if (L.venueHeadMode !== 'none') {
+        vcBarCard.append(
+          mkRangeRow('Wielkość Kropki / Piktogramu na Pasku', 10, 56, 1, num(L.venueHeadSizePx, 18), ' px', v => { L.venueHeadSizePx = v; }),
+          mkRangeRow('Korekta Przód / Tył na Pasku (X)', -24, 24, 1, num(L.venueHeadOffsetX, 0), ' px', v => { L.venueHeadOffsetX = v; mkThumbSvgCache.clear(); }),
+          mkRangeRow('Korekta Góra / Dół na Pasku (Y)', -24, 24, 1, num(L.venueHeadOffsetY, 0), ' px', v => { L.venueHeadOffsetY = v; mkThumbSvgCache.clear(); }),
+          mkRangeRow('Obrót Piktogramu na Pasku', -180, 180, 5, num(L.venueHeadRotDeg, 0), '°', v => { L.venueHeadRotDeg = v; mkThumbSvgCache.clear(); })
+        );
+      }
+      host.appendChild(vcBarCard);
+    }
+
+    if (meta.grp === 'top_icons') {
+      const L = mkProj.layers;
+      const tiQuick = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/55 bg-[#15131c]');
+      tiQuick.appendChild(el('div', 'text-xs font-extrabold text-amber-200', '🔔🔊⚙ Rząd Ikonek obok Lucky Cash (Zawsze w Jednej Linii):'));
+      tiQuick.append(
+        mkRangeRow('Wielkość Wszystkich Ikonek w Rzędzie', 16, 72, 1, num(L.topIconSizePx, 38), ' px', v => { L.topIconSizePx = v; }),
+        mkRangeRow('Wielkość Piktogramów w Środku', 30, 125, 2, num(L.topIconPictoPct, 56), '%', v => {
+          L.topIconPictoPct = v;
+          ['top_ico_1', 'top_ico_2', 'top_ico_3', 'top_ico_4', 'top_ico_5', 'top_ico_6'].forEach(k => { if (mkProj.slots[k]) mkProj.slots[k].picCustomSzOn = false; });
+        }),
+        mkRangeRow('Odstęp Między Ikonkami', 0, 22, 1, num(L.topIconGapPx, 6), ' px', v => { L.topIconGapPx = v; })
+      );
+      const bGoHdr = el('button', 'w-full py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-amber-500/25 border border-amber-400/60 text-amber-100 cursor-pointer', '🎀 Dopasuj obok Wielkość i Pozycję X/Y LUCKY CASH ➔');
+      bGoHdr.type = 'button';
+      bGoHdr.addEventListener('click', () => { mkProj.inspTab = 'layers'; renderMockupInspector(); });
+      tiQuick.appendChild(bGoHdr);
+      host.appendChild(tiQuick);
+    }
 
     // KARTA GEOMETRII I SWOBODY UKŁADU 1:1 NA MAKIECIE
     const geomCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/40');
@@ -23626,9 +24828,32 @@ function renderMockupInspector() {
     }
     host.appendChild(pngCard);
 
-    // Sekcja Piktogramu
+    // Sekcja Piktogramu, Wielkości, Cienia i Wyłączania Zielonych Diod
     const picCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/40');
-    picCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '🕒 Piktogram obok Napisu (Dla Tego Slotu):'));
+    picCard.appendChild(el('div', 'text-xs font-extrabold text-[#f3dfc0]', '🕒 Piktogram, Wielkość (10–180%), Cień i Wyłączanie Zielonych Diod:'));
+
+    const cleanKillRow = el('div', 'grid grid-cols-2 gap-1.5');
+    const curSlotShad = (sl.slotShadowOn !== undefined) ? Boolean(sl.slotShadowOn) : !(isReadyPng || (ci && ci.isSoloPicto));
+    const bSlotShad = el('button', 'pill-btn !text-[10.5px] ' + (curSlotShad ? 'gold-on' : ''), curSlotShad ? '🌑 Cień Slotu: WŁ' : '🧼 Cień Slotu: 0% (WYŁ)');
+    bSlotShad.type = 'button';
+    bSlotShad.addEventListener('click', () => { sl.slotShadowOn = !curSlotShad; persistMockupState(); renderMockupAll(); });
+
+    const bKillAllGreen = el('button', 'pill-btn !text-[10.5px] !border-rose-400/50 !text-rose-200', '🚫 Wyłącz Zielone Diody');
+    bKillAllGreen.type = 'button';
+    bKillAllGreen.title = 'Wyłącza zielone diody i kropki w tym slocie (Shift+Klik = na całej Makiecie)';
+    bKillAllGreen.addEventListener('click', e => {
+      const targets = e.shiftKey ? Object.values(mkProj.slots) : [sl];
+      targets.forEach(sItem => {
+        if (!sItem) return;
+        sItem.badgeOn = false;
+        sItem.killSlotDiodes = true;
+      });
+      mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
+      toast(e.shiftKey ? '🚫 Wyłączono zielone diody na całej Makiecie!' : '🚫 Wyłączono zielone diody i kropki w tym slocie!');
+    });
+    cleanKillRow.append(bSlotShad, bKillAllGreen);
+    picCard.appendChild(cleanKillRow);
+
     const pUpRow = el('div', 'grid grid-cols-2 gap-1.5');
     const bUpPicS = el('button', 'py-2 px-2 rounded-xl text-[11px] font-extrabold bg-sky-500/25 border border-sky-400/50 text-sky-100 cursor-pointer', '📂 Wgraj Piktogram PNG');
     bUpPicS.type = 'button';
@@ -23640,32 +24865,63 @@ function renderMockupInspector() {
     bPastePicS.addEventListener('click', () => {
       mkProj.pasteMode = 'picto';
       renderMockupInspector();
-      toast('Teraz Ctrl+V wklei skopiowany piktogram PNG w ten slot!');
+      toast('Teraz Ctrl+V wklei skopiowany piktogram PNG (bez cienia i bez zielonej kropki)!');
     });
     pUpRow.append(bUpPicS, bPastePicS);
     picCard.appendChild(pUpRow);
 
-    const pSzRow = el('div', 'flex items-center justify-between gap-2');
-    pSzRow.appendChild(el('span', 'text-xs font-bold text-slate-300', 'Piktogram:'));
-    const pCtrls = el('div', 'flex items-center gap-1.5');
+    const pSliderWrap = el('div', 'space-y-1 pt-0.5');
+    const curPicVal = isWs1to1
+      ? clamp(num(sl.picScalePct, num(ci && ci.state && ci.state.pictogram && ci.state.pictogram.scalePct, 58)), 10, 180)
+      : clamp(num(sl.picSizePx, meta.grp === 'machines' ? 56 : 24), 10, 160);
+    const pSlTop = el('div', 'flex items-center justify-between text-[11px] font-bold text-slate-200');
+    const pSlValTxt = el('span', 'mono text-emerald-300', isWs1to1 ? (Math.round(curPicVal) + '%') : (Math.round(curPicVal) + ' px'));
+    pSlTop.append(el('span', '', 'Wielkość Piktogramu:'), pSlValTxt);
+    const pRange = document.createElement('input');
+    pRange.type = 'range';
+    pRange.min = '10';
+    pRange.max = isWs1to1 ? '180' : '160';
+    pRange.step = '1';
+    pRange.value = String(Math.round(curPicVal));
+    pRange.className = 'w-full accent-emerald-400 cursor-pointer';
+    pRange.addEventListener('input', () => {
+      const v = Number(pRange.value);
+      if (sl.picMode === 'none') sl.picMode = sl.picUri ? 'png' : 'preset';
+      if (isWs1to1) {
+        sl.picOvOn = true;
+        sl.picScalePct = v;
+        pSlValTxt.textContent = v + '%';
+      } else {
+        sl.picSizePx = v;
+        if (meta.grp === 'top_icons') sl.picCustomSzOn = true;
+        pSlValTxt.textContent = v + ' px';
+      }
+      mkThumbSvgCache.clear();
+      persistMockupState();
+      renderMockupPhoneScreen();
+    });
+    pSliderWrap.append(pSlTop, pRange);
+    picCard.appendChild(pSliderWrap);
+
+    const pSubTools = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
     const bNoPic = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-rose-500/20 text-rose-200 cursor-pointer', '✕ Brak');
     bNoPic.type = 'button';
     bNoPic.addEventListener('click', () => { sl.picMode = 'none'; sl.picSizePx = 0; sl.picOvOn = true; mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll(); });
-    if (!isWs1to1) {
-      const bPm = el('button', 'step-btn !w-7 !h-7', '−'); bPm.type = 'button';
-      const pVal = el('span', 'mono text-xs font-bold text-emerald-300', (sl.picSizePx || 0) + 'px');
-      const bPp = el('button', 'step-btn !w-7 !h-7', '+'); bPp.type = 'button';
-      bPm.addEventListener('click', () => { sl.picSizePx = clamp((sl.picSizePx || 24) - 4, 0, 110); if (sl.picSizePx === 0) sl.picMode = 'none'; pVal.textContent = sl.picSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
-      bPp.addEventListener('click', () => { if (sl.picMode === 'none') sl.picMode = sl.picUri ? 'png' : 'preset'; sl.picSizePx = clamp((sl.picSizePx || 20) + 4, 12, 110); pVal.textContent = sl.picSizePx + 'px'; persistMockupState(); renderMockupPhoneScreen(); });
-      pCtrls.append(bNoPic, bPm, pVal, bPp);
-    } else {
-      const bResetWsPic = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-500/20 text-emerald-100 cursor-pointer', '↺ Jak w Warsztacie');
-      bResetWsPic.type = 'button';
-      bResetWsPic.addEventListener('click', () => { sl.picOvOn = false; mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll(); });
-      pCtrls.append(bNoPic, bResetWsPic);
-    }
-    pSzRow.appendChild(pCtrls);
-    picCard.appendChild(pSzRow);
+
+    const bPicShad = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold border cursor-pointer ' +
+      (sl.picShadowOn ? 'bg-amber-500/25 border-amber-400 text-amber-100' : 'bg-[#0d1420] border-white/15 text-slate-300'),
+      sl.picShadowOn ? '🌑 Cień Ikony: WŁ' : '🧼 Cień Ikony: 0%');
+    bPicShad.type = 'button';
+    bPicShad.addEventListener('click', () => { sl.picShadowOn = !sl.picShadowOn; sl.picOvOn = true; mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll(); });
+
+    const bPicCenter = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-sky-500/20 text-sky-100 cursor-pointer', '⊕ Wyśrodkuj');
+    bPicCenter.type = 'button';
+    bPicCenter.addEventListener('click', () => {
+      sl.picOvOn = true; sl.picLayout = 'free'; sl.picOx = 0; sl.picOy = 0;
+      mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
+    });
+    pSubTools.append(bNoPic, bPicShad, bPicCenter);
+    picCard.appendChild(pSubTools);
 
     const pGrid = el('div', 'grid grid-cols-4 gap-1 pt-0.5');
     VECTOR_PICTOGRAMS_20.forEach(vp => {
@@ -23676,7 +24932,7 @@ function renderMockupInspector() {
       b.title = vp.lbl;
       b.addEventListener('click', () => {
         sl.picMode = 'preset'; sl.picPreset = vp.id; sl.picOvOn = true;
-        if ((sl.picSizePx || 0) < 14) sl.picSizePx = meta.grp === 'machines' ? 48 : 22;
+        if ((sl.picSizePx || 0) < 14) sl.picSizePx = meta.grp === 'machines' ? 56 : 24;
         mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
       });
       pGrid.appendChild(b);
@@ -23747,14 +25003,26 @@ function renderMockupInspector() {
     bgCard.appendChild(bgColRow);
     host.appendChild(bgCard);
 
-    const logoCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/45');
-    logoCard.innerHTML = '<div class="text-xs font-extrabold text-[#f3dfc0]">2. Nagłówek i Napis „LUCKY CASH” (PSD: 960×230 px)</div>';
-    const layBtns = el('div', 'grid grid-cols-2 gap-1.5');
+    const logoCard = el('div', 'subcard p-2.5 space-y-2 border border-amber-400/60 bg-[#14121b]');
+    logoCard.id = 'mk-logo-cfg-card';
+    const lgTopRow = el('div', 'flex items-center justify-between gap-1.5');
+    lgTopRow.appendChild(el('span', 'text-xs font-extrabold text-[#fde68a]', '2. Wielkość i Pozycja „LUCKY CASH” + Rząd Ikonek Stanu'));
+    const bRstLogoPos = el('button', 'px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-white/10 text-slate-200 cursor-pointer shrink-0', '⊕ Reset X/Y');
+    bRstLogoPos.type = 'button';
+    bRstLogoPos.addEventListener('click', () => {
+      L.logoOffsetX = 0; L.logoOffsetY = 0; L.topIconsOffsetX = 0; L.topIconsOffsetY = 0;
+      persistMockupState(); renderMockupAll();
+    });
+    lgTopRow.appendChild(bRstLogoPos);
+    logoCard.appendChild(lgTopRow);
+
+    const layBtns = el('div', 'grid grid-cols-3 gap-1');
     [
-      { id: 'banner',  lbl: '🎀 Duży Szyld u Góry (Wzór #1)' },
-      { id: 'compact', lbl: '📱 Obok 6 Kółek (Wzór #2/#4)' }
+      { id: 'compact',   lbl: '📱 Obok Ikonek (1 Linia)' },
+      { id: 'bannerTop', lbl: '👑 Szyld Nad Ikonkami' },
+      { id: 'banner',    lbl: '🎀 Szyld Pod Ikonkami' }
     ].forEach(hl => {
-      const b = el('button', 'pill-btn !text-[10.5px] ' + (L.headerLayout === hl.id ? 'on' : ''), esc(hl.lbl));
+      const b = el('button', 'pill-btn !text-[10px] ' + (L.headerLayout === hl.id ? 'on' : ''), esc(hl.lbl));
       b.type = 'button';
       b.addEventListener('click', () => { L.headerLayout = hl.id; persistMockupState(); renderMockupAll(); });
       layBtns.appendChild(b);
@@ -23767,12 +25035,82 @@ function renderMockupInspector() {
     bUpLogo.addEventListener('click', () => document.getElementById('mk-logo-file-in').click());
     logoUpRow.appendChild(bUpLogo);
     if (L.logoUri) {
+      const bTrimLg = el('button', 'py-2 px-2 rounded-xl text-[10.5px] font-bold border cursor-pointer ' + (L.logoTrimAlpha !== false ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[#0d1420] border-white/15 text-slate-300'), '✂ Kadruj');
+      bTrimLg.type = 'button';
+      bTrimLg.title = 'Automatycznie odcina puste przezroczyste marginesy wokół logo PNG';
+      bTrimLg.addEventListener('click', () => { L.logoTrimAlpha = L.logoTrimAlpha === false ? true : false; persistMockupState(); renderMockupAll(); });
       const bClrLg = el('button', 'py-2 px-2.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 cursor-pointer', '✕');
       bClrLg.type = 'button';
       bClrLg.addEventListener('click', () => { L.logoUri = ''; persistMockupState(); renderMockupAll(); });
-      logoUpRow.appendChild(bClrLg);
+      logoUpRow.append(bTrimLg, bClrLg);
+    } else {
+      const bStToggle = el('button', 'py-2 px-2.5 rounded-xl text-[10.5px] font-extrabold bg-[#131d2e] border border-white/15 text-amber-200 cursor-pointer', L.headerStyle === 'goldSerif' ? '👑 Złote' : '🍬 Candy');
+      bStToggle.type = 'button';
+      bStToggle.addEventListener('click', () => { L.headerStyle = L.headerStyle === 'goldSerif' ? 'candy3d' : 'goldSerif'; persistMockupState(); renderMockupAll(); });
+      logoUpRow.appendChild(bStToggle);
     }
     logoCard.appendChild(logoUpRow);
+
+    const defLogoTxtSz = L.headerLayout === 'compact' ? 20 : 30;
+    logoCard.append(
+      L.logoUri
+        ? mkRangeRow('Wielkość Logo LUCKY CASH (PNG)', 16, 180, 1, num(L.logoHeightPx, 44), ' px', v => { L.logoHeightPx = v; })
+        : mkRangeRow('Wielkość Napisu LUCKY CASH', 12, 72, 1, num(L.logoFontSizePx, defLogoTxtSz), ' px', v => { L.logoFontSizePx = v; L.logoHeightPx = Math.round(v * 2.1); }),
+      mkRangeRow('Przesunięcie LUCKY CASH Poziom (X)', -180, 220, 1, num(L.logoOffsetX, 0), ' px', v => { L.logoOffsetX = v; }),
+      mkRangeRow('Przesunięcie LUCKY CASH Pion (Y)', -90, 90, 1, num(L.logoOffsetY, 0), ' px', v => { L.logoOffsetY = v; })
+    );
+
+    logoCard.appendChild(el('div', 'text-[11px] font-extrabold text-sky-300 pt-1.5 border-t border-white/10', '🔔🔊⚙ Ikonki Stanu obok Lucky Cash (Zawsze w Jednym Rzędzie):'));
+    const presetIcoRow = el('div', 'grid grid-cols-2 gap-1.5');
+    const bOnly3Ico = el('button', 'pill-btn !text-[10px]', '🔔+🔊+⚙ Tylko 3 Główne');
+    bOnly3Ico.type = 'button';
+    bOnly3Ico.title = 'Ukrywa pierwsze 3 ikonki i zostawia Dzwoneczek, Głośnik oraz Zębatkę — dając dużo miejsca na większe Lucky Cash';
+    bOnly3Ico.addEventListener('click', () => {
+      ['top_ico_1', 'top_ico_2', 'top_ico_3'].forEach(k => { if (mkProj.slots[k]) mkProj.slots[k].hidden = true; });
+      if (mkProj.slots.top_ico_4) { mkProj.slots.top_ico_4.hidden = false; if (mkProj.slots.top_ico_4.picMode !== 'png') { mkProj.slots.top_ico_4.picMode = 'preset'; mkProj.slots.top_ico_4.picPreset = 'bell'; } }
+      if (mkProj.slots.top_ico_5) { mkProj.slots.top_ico_5.hidden = false; if (mkProj.slots.top_ico_5.picMode !== 'png') { mkProj.slots.top_ico_5.picMode = 'preset'; mkProj.slots.top_ico_5.picPreset = 'speaker'; } }
+      if (mkProj.slots.top_ico_6) { mkProj.slots.top_ico_6.hidden = false; if (mkProj.slots.top_ico_6.picMode !== 'png') { mkProj.slots.top_ico_6.picMode = 'preset'; mkProj.slots.top_ico_6.picPreset = 'gear'; } }
+      persistMockupState(); renderMockupAll();
+    });
+    const bAll6Ico = el('button', 'pill-btn !text-[10px]', '👁 Pokaż Wszystkie 6');
+    bAll6Ico.type = 'button';
+    bAll6Ico.addEventListener('click', () => {
+      ['top_ico_1', 'top_ico_2', 'top_ico_3', 'top_ico_4', 'top_ico_5', 'top_ico_6'].forEach(k => { if (mkProj.slots[k]) mkProj.slots[k].hidden = false; });
+      persistMockupState(); renderMockupAll();
+    });
+    presetIcoRow.append(bOnly3Ico, bAll6Ico);
+    logoCard.appendChild(presetIcoRow);
+
+    const icoShortLbls = ['1. Motyw', '2. Kopie', '3. Pobierz', '4. Dzwonek', '5. Głośnik', '6. Zębatka'];
+    const eyesGrid = el('div', 'grid grid-cols-3 gap-1');
+    ['top_ico_1', 'top_ico_2', 'top_ico_3', 'top_ico_4', 'top_ico_5', 'top_ico_6'].forEach((ik, idx) => {
+      const sI = mkProj.slots[ik];
+      if (!sI) return;
+      const bEye = el('button', 'px-2 py-1 rounded-lg text-[10px] font-extrabold border cursor-pointer truncate ' +
+        (!sI.hidden ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100' : 'bg-slate-900 border-slate-700 text-slate-500'),
+        (!sI.hidden ? '👁 ' : '🙈 ') + icoShortLbls[idx]);
+      bEye.type = 'button';
+      bEye.addEventListener('click', () => { sI.hidden = !sI.hidden; persistMockupState(); renderMockupAll(); });
+      eyesGrid.appendChild(bEye);
+    });
+    logoCard.appendChild(eyesGrid);
+
+    const bBareToggle = el('button', 'pill-btn w-full !text-[10.5px] ' + (L.topIconsBareMode ? 'on' : ''),
+      L.topIconsBareMode ? '🧼 Tryb: Same Czyste Piktogramy (Bez Kółek)' : '🫧 Tryb: Ikonki w Kółkach / Kafelkach');
+    bBareToggle.type = 'button';
+    bBareToggle.addEventListener('click', () => { L.topIconsBareMode = !L.topIconsBareMode; persistMockupState(); renderMockupAll(); });
+    logoCard.appendChild(bBareToggle);
+
+    logoCard.append(
+      mkRangeRow('Wielkość Ikonek w Rzędzie', 16, 72, 1, num(L.topIconSizePx, 38), ' px', v => { L.topIconSizePx = v; }),
+      mkRangeRow('Wielkość Piktogramu w Kółku', 30, 125, 2, num(L.topIconPictoPct, 56), '%', v => {
+        L.topIconPictoPct = v;
+        ['top_ico_1', 'top_ico_2', 'top_ico_3', 'top_ico_4', 'top_ico_5', 'top_ico_6'].forEach(k => { if (mkProj.slots[k]) mkProj.slots[k].picCustomSzOn = false; });
+      }),
+      mkRangeRow('Odstęp Między Ikonkami', 0, 22, 1, num(L.topIconGapPx, 6), ' px', v => { L.topIconGapPx = v; }),
+      mkRangeRow('Przesunięcie Rzędu Ikonek (X)', -140, 80, 1, num(L.topIconsOffsetX, 0), ' px', v => { L.topIconsOffsetX = v; }),
+      mkRangeRow('Przesunięcie Rzędu Ikonek (Y)', -50, 50, 1, num(L.topIconsOffsetY, 0), ' px', v => { L.topIconsOffsetY = v; })
+    );
 
     const qRowChk = el('button', 'pill-btn w-full !text-[11px] ' + (mkProj.showQuickPillsRow ? 'on' : ''), mkProj.showQuickPillsRow ? '✓ Dodatkowy Rząd (Edytuj / + Automat / Rozlicz): WŁ' : '➕ Pokaż Rząd (Edytuj / + Automat / Rozlicz) ze Zrzutu #1');
     qRowChk.type = 'button';
@@ -23868,17 +25206,23 @@ function handleMockupPasteImage(uri, fname) {
   const sid = mkProj.selectedSlotId || 'm_spinwin';
   const sl = mkProj.slots[sid];
   if (!sl) return;
+  const grp = (LUCKY_SLOTS_SCHEMA[sid] || {}).grp;
   preloadCustomImage(uri);
   if (mkProj.pasteMode === 'picto') {
     sl.picMode = 'png';
     sl.picUri = uri;
     sl.picName = fname;
     sl.picOvOn = true;
-    if ((sl.picSizePx || 0) < 16) sl.picSizePx = 38;
+    sl.picShadowOn = false;
+    sl.picTrimAlpha = true;
+    sl.badgeOn = false;
+    sl.picScalePct = grp === 'machines' ? 68 : 62;
+    sl.picSizePx = grp === 'top_icons' ? 32 : (grp === 'machines' ? 74 : 30);
+    if (sid === 'venue_arrow') sl.arrowBgMode = 'bare';
     mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
-    toast('📋 Wklejono Piktogram PNG w slot: ' + LUCKY_SLOTS_SCHEMA[sid].name);
+    toast('📋 Wklejono czysty Piktogram PNG (auto-kadrowanie WŁ, 0% cienia) w: ' + LUCKY_SLOTS_SCHEMA[sid].name);
   } else {
     sl.mode = 'readyPng';
     sl.renderMode = 'workshop1to1';
@@ -23886,10 +25230,13 @@ function handleMockupPasteImage(uri, fname) {
     sl.readyPngUri = uri;
     sl.readyPngName = fname;
     sl.showOverlayOnPng = false;
+    sl.slotShadowOn = false;
+    sl.badgeOn = false;
+    if (sid === 'venue_arrow') sl.arrowBgMode = 'bare';
     mkThumbSvgCache.clear();
     persistMockupState();
     renderMockupAll();
-    toast('📋 Wklejono Gotowy Przycisk PNG 1:1 (bez rozciągania) w: ' + LUCKY_SLOTS_SCHEMA[sid].name);
+    toast('📋 Wklejono czysty Gotowiec PNG 1:1 (bez cienia i bez zielonej kropki) w: ' + LUCKY_SLOTS_SCHEMA[sid].name);
   }
 }
 
@@ -23928,7 +25275,7 @@ function exportLuckyCashThemePackage() {
   });
 
   const pkg = {
-    format: 'LUCKY_CASH_UI_THEME_V51',
+    format: 'LUCKY_CASH_UI_THEME_V53',
     exportedAt: new Date().toISOString(),
     themeName: mkProj.themeName,
     layoutConfig: {
@@ -24043,7 +25390,7 @@ function exportLuckyCashThemePackage() {
     }
     if (bWt) {
       const on = Boolean(st.wtokuBadge && st.wtokuBadge.on);
-      bWt.textContent = on ? ('🟢 ' + (st.wtokuBadge.text || 'W TOKU') + ' ✓') : '🟢 W TOKU';
+      bWt.textContent = on ? ('🟢 ' + (st.wtokuBadge.pillStyle === 'dotOnly' ? 'Dioda LED' : (st.wtokuBadge.text || 'W TOKU')) + ' ✓') : '🟢 W TOKU';
       bWt.style.background = on ? 'rgba(20,184,166,0.24)' : '#111927';
       bWt.style.borderColor = on ? '#2dd4bf' : 'rgba(45,212,191,0.38)';
     }
@@ -24075,12 +25422,20 @@ function exportLuckyCashThemePackage() {
       st.pictogram.on = true;
       st.pictogram.mode = 'png';
       st.pictogram.uri = uri;
-      st.pictogram.name = f.name;
+      st.pictogram.name = f.name.replace(/\.(png|webp|jpg|jpeg|svg)$/i, '');
+      st.pictogram.autoTrimAlpha = true;
+      st.pictogram.shadowOn = false;
+      st.pictogram.shadowOp = 0;
+      if (!isTypoLine1Visible(st) && !isTypoLine2Visible(st)) {
+        st.pictogram.layout = 'free'; st.pictogram.ox = 0; st.pictogram.oy = 0;
+        if (num(st.pictogram.scalePct, 58) < 72) st.pictogram.scalePct = 82;
+        if (st.typo) st.typo.snDotOn = false;
+      }
       ui.stageLayer = 'picto'; ui.showLayerGizmo = true;
       if (ui.autoJumpLayerPanel) jumpToLayerInspector('picto', false);
       preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
       syncUI(); schedulePreview();
-      toast('🕒 Wgrano piktogram PNG — złap myszką na kafelku, aby przesuwać!');
+      toast('🕒 Wgrano czysty piktogram PNG (0% sztucznego cienia, auto-kadrowanie WŁ)!');
     };
     rd.readAsDataURL(f);
     ev.target.value = '';
@@ -24096,11 +25451,13 @@ function exportLuckyCashThemePackage() {
       st.readyPng.on = true;
       st.readyPng.uri = uri;
       st.readyPng.name = f.name.replace(/\.(png|webp|jpg|jpeg|svg)$/i, '');
+      st.readyPng.shadowOn = false;
+      st.readyPng.shadowOp = 0;
       ui.stageLayer = 'readyPng'; ui.showLayerGizmo = true;
       if (ui.autoJumpLayerPanel) jumpToLayerInspector('readyPng', false);
       preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
       syncUI(); schedulePreview();
-      toast('🎨 Wgrano gotowiec PNG — złap myszką na podglądzie, aby ustawić!');
+      toast('🎨 Wgrano czysty gotowiec PNG (bez podwójnego cienia)!');
     };
     rd.readAsDataURL(f);
     ev.target.value = '';
@@ -24166,11 +25523,14 @@ function exportLuckyCashThemePackage() {
   };
 
   bindMockupSingleImg('mk-slot-png-in', (uri, name) => {
-    const sl = mkProj.slots[mkProj.selectedSlotId];
+    const sid = mkProj.selectedSlotId;
+    const sl = mkProj.slots[sid];
     if (!sl) return;
     sl.mode = 'readyPng'; sl.renderMode = 'workshop1to1'; sl.shapeFit = 'native';
     sl.readyPngUri = uri; sl.readyPngName = name; sl.showOverlayOnPng = false;
-    toast('🖼 Wstawiono gotowy PNG 1:1 (bez rozciągania) w: ' + LUCKY_SLOTS_SCHEMA[mkProj.selectedSlotId].name);
+    sl.slotShadowOn = false; sl.badgeOn = false;
+    if (sid === 'venue_arrow') sl.arrowBgMode = 'bare';
+    toast('🖼 Wstawiono czysty PNG 1:1 (bez cienia i bez zielonej kropki) w: ' + LUCKY_SLOTS_SCHEMA[sid].name);
   });
 
   bindMockupSingleImg('mk-slot-art-in', (uri, name) => {
@@ -24182,11 +25542,16 @@ function exportLuckyCashThemePackage() {
   });
 
   bindMockupSingleImg('mk-slot-picto-in', (uri, name) => {
-    const sl = mkProj.slots[mkProj.selectedSlotId];
+    const sid = mkProj.selectedSlotId;
+    const sl = mkProj.slots[sid];
     if (!sl) return;
+    const grp = (LUCKY_SLOTS_SCHEMA[sid] || {}).grp;
     sl.picMode = 'png'; sl.picUri = uri; sl.picName = name; sl.picOvOn = true;
-    if ((sl.picSizePx || 0) < 16) sl.picSizePx = 38;
-    toast('🕒 Wstawiono piktogram PNG obok napisu!');
+    sl.picShadowOn = false; sl.picTrimAlpha = true; sl.badgeOn = false;
+    sl.picScalePct = grp === 'machines' ? 68 : 62;
+    sl.picSizePx = grp === 'top_icons' ? 32 : (grp === 'machines' ? 74 : 30);
+    if (sid === 'venue_arrow') sl.arrowBgMode = 'bare';
+    toast('🕒 Wstawiono piktogram PNG (auto-kadrowanie WŁ, 0% cienia, suwak wielkości gotowy)!');
   });
 
   bindMockupSingleImg('mk-bg-file-in', (uri, name) => {
@@ -24209,11 +25574,43 @@ function exportLuckyCashThemePackage() {
     toast('🕹 Wstawiono duży automat 3D PNG do okna podglądu: ' + name);
   });
 
+  bindMockupSingleImg('mk-venue-head-in', (uri, name) => {
+    mkProj.layers.venueHeadMode = 'png';
+    mkProj.layers.venueHeadPicUri = uri;
+    mkProj.layers.venueHeadPicName = name;
+    toast('🎚 Wgrano własny piktogram PNG na czoło paska LED!');
+  });
+
+  document.getElementById('pb-head-picto-in').addEventListener('change', ev => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = e => {
+      const uri = fixDataUriMime(String(e.target.result || ''));
+      if (!st.progressBar) st.progressBar = createDefaultState().progressBar;
+      st.progressBar.on = true;
+      st.progressBar.dotFinish = 'picto';
+      st.progressBar.headPictoMode = 'png';
+      st.progressBar.headPictoUri = uri;
+      st.progressBar.headPictoName = f.name.replace(/\.(png|webp|jpg|jpeg|svg)$/i, '');
+      st.progressBar.headPictoTrimAlpha = true;
+      preloadCustomImage(uri).then(() => { syncUI(); renderStage(); });
+      syncUI(); schedulePreview();
+      toast('🎚 Wgrano piktogram PNG na czoło paska postępu V51!');
+    };
+    rd.readAsDataURL(f);
+    ev.target.value = '';
+  });
+
   document.getElementById('mk-preset-candy').addEventListener('click', () => {
     const keepBg = clone(mkProj.layers);
     mkProj = createDefaultMockupProject('candy');
     if (keepBg.bgUri) mkProj.layers.bgUri = keepBg.bgUri;
     if (keepBg.logoUri) mkProj.layers.logoUri = keepBg.logoUri;
+    if (keepBg.venueHeadPicUri) { mkProj.layers.venueHeadPicUri = keepBg.venueHeadPicUri; mkProj.layers.venueHeadMode = keepBg.venueHeadMode; }
+    ['logoHeightPx', 'logoFontSizePx', 'logoOffsetX', 'logoOffsetY', 'topIconSizePx', 'topIconPictoPct', 'topIconGapPx', 'topIconsOffsetX', 'topIconsOffsetY', 'topIconsBareMode', 'venueDoneCount', 'venueTotalCount'].forEach(k => {
+      if (keepBg[k] !== undefined) mkProj.layers[k] = keepBg[k];
+    });
     if (keepBg.frameOverlayUri) mkProj.layers.frameOverlayUri = keepBg.frameOverlayUri;
     if (keepBg.showcaseArtUri) mkProj.layers.showcaseArtUri = keepBg.showcaseArtUri;
     mkThumbSvgCache.clear();
@@ -24225,6 +25622,11 @@ function exportLuckyCashThemePackage() {
   document.getElementById('mk-preset-cnc').addEventListener('click', () => {
     const keepBg = clone(mkProj.layers);
     mkProj = createDefaultMockupProject('cnc');
+    if (keepBg.logoUri) mkProj.layers.logoUri = keepBg.logoUri;
+    if (keepBg.venueHeadPicUri) { mkProj.layers.venueHeadPicUri = keepBg.venueHeadPicUri; mkProj.layers.venueHeadMode = keepBg.venueHeadMode; }
+    ['logoHeightPx', 'logoFontSizePx', 'logoOffsetX', 'logoOffsetY', 'topIconSizePx', 'topIconPictoPct', 'topIconGapPx', 'topIconsOffsetX', 'topIconsOffsetY', 'topIconsBareMode', 'venueDoneCount', 'venueTotalCount'].forEach(k => {
+      if (keepBg[k] !== undefined) mkProj.layers[k] = keepBg[k];
+    });
     if (keepBg.showcaseArtUri) mkProj.layers.showcaseArtUri = keepBg.showcaseArtUri;
     mkThumbSvgCache.clear();
     persistMockupState();
