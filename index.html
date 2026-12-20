@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#07090c" />
-<title>Lucky Cash & Spin Win — Studio SVG V56 (Grube Przezroczyste Szkło Liquid Glass 3D + Żelowa Kapsułka Softgel + Neon UI + Żyjący Cień Kliknięcia)</title>
+<meta name="theme-color" content="#070c18" />
+<title>Lucky Cash & Spin Win — Studio SVG V58 (Nowa Kolorystyka Szafir Pro + 4 Motywy UI + Ergonomia iPhone 100dvh & Duże Przewijane Menu)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1662,7 +1662,7 @@ body.mode-ios #mk-inspector-pane {
   <!-- LEWA KOLUMNA (PC STUDIO) / GÓRNA SCENA PODGLĄDU (iOS) -->
   <div id="stage-pane">
     <section id="top-stage" class="bg-stage-dark">
-      <div class="absolute top-1.5 left-2 z-20 flex flex-wrap items-center gap-1 max-w-[calc(100%-138px)]">
+      <div class="v58-corner-scroll absolute top-1.5 left-2 z-20 flex flex-wrap items-center gap-1 max-w-[calc(100%-138px)]">
         <button type="button" id="pill-undo" class="corner-pill undo-pill" title="Cofnij ostatnią zmianę (Ctrl+Z)">⬅ Cofnij</button>
         <button type="button" id="pill-redo" class="corner-pill redo-pill hidden" title="Przywróć cofniętą zmianę (Ctrl+Y)">↪</button>
         <button type="button" id="pill-cam" class="corner-pill">👁 1:1</button>
@@ -1901,7 +1901,16 @@ document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 });
 document.addEventListener('touchmove', e => {
 if (e.touches && e.touches.length > 1) { e.preventDefault(); return; }
-if (!e.target.closest('#workspace, #tab-bar, #scroll-rail-visual, #scroll-rail-track, #fs-launch-bar, #pc-quick-dock, .quick-nav-sticky, .font-cat-scroll, #mk-phone-stage-scroll, .mk-scroll, #studio-topbar, #stage-layer-bar')) e.preventDefault();
+const tg = e.target;
+if (tg && tg.closest && tg.closest('#top-stage, #scroll-rail-track')) {
+  if (!tg.closest('#top-stage button, #top-stage .v58-corner-scroll, #zoom-hud')) {
+    e.preventDefault();
+  }
+  return;
+}
+if (!tg || !tg.closest || !tg.closest('#app-shell, #fs-launch-bar')) {
+  e.preventDefault();
+}
 }, { passive: false });
 document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 40));
 const num = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
@@ -2596,51 +2605,485 @@ const PASTEL_MOODS_4 = [
 
 
 let _vp3dSeq = 0;
-const VECTOR_PICTOGRAMS_20 = [
+function makeCeramic3dMaterial(c1, c2) {
+  _vp3dSeq = (_vp3dSeq + 1) % 90000;
+  const u = 'c3m_' + _vp3dSeq;
+  const hex1 = String(c1 || '#ffffff').trim().toLowerCase();
+  const hex2 = String(c2 || '').trim().toLowerCase();
+  const isDefWhite = (!hex1 || hex1 === '#ffffff' || hex1 === '#fff' || hex1 === '#f8fafc');
+  const isLegacyAcc = (!hex2 || hex2 === '#38bdf8' || hex2 === '#f59e0b' || hex2 === '#1cb892' || hex2 === '#b4bfd6' || hex2 === '#95a0b8' || hex2 === '#9ca3b0');
+  const top = isDefWhite ? '#ffffff' : mix(c1, '#ffffff', 0.72);
+  const up  = isDefWhite ? '#f3f5f8' : mix(c1, '#ffffff', 0.34);
+  const mid = isDefWhite ? '#dfe3ea' : c1;
+  const shd = (isDefWhite && isLegacyAcc)
+    ? '#9ca3b0'
+    : (!isLegacyAcc ? mix(mid, c2, 0.65) : mix(c1, '#334155', 0.44));
+  const deep  = mix(shd, '#262e3a', 0.46);
+  const cavDk = mix(deep, '#131820', 0.45);
+  const cavMd = mix(mid, '#636b7a', 0.38);
+  const defs = '<defs>' +
+    '<linearGradient id="' + u + 'b" x1="18%" y1="10%" x2="84%" y2="90%">' +
+      '<stop offset="0%" stop-color="' + top + '"/><stop offset="38%" stop-color="' + up + '"/>' +
+      '<stop offset="74%" stop-color="' + mid + '"/><stop offset="100%" stop-color="' + shd + '"/></linearGradient>' +
+    '<linearGradient id="' + u + 'b2" x1="15%" y1="8%" x2="82%" y2="88%">' +
+      '<stop offset="0%" stop-color="#ffffff"/><stop offset="46%" stop-color="' + top + '"/>' +
+      '<stop offset="82%" stop-color="' + up + '"/><stop offset="100%" stop-color="' + mix(mid, shd, 0.55) + '"/></linearGradient>' +
+    '<radialGradient id="' + u + 's" cx="34%" cy="28%" r="70%">' +
+      '<stop offset="0%" stop-color="#ffffff"/><stop offset="44%" stop-color="' + up + '"/>' +
+      '<stop offset="82%" stop-color="' + shd + '"/><stop offset="100%" stop-color="' + deep + '"/></radialGradient>' +
+    '<linearGradient id="' + u + 'r" x1="14%" y1="10%" x2="86%" y2="90%">' +
+      '<stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="' + mid + '"/>' +
+      '<stop offset="100%" stop-color="' + deep + '"/></linearGradient>' +
+    '<linearGradient id="' + u + 'c" x1="20%" y1="16%" x2="82%" y2="86%">' +
+      '<stop offset="0%" stop-color="' + cavDk + '"/><stop offset="58%" stop-color="' + cavMd + '"/>' +
+      '<stop offset="100%" stop-color="' + up + '"/></linearGradient>' +
+    '<linearGradient id="' + u + 'h" x1="18%" y1="14%" x2="84%" y2="86%">' +
+      '<stop offset="0%" stop-color="' + cavDk + '"/><stop offset="50%" stop-color="' + mid + '"/>' +
+      '<stop offset="100%" stop-color="#ffffff"/></linearGradient>' +
+    '<filter id="' + u + 'f" x="-25%" y="-25%" width="150%" height="160%">' +
+      '<feDropShadow dx="0" dy="2.2" stdDeviation="1.7" flood-color="' + cavDk + '" flood-opacity="0.34"/></filter>' +
+  '</defs>';
+  return { u, top, up, mid, shd, deep, cavDk, cavMd, defs };
+}
+
+function c3dArcTube(cx, cy, r, deg0, deg1, hw) {
+  const a0 = (deg0 * Math.PI) / 180, a1 = (deg1 * Math.PI) / 180;
+  const ro = r + hw, ri = Math.max(1.2, r - hw);
+  const lg = (deg1 - deg0) > 180 ? 1 : 0;
+  const ox0 = cx + ro * Math.cos(a0), oy0 = cy + ro * Math.sin(a0);
+  const ox1 = cx + ro * Math.cos(a1), oy1 = cy + ro * Math.sin(a1);
+  const ix1 = cx + ri * Math.cos(a1), iy1 = cy + ri * Math.sin(a1);
+  const ix0 = cx + ri * Math.cos(a0), iy0 = cy + ri * Math.sin(a0);
+  return 'M ' + f2(ox0) + ' ' + f2(oy0) +
+    ' A ' + f2(ro) + ' ' + f2(ro) + ' 0 ' + lg + ' 1 ' + f2(ox1) + ' ' + f2(oy1) +
+    ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(ix1) + ' ' + f2(iy1) +
+    ' A ' + f2(ri) + ' ' + f2(ri) + ' 0 ' + lg + ' 0 ' + f2(ix0) + ' ' + f2(iy0) +
+    ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(ox0) + ' ' + f2(oy0) + ' Z';
+}
+
+function c3dBentBar(x0, y0, x1, y1, x2, y2, hw, rfIn) {
+  const dx1 = x1 - x0, dy1 = y1 - y0, l1 = Math.hypot(dx1, dy1) || 1;
+  const u1x = dx1 / l1, u1y = dy1 / l1;
+  const dx2 = x2 - x1, dy2 = y2 - y1, l2 = Math.hypot(dx2, dy2) || 1;
+  const u2x = dx2 / l2, u2y = dy2 / l2;
+  const L1x = u1y, L1y = -u1x, R1x = -u1y, R1y = u1x;
+  const L2x = u2y, L2y = -u2x, R2x = -u2y, R2y = u2x;
+  const cross = u1x * u2y - u1y * u2x;
+  const dot = clamp(u1x * u2x + u1y * u2y, -0.99, 0.99);
+  const d = Math.min(Math.min(l1, l2) * 0.75, hw * Math.tan(Math.acos(dot) * 0.5));
+  const f = Math.min(rfIn || 2.4, Math.max(0.5, Math.min(l1 - d, l2 - d) * 0.45));
+  const A0x = x0 + L1x * hw, A0y = y0 + L1y * hw;
+  const B2x = x2 + L2x * hw, B2y = y2 + L2y * hw;
+  const C2x = x2 + R2x * hw, C2y = y2 + R2y * hw;
+  const D0x = x0 + R1x * hw, D0y = y0 + R1y * hw;
+  if (cross >= 0) {
+    const K1x = x1 + L1x * hw, K1y = y1 + L1y * hw, K2x = x1 + L2x * hw, K2y = y1 + L2y * hw;
+    const Ix = x1 - u1x * d + R1x * hw, Iy = y1 - u1y * d + R1y * hw;
+    return 'M ' + f2(A0x) + ' ' + f2(A0y) + ' L ' + f2(K1x) + ' ' + f2(K1y) +
+      ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(K2x) + ' ' + f2(K2y) +
+      ' L ' + f2(B2x) + ' ' + f2(B2y) + ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(C2x) + ' ' + f2(C2y) +
+      ' L ' + f2(Ix + u2x * f) + ' ' + f2(Iy + u2y * f) + ' Q ' + f2(Ix) + ' ' + f2(Iy) + ' ' + f2(Ix - u1x * f) + ' ' + f2(Iy - u1y * f) +
+      ' L ' + f2(D0x) + ' ' + f2(D0y) + ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(A0x) + ' ' + f2(A0y) + ' Z';
+  }
+  const Ix = x1 - u1x * d + L1x * hw, Iy = y1 - u1y * d + L1y * hw;
+  const K2x = x1 + R2x * hw, K2y = y1 + R2y * hw, K1x = x1 + R1x * hw, K1y = y1 + R1y * hw;
+  return 'M ' + f2(A0x) + ' ' + f2(A0y) +
+    ' L ' + f2(Ix - u1x * f) + ' ' + f2(Iy - u1y * f) + ' Q ' + f2(Ix) + ' ' + f2(Iy) + ' ' + f2(Ix + u2x * f) + ' ' + f2(Iy + u2y * f) +
+    ' L ' + f2(B2x) + ' ' + f2(B2y) + ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(C2x) + ' ' + f2(C2y) +
+    ' L ' + f2(K2x) + ' ' + f2(K2y) + ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(K1x) + ' ' + f2(K1y) +
+    ' L ' + f2(D0x) + ' ' + f2(D0y) + ' A ' + f2(hw) + ' ' + f2(hw) + ' 0 0 1 ' + f2(A0x) + ' ' + f2(A0y) + ' Z';
+}
+
+function c3dVertArrowPath(cx, yTop, yBot, shaftHw, headHw, headLen, dir) {
+  if (dir > 0) {
+    const yNeck = yBot - headLen;
+    return roundPolyQ([
+      { x: cx - shaftHw, y: yTop }, { x: cx + shaftHw, y: yTop },
+      { x: cx + shaftHw, y: yNeck }, { x: cx + headHw, y: yNeck },
+      { x: cx, y: yBot }, { x: cx - headHw, y: yNeck }, { x: cx - shaftHw, y: yNeck }
+    ], 3.8);
+  }
+  const yNeck = yTop + headLen;
+  return roundPolyQ([
+    { x: cx, y: yTop }, { x: cx + headHw, y: yNeck }, { x: cx + shaftHw, y: yNeck },
+    { x: cx + shaftHw, y: yBot }, { x: cx - shaftHw, y: yBot },
+    { x: cx - shaftHw, y: yNeck }, { x: cx - headHw, y: yNeck }
+  ], 3.8);
+}
+
+const CERAMIC_3D_ICONS_32 = [
   {
-    id: 'ceramicGear3d', lbl: '⚙️ Zębatka 3D Ceramika', vb: '0 0 100 100',
+    id: 'ceramicGear3d', is3d: true, catName: '3D: Ustawienia (Zębatka)', lbl: '⚙️ Zębatka / Ustawienia 3D', vb: '0 0 100 100',
     svg: (c1, c2) => {
-      _vp3dSeq = (_vp3dSeq + 1) % 90000;
-      const u = 'cg3d_' + _vp3dSeq;
-      const usePure = !c1 || c1.toLowerCase() === '#ffffff';
-      const topC = usePure ? '#ffffff' : mix(c1, '#ffffff', 0.62);
-      const midC = usePure ? '#eef2fa' : mix(c1, '#e8edf7', 0.25);
-      const botC = (!c2 || c2.toLowerCase() === '#38bdf8' || c2.toLowerCase() === '#f59e0b')
-        ? (usePure ? '#b4bfd6' : mix(c1, '#64748b', 0.44))
-        : mix(c2, '#8b97b3', 0.35);
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
       const dGear = 'M 44.83 20.14 L 44.22 12.64 Q 44.68 10.36 46.46 10.16 A 40.00 40.00 0 0 1 53.54 10.16 Q 55.32 10.36 55.78 12.64 L 55.17 20.14 Q 55.56 22.05 56.81 22.33 A 28.50 28.50 0 0 1 64.75 25.61 Q 65.83 26.30 67.46 25.24 L 72.33 19.50 Q 74.27 18.20 75.67 19.33 A 40.00 40.00 0 0 1 80.67 24.33 Q 81.80 25.73 80.50 27.67 L 74.76 32.54 Q 73.70 34.17 74.39 35.25 A 28.50 28.50 0 0 1 77.67 43.19 Q 77.95 44.44 79.86 44.83 L 87.36 44.22 Q 89.64 44.68 89.84 46.46 A 40.00 40.00 0 0 1 89.84 53.54 Q 89.64 55.32 87.36 55.78 L 79.86 55.17 Q 77.95 55.56 77.67 56.81 A 28.50 28.50 0 0 1 74.39 64.75 Q 73.70 65.83 74.76 67.46 L 80.50 72.33 Q 81.80 74.27 80.67 75.67 A 40.00 40.00 0 0 1 75.67 80.67 Q 74.27 81.80 72.33 80.50 L 67.46 74.76 Q 65.83 73.70 64.75 74.39 A 28.50 28.50 0 0 1 56.81 77.67 Q 55.56 77.95 55.17 79.86 L 55.78 87.36 Q 55.32 89.64 53.54 89.84 A 40.00 40.00 0 0 1 46.46 89.84 Q 44.68 89.64 44.22 87.36 L 44.83 79.86 Q 44.44 77.95 43.19 77.67 A 28.50 28.50 0 0 1 35.25 74.39 Q 34.17 73.70 32.54 74.76 L 27.67 80.50 Q 25.73 81.80 24.33 80.67 A 40.00 40.00 0 0 1 19.33 75.67 Q 18.20 74.27 19.50 72.33 L 25.24 67.46 Q 26.30 65.83 25.61 64.75 A 28.50 28.50 0 0 1 22.33 56.81 Q 22.05 55.56 20.14 55.17 L 12.64 55.78 Q 10.36 55.32 10.16 53.54 A 40.00 40.00 0 0 1 10.16 46.46 Q 10.36 44.68 12.64 44.22 L 20.14 44.83 Q 22.05 44.44 22.33 43.19 A 28.50 28.50 0 0 1 25.61 35.25 Q 26.30 34.17 25.24 32.54 L 19.50 27.67 Q 18.20 25.73 19.33 24.33 A 40.00 40.00 0 0 1 24.33 19.33 Q 25.73 18.20 27.67 19.50 L 32.54 25.24 Q 34.17 26.30 35.25 25.61 A 28.50 28.50 0 0 1 43.19 22.33 Q 44.44 22.05 44.83 20.14 Z M 50.00 35.40 A 14.60 14.60 0 1 0 50.00 64.60 A 14.60 14.60 0 1 0 50.00 35.40 Z';
-      return '<defs>' +
-        '<linearGradient id="'+u+'b" x1="20%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="'+topC+'"/><stop offset="52%" stop-color="'+midC+'"/><stop offset="100%" stop-color="'+botC+'"/></linearGradient>' +
-        '<linearGradient id="'+u+'r" x1="16%" y1="10%" x2="84%" y2="90%"><stop offset="0%" stop-color="#ffffff"/><stop offset="54%" stop-color="'+midC+'"/><stop offset="100%" stop-color="'+mix(botC, '#5b6682', 0.48)+'"/></linearGradient>' +
-        '<linearGradient id="'+u+'h" x1="20%" y1="15%" x2="82%" y2="85%"><stop offset="0%" stop-color="'+mix(botC, '#535e78', 0.52)+'"/><stop offset="48%" stop-color="'+midC+'"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>' +
-      '</defs>' +
-      '<path fill-rule="evenodd" d="'+dGear+'" fill="url(#'+u+'b)" stroke="url(#'+u+'r)" stroke-width="1.9" stroke-linejoin="round"/>' +
-      '<circle cx="50" cy="50" r="15.1" fill="none" stroke="url(#'+u+'h)" stroke-width="2.7"/>';
+      return m.defs +
+        '<path fill-rule="evenodd" d="' + dGear + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.9" stroke-linejoin="round"/>' +
+        '<circle cx="50" cy="50" r="15.1" fill="none" stroke="url(#' + u + 'h)" stroke-width="2.7"/>';
     }
   },
   {
-    id: 'ceramicBell3d', lbl: '🔔 Dzwonek 3D Ceramika', vb: '0 0 100 100',
+    id: 'ceramicBell3d', is3d: true, catName: '3D: Alert (Dzwonek)', lbl: '🔔 Dzwonek / Alert 3D', vb: '0 0 100 100',
     svg: (c1, c2) => {
-      _vp3dSeq = (_vp3dSeq + 1) % 90000;
-      const u = 'cb3d_' + _vp3dSeq;
-      const usePure = !c1 || c1.toLowerCase() === '#ffffff';
-      const topC = usePure ? '#ffffff' : mix(c1, '#ffffff', 0.65);
-      const midC = usePure ? '#e8ecf6' : mix(c1, '#e2e8f0', 0.28);
-      const shdC = (!c2 || c2.toLowerCase() === '#38bdf8' || c2.toLowerCase() === '#f59e0b')
-        ? (usePure ? '#95a0b8' : mix(c1, '#475569', 0.48))
-        : mix(c2, '#78849e', 0.4);
-      return '<defs>' +
-        '<radialGradient id="'+u+'d" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="'+topC+'"/><stop offset="46%" stop-color="'+midC+'"/><stop offset="85%" stop-color="'+shdC+'"/><stop offset="100%" stop-color="'+mix(shdC, '#475066', 0.45)+'"/></radialGradient>' +
-        '<linearGradient id="'+u+'u" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4e566b"/><stop offset="50%" stop-color="#262c3b"/><stop offset="100%" stop-color="#586178"/></linearGradient>' +
-        '<radialGradient id="'+u+'k" cx="36%" cy="32%" r="66%"><stop offset="0%" stop-color="#ffffff"/><stop offset="54%" stop-color="'+midC+'"/><stop offset="100%" stop-color="'+mix(shdC, '#4c556b', 0.4)+'"/></radialGradient>' +
-      '</defs>' +
-      '<circle cx="50" cy="18.2" r="6.3" fill="url(#'+u+'k)"/>' +
-      '<ellipse cx="50" cy="72.5" rx="31.2" ry="6.4" fill="url(#'+u+'u)"/>' +
-      '<circle cx="50" cy="78.8" r="8.4" fill="url(#'+u+'k)"/>' +
-      '<path d="M 50 22 C 32.5 22 24.8 34 23.8 52 C 23.1 62 17.6 67.5 17.6 71.2 C 17.6 74.3 23 75.6 50 75.6 C 77 75.6 82.4 74.3 82.4 71.2 C 82.4 67.5 76.9 62 76.2 52 C 75.2 34 67.5 22 50 22 Z" fill="url(#'+u+'d)"/>' +
-      '<path d="M 20.5 71.0 Q 50 75.0 79.5 71.0" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round"/>';
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<circle cx="50" cy="18.2" r="6.3" fill="url(#' + u + 's)"/>' +
+        '<ellipse cx="50" cy="72.5" rx="31.2" ry="6.4" fill="url(#' + u + 'c)"/>' +
+        '<circle cx="50" cy="78.8" r="8.4" fill="url(#' + u + 's)"/>' +
+        '<path d="M 50 22 C 32.5 22 24.8 34 23.8 52 C 23.1 62 17.6 67.5 17.6 71.2 C 17.6 74.3 23 75.6 50 75.6 C 77 75.6 82.4 74.3 82.4 71.2 C 82.4 67.5 76.9 62 76.2 52 C 75.2 34 67.5 22 50 22 Z" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.3"/>' +
+        '<path d="M 20.5 71.0 Q 50 75.0 79.5 71.0" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round"/>';
     }
   },
+  {
+    id: 'ceramicSpeaker3d', is3d: true, catName: '3D: Głośnik / Dźwięk WŁ', lbl: '🔊 Głośnik / Dźwięk 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const horn = 'M 14 41 C 14 37.5 16.8 35 20.5 35 H 28.5 L 47.5 20.5 C 51.8 17.2 56.5 19.8 56.5 25.2 V 74.8 C 56.5 80.2 51.8 82.8 47.5 79.5 L 28.5 65 H 20.5 C 16.8 65 14 62.5 14 59 Z';
+      const w1 = c3dArcTube(56, 50, 15.5, -40, 40, 3.8);
+      const w2 = c3dArcTube(56, 50, 27.5, -45, 45, 3.8);
+      return m.defs +
+        '<path d="' + horn + '" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<line x1="28.5" y1="36.5" x2="28.5" y2="63.5" stroke="url(#' + u + 'h)" stroke-width="2.0" stroke-linecap="round" opacity="0.62"/>' +
+        '<path d="' + w1 + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4"/>' +
+        '<path d="' + w2 + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4"/>';
+    }
+  },
+  {
+    id: 'ceramicSpeakerMute3d', is3d: true, catName: '3D: Głośnik Wyciszony', lbl: '🔇 Głośnik Wyciszony 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const horn = 'M 13 41 C 13 37.5 15.8 35 19.5 35 H 27.5 L 46 20.5 C 50.3 17.2 55 19.8 55 25.2 V 74.8 C 55 80.2 50.3 82.8 46 79.5 L 27.5 65 H 19.5 C 15.8 65 13 62.5 13 59 Z';
+      return m.defs +
+        '<path d="' + horn + '" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<g transform="translate(74,50)" filter="url(#' + u + 'f)">' +
+          '<rect x="-15" y="-4.2" width="30" height="8.4" rx="4.2" transform="rotate(45)" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.3"/>' +
+          '<rect x="-15" y="-4.2" width="30" height="8.4" rx="4.2" transform="rotate(-45)" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.3"/>' +
+        '</g>';
+    }
+  },
+  {
+    id: 'ceramicList3d', is3d: true, catName: '3D: Spis / Lista Automatów', lbl: '☰ Spis / Lista Automatów 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        [28, 50, 72].map(y =>
+          '<circle cx="21" cy="' + y + '" r="6.8" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.3"/>' +
+          '<rect x="35" y="' + f2(y - 6.2) + '" width="51" height="12.4" rx="6.2" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.5"/>' +
+          '<line x1="40" y1="' + f2(y - 3.0) + '" x2="80" y2="' + f2(y - 3.0) + '" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round"/>'
+        ).join('');
+    }
+  },
+  {
+    id: 'ceramicClipboard3d', is3d: true, catName: '3D: Protokół / Spis z Klipsem', lbl: '📋 Karta Spisu / Protokół 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<rect x="20" y="18" width="60" height="68" rx="13" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<rect x="28" y="31" width="44" height="46" rx="8" fill="url(#' + u + 'c)" opacity="0.52"/>' +
+        '<rect x="35" y="12" width="30" height="13" rx="6.5" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>' +
+        [42, 54, 66].map((y, i) =>
+          '<rect x="34" y="' + f2(y - 3.4) + '" width="' + (i === 2 ? '24' : '32') + '" height="6.8" rx="3.4" fill="url(#' + u + 'b2)" filter="url(#' + u + 'f)"/>'
+        ).join('');
+    }
+  },
+  {
+    id: 'ceramicChevronUp3d', is3d: true, catName: '3D: Strzałka Góra', lbl: '🔼 Strzałka Góra 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const d = c3dBentBar(22, 62, 50, 34, 78, 62, 7.6, 2.8);
+      return m.defs +
+        '<path d="' + d + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M 22 57 L 48.5 30.5 Q 50 29 51.5 30.5 L 78 57" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.9" stroke-linecap="round"/>';
+    }
+  },
+  {
+    id: 'ceramicChevronDown3d', is3d: true, catName: '3D: Strzałka Dół', lbl: '🔽 Strzałka Dół 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const d = c3dBentBar(22, 38, 50, 66, 78, 38, 7.6, 2.8);
+      return m.defs +
+        '<path d="' + d + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M 24 35.5 L 50 61.5 L 76 35.5" fill="none" stroke="#ffffff" stroke-opacity="0.68" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+  },
+  {
+    id: 'ceramicCircleDown3d', is3d: true, catName: '3D: Koło Rozwiń Listę', lbl: '⏬ Koło: Rozwiń Listę 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const chv = c3dBentBar(33, 43, 50, 60, 67, 43, 5.5, 2.0);
+      return m.defs +
+        '<circle cx="50" cy="50" r="38" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.9"/>' +
+        '<circle cx="50" cy="50" r="27.5" fill="url(#' + u + 'c)" stroke="url(#' + u + 'h)" stroke-width="2.0"/>' +
+        '<path d="' + chv + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicCircleUp3d', is3d: true, catName: '3D: Koło Zwiń Listę', lbl: '⏫ Koło: Zwiń Listę 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const chv = c3dBentBar(33, 57, 50, 40, 67, 57, 5.5, 2.0);
+      return m.defs +
+        '<circle cx="50" cy="50" r="38" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.9"/>' +
+        '<circle cx="50" cy="50" r="27.5" fill="url(#' + u + 'c)" stroke="url(#' + u + 'h)" stroke-width="2.0"/>' +
+        '<path d="' + chv + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicSaveCsv3d', is3d: true, catName: '3D: Zapisz Kopię CSV', lbl: '💾 Zapisz Kopię CSV 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const tray = 'M 16 58 C 16 54.5 18.8 52 22 52 C 25.2 52 28 54.5 28 58 V 70 H 72 V 58 C 72 54.5 74.8 52 78 52 C 81.2 52 84 54.5 84 58 V 74 C 84 80.5 79.5 84 73 84 H 27 C 20.5 84 16 80.5 16 74 Z';
+      const arr = c3dVertArrowPath(50, 14, 62, 7.2, 19.5, 21, 1);
+      return m.defs +
+        '<path d="' + tray + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<circle cx="33" cy="77" r="2.6" fill="url(#' + u + 'c)"/><circle cx="42" cy="77" r="2.6" fill="url(#' + u + 'c)"/>' +
+        '<path d="' + arr + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicLoadCsv3d', is3d: true, catName: '3D: Wczytaj Kopię CSV', lbl: '📤 Wczytaj Kopię CSV 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const tray = 'M 16 58 C 16 54.5 18.8 52 22 52 C 25.2 52 28 54.5 28 58 V 70 H 72 V 58 C 72 54.5 74.8 52 78 52 C 81.2 52 84 54.5 84 58 V 74 C 84 80.5 79.5 84 73 84 H 27 C 20.5 84 16 80.5 16 74 Z';
+      const arr = c3dVertArrowPath(50, 14, 62, 7.2, 19.5, 21, -1);
+      return m.defs +
+        '<path d="' + tray + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<circle cx="33" cy="77" r="2.6" fill="url(#' + u + 'c)"/><circle cx="42" cy="77" r="2.6" fill="url(#' + u + 'c)"/>' +
+        '<path d="' + arr + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicFolderLoad3d', is3d: true, catName: '3D: Wczytaj z Pliku / Folder', lbl: '📂 Wczytaj Plik / Folder 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const back = 'M 15 31 C 15 25.5 19 22 24.5 22 H 39 C 43 22 45 24 47.5 27.5 L 50.5 31 H 75.5 C 81 31 85 35 85 40.5 V 73 C 85 78.5 81 82 75.5 82 H 24.5 C 19 82 15 78.5 15 73 Z';
+      const front = 'M 14 46 C 14 41.5 17.8 38.5 22.5 38.5 H 77.5 C 82.2 38.5 86 41.5 85.4 46 L 82.5 74.5 C 82 79 78.2 82 73.5 82 H 26.5 C 21.8 82 18 79 17.5 74.5 Z';
+      const arr = c3dVertArrowPath(50, 44, 74, 5.2, 13.5, 14, -1);
+      return m.defs +
+        '<path d="' + back + '" fill="url(#' + u + 'c)" stroke="url(#' + u + 'r)" stroke-width="1.5"/>' +
+        '<rect x="24" y="29" width="52" height="16" rx="5" fill="#ffffff" opacity="0.88"/>' +
+        '<path d="' + front + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7" filter="url(#' + u + 'f)"/>' +
+        '<path d="' + arr + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.2" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicCsvTable3d', is3d: true, catName: '3D: Arkusz Tabeli CSV', lbl: '📑 Plik Arkusz CSV 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<rect x="20" y="14" width="60" height="72" rx="12" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<rect x="29" y="26" width="42" height="11" rx="4.5" fill="url(#' + u + 'c)"/>' +
+        [44, 57, 70].map(y =>
+          '<rect x="29" y="' + y + '" width="19" height="8" rx="3.5" fill="url(#' + u + 'b2)" filter="url(#' + u + 'f)"/>' +
+          '<rect x="52" y="' + y + '" width="19" height="8" rx="3.5" fill="url(#' + u + 'b2)" filter="url(#' + u + 'f)"/>'
+        ).join('');
+    }
+  },
+  {
+    id: 'ceramicEnvelope3d', is3d: true, catName: '3D: Koperta Zamknięta', lbl: '✉️ Koperta / Wiadomość 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const flap = 'M 15.5 29.5 C 15.5 26.5 18.2 25 21.5 25 H 78.5 C 81.8 25 84.5 26.5 84.5 29.5 L 55.2 53.5 C 52.1 56.0 47.9 56.0 44.8 53.5 Z';
+      return m.defs +
+        '<rect x="14" y="25" width="72" height="50" rx="11.5" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<path d="M 18 71 L 39 52 M 82 71 L 61 52" stroke="url(#' + u + 'h)" stroke-width="2.1" stroke-linecap="round" opacity="0.55"/>' +
+        '<path d="' + flap + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" stroke-linejoin="round" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicEnvelopeSend3d', is3d: true, catName: '3D: Koperta z Kwitem PDF', lbl: '📩 Koperta Kwit / Wyślij 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const pocket = 'M 14 42 L 50 62 L 86 42 V 73 C 86 79 81.5 83 75.5 83 H 24.5 C 18.5 83 14 79 14 73 Z';
+      return m.defs +
+        '<path d="M 14 42 L 50 20 L 86 42 V 73 C 86 79 81.5 83 75.5 83 H 24.5 C 18.5 83 14 79 14 73 Z" fill="url(#' + u + 'c)" stroke="url(#' + u + 'r)" stroke-width="1.5"/>' +
+        '<rect x="25" y="16" width="50" height="46" rx="8" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>' +
+        '<rect x="34" y="26" width="32" height="5.5" rx="2.75" fill="url(#' + u + 'c)" opacity="0.62"/>' +
+        '<rect x="34" y="36" width="22" height="5.5" rx="2.75" fill="url(#' + u + 'c)" opacity="0.52"/>' +
+        '<path d="' + pocket + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7" stroke-linejoin="round" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicRotate3d', is3d: true, catName: '3D: Strzałka Obrotu / Sync', lbl: '🔄 Strzałka Obrotu / Odśwież 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const ring = c3dArcTube(50, 52, 26.5, 22, 312, 5.8);
+      const head = roundPolyQ([{ x: 64, y: 15 }, { x: 84, y: 34 }, { x: 57, y: 39 }], 3.6);
+      return m.defs +
+        '<path d="' + ring + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7"/>' +
+        '<path d="' + head + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicUndoRotate3d', is3d: true, catName: '3D: Cofnij / Nowy Okres', lbl: '↺ Strzałka Cofnij / Reset 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const ring = c3dArcTube(50, 52, 26.5, -132, 158, 5.8);
+      const head = roundPolyQ([{ x: 36, y: 15 }, { x: 16, y: 34 }, { x: 43, y: 39 }], 3.6);
+      return m.defs +
+        '<path d="' + ring + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7"/>' +
+        '<path d="' + head + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicHistory3d', is3d: true, catName: '3D: Kopie / Historia Zegar', lbl: '🕒 Kopie / Historia Zegar 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const ring = c3dArcTube(51, 51, 29, -130, 155, 5.0);
+      const head = roundPolyQ([{ x: 35, y: 13 }, { x: 15, y: 32 }, { x: 41, y: 36 }], 3.2);
+      const hands = c3dBentBar(51, 34, 51, 51, 64, 58, 4.3, 1.6);
+      return m.defs +
+        '<path d="' + ring + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.6"/>' +
+        '<path d="' + head + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>' +
+        '<path d="' + hands + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicEditPen3d', is3d: true, catName: '3D: Wpisz Start / Edytuj', lbl: '✏️ Wpisz Start / Edytuj 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const pen = roundPolyQ([{ x: 74, y: 15 }, { x: 86, y: 27 }, { x: 52, y: 61 }, { x: 37, y: 64 }, { x: 40, y: 49 }], 3.2);
+      return m.defs +
+        '<rect x="16" y="22" width="58" height="62" rx="13" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<rect x="25" y="31" width="40" height="44" rx="7.5" fill="url(#' + u + 'c)" opacity="0.52"/>' +
+        '<path d="' + pen + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicGauge3d', is3d: true, catName: '3D: Odczytaj Liczniki', lbl: '⏲️ Odczytaj Liczniki 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const arch = c3dArcTube(50, 58, 30, 165, 375, 5.8);
+      const needle = roundPolyQ([{ x: 46, y: 56 }, { x: 67, y: 33 }, { x: 54, y: 62 }], 2.8);
+      return m.defs +
+        '<path d="' + arch + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7"/>' +
+        '<path d="' + needle + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4" filter="url(#' + u + 'f)"/>' +
+        '<circle cx="50" cy="58" r="8.8" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicCheck3d', is3d: true, catName: '3D: Gotowe / Rozliczone', lbl: '✅ Gotowe / Rozliczone 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const tick = c3dBentBar(31, 51, 44, 64, 70, 36, 6.0, 2.2);
+      return m.defs +
+        '<circle cx="50" cy="50" r="38" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.9"/>' +
+        '<circle cx="50" cy="50" r="28" fill="url(#' + u + 'c)" stroke="url(#' + u + 'h)" stroke-width="1.8"/>' +
+        '<path d="' + tick + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicPlusCircle3d', is3d: true, catName: '3D: Dodaj Automat (+)', lbl: '➕ Dodaj Automat (+ w Kole) 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const pls = 'M 44.5 31 A 5.5 5.5 0 0 1 55.5 31 V 44.5 H 69 A 5.5 5.5 0 0 1 69 55.5 H 55.5 V 69 A 5.5 5.5 0 0 1 44.5 69 V 55.5 H 31 A 5.5 5.5 0 0 1 31 44.5 H 44.5 Z';
+      return m.defs +
+        '<circle cx="50" cy="50" r="38" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.9"/>' +
+        '<circle cx="50" cy="50" r="28" fill="url(#' + u + 'c)" stroke="url(#' + u + 'h)" stroke-width="1.8"/>' +
+        '<path d="' + pls + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicChart3d', is3d: true, catName: '3D: Rozlicz / Podsumowanie', lbl: '📊 Rozlicz / Podsumowanie 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<rect x="16" y="75" width="68" height="10" rx="5" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.5"/>' +
+        '<rect x="21" y="45" width="14" height="27" rx="6.5" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>' +
+        '<rect x="43" y="20" width="14" height="52" rx="6.5" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>' +
+        '<rect x="65" y="32" width="14" height="40" rx="6.5" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicWrench3d', is3d: true, catName: '3D: Zarządzaj (Klucz)', lbl: '🔧 Zarządzaj / Serwis 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const wr = 'M 63 14 C 52 14 44 22.5 45.2 33.2 L 18.5 59.8 C 13.8 64.5 13.8 72.2 18.5 76.9 L 23.1 81.5 C 27.8 86.2 35.5 86.2 40.2 81.5 L 66.8 54.8 C 77.5 56 86 48 86 37 C 86 33.5 85 30.2 83.2 27.5 L 72.5 38.2 L 61.8 38.2 L 61.8 27.5 L 72.5 16.8 C 69.8 15 66.5 14 63 14 Z';
+      return m.defs +
+        '<path d="' + wr + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<circle cx="28.5" cy="71.5" r="4.8" fill="url(#' + u + 'c)" stroke="url(#' + u + 'h)" stroke-width="1.4"/>';
+    }
+  },
+  {
+    id: 'ceramicGift3d', is3d: true, catName: '3D: Nagrody i Serwis', lbl: '🎁 Nagrody i Serwis 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const bowL = c3dArcTube(39, 24, 8.5, 110, 355, 3.3);
+      const bowR = c3dArcTube(61, 24, 8.5, 185, 430, 3.3);
+      return m.defs +
+        '<path d="' + bowL + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.3"/>' +
+        '<path d="' + bowR + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.3"/>' +
+        '<rect x="20" y="44" width="60" height="40" rx="9" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.7"/>' +
+        '<rect x="16" y="31" width="68" height="14" rx="6" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>' +
+        '<rect x="44.5" y="31" width="11" height="53" rx="3.5" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.3" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicPin3d', is3d: true, catName: '3D: Punkt / Lokalizacja', lbl: '📍 Punkt / Mapa 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const pin = 'M 50 13 C 34 13 22 25 22 40.5 C 22 58.5 43.5 79.5 47.2 83.2 C 48.8 84.8 51.2 84.8 52.8 83.2 C 56.5 79.5 78 58.5 78 40.5 C 78 25 66 13 50 13 Z';
+      return m.defs +
+        '<path d="' + pin + '" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<circle cx="50" cy="40" r="11.5" fill="url(#' + u + 'c)" stroke="url(#' + u + 'h)" stroke-width="2.0"/>';
+    }
+  },
+  {
+    id: 'ceramicCash3d', is3d: true, catName: '3D: Banknoty / Gotówka', lbl: '💵 Banknoty / Gotówka 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<rect x="14" y="26" width="72" height="48" rx="11" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<rect x="22" y="34" width="56" height="32" rx="7" fill="url(#' + u + 'c)" opacity="0.52"/>' +
+        '<circle cx="50" cy="50" r="11.5" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.5" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicCardNayax3d', is3d: true, catName: '3D: Karta Płatnicza / Nayax', lbl: '💳 Karta / Terminal Nayax 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<rect x="14" y="25" width="72" height="50" rx="11" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/>' +
+        '<rect x="15.5" y="35" width="69" height="10" fill="url(#' + u + 'c)" opacity="0.72"/>' +
+        '<rect x="23" y="53" width="16" height="12" rx="3.5" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.3" filter="url(#' + u + 'f)"/>' +
+        '<rect x="46" y="57" width="26" height="6" rx="3" fill="url(#' + u + 'b2)" opacity="0.85"/>';
+    }
+  },
+  {
+    id: 'ceramicShare3d', is3d: true, catName: '3D: Udostępnij Kwit PDF', lbl: '🔗 Udostępnij / Wyślij PDF 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      return m.defs +
+        '<line x1="31" y1="50" x2="66" y2="29" stroke="url(#' + u + 'b)" stroke-width="8.5" stroke-linecap="round"/>' +
+        '<line x1="31" y1="50" x2="66" y2="71" stroke="url(#' + u + 'b)" stroke-width="8.5" stroke-linecap="round"/>' +
+        '<circle cx="28" cy="50" r="12.5" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>' +
+        '<circle cx="68" cy="28" r="12.5" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>' +
+        '<circle cx="68" cy="72" r="12.5" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.6" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicSparkle3d', is3d: true, catName: '3D: Motyw / Gwiazdki', lbl: '✨ Motyw / Gwiazdki 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const st1 = 'M 44 18 Q 46.5 41.5 70 44 Q 46.5 46.5 44 70 Q 41.5 46.5 18 44 Q 41.5 41.5 44 18 Z';
+      const st2 = 'M 74 56 Q 75.5 68.5 88 70 Q 75.5 71.5 74 84 Q 72.5 71.5 60 70 Q 72.5 68.5 74 56 Z';
+      return m.defs +
+        '<path d="' + st1 + '" fill="url(#' + u + 's)" stroke="url(#' + u + 'r)" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="' + st2 + '" fill="url(#' + u + 'b2)" stroke="url(#' + u + 'r)" stroke-width="1.4" stroke-linejoin="round" filter="url(#' + u + 'f)"/>';
+    }
+  },
+  {
+    id: 'ceramicArrowRight3d', is3d: true, catName: '3D: Strzałka w Prawo / Pasek', lbl: '➡️ Strzałka w Prawo / Dalej 3D', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      const m = makeCeramic3dMaterial(c1, c2), u = m.u;
+      const arr = c3dVertArrowPath(50, 16, 84, 7.6, 21, 24, 1);
+      return m.defs +
+        '<g transform="rotate(-90 50 50)"><path d="' + arr + '" fill="url(#' + u + 'b)" stroke="url(#' + u + 'r)" stroke-width="1.8"/></g>';
+    }
+  }
+];
+
+const VECTOR_PICTOGRAMS_20 = CERAMIC_3D_ICONS_32.concat([
   { id: 'clock',    lbl: '⏰ Budzik',      vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="35" r="21" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5"/><circle cx="32" cy="35" r="15.5" fill="#fffdf9" stroke="'+c2+'" stroke-width="2"/><path d="M13 18 C9 13 14 7 20 11 L24 15 Z M51 18 C55 13 50 7 44 11 L40 15 Z" fill="'+c2+'" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round"/><path d="M32 25 V35 L39 40" fill="none" stroke="#1e1b2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 53 L16 58 M43 53 L48 58" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round"/>' },
   { id: 'wheel',    lbl: '🎡 Spin Win',    vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="30" r="22" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5"/><path d="M32 8 A22 22 0 0 1 51 19 L32 30 Z" fill="'+c2+'"/><path d="M51 41 A22 22 0 0 1 32 52 L32 30 Z" fill="#fde047"/><path d="M13 41 A22 22 0 0 1 13 19 L32 30 Z" fill="#6ee7b7"/><circle cx="32" cy="30" r="22" fill="none" stroke="#1e1b2e" stroke-width="3.4"/><circle cx="32" cy="30" r="5.5" fill="#ffffff" stroke="#1e1b2e" stroke-width="3"/><path d="M22 57 H42 M27 50 L24 57 M37 50 L40 57" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round"/>' },
   { id: 'star',     lbl: '⭐ Lucky Star',  vb: '0 0 64 64', svg: (c1, c2) => '<path d="M32 7 L39.8 22.8 L57.2 25.3 L44.6 37.6 L47.6 55 L32 46.8 L16.4 55 L19.4 37.6 L6.8 25.3 L24.2 22.8 Z" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 22 Q32 16 37 22" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>' },
@@ -2663,8 +3106,8 @@ const VECTOR_PICTOGRAMS_20 = [
   { id: 'speaker',     lbl: '🔊 Dźwięk',         vb: '0 0 64 64', svg: (c1, c2) => '<path d="M14 26 H23 L35 16 V48 L23 38 H14 Z" fill="'+c1+'" stroke="'+c1+'" stroke-width="3" stroke-linejoin="round"/><path d="M42 23 A13 13 0 0 1 42 41 M48 17 A21 21 0 0 1 48 47" fill="none" stroke="'+c2+'" stroke-width="4.2" stroke-linecap="round"/>' },
   { id: 'gear',        lbl: '⚙ Ustawienia',      vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="32" r="10" fill="none" stroke="'+c1+'" stroke-width="4.8"/><circle cx="32" cy="32" r="18" fill="none" stroke="'+c2+'" stroke-width="5.5" stroke-dasharray="6 7.5" stroke-linecap="round"/>' },
   { id: 'chevronDown', lbl: '▾ Strzałka Punktu', vb: '0 0 64 64', svg: (c1, c2) => '<path d="M15 24 L32 41 L49 24" fill="none" stroke="'+c1+'" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>' },
-  { id: 'arrowRight',  lbl: '➔ Strzałka Paska',  vb: '0 0 64 64', svg: (c1, c2) => '<path d="M12 24 H34 V14 L54 32 L34 50 V40 H12 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="3.6" stroke-linejoin="round"/>' }
-];
+  { id: 'arrowRight',  lbl: '➔ Strzałka Paska (2D)',  vb: '0 0 64 64', svg: (c1, c2) => '<path d="M12 24 H34 V14 L54 32 L34 50 V40 H12 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="3.6" stroke-linejoin="round"/>' }
+]);
 
 let SWEEP_T0 = performance.now();
 
@@ -3061,7 +3504,7 @@ function makeCandyQuickRecolorBar(titleTxt) {
     });
     onSync(() => {
       const act = Boolean(st.glassTile && st.glassTile.on && (st.glassTile.hex || '').toLowerCase() === qc.hex.toLowerCase());
-      b.style.borderColor = act ? '#38bdf8' : '#1b283d';
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
       b.style.background = act ? 'rgba(56,189,248,0.22)' : '#0e1626';
     });
     row.appendChild(b);
@@ -4283,7 +4726,9 @@ function applyGlassPresetHelper(s, modelId, hex1, hex2, w, h, r, showLed) {
     tintPct: isLiq ? 32 : (isNui ? 84 : 100),
     rimThickPct: 105,
     lensOverPct: isSg ? 62 : 44,
-    causticCornerPct: isSg ? 108 : 88,
+    causticCornerPct: isSg ? 108 : 84,
+    causticTintMode: isSg ? 'warmAmber' : 'neutralGrey',
+    causticHex: '#e2e8f0',
     socketShadowOn: true,
     auraOn: isNui,
     neonRimsOn: isNui,
@@ -6602,6 +7047,8 @@ tintPct: 100,
 rimThickPct: 100,
 lensOverPct: 45,
 causticCornerPct: 85,
+causticTintMode: 'neutralGrey',
+causticHex: '#e2e8f0',
 socketShadowOn: true,
 socketShadowOp: 52,
 socketShadowBlur: 12,
@@ -10762,6 +11209,8 @@ if (isGlassOn) {
     const effTop = mix(cNeuTop, mix(gc1, '#ffffff', 0.44), tintGK);
     const effMid = mix(cNeuMid, gc1, tintGK);
     const effBot = mix(cNeuBot, gc2, tintGK);
+    const ctm = GT.causticTintMode || (isSoftgel ? 'warmAmber' : 'neutralGrey');
+    const caustCol = ctm === 'warmAmber' ? '#fff3db' : (ctm === 'autoGlass' ? mix(effTop, '#ffffff', 0.36) : (ctm === 'custom' ? (GT.causticHex || '#e2e8f0') : '#e2e8f0'));
     const fWallBlur = id('flq-wb');
     defs.push('<filter id="' + fWallBlur + '" filterUnits="userSpaceOnUse" x="' + f2(gx - 55) + '" y="' + f2(gy - 55) + '" width="' + f2(gw + 110) + '" height="' + f2(gh + 110) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(clamp(minDim * 0.038 * rimThK, 4, 22)) + '"/></filter>');
 
@@ -10797,7 +11246,7 @@ if (isGlassOn) {
           '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.76 * glossGK, 0, 1)) + '"/>' +
           '<stop offset="44%" stop-color="' + mix(effTop, '#ffffff', 0.56) + '" stop-opacity="' + f2(clamp(0.30 * depthGK, 0, 0.8)) + '"/>' +
           '<stop offset="82%" stop-color="' + mix(effBot, '#261e3a', 0.24) + '" stop-opacity="' + f2(clamp(0.36 * depthGK, 0, 0.86)) + '"/>' +
-          '<stop offset="100%" stop-color="#fff4e0" stop-opacity="' + f2(clamp(0.65 * caustK, 0, 0.96)) + '"/></linearGradient>'
+          '<stop offset="100%" stop-color="' + caustCol + '" stop-opacity="' + f2(clamp(0.65 * caustK, 0, 0.96)) + '"/></linearGradient>'
       );
       const insWall = clamp(minDim * 0.036 * rimThK, 5, 24);
       const dWallIn = isFullGlass ? boxOutlinePath(W, H, R, insWall, isChamfer, SH) : gPath;
@@ -10838,7 +11287,7 @@ if (isGlassOn) {
         '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.92 * glossGK, 0, 1)) + '"/>' +
         '<stop offset="45%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.30 * glossGK, 0, 0.75)) + '"/>' +
         '<stop offset="82%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.24 * glossGK, 0, 0.7)) + '"/>' +
-        '<stop offset="100%" stop-color="#fff6e5" stop-opacity="' + f2(clamp(0.84 * caustK, 0, 1)) + '"/></linearGradient>'
+        '<stop offset="100%" stop-color="' + mix(caustCol, '#ffffff', 0.36) + '" stop-opacity="' + f2(clamp(0.84 * caustK, 0, 1)) + '"/></linearGradient>'
     );
 
     let neonRimsXml = '';
@@ -10893,7 +11342,7 @@ if (isGlassOn) {
             : ('<path fill="#ffffff" fill-opacity="' + f2(clamp(0.46 * glossGK, 0, 0.9)) + '" filter="url(#' + fSoftGlId + ')" d="' + winCresD + '"/>' +
                '<path fill="#ffffff" fill-opacity="' + f2(clamp(0.92 * glossGK, 0, 1)) + '" d="' + winCresD + '"/>' +
                '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.34 * glossGK, 0, 0.82)) + '" stroke-width="1.35" d="' + dInCrisp + '"/>' +
-               (caustK > 0.02 ? ('<path fill="none" stroke="#fff3db" stroke-opacity="' + f2(clamp(0.68 * caustK, 0, 1)) + '" stroke-width="' + f2(clamp(minDim * 0.024, 3.5, 11)) + '" stroke-linecap="round" filter="url(#' + fSoftGlId + ')" d="' + brArcD + '"/>' +
+               (caustK > 0.02 ? ('<path fill="none" stroke="' + caustCol + '" stroke-opacity="' + f2(clamp(0.68 * caustK, 0, 1)) + '" stroke-width="' + f2(clamp(minDim * 0.024, 3.5, 11)) + '" stroke-linecap="round" filter="url(#' + fSoftGlId + ')" d="' + brArcD + '"/>' +
                                  '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.84 * caustK, 0, 1)) + '" stroke-width="' + f2(clamp(minDim * 0.011, 1.8, 5)) + '" stroke-linecap="round" d="' + brArcD + '"/>') : ''))
           ) +
           neonRimsXml +
@@ -12696,7 +13145,7 @@ onSync(() => {
 const h = getHex();
 if (document.activeElement !== inp && inp.value.toLowerCase() !== h.toLowerCase()) inp.value = h;
 const act = isActiveFn ? isActiveFn() : false;
-lab.style.borderColor = act ? '#34d399' : '#1b2636';
+lab.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
 });
 return lab;
 }
@@ -13575,9 +14024,9 @@ function makeWallpaperTestBar() {
     onSync(() => {
       const cur = (!st.stageBg || st.stageBg.mode === 'stage') ? ui.bg : st.stageBg.mode;
       const act = cur === wp.id;
-      b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
       b.style.background = act ? 'rgba(56,189,248,0.24)' : '#0d1420';
-      b.style.color = act ? '#f0f9ff' : '#cbd5e1';
+      b.style.color = act ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
     });
     row.appendChild(b);
   });
@@ -13800,13 +14249,13 @@ const uCnt = ledUndoStack.length + (ledPendingSnapStr ? 1 : 0);
 const rCnt = ledRedoStack.length;
 bLedUndo.textContent = uCnt > 0 ? ('↩ Cofnij (' + uCnt + ')') : '↩ Cofnij';
 bLedUndo.disabled = uCnt === 0;
-bLedUndo.style.background = uCnt > 0 ? 'rgba(16, 185, 120, 0.24)' : '#0d131c';
-bLedUndo.style.borderColor = uCnt > 0 ? '#34d399' : '#1e293b';
+bLedUndo.style.background = uCnt > 0 ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+bLedUndo.style.borderColor = uCnt > 0 ? 'var(--v58-border-hi)' : 'var(--v58-border)';
 bLedUndo.style.color = uCnt > 0 ? '#ecfdf5' : '#475569';
 bLedRedo.textContent = rCnt > 0 ? ('↪ Ponów (' + rCnt + ')') : '↪ Ponów';
 bLedRedo.disabled = rCnt === 0;
-bLedRedo.style.background = rCnt > 0 ? 'rgba(56, 189, 248, 0.20)' : '#0d131c';
-bLedRedo.style.borderColor = rCnt > 0 ? '#38bdf8' : '#1e293b';
+bLedRedo.style.background = rCnt > 0 ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+bLedRedo.style.borderColor = rCnt > 0 ? 'var(--v58-border-hi)' : 'var(--v58-border)';
 bLedRedo.style.color = rCnt > 0 ? '#e0f2fe' : '#475569';
 });
 ledHistLeft.append(bLedUndo, bLedRedo);
@@ -13843,8 +14292,8 @@ syncUI(); schedulePreview();
 });
 onSync(() => {
 const act = st.led.hex.toLowerCase() === sw.hex.toLowerCase();
-b.style.borderColor = act ? '#34d399' : '#1b2636';
-b.style.background = act ? '#132723' : '#0d131c';
+b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
 });
 swGrid.appendChild(b);
 });
@@ -13949,8 +14398,8 @@ syncUI(); schedulePreview();
 });
 onSync(() => {
 const isAct = !st.ring360 && st.activeSide === sk;
-sb.style.borderColor = isAct ? '#34d399' : '#1e293b';
-sb.style.background = isAct ? 'rgba(16,185,120,0.24)' : '#0d131c';
+sb.style.borderColor = isAct ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+sb.style.background = isAct ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
 sb.style.color = isAct ? '#ecfdf5' : (st.sides[sk].on ? '#cbd5e1' : '#64748b');
 });
 spSideBtns.appendChild(sb);
@@ -14371,9 +14820,9 @@ syncUI(); schedulePreview();
 onSync(() => {
 const u = Boolean(st.sides[sk].useHex);
 bMode.textContent = u ? 'Własny' : 'Sync';
-bMode.style.borderColor = u ? '#34d399' : '#243247';
-bMode.style.background = u ? 'rgba(16,185,120,0.22)' : '#121926';
-bMode.style.color = u ? '#ecfdf5' : '#94a3b8';
+bMode.style.borderColor = u ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+bMode.style.background = u ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+bMode.style.color = u ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
 });
 topLine.appendChild(bMode);
 colBox.appendChild(topLine);
@@ -15206,8 +15655,8 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     });
     onSync(() => {
       const act = GT.on && (GT.model || 'sparkleWave') === gm.id;
-      b.style.borderColor = act ? '#34d399' : '#1b2636';
-      b.style.background = act ? '#132723' : '#0b1018';
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
     });
     mGrid.appendChild(b);
   });
@@ -15295,8 +15744,8 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     });
     onSync(() => {
       const act = GT.on && GT.colorMode !== 'syncLed' && (GT.hex || '').toLowerCase() === ms.hex.toLowerCase() && GT.model === ms.model;
-      b.style.borderColor = act ? '#34d399' : '#1b2636';
-      b.style.background = act ? '#132723' : '#0d131c';
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
     });
     matSwGrid.appendChild(b);
   });
@@ -15412,8 +15861,8 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     });
     onSync(() => {
       const act = GT.on && GT.colorMode !== 'syncLed' && (GT.hex || '').toLowerCase() === sw.hex.toLowerCase();
-      b.style.borderColor = act ? '#34d399' : '#1b2636';
-      b.style.background = act ? '#132723' : '#0d131c';
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
     });
     swGrid.appendChild(b);
   });
@@ -15500,9 +15949,27 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     makeSlider({ label: 'Delikatny Zafarb Kolorem (0% Czysty Lód ↔ 100% Barwa)', min: 0, max: 100, step: 2, hi: true, get: () => num(GT.tintPct, 100), set: v => { ensureGlass(); if (!['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model)) GT.model = 'liquidCrystal'; GT.tintPct = v; }, unit: '%' }),
     makeSlider({ label: 'Grubość Szklanej Ścianki / Rantu 3D', min: 35, max: 190, step: 5, get: () => num(GT.rimThickPct, 100), set: v => { ensureGlass(); GT.rimThickPct = v; }, unit: '%' }),
     makeSlider({ label: 'Przenikanie Wierzchniej Soczewki nad PNG', min: 0, max: 140, step: 4, get: () => num(GT.lensOverPct, 45), set: v => { ensureGlass(); GT.lensOverPct = v; }, unit: '%' }),
-    makeSlider({ label: 'Ciepły Odblask Refrakcji w Prawym Dolnym Rogu', min: 0, max: 170, step: 5, get: () => num(GT.causticCornerPct, 85), set: v => { ensureGlass(); GT.causticCornerPct = v; }, unit: '%' })
+    makeSlider({ label: 'Dolny Odblask Refrakcji w Rogu Szkła', min: 0, max: 170, step: 5, get: () => num(GT.causticCornerPct, 85), set: v => { ensureGlass(); GT.causticCornerPct = v; }, unit: '%' })
   );
   liqCard.appendChild(liqSliders);
+
+  const caustRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-0.5');
+  caustRow.appendChild(el('span', 'text-[10.5px] font-extrabold text-slate-200 mr-1', '💎 Barwa Refleksów Szkła:'));
+  [
+    { id: 'neutralGrey', lbl: '⚪ Neutralny Szary (Bez Żółci)' },
+    { id: 'autoGlass',   lbl: '🫧 Pod Kolor Szkła' },
+    { id: 'warmAmber',   lbl: '🍯 Ciepły Złoty' }
+  ].forEach(cm => {
+    const b = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]', esc(cm.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => { ensureGlass(); GT.causticTintMode = cm.id; syncUI(); schedulePreview(); });
+    onSync(() => b.classList.toggle('on', (GT.causticTintMode || 'neutralGrey') === cm.id));
+    caustRow.appendChild(b);
+  });
+  caustRow.appendChild(makeColorChip('Własny Refleks', () => GT.causticHex || '#e2e8f0', hx => {
+    ensureGlass(); GT.causticTintMode = 'custom'; GT.causticHex = hx;
+  }, () => GT.causticTintMode === 'custom'));
+  liqCard.appendChild(caustRow);
 
   // Gniazdo pod wyrenderowane elementy PNG użytkownika + 2 bryły testowe 3D
   const sockBox = el('div', 'subcard p-2 space-y-2 border border-emerald-400/45 bg-[#0b1720]');
@@ -16249,8 +16716,8 @@ syncUI(); schedulePreview();
 });
 onSync(() => {
 const act = !st.steel.customUri && st.steel.texId === tx.id;
-b.style.borderColor = act ? '#34d399' : '#1b2636';
-b.style.background = act ? '#132723' : '#0b1018';
+b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
 });
 texGrid.appendChild(b);
 });
@@ -16497,9 +16964,9 @@ pb.type = 'button';
 pb.addEventListener('click', () => { ensureMaster(); bm[ar.k] = opt[0]; syncUI(); schedulePreview(); });
 onSync(() => {
 const act = (bm[ar.k] || 'sync') === opt[0];
-pb.style.borderColor = act ? '#34d399' : '#1e293b';
-pb.style.background = act ? 'rgba(16,185,120,0.22)' : '#0d131c';
-pb.style.color = act ? '#ecfdf5' : '#94a3b8';
+pb.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+pb.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+pb.style.color = act ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
 });
 pills.appendChild(pb);
 });
@@ -16519,8 +16986,8 @@ b.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(bs.nam
 b.addEventListener('click', () => { ensureMaster(); bm.styleId = bs.id; bm.presetId = 'custom'; syncUI(); schedulePreview(); });
 onSync(() => {
 const act = bm.masterOn && (bm.styleId || 'satinSheen4k') === bs.id;
-b.style.borderColor = act ? '#34d399' : '#1b2636';
-b.style.background = act ? '#132723' : '#0b1018';
+b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
 });
 stGrid.appendChild(b);
 });
@@ -17010,8 +17477,8 @@ syncUI(); schedulePreview();
 });
 onSync(() => {
 const act = st.frame.outerTexOn && st.frame.outerTexSource !== 'syncPlate' && !st.frame.outerTexCustomUri && (st.frame.outerTexId || 'cncStudio7') === tx.id;
-b.style.borderColor = act ? '#38bdf8' : '#1b2636';
-b.style.background = act ? '#102436' : '#0b1018';
+b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
 });
 otTexGrid.appendChild(b);
 });
@@ -17948,9 +18415,81 @@ host.appendChild(makeAccordion('t5_spicto', '🕒 0. Piktogram w PNG / Wektor �
   });
   body.appendChild(layGrid);
 
-  body.appendChild(el('div', 'text-[11px] font-bold text-sky-300', '🎯 Lub kliknij gotowy piktogram testowy (20 ikon Lucky Cash):'));
+  const c3dBox = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/55 bg-[#0a1520]');
+  const c3dHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+  c3dHead.appendChild(el('span', 'text-xs font-extrabold text-emerald-300', '🧊 Pakiet 32 Wypukłych Ikon Statusowych 3D (Biała Ceramika + Szare Refleksy + Pełne Barwienie):'));
+  const bWrapWhiteGlass = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-gradient-to-r from-[#f8fafc] to-[#cbd5e1] text-[#090d16] cursor-pointer shadow', '🫧 Osadź w Białym Szkle 3D (Szary Refleks)');
+  bWrapWhiteGlass.type = 'button';
+  bWrapWhiteGlass.addEventListener('click', () => {
+    ensurePic();
+    PC.soloCleanBg = false;
+    PC.layout = 'free'; PC.ox = 0; PC.oy = 0;
+    if (num(PC.scalePct, 58) < 56 || num(PC.scalePct, 58) > 76) PC.scalePct = 62;
+    applyGlassPresetHelper(st, 'liquidCrystal', '#eef1f6', '#9ca3b0', 380, 380, 92, false);
+    Object.assign(st.glassTile, { alphaPct: 24, tintPct: 12, rimThickPct: 106, lensOverPct: 40, causticCornerPct: 84, causticTintMode: 'neutralGrey', socketShadowOn: true, socketShadowOp: 50 });
+    st.typo.on = false;
+    syncUI(); schedulePreview();
+    toast('🫧 Osadzono bryłę 3D w czystym białym szkle z neutralnymi szarymi refleksami!');
+  });
+  c3dHead.appendChild(bWrapWhiteGlass);
+  c3dBox.appendChild(c3dHead);
+
+  // Barwnik Brył 3D (8 gotowych odcieni + własny kolor)
+  const c3dTintRow = el('div', 'flex flex-wrap items-center gap-1');
+  c3dTintRow.appendChild(el('span', 'text-[10.5px] font-bold text-sky-200 mr-1', '🎨 Barw Bryłę 3D:'));
+  [
+    { lbl: '⚪ Biała + Szary', c1: '#ffffff', c2: '#9ca3b0' },
+    { lbl: '🧊 Srebro Tytan',  c1: '#e2e8f0', c2: '#64748b' },
+    { lbl: '💎 Błękit 3D',     c1: '#bae6fd', c2: '#0284c7' },
+    { lbl: '🌿 Mięta 3D',      c1: '#a7f3d0', c2: '#059669' },
+    { lbl: '💜 Lawenda 3D',    c1: '#ddd6fe', c2: '#7c3aed' },
+    { lbl: '🌸 Róż 3D',        c1: '#fbcfe8', c2: '#db2777' },
+    { lbl: '👑 Złoto 3D',      c1: '#fef08a', c2: '#ca8a04' },
+    { lbl: '🌑 Grafit 3D',     c1: '#475569', c2: '#0f172a' }
+  ].forEach(tn => {
+    const b = el('button', 'px-2 py-1 rounded-lg text-[10px] font-extrabold border cursor-pointer transition-all', esc(tn.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      ensurePic(); PC.mode = 'preset'; PC.twoTone = true; PC.color = tn.c1; PC.color2 = tn.c2;
+      syncUI(); schedulePreview();
+    });
+    onSync(() => {
+      const act = (PC.color || '#ffffff').toLowerCase() === tn.c1.toLowerCase() && (PC.color2 || '#9ca3b0').toLowerCase() === tn.c2.toLowerCase();
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+      b.style.color = act ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
+    });
+    c3dTintRow.appendChild(b);
+  });
+  c3dBox.appendChild(c3dTintRow);
+
+  const c3dGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
+  CERAMIC_3D_ICONS_32.forEach(vp => {
+    const b = el('button', 'p-1.5 rounded-xl border text-left flex items-center gap-2 cursor-pointer transition-all');
+    b.type = 'button';
+    const icoBox = el('span', 'w-8 h-8 rounded-lg bg-[#141d2b] border border-white/15 flex items-center justify-center p-1 shrink-0');
+    icoBox.innerHTML = '<svg viewBox="' + vp.vb + '" class="w-full h-full">' + vp.svg('#ffffff', '#9ca3b0') + '</svg>';
+    const lblSp = el('span', 'text-[10.5px] font-bold text-slate-100 leading-tight truncate', esc(vp.catName.replace(/^3D:\s*/, '')));
+    b.append(icoBox, lblSp);
+    b.addEventListener('click', () => {
+      ensurePic();
+      PC.mode = 'preset';
+      PC.presetId = vp.id;
+      syncUI(); schedulePreview();
+    });
+    onSync(() => {
+      const act = PC.on && PC.mode === 'preset' && PC.presetId === vp.id;
+      b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+    });
+    c3dGrid.appendChild(b);
+  });
+  c3dBox.appendChild(c3dGrid);
+  body.appendChild(c3dBox);
+
+  body.appendChild(el('div', 'text-[11px] font-bold text-slate-400 pt-1', '🎯 Klasyczne płaskie piktogramy 2D (automaty i pomocnicze):'));
   const vecGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
-  VECTOR_PICTOGRAMS_20.forEach(vp => {
+  VECTOR_PICTOGRAMS_20.filter(x => !x.is3d).forEach(vp => {
     const b = el('button', 'pill-btn !py-1.5 !px-2 !text-[10.5px] !text-left truncate', esc(vp.lbl));
     b.type = 'button';
     b.addEventListener('click', () => {
@@ -18170,9 +18709,9 @@ if (layerEyeId) {
   onSync(() => {
     const vis = isLayerPresentOnTile(layerEyeId);
     eb.textContent = vis ? '👁 WŁ' : '🙈 Ukryty';
-    eb.style.borderColor = vis ? '#34d399' : '#334155';
-    eb.style.background = vis ? 'rgba(16,185,120,0.22)' : '#0d131c';
-    eb.style.color = vis ? '#ecfdf5' : '#94a3b8';
+    eb.style.borderColor = vis ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+    eb.style.background = vis ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+    eb.style.color = vis ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
   });
   topL.appendChild(eb);
 }
@@ -18393,8 +18932,8 @@ const balStyleBtns = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
   });
   onSync(() => {
     const act = st.typo.on && st.typo.style === bs.id;
-    b.style.borderColor = act ? '#34d399' : '#1b2636';
-    b.style.background = act ? '#132723' : '#0b1018';
+    b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+    b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
   });
   balStyleBtns.appendChild(b);
 });
@@ -18424,7 +18963,7 @@ BALLOON_QUICK_FONTS_9.forEach(bf => {
   });
   onSync(() => {
     const act = st.typo.fontId === bf.id;
-    b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+    b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
     b.style.background = act ? 'rgba(56,189,248,0.22)' : '#0d131c';
     b.style.color = act ? '#ffffff' : '#cbd5e1';
   });
@@ -19022,7 +19561,7 @@ bfxShadToggles.appendChild(makeCheckTile(
   });
   onSync(() => {
     const act = st.typo.fxShadowOn && (st.typo.fxShadowHex || '#000000').toLowerCase() === sc.hex.toLowerCase();
-    b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+    b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
     b.style.background = act ? 'rgba(56,189,248,0.20)' : '#0e1522';
     b.style.color = act ? '#ffffff' : '#cbd5e1';
   });
@@ -19762,7 +20301,7 @@ SN_QUICK_FONTS_12.forEach(qf => {
   });
   onSync(() => {
     const act = (st.typo.fontId2 || 'sync') === qf.id;
-    b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+    b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
     b.style.background = act ? 'rgba(56,189,248,0.24)' : '#0d131c';
     b.style.color = act ? '#ffffff' : '#cbd5e1';
   });
@@ -20544,13 +21083,13 @@ function togglePbAutoTest() {
 
 const V56_LIQUID_TEMPLATES_8 = [
   {
-    id: 'v56_gear_crystal', name: '1. Kryształowe Szkło 3D: Ceramiczna Zębatka (Przezroczyste)',
-    sub: '380×380 R92 • Przezroczystość 22% (przejmuje kolor każdej tapety!) + Zębatka 3D',
+    id: 'v56_gear_crystal', name: '1. Biało-Szare Szkło 3D: Ceramiczna Zębatka (Neutralne Szare Refleksy)',
+    sub: '380×380 R92 • Czysta biała baza + szare refleksy bez żółci + Zębatka 3D',
     bgHint: 'dark',
     apply: s => {
-      applyGlassPresetHelper(s, 'liquidCrystal', '#dce5f5', '#9aa8c2', 380, 380, 92, false);
-      Object.assign(s.glassTile, { alphaPct: 22, tintPct: 20, rimThickPct: 106, lensOverPct: 42, causticCornerPct: 88, socketShadowOn: true, socketShadowOp: 52, socketShadowBlur: 13, socketShadowY: 9, auraOn: false, neonRimsOn: false, cornerBadgeOn: false });
-      Object.assign(s.pictogram, { on: true, soloCleanBg: false, mode: 'preset', presetId: 'ceramicGear3d', color: '#ffffff', color2: '#b4bfd6', layout: 'free', scalePct: 62, ox: 0, oy: 0, shadowOn: false });
+      applyGlassPresetHelper(s, 'liquidCrystal', '#eef1f6', '#9ca3b0', 380, 380, 92, false);
+      Object.assign(s.glassTile, { alphaPct: 24, tintPct: 12, rimThickPct: 106, lensOverPct: 40, causticCornerPct: 84, causticTintMode: 'neutralGrey', causticHex: '#e2e8f0', socketShadowOn: true, socketShadowOp: 50, socketShadowBlur: 13, socketShadowY: 9, auraOn: false, neonRimsOn: false, cornerBadgeOn: false });
+      Object.assign(s.pictogram, { on: true, soloCleanBg: false, mode: 'preset', presetId: 'ceramicGear3d', color: '#ffffff', color2: '#9ca3b0', layout: 'free', scalePct: 62, ox: 0, oy: 0, shadowOn: false });
       s.typo.on = false;
     }
   },
@@ -20560,7 +21099,7 @@ const V56_LIQUID_TEMPLATES_8 = [
     bgHint: 'honey',
     apply: s => {
       V56_LIQUID_TEMPLATES_8[0].apply(s);
-      Object.assign(s.glassTile, { hex: '#ebd09a', hex2: '#c9a368', alphaPct: 48, tintPct: 72, causticCornerPct: 108 });
+      Object.assign(s.glassTile, { hex: '#ebd09a', hex2: '#c9a368', alphaPct: 48, tintPct: 72, causticCornerPct: 108, causticTintMode: 'warmAmber' });
     }
   },
   {
@@ -20656,7 +21195,14 @@ function createV56LiquidTemplatesSection() {
       document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 3));
       buildActiveTab();
     });
-    topActs.append(bPutMyPng, bEditLiq);
+    const bOpen3dCat = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-amber-500/25 border border-amber-400/60 text-amber-100 cursor-pointer', '🧊 Katalog 32 Ikon 3D');
+    bOpen3dCat.type = 'button';
+    bOpen3dCat.addEventListener('click', () => {
+      mkProj.catFilter = 'ic3d';
+      setMainView('mockup');
+      toast('🧊 Otwarto Katalog 32 Wypukłych Ikon Statusowych 3D (możesz barwić cały zestaw naraz!)');
+    });
+    topActs.append(bOpen3dCat, bPutMyPng, bEditLiq);
     topInfo.appendChild(topActs);
     body.appendChild(topInfo);
 
@@ -20697,8 +21243,8 @@ function createV56LiquidTemplatesSection() {
       });
       onSync(() => {
         const act = st.factoryId === lt.id;
-        card.style.borderColor = act ? '#38bdf8' : '#1b2636';
-        card.style.background = act ? '#0e2034' : '#0b1018';
+        card.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+        card.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
       });
       grid.appendChild(card);
     });
@@ -21309,9 +21855,9 @@ function appendV51Tab2Sections(host) {
       b.addEventListener('click', () => { ensurePb(); PB.dotFinish = 'picto'; PB.headPictoMode = 'preset'; PB.headPictoPreset = vid; syncUI(); schedulePreview(); });
       onSync(() => {
         const act = PB.dotFinish === 'picto' && PB.headPictoMode !== 'png' && (PB.headPictoPreset || 'arrowRight') === vid;
-        b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+        b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
         b.style.background = act ? 'rgba(56,189,248,0.22)' : '#0d1420';
-        b.style.color = act ? '#e0f2fe' : '#94a3b8';
+        b.style.color = act ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
       });
       pbVecRow.appendChild(b);
     });
@@ -21400,8 +21946,8 @@ function appendV51Tab2Sections(host) {
           sw.style.background = cols.length > 1 ? ('linear-gradient(90deg,' + cols.join(',') + ')') : cols[0];
         }
         const act = (WB.ledMode || 'rgb') === pm.id;
-        b.style.borderColor = act ? '#34d399' : '#1b2636';
-        b.style.background = act ? 'rgba(16,185,120,0.22)' : '#0d131c';
+        b.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+        b.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
       });
       wtLedGrid.appendChild(b);
     });
@@ -21677,8 +22223,8 @@ return makeAccordion('t1_sg', '0A. Matowe Poduszki Soft-Matte, Frosted Glass & S
     });
     onSync(() => {
       const act = st.factoryId === gt.id;
-      card.style.borderColor = act ? '#34d399' : '#1b2636';
-      card.style.background = act ? '#132723' : '#0b1018';
+      card.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      card.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
     });
     grid.appendChild(card);
   });
@@ -21819,8 +22365,8 @@ toast('Szablon: ' + ft.name);
 });
 onSync(() => {
 const act = st.factoryId === ft.id;
-card.style.borderColor = act ? '#34d399' : '#1b2636';
-card.style.background = act ? '#132723' : '#0b1018';
+card.style.borderColor = act ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+card.style.background = act ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
 });
 grid.appendChild(card);
 });
@@ -23790,17 +24336,17 @@ function syncPcQuickDock() {
 
   const fgOn = Boolean(st.frostedGlass && st.frostedGlass.on);
   bFr.textContent = fgOn ? ('🌫 Matowa Szybka: WŁ (' + f2(st.frostedGlass.blurPx) + 'px)') : '🌫 Matowa Szybka: WYŁ';
-  bFr.style.borderColor = fgOn ? '#34d399' : 'rgba(255,255,255,0.15)';
-  bFr.style.background = fgOn ? 'rgba(16,185,120,0.22)' : '#111927';
-  bFr.style.color = fgOn ? '#ecfdf5' : '#cbd5e1';
+  bFr.style.borderColor = fgOn ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+  bFr.style.background = fgOn ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+  bFr.style.color = fgOn ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
 
   const l1Vis = isTypoLine1Visible(st);
   const l2Vis = isTypoLine2Visible(st);
   const tyOn = Boolean(st.typo && st.typo.on && (l1Vis || l2Vis));
   bTy.textContent = (l1Vis && l2Vis) ? '🔤 Napis 1 + SN: WŁ ✓' : (l1Vis ? '🔤 Tylko Napis 1 ✓' : (l2Vis ? '🔢 Tylko SN ✓' : '🔤 Napisy: WYŁ'));
-  bTy.style.borderColor = tyOn ? '#34d399' : 'rgba(255,255,255,0.15)';
-  bTy.style.background = tyOn ? 'rgba(16,185,120,0.22)' : '#111927';
-  bTy.style.color = tyOn ? '#ecfdf5' : '#cbd5e1';
+  bTy.style.borderColor = tyOn ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+  bTy.style.background = tyOn ? 'var(--v58-acc-soft)' : 'var(--v58-card-alt)';
+  bTy.style.color = tyOn ? 'var(--v58-acc-text)' : 'var(--v58-muted)';
 
   const eye1 = document.getElementById('pcd-eye-l1');
   const eye2 = document.getElementById('pcd-eye-l2');
@@ -23819,7 +24365,11 @@ function syncPcQuickDock() {
 (function initV44Ergonomics() {
   // Odczyt zapisanych preferencji widoku
   const savedMode = safeGet('sw_v44_layout_mode');
-  if (savedMode === 'pc' || savedMode === 'ios' || savedMode === 'auto') ui.layoutMode = savedMode;
+  if (window.innerWidth < 820) {
+    ui.layoutMode = 'ios';
+  } else if (savedMode === 'pc' || savedMode === 'ios' || savedMode === 'auto') {
+    ui.layoutMode = savedMode;
+  }
   const savedScale = safeGet('sw_v44_ui_scale');
   if (savedScale === 'xl' || savedScale === 'std') ui.uiScale = savedScale;
   const savedW = Number(safeGet('sw_v44_pc_stage_w'));
@@ -24014,8 +24564,86 @@ function formatShapeTag(s) {
   return Math.round(num(s.shape.w, 560)) + '×' + Math.round(num(s.shape.h, 264)) + ' • R' + f2(num(s.shape.r, 40));
 }
 
+function makeNeutralCeramicGlassIconState(pictoId, themeCfg) {
+  const th = themeCfg || {};
+  const s = createDefaultState();
+  applyGlassPresetHelper(s, 'liquidCrystal', th.glassHex || '#eef1f6', th.glassHex2 || '#9ca3b0', 380, 380, 92, false);
+  Object.assign(s.glassTile, {
+    on: !th.soloMode,
+    alphaPct: th.alphaPct !== undefined ? th.alphaPct : 24,
+    tintPct: th.tintPct !== undefined ? th.tintPct : 12,
+    rimThickPct: 106,
+    lensOverPct: 40,
+    causticCornerPct: 84,
+    causticTintMode: th.causticTintMode || 'neutralGrey',
+    causticHex: th.causticHex || '#e2e8f0',
+    socketShadowOn: true,
+    socketShadowOp: 50,
+    socketShadowBlur: 13,
+    socketShadowY: 9,
+    auraOn: Boolean(th.auraOn),
+    neonRimsOn: false,
+    cornerBadgeOn: false
+  });
+  Object.assign(s.pictogram, {
+    on: true,
+    soloCleanBg: Boolean(th.soloMode),
+    mode: 'preset',
+    presetId: pictoId,
+    color: th.iconHex || '#ffffff',
+    color2: th.iconHex2 || '#9ca3b0',
+    twoTone: true,
+    layout: 'free',
+    scalePct: th.soloMode ? 84 : 62,
+    ox: 0,
+    oy: 0,
+    shadowOn: false
+  });
+  s.typo.on = false;
+  return s;
+}
+
+function applyBatchCeramic3dCatalogTheme(themePatch) {
+  if (!mkProj.ceramic3dTheme) {
+    mkProj.ceramic3dTheme = {
+      glassHex: '#eef1f6', glassHex2: '#9ca3b0', alphaPct: 24, tintPct: 12,
+      causticTintMode: 'neutralGrey', causticHex: '#e2e8f0',
+      iconHex: '#ffffff', iconHex2: '#9ca3b0', soloMode: false
+    };
+  }
+  Object.assign(mkProj.ceramic3dTheme, themePatch || {});
+  const th = mkProj.ceramic3dTheme;
+  mkCatalog.forEach(ci => {
+    if (!ci.isCeramic3dSet || !ci.pictoId) return;
+    ci.state = makeNeutralCeramicGlassIconState(ci.pictoId, th);
+    ci.isSoloPicto = Boolean(th.soloMode);
+    ci.psd = th.soloMode ? 'Czysta Bryła 3D' : '380×380 • R92';
+    ci.ver = (ci.ver || 1) + 1;
+  });
+  mkThumbSvgCache.clear();
+  persistMockupState();
+  if (ui.mainView === 'mockup') renderMockupAll();
+}
+
+function buildCeramic3dCatalogItems32(themeCfg) {
+  return CERAMIC_3D_ICONS_32.map(ic => ({
+    id: 'cat_c3d_' + ic.id,
+    pictoId: ic.id,
+    name: ic.catName,
+    cat: 'ic3d',
+    kind: 'studio',
+    psd: (themeCfg && themeCfg.soloMode) ? 'Czysta Bryła 3D' : '380×380 • R92',
+    isUser: false,
+    isWorkshop1to1: true,
+    isCeramic3dSet: true,
+    isSoloPicto: Boolean(themeCfg && themeCfg.soloMode),
+    ver: 1,
+    state: makeNeutralCeramicGlassIconState(ic.id, themeCfg)
+  }));
+}
+
 function buildStarterCatalog12() {
-  return [
+  return buildCeramic3dCatalogItems32().concat([
     {
       id: 'cat_v56_crystal_gear', name: 'V56 Kryształ 3D: Zębatka', cat: 'icon', kind: 'studio', psd: '380×380 • R92', isUser: true,
       state: (() => { const s = createDefaultState(); V56_LIQUID_TEMPLATES_8[0].apply(s); return s; })()
@@ -24158,28 +24786,28 @@ function buildStarterCatalog12() {
         applyGlassPresetHelper(s, 'softMatteDeep', '#27303f', '#131822', 240, 240, 120, false);
       })
     }
-  ];
+  ]);
 }
 
 // Pełna definicja wszystkich slotów Lucky Cash z 4 ekranów
 const LUCKY_SLOTS_SCHEMA = {
-  top_ico_1: { grp: 'top_icons', screen: 'home', name: 'Ikona 1: Motyw / Cukierek', psd: '160 × 160 px', defPic: 'star', l1: '', l2: '', bdg: '' },
-  top_ico_2: { grp: 'top_icons', screen: 'home', name: 'Ikona 2: Historia / Kopie', psd: '160 × 160 px', defPic: 'history', l1: '', l2: '', bdg: '' },
-  top_ico_3: { grp: 'top_icons', screen: 'home', name: 'Ikona 3: Pobierz / Eksport', psd: '160 × 160 px', defPic: 'download', l1: '', l2: '', bdg: '•' },
-  top_ico_4: { grp: 'top_icons', screen: 'home', name: 'Ikona 4: Dzwoneczek / Alert', psd: '160 × 160 px', defPic: 'bell', l1: '', l2: '', bdg: '•' },
-  top_ico_5: { grp: 'top_icons', screen: 'home', name: 'Ikona 5: Dźwięk / Głośnik', psd: '160 × 160 px', defPic: 'speaker', l1: '', l2: '', bdg: '•' },
-  top_ico_6: { grp: 'top_icons', screen: 'home', name: 'Ikona 6: Ustawienia / Zębatka', psd: '160 × 160 px', defPic: 'gear', l1: '', l2: '', bdg: '' },
+  top_ico_1: { grp: 'top_icons', screen: 'home', name: 'Ikona 1: Motyw / Styl 3D', psd: '160 × 160 px', defPic: 'ceramicSparkle3d', l1: '', l2: '', bdg: '' },
+  top_ico_2: { grp: 'top_icons', screen: 'home', name: 'Ikona 2: Historia / Kopie 3D', psd: '160 × 160 px', defPic: 'ceramicHistory3d', l1: '', l2: '', bdg: '' },
+  top_ico_3: { grp: 'top_icons', screen: 'home', name: 'Ikona 3: Zapisz Kopię CSV 3D', psd: '160 × 160 px', defPic: 'ceramicSaveCsv3d', l1: '', l2: '', bdg: '•' },
+  top_ico_4: { grp: 'top_icons', screen: 'home', name: 'Ikona 4: Dzwoneczek / Alert 3D', psd: '160 × 160 px', defPic: 'ceramicBell3d', l1: '', l2: '', bdg: '•' },
+  top_ico_5: { grp: 'top_icons', screen: 'home', name: 'Ikona 5: Dźwięk / Głośnik 3D', psd: '160 × 160 px', defPic: 'ceramicSpeaker3d', l1: '', l2: '', bdg: '•' },
+  top_ico_6: { grp: 'top_icons', screen: 'home', name: 'Ikona 6: Ustawienia / Zębatka 3D', psd: '160 × 160 px', defPic: 'ceramicGear3d', l1: '', l2: '', bdg: '' },
 
   venue_card:  { grp: 'venue', screen: 'home', name: 'Karta Punktu (Kino Kołobrzeg)', psd: '1080 × 350 px', defPic: '', l1: 'Kino Kołobrzeg', l2: '19 gru 2026 • 100%', bdg: '3 / 19 gotowe' },
-  venue_arrow: { grp: 'venue_arrow', screen: 'home', name: 'Strzałka Wyboru Punktów (nad Gotowe)', psd: '512 × 512 px PNG', defPic: 'chevronDown', l1: '', l2: '', bdg: '' },
+  venue_arrow: { grp: 'venue_arrow', screen: 'home', name: 'Koło / Strzałka Listy Punktów 3D', psd: '512 × 512 px PNG', defPic: 'ceramicCircleDown3d', l1: '', l2: '', bdg: '' },
 
   qact_edit:   { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: Edytuj', psd: '350 × 126 px', defPic: 'edit', l1: 'Edytuj', l2: '', bdg: '' },
   qact_add:    { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: + Automat', psd: '350 × 126 px', defPic: 'plus', l1: '+ Automat', l2: '', bdg: '' },
   qact_settle: { grp: 'quick_pills', screen: 'home', name: 'Szybka Akcja: Rozlicz', psd: '350 × 126 px', defPic: 'chart', l1: 'Rozlicz', l2: '', bdg: '' },
 
-  st_start: { grp: 'status_tabs', screen: 'home', name: 'Status 1: Wpisz start', psd: '360 × 190 px', defPic: 'edit', l1: 'Wpisz start', l2: '', bdg: '12' },
-  st_read:  { grp: 'status_tabs', screen: 'home', name: 'Status 2: Odczytaj', psd: '360 × 190 px', defPic: 'gauge', l1: 'Odczytaj', l2: '', bdg: '4' },
-  st_done:  { grp: 'status_tabs', screen: 'home', name: 'Status 3: Gotowe', psd: '360 × 190 px', defPic: 'check', l1: 'Gotowe', l2: '', bdg: '3' },
+  st_start: { grp: 'status_tabs', screen: 'home', name: 'Status 1: Wpisz start', psd: '360 × 190 px', defPic: 'ceramicEditPen3d', l1: 'Wpisz start', l2: '', bdg: '12' },
+  st_read:  { grp: 'status_tabs', screen: 'home', name: 'Status 2: Odczytaj', psd: '360 × 190 px', defPic: 'ceramicGauge3d', l1: 'Odczytaj', l2: '', bdg: '4' },
+  st_done:  { grp: 'status_tabs', screen: 'home', name: 'Status 3: Gotowe', psd: '360 × 190 px', defPic: 'ceramicCheck3d', l1: 'Gotowe', l2: '', bdg: '3' },
 
   m_winnertime:  { grp: 'machines', screen: 'home', name: 'Automat 1: Winner Time', psd: 'Dowolny W×H z Warsztatu', defPic: 'clock', l1: 'Winner Time', l2: 'SN: WT-01', bdg: '●' },
   m_spinwin:     { grp: 'machines', screen: 'home', name: 'Automat 2: Spin Win', psd: 'Dowolny W×H z Warsztatu', defPic: 'wheel', l1: 'Spin Win', l2: 'SN: SPW-01', bdg: '●' },
@@ -24191,33 +24819,33 @@ const LUCKY_SLOTS_SCHEMA = {
 
   showcase_frame: { grp: 'showcase', screen: 'home', name: 'Duże Okno Maszyny 3D (Ramka)', psd: '1040 × 960 px (Maszyna: 800×900 px)', defPic: 'tent', l1: 'WINNER TIME 3D', l2: 'Podgląd wybranego automatu', bdg: '' },
 
-  mid_csv:    { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Zapisz CSV', psd: '350 × 130 px', defPic: 'download', l1: 'Zapisz CSV', l2: '', bdg: '' },
-  mid_backup: { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Kopie (1,5s)', psd: '350 × 130 px', defPic: 'history', l1: 'Kopie (1,5s)', l2: '', bdg: '' },
-  mid_settle: { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Rozlicz pkt', psd: '350 × 130 px', defPic: 'chart', l1: 'Rozlicz pkt', l2: '', bdg: '' },
+  mid_csv:    { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Zapisz CSV', psd: '350 × 130 px', defPic: 'ceramicSaveCsv3d', l1: 'Zapisz CSV', l2: '', bdg: '' },
+  mid_backup: { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Kopie (1,5s)', psd: '350 × 130 px', defPic: 'ceramicHistory3d', l1: 'Kopie (1,5s)', l2: '', bdg: '' },
+  mid_settle: { grp: 'mid_actions', screen: 'home', name: 'Przycisk: Rozlicz pkt', psd: '350 × 130 px', defPic: 'ceramicChart3d', l1: 'Rozlicz pkt', l2: '', bdg: '' },
 
-  dock_prizes:  { grp: 'bottom_dock', screen: 'home', name: 'Dok 1: Nagrody i serwis', psd: '360 × 248 px', defPic: 'gift', l1: 'Nagrody', l2: 'i serwis', bdg: '' },
-  dock_manage:  { grp: 'bottom_dock', screen: 'home', name: 'Dok 2: Zarządzaj', psd: '360 × 248 px', defPic: 'wrench', l1: 'Zarządzaj', l2: '', bdg: '' },
-  dock_summary: { grp: 'bottom_dock', screen: 'home', name: 'Dok 3: Podsumowanie', psd: '360 × 248 px', defPic: 'chart', l1: 'Podsumowanie', l2: '', bdg: '' },
+  dock_prizes:  { grp: 'bottom_dock', screen: 'home', name: 'Dok 1: Nagrody i serwis', psd: '360 × 248 px', defPic: 'ceramicGift3d', l1: 'Nagrody', l2: 'i serwis', bdg: '' },
+  dock_manage:  { grp: 'bottom_dock', screen: 'home', name: 'Dok 2: Zarządzaj', psd: '360 × 248 px', defPic: 'ceramicWrench3d', l1: 'Zarządzaj', l2: '', bdg: '' },
+  dock_summary: { grp: 'bottom_dock', screen: 'home', name: 'Dok 3: Podsumowanie', psd: '360 × 248 px', defPic: 'ceramicChart3d', l1: 'Podsumowanie', l2: '', bdg: '' },
 
-  mng_edit:   { grp: 'manage_cards', screen: 'manage', name: 'Karta: Edytuj automat', psd: '500 × 240 px', defPic: 'edit', l1: 'Edytuj automat', l2: 'Nazwa, SN, mnożnik, Nayax', bdg: '' },
-  mng_add:    { grp: 'manage_cards', screen: 'manage', name: 'Karta: + Dodaj automat', psd: '500 × 240 px', defPic: 'plus', l1: '+ Dodaj automat', l2: 'Wybierz z 23 modeli', bdg: '' },
-  mng_start:  { grp: 'manage_cards', screen: 'manage', name: 'Karta: Wpisz start', psd: '500 × 190 px', defPic: 'edit', l1: 'Wpisz start', l2: 'Stany początkowe', bdg: '' },
-  mng_read:   { grp: 'manage_cards', screen: 'manage', name: 'Karta: Odczytaj', psd: '500 × 190 px', defPic: 'gauge', l1: 'Odczytaj', l2: 'Liczniki końcowe', bdg: '' },
-  mng_venue:  { grp: 'manage_wide', screen: 'manage', name: 'Karta: Punkt, układ i data', psd: '1020 × 200 px', defPic: 'pin', l1: 'Punkt, układ rozliczenia i data', l2: 'Kino Kołobrzeg • układ 100% El Dorado', bdg: '' },
-  mng_period: { grp: 'manage_wide', screen: 'manage', name: 'Karta: Nowy okres odczytów', psd: '1020 × 200 px', defPic: 'history', l1: 'Nowy okres odczytów na punkcie', l2: 'Przełącz automaty Gotowe ➔ Odczytaj', bdg: '' },
-  mng_backup: { grp: 'manage_wide', screen: 'manage', name: 'Karta: Kopia CSV / JSON i Nayax', psd: '1020 × 200 px', defPic: 'download', l1: 'Kopia zapasowa, CSV / JSON i Nayax', l2: 'Eksport tabeli i raporty kartowe', bdg: '' },
+  mng_edit:   { grp: 'manage_cards', screen: 'manage', name: 'Karta: Edytuj automat', psd: '500 × 240 px', defPic: 'ceramicEditPen3d', l1: 'Edytuj automat', l2: 'Nazwa, SN, mnożnik, Nayax', bdg: '' },
+  mng_add:    { grp: 'manage_cards', screen: 'manage', name: 'Karta: + Dodaj automat', psd: '500 × 240 px', defPic: 'ceramicPlusCircle3d', l1: '+ Dodaj automat', l2: 'Wybierz z 23 modeli', bdg: '' },
+  mng_start:  { grp: 'manage_cards', screen: 'manage', name: 'Karta: Wpisz start', psd: '500 × 190 px', defPic: 'ceramicEditPen3d', l1: 'Wpisz start', l2: 'Stany początkowe', bdg: '' },
+  mng_read:   { grp: 'manage_cards', screen: 'manage', name: 'Karta: Odczytaj', psd: '500 × 190 px', defPic: 'ceramicGauge3d', l1: 'Odczytaj', l2: 'Liczniki końcowe', bdg: '' },
+  mng_venue:  { grp: 'manage_wide', screen: 'manage', name: 'Karta: Punkt, układ i data', psd: '1020 × 200 px', defPic: 'ceramicPin3d', l1: 'Punkt, układ rozliczenia i data', l2: 'Kino Kołobrzeg • układ 100% El Dorado', bdg: '' },
+  mng_period: { grp: 'manage_wide', screen: 'manage', name: 'Karta: Nowy okres odczytów', psd: '1020 × 200 px', defPic: 'ceramicRotate3d', l1: 'Nowy okres odczytów na punkcie', l2: 'Przełącz automaty Gotowe ➔ Odczytaj', bdg: '' },
+  mng_backup: { grp: 'manage_wide', screen: 'manage', name: 'Karta: Kopia CSV / JSON i Nayax', psd: '1020 × 200 px', defPic: 'ceramicLoadCsv3d', l1: 'Kopia zapasowa, CSV / JSON i Nayax', l2: 'Eksport tabeli i raporty kartowe', bdg: '' },
 
   stl_tab1:  { grp: 'settle_tabs', screen: 'settle', name: 'Zakładka: 1. Punkt', psd: '320 × 110 px', defPic: '', l1: '1. Punkt', l2: '', bdg: '' },
   stl_tab2:  { grp: 'settle_tabs', screen: 'settle', name: 'Zakładka: 2. Rok 2026', psd: '320 × 110 px', defPic: '', l1: '2. Rok 2026', l2: '', bdg: '' },
   stl_tab3:  { grp: 'settle_tabs', screen: 'settle', name: 'Zakładka: 3. Zdarzenia', psd: '320 × 110 px', defPic: '', l1: '3. Zdarzenia', l2: '', bdg: '' },
   stl_table: { grp: 'settle_cards', screen: 'settle', name: 'Ramka Tabeli Rozliczenia', psd: '1020 × 520 px', defPic: '', l1: 'Kino Kołobrzeg • układ 100%', l2: 'Obrót / Wpłaty Nayax / Koszt nagród / Gotówka', bdg: '0,00 PLN' },
   stl_netto: { grp: 'settle_cards', screen: 'settle', name: 'Ramka: Zysk netto El Dorado', psd: '1020 × 150 px', defPic: '', l1: 'Zysk netto El Dorado (100%):', l2: '', bdg: '0,00 PLN' },
-  stl_pdf:   { grp: 'settle_cta', screen: 'settle', name: 'Przycisk: Kwit / PDF dla klienta', psd: '1020 × 168 px', defPic: '', l1: 'Kwit / PDF dla klienta (Udostępnij)', l2: '', bdg: '' },
-  stl_close: { grp: 'settle_cards', screen: 'settle', name: 'Karta: Zamknij okres (1,5 s)', psd: '1020 × 230 px', defPic: '', l1: 'Zamknij okres (przepisz liczniki)', l2: 'Przytrzymaj 1,5 s, aby otworzyć nową rundę', bdg: '1,5 s' },
+  stl_pdf:   { grp: 'settle_cta', screen: 'settle', name: 'Przycisk: Kwit / PDF dla klienta', psd: '1020 × 168 px', defPic: 'ceramicEnvelopeSend3d', l1: 'Kwit / PDF dla klienta (Udostępnij)', l2: '', bdg: '' },
+  stl_close: { grp: 'settle_cards', screen: 'settle', name: 'Karta: Zamknij okres (1,5 s)', psd: '1020 × 230 px', defPic: 'ceramicUndoRotate3d', l1: 'Zamknij okres (przepisz liczniki)', l2: 'Przytrzymaj 1,5 s, aby otworzyć nową rundę', bdg: '1,5 s' },
 
-  prz_card1: { grp: 'prize_cards', screen: 'prizes', name: 'Karta: Nagroda 1 (brelok)', psd: '1020 × 280 px (Ikona: 128×128)', defPic: 'gift', l1: 'Nagroda 1 — brelok gumowy • 4,00 PLN', l2: 'Dołożono: +0 szt.', bdg: 'Stan: 0 szt.' },
+  prz_card1: { grp: 'prize_cards', screen: 'prizes', name: 'Karta: Nagroda 1 (brelok)', psd: '1020 × 280 px (Ikona: 128×128)', defPic: 'ceramicGift3d', l1: 'Nagroda 1 — brelok gumowy • 4,00 PLN', l2: 'Dołożono: +0 szt.', bdg: 'Stan: 0 szt.' },
   prz_btn1:  { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Dołóż 10', psd: '280 × 124 px', defPic: '', l1: '+ Dołóż 10', l2: '', bdg: '' },
-  prz_card2: { grp: 'prize_cards', screen: 'prizes', name: 'Karta: Banknoty (kwota zł)', psd: '1020 × 280 px (Ikona: 128×128)', defPic: 'cash', l1: 'Banknoty • kwota zł', l2: 'Dołożono: +0 zł', bdg: 'Stan: 0 PLN' },
+  prz_card2: { grp: 'prize_cards', screen: 'prizes', name: 'Karta: Banknoty (kwota zł)', psd: '1020 × 280 px (Ikona: 128×128)', defPic: 'ceramicCash3d', l1: 'Banknoty • kwota zł', l2: 'Dołożono: +0 zł', bdg: 'Stan: 0 PLN' },
   prz_btn2:  { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Dołóż 50 zł', psd: '280 × 124 px', defPic: '', l1: '+ Dołóż 50 zł', l2: '', bdg: '' },
   prz_srv:   { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Dodaj 5 zł (Serwis)', psd: '280 × 124 px', defPic: '', l1: '+ Dodaj 5 zł', l2: '', bdg: '' },
   prz_ref:   { grp: 'prize_btns', screen: 'prizes', name: 'Przycisk: + Zwrot', psd: '280 × 124 px', defPic: '', l1: '+ Zwrot', l2: '', bdg: '' }
@@ -24481,6 +25109,8 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
         sCopy.pictogram.on = true; sCopy.pictogram.mode = 'png'; sCopy.pictogram.uri = sl.picUri;
       } else if (sl.picMode === 'preset') {
         sCopy.pictogram.on = true; sCopy.pictogram.mode = 'preset'; sCopy.pictogram.presetId = sl.picPreset || 'clock';
+        if (sl.picColor1) sCopy.pictogram.color = sl.picColor1;
+        if (sl.picColor2) { sCopy.pictogram.color2 = sl.picColor2; sCopy.pictogram.twoTone = true; }
       }
       if (sl.picScalePct !== undefined) sCopy.pictogram.scalePct = clamp(num(sl.picScalePct, 58), 10, 200);
       if (sl.picLayout) sCopy.pictogram.layout = sl.picLayout;
@@ -24531,7 +25161,7 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
   }
   const sig = [
     uidSafe, catItem.id, catItem.ver || 0, liveAnim ? 'A1' : 'A0', sweepPhaseOv || 0,
-    Math.round(sCopy.shape.w), Math.round(sCopy.shape.h), f2(sCopy.shape.r), (sCopy.glassTile && sCopy.glassTile.on ? [sCopy.glassTile.model, sCopy.glassTile.hex, sCopy.glassTile.alphaPct, sCopy.glassTile.tintPct, sCopy.glassTile.auraOn ? 1 : 0, sCopy.glassTile.neonRimsOn ? 1 : 0, sCopy.glassTile.cornerBadgeOn ? 1 : 0].join(':') : 'g0'),
+    Math.round(sCopy.shape.w), Math.round(sCopy.shape.h), f2(sCopy.shape.r), (sCopy.glassTile && sCopy.glassTile.on ? [sCopy.glassTile.model, sCopy.glassTile.hex, sCopy.glassTile.alphaPct, sCopy.glassTile.tintPct, sCopy.glassTile.causticTintMode || 'n', sCopy.glassTile.causticHex || '', sCopy.glassTile.auraOn ? 1 : 0, sCopy.glassTile.neonRimsOn ? 1 : 0, sCopy.glassTile.cornerBadgeOn ? 1 : 0].join(':') : 'g0'), (sCopy.pictogram && sCopy.pictogram.on ? [sCopy.pictogram.presetId, sCopy.pictogram.color, sCopy.pictogram.color2, sCopy.pictogram.soloCleanBg ? 1 : 0].join(':') : 'p0'),
     isFullWorkshop1to1 ? 1 : 0,
     sCopy.typo.on ? 1 : 0, sCopy.typo.l1On ? 1 : 0, sCopy.typo.l2On ? 1 : 0,
     sCopy.typo.l1, sCopy.typo.l2, sCopy.typo.badge,
@@ -24662,6 +25292,16 @@ function loadPersistedMockupState() {
       if (!Array.isArray(mkProj.machineOrder) || !mkProj.machineOrder.length) {
         mkProj.machineOrder = DEFAULT_MACHINE_ORDER.slice();
       }
+      if (mkProj.ceramic3dTheme) {
+        const th = mkProj.ceramic3dTheme;
+        mkCatalog.forEach(ci => {
+          if (ci.isCeramic3dSet && ci.pictoId) {
+            ci.state = makeNeutralCeramicGlassIconState(ci.pictoId, th);
+            ci.isSoloPicto = Boolean(th.soloMode);
+            ci.psd = th.soloMode ? 'Czysta Bryła 3D' : '380×380 • R92';
+          }
+        });
+      }
       if (wasPreV50) {
         // Automatyczna migracja V49 -> V50: odblokowuje prawdziwy kształt 1:1 dla wszystkich zapisanych elementów użytkownika!
         mkProj.v50NativeReady = true;
@@ -24742,7 +25382,9 @@ function renderSlotPictoHtml(sl, sizePx) {
     return '<img src="' + srcU + '" style="width:' + sz + 'px;height:' + sz + 'px;object-fit:contain;' + shCss + '" class="shrink-0 pointer-events-none" alt=""/>';
   }
   const vp = VECTOR_PICTOGRAMS_20.find(x => x.id === (sl.picPreset || 'clock')) || VECTOR_PICTOGRAMS_20[0];
-  return '<svg viewBox="' + vp.vb + '" style="width:' + sz + 'px;height:' + sz + 'px;' + shCss + '" class="shrink-0 pointer-events-none">' + vp.svg('#ffffff', '#f59e0b') + '</svg>';
+  const pC1 = sl.picColor1 || '#ffffff';
+  const pC2 = sl.picColor2 || (vp.is3d ? '#9ca3b0' : '#f59e0b');
+  return '<svg viewBox="' + vp.vb + '" style="width:' + sz + 'px;height:' + sz + 'px;' + shCss + '" class="shrink-0 pointer-events-none">' + vp.svg(pC1, pC2) + '</svg>';
 }
 
 function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
@@ -24760,7 +25402,7 @@ function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
     sl.readyPngUri = ci.pngUri;
     sl.readyPngName = ci.name;
     sl.showOverlayOnPng = false;
-  } else if (ci.isUser) {
+  } else if (ci.isUser || ci.isWorkshop1to1) {
     // Kafelek stworzony w Warsztacie: zachowuje 100% swojego kształtu W×H×R, PNG, czcionki 3D i oczek widoczności!
     const shouldCopyTxt = Boolean(applyCarriedContent && mkProj.carryTextOnInsert !== false);
     syncSlotFlagsFromWorkshopItem(sl, ci, shouldCopyTxt);
@@ -24784,7 +25426,7 @@ function assignCatalogItemToSlot(slotId, catId, applyCarriedContent) {
   }
 
   if (slotId === 'venue_arrow') {
-    sl.arrowBgMode = (ci.kind === 'readyPng' && ci.pngUri) ? 'bare' : (ci.isUser ? 'catalog' : 'pill');
+    sl.arrowBgMode = (ci.kind === 'readyPng' && ci.pngUri) ? 'bare' : ((ci.isUser || ci.isWorkshop1to1) ? 'catalog' : 'pill');
   }
   mkProj.selectedSlotId = slotId;
   mkThumbSvgCache.clear();
@@ -24846,7 +25488,7 @@ function openSlotInWorkshop(slotId) {
   const ci = getCatalogItemById(sl.catId);
   const prevSnap = captureLedSnapObj(st);
   const isReadyPng = Boolean(sl.mode === 'readyPng' && sl.readyPngUri);
-  const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && ci.isUser && sl.renderMode !== 'baseOverlay'));
+  const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && (ci.isUser || ci.isWorkshop1to1) && sl.renderMode !== 'baseOverlay'));
 
   if (isReadyPng) {
     st = createDefaultState();
@@ -25072,7 +25714,7 @@ function buildSlotVisualBox(slotId, boxW, boxH, extraCls, layoutKind) {
   const meta = LUCKY_SLOTS_SCHEMA[slotId] || {};
 
   const isReadyPng = Boolean(sl.mode === 'readyPng' && sl.readyPngUri);
-  const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && ci.isUser && sl.renderMode !== 'baseOverlay'));
+  const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && (ci.isUser || ci.isWorkshop1to1) && sl.renderMode !== 'baseOverlay'));
   const useNativeAspect = isReadyPng
     ? (sl.shapeFit !== 'slotBox')
     : (sl.shapeFit !== 'slotBox' && !(meta.grp === 'machines' && (mkProj.machineGridMode === 'square' || mkProj.machineGridMode === 'horiz') && !isWs1to1));
@@ -25403,11 +26045,11 @@ function renderMockupPhoneScreen() {
           arrowSlot.style.background = 'rgba(0, 0, 0, 0.16)';
           arrowSlot.style.border = '1px solid rgba(255, 255, 255, 0.28)';
         } else if (bgMode === 'catalog') {
-          const isUserCatA = Boolean(ciA && ciA.isUser);
+          const isUserCatA = Boolean(ciA && (ciA.isUser || ciA.isWorkshop1to1));
           arrowSlot.innerHTML = '<div class="absolute inset-0 pointer-events-none">' + compileSlotStudioSvg('venue_arrow', va, ciA, aSz, aSz, isUserCatA, false) + '</div>';
         }
         const rotCss = 'transform:rotate(' + num(va.arrowRotDeg, 0) + 'deg);';
-        const hasFullUserArt = Boolean(bgMode === 'catalog' && ciA && ciA.isUser && ciA.isSoloPicto && !va.picOvOn);
+        const hasFullUserArt = Boolean(bgMode === 'catalog' && ciA && (ciA.isUser || ciA.isWorkshop1to1) && ciA.isSoloPicto && !va.picOvOn);
         if (va.mode === 'readyPng' && va.readyPngUri) {
           const aSrc = va.picTrimAlpha !== false ? getTrimmedAlphaDataUri(va.readyPngUri) : va.readyPngUri;
           arrowSlot.innerHTML += '<img src="' + aSrc + '" style="width:100%;height:100%;object-fit:contain;' + rotCss + '" class="relative z-[2] pointer-events-none" alt=""/>';
@@ -25567,6 +26209,7 @@ function renderMockupCatalog() {
     { id: 'tile', lbl: 'Kafelki' },
     { id: 'btn',  lbl: 'Przyciski' },
     { id: 'card', lbl: 'Karty' },
+    { id: 'ic3d', lbl: '🧊 Ikony 3D (' + CERAMIC_3D_ICONS_32.length + ')' },
     { id: 'icon', lbl: 'Kółka' }
   ].forEach(cf => {
     const b = el('button', 'px-2 py-0.5 rounded-lg text-[10.5px] font-bold border cursor-pointer ' +
@@ -25577,6 +26220,61 @@ function renderMockupCatalog() {
   });
 
   listHost.innerHTML = '';
+  if (mkProj.catFilter === 'all' || mkProj.catFilter === 'ic3d') {
+    const th = mkProj.ceramic3dTheme || { glassHex: '#eef1f6', tintPct: 12, iconHex: '#ffffff', soloMode: false };
+    const bCard = el('div', 'subcard p-2 space-y-1.5 border border-sky-400/50 bg-[#0b1524]');
+    bCard.appendChild(el('div', 'text-[10.5px] font-extrabold text-sky-200', '🎨 Grupowe Barwienie 32 Ikon 3D (Podkład Szkła + Bryła 3D):'));
+    const bgPills = el('div', 'flex flex-wrap gap-1');
+    [
+      { lbl: '⚪ Białe Szkło', cfg: { soloMode: false, glassHex: '#eef1f6', glassHex2: '#9ca3b0', alphaPct: 24, tintPct: 12, causticTintMode: 'neutralGrey' } },
+      { lbl: '💎 Błękit',      cfg: { soloMode: false, glassHex: '#7dd3fc', glassHex2: '#0284c7', alphaPct: 34, tintPct: 68, causticTintMode: 'autoGlass' } },
+      { lbl: '🌿 Mięta',       cfg: { soloMode: false, glassHex: '#6ee7b7', glassHex2: '#059669', alphaPct: 34, tintPct: 68, causticTintMode: 'autoGlass' } },
+      { lbl: '💜 Lawenda',     cfg: { soloMode: false, glassHex: '#c4b5fd', glassHex2: '#7c3aed', alphaPct: 36, tintPct: 72, causticTintMode: 'autoGlass' } },
+      { lbl: '🌸 Róż',         cfg: { soloMode: false, glassHex: '#f9a8d4', glassHex2: '#db2777', alphaPct: 36, tintPct: 70, causticTintMode: 'autoGlass' } },
+      { lbl: '🍯 Miód',        cfg: { soloMode: false, glassHex: '#ebd09a', glassHex2: '#c9a368', alphaPct: 44, tintPct: 72, causticTintMode: 'warmAmber' } },
+      { lbl: '🌑 Grafit',      cfg: { soloMode: false, glassHex: '#334155', glassHex2: '#0f172a', alphaPct: 52, tintPct: 80, causticTintMode: 'neutralGrey' } },
+      { lbl: '🧼 Bez Tła',     cfg: { soloMode: true } }
+    ].forEach(bp => {
+      const b = el('button', 'px-1.5 py-0.5 rounded-md text-[9.5px] font-extrabold border border-white/15 bg-[#121d2f] hover:border-sky-400 text-slate-100 cursor-pointer', esc(bp.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        applyBatchCeramic3dCatalogTheme(bp.cfg);
+        toast('🎨 Zmieniono podkład dla wszystkich 32 ikon 3D: ' + bp.lbl);
+      });
+      bgPills.appendChild(b);
+    });
+    bCard.appendChild(bgPills);
+
+    const icColRow = el('div', 'flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-white/10');
+    const icPills = el('div', 'flex flex-wrap items-center gap-1');
+    icPills.appendChild(el('span', 'text-[9.5px] font-bold text-slate-300', 'Bryła:'));
+    [
+      { lbl: '⚪ Biała', c1: '#ffffff', c2: '#9ca3b0' },
+      { lbl: '💎 Błękit', c1: '#bae6fd', c2: '#0284c7' },
+      { lbl: '🌿 Mięta',  c1: '#a7f3d0', c2: '#059669' },
+      { lbl: '🌸 Róż',    c1: '#fbcfe8', c2: '#db2777' },
+      { lbl: '👑 Złota',  c1: '#fef08a', c2: '#ca8a04' }
+    ].forEach(ip => {
+      const b = el('button', 'px-1.5 py-0.5 rounded-md text-[9.5px] font-bold border border-white/15 bg-[#121d2f] text-slate-200 cursor-pointer', esc(ip.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        applyBatchCeramic3dCatalogTheme({ iconHex: ip.c1, iconHex2: ip.c2 });
+        toast('🎨 Zabarwiono wszystkie 32 bryły 3D: ' + ip.lbl);
+      });
+      icPills.appendChild(b);
+    });
+    const customPickers = el('div', 'flex items-center gap-1');
+    const inpBgC = document.createElement('input');
+    inpBgC.type = 'color'; inpBgC.value = (th.glassHex || '#eef1f6').slice(0, 7); inpBgC.className = 'w-5 h-5'; inpBgC.title = 'Dowolny kolor szklanego podkładu wszystkich 32 ikon';
+    inpBgC.addEventListener('input', () => applyBatchCeramic3dCatalogTheme({ soloMode: false, glassHex: inpBgC.value, glassHex2: mix(inpBgC.value, '#0f172a', 0.35), alphaPct: 38, tintPct: 72, causticTintMode: 'autoGlass' }));
+    const inpIcC = document.createElement('input');
+    inpIcC.type = 'color'; inpIcC.value = (th.iconHex || '#ffffff').slice(0, 7); inpIcC.className = 'w-5 h-5'; inpIcC.title = 'Dowolny kolor samych brył 3D';
+    inpIcC.addEventListener('input', () => applyBatchCeramic3dCatalogTheme({ iconHex: inpIcC.value, iconHex2: mix(inpIcC.value, '#1e293b', 0.45) }));
+    customPickers.append(inpBgC, inpIcC);
+    icColRow.append(icPills, customPickers);
+    bCard.appendChild(icColRow);
+    listHost.appendChild(bCard);
+  }
   const items = mkProj.catFilter === 'all' ? mkCatalog : mkCatalog.filter(x => x.cat === mkProj.catFilter);
   items.forEach((item, idx) => {
     const card = el('div', 'cat-item-card');
@@ -25594,7 +26292,7 @@ function renderMockupCatalog() {
     const shapeLabel = (item.kind === 'studio' && item.state && item.state.shape)
       ? formatShapeTag(item.state)
       : (item.psd || '');
-    const badgeKind = item.kind === 'readyPng' ? '🖼 PNG 1:1' : (item.isUser ? '✨ 1:1 Warsztat' : '🫧 Baza');
+    const badgeKind = item.kind === 'readyPng' ? '🖼 PNG 1:1' : (item.isCeramic3dSet ? '🧊 Bryła 3D' : (item.isUser ? '✨ 1:1 Warsztat' : '🫧 Baza'));
 
     const inf = el('div', 'min-w-0 flex-1 space-y-1');
     inf.innerHTML =
@@ -25667,7 +26365,7 @@ function renderMockupInspector() {
     const ci = getCatalogItemById(sl.catId);
     const dims = getCatalogItemDimensions(ci);
     const isReadyPng = Boolean(sl.mode === 'readyPng' && sl.readyPngUri);
-    const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && ci.isUser && sl.renderMode !== 'baseOverlay'));
+    const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && (ci.isUser || ci.isWorkshop1to1) && sl.renderMode !== 'baseOverlay'));
 
     // Nagłówek wybranego slotu + rzeczywisty wymiar z Warsztatu
     const headCard = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/50 bg-[#0d1824]');
@@ -26131,7 +26829,34 @@ function renderMockupInspector() {
     pSubTools.append(bNoPic, bPicShad, bPicCenter);
     picCard.appendChild(pSubTools);
 
-    const pGrid = el('div', 'grid grid-cols-4 gap-1 pt-0.5');
+    const pColRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-0.5');
+    pColRow.appendChild(el('span', 'text-[10.5px] font-bold text-slate-300', '🎨 Kolor Ikony 3D:'));
+    [
+      { lbl: '⚪ Biała', c1: '#ffffff', c2: '#9ca3b0' },
+      { lbl: '💎 Błękit', c1: '#bae6fd', c2: '#0284c7' },
+      { lbl: '🌿 Mięta',  c1: '#a7f3d0', c2: '#059669' },
+      { lbl: '🌸 Róż',    c1: '#fbcfe8', c2: '#db2777' },
+      { lbl: '👑 Złoto',  c1: '#fef08a', c2: '#ca8a04' }
+    ].forEach(tc => {
+      const b = el('button', 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#111927] border border-white/15 text-slate-200 cursor-pointer', esc(tc.lbl));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        sl.picColor1 = tc.c1; sl.picColor2 = tc.c2; sl.picOvOn = true;
+        if (sl.picMode === 'none') sl.picMode = 'preset';
+        mkThumbSvgCache.clear(); persistMockupState(); renderMockupAll();
+      });
+      pColRow.appendChild(b);
+    });
+    const inpSlPicCol = document.createElement('input');
+    inpSlPicCol.type = 'color'; inpSlPicCol.value = (sl.picColor1 || '#ffffff').slice(0, 7); inpSlPicCol.className = 'w-6 h-5';
+    inpSlPicCol.addEventListener('input', () => {
+      sl.picColor1 = inpSlPicCol.value; sl.picColor2 = mix(inpSlPicCol.value, '#1e293b', 0.45); sl.picOvOn = true;
+      mkThumbSvgCache.clear(); persistMockupState(); renderMockupPhoneScreen();
+    });
+    pColRow.appendChild(inpSlPicCol);
+    picCard.appendChild(pColRow);
+
+    const pGrid = el('div', 'grid grid-cols-3 gap-1 pt-0.5 max-h-[250px] overflow-y-auto pr-0.5');
     VECTOR_PICTOGRAMS_20.forEach(vp => {
       const isActP = (isWs1to1 ? sl.picOvOn : true) && sl.picMode === 'preset' && sl.picPreset === vp.id;
       const b = el('button', 'px-1.5 py-1 rounded-lg text-[10px] font-bold border truncate cursor-pointer ' +
@@ -26483,7 +27208,7 @@ function exportLuckyCashThemePackage() {
   });
 
   const pkg = {
-    format: 'LUCKY_CASH_UI_THEME_V56',
+    format: 'LUCKY_CASH_UI_THEME_V57',
     exportedAt: new Date().toISOString(),
     themeName: mkProj.themeName,
     layoutConfig: {
@@ -26518,7 +27243,7 @@ function exportLuckyCashThemePackage() {
   const jsonStr = JSON.stringify(pkg, null, 2);
   const bytes = new Blob([jsonStr]).size;
   const slug = (mkProj.themeName || 'lucky-cash-styl').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lucky-cash-styl';
-  downloadFile(slug + '-v56.json', jsonStr, 'application/json;charset=utf-8');
+  downloadFile(slug + '-v57.json', jsonStr, 'application/json;charset=utf-8');
   toast('📦 Pobrano kompletny styl Lucky Cash V50 (' + formatBytesKb(bytes) + ') — z zachowaniem proporcji 1:1!');
 }
 
@@ -26964,5 +27689,940 @@ if (document.fonts && document.fonts.ready) {
 }
 })();
 </script>
+
+<!-- =========================================================================
+     V58: NOWA KOLORYSTYKA UI (4 MOTYWY: SZAFIR PRO, JASNY iOS, RUBIN, SZMARAGD)
+     + KOMPLETNA OPTYMALIZACJA iPHONE (100dvh, Duże Przewijane Menu, Pełny Scroll)
+     ========================================================================= -->
+<style id="v58-theme-and-ios-fix">
+  /* 1. PALETY KOLORYSTYCZNE INTERFEJSU — DOMYŚLNA: SZAFIR & CYJAN PRO */
+  :root,
+  body[data-ui-theme="sapphire"] {
+    --v58-bg: #070c18;
+    --v58-topbar: #0b1326;
+    --v58-panel: #091020;
+    --v58-card: #101a30;
+    --v58-card-alt: #0c1527;
+    --v58-head: #14213d;
+    --v58-head-open: linear-gradient(90deg, rgba(56, 189, 248, 0.24) 0%, #13203b 78%);
+    --v58-border: #23365c;
+    --v58-border-hi: #38bdf8;
+    --v58-text: #f8fafc;
+    --v58-muted: #bdd0ea;
+    --v58-acc: #38bdf8;
+    --v58-acc-2: #6366f1;
+    --v58-acc-soft: rgba(56, 189, 248, 0.22);
+    --v58-acc-bg: linear-gradient(180deg, rgba(56, 189, 248, 0.34) 0%, rgba(30, 64, 175, 0.88) 100%);
+    --v58-acc-glow: rgba(56, 189, 248, 0.32);
+    --v58-acc-text: #f0f9ff;
+    --v58-sec: #f59e0b;
+    --v58-sec-bg: rgba(245, 158, 11, 0.22);
+    --v58-sec-border: #fbbf24;
+    --v58-sec-text: #fef3c7;
+    --v58-cta: linear-gradient(180deg, #fde047 0%, #f97316 100%);
+    --v58-cta-border: #fde047;
+    --v58-cta-text: #090d16;
+    --v58-fader: linear-gradient(90deg, #0284c7 0%, #38bdf8 55%, #818cf8 100%);
+    --v58-thumb: linear-gradient(180deg, #ffffff 0%, #bae6fd 58%, #38bdf8 100%);
+  }
+
+  /* MOTYW 2: JASNY iOS STUDIO (WYSOKI KONTRAST DZIENNY) */
+  body[data-ui-theme="light"] {
+    color-scheme: light;
+    --v58-bg: #e2e8f0;
+    --v58-topbar: #ffffff;
+    --v58-panel: #edf2f7;
+    --v58-card: #ffffff;
+    --v58-card-alt: #f8fafc;
+    --v58-head: #f1f5f9;
+    --v58-head-open: linear-gradient(90deg, rgba(2, 132, 199, 0.16) 0%, #eef6ff 80%);
+    --v58-border: #cbd5e1;
+    --v58-border-hi: #0284c7;
+    --v58-text: #0f172a;
+    --v58-muted: #334155;
+    --v58-acc: #0284c7;
+    --v58-acc-2: #4f46e5;
+    --v58-acc-soft: rgba(2, 132, 199, 0.16);
+    --v58-acc-bg: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+    --v58-acc-glow: rgba(2, 132, 199, 0.24);
+    --v58-acc-text: #ffffff;
+    --v58-sec: #d97706;
+    --v58-sec-bg: rgba(245, 158, 11, 0.18);
+    --v58-sec-border: #d97706;
+    --v58-sec-text: #78350f;
+    --v58-cta: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    --v58-cta-border: #1d4ed8;
+    --v58-cta-text: #ffffff;
+    --v58-fader: linear-gradient(90deg, #0284c7 0%, #2563eb 60%, #7c3aed 100%);
+    --v58-thumb: linear-gradient(180deg, #ffffff 0%, #e0f2fe 58%, #0284c7 100%);
+  }
+
+  /* MOTYW 3: RUBIN & FIOLET NEON ARCADE */
+  body[data-ui-theme="ruby"] {
+    --v58-bg: #0c0716;
+    --v58-topbar: #150d26;
+    --v58-panel: #100a1e;
+    --v58-card: #19112d;
+    --v58-card-alt: #130c23;
+    --v58-head: #22163b;
+    --v58-head-open: linear-gradient(90deg, rgba(244, 63, 94, 0.26) 0%, #1e1435 78%);
+    --v58-border: #39255e;
+    --v58-border-hi: #fb7185;
+    --v58-text: #fdf2f8;
+    --v58-muted: #d2c2e8;
+    --v58-acc: #fb7185;
+    --v58-acc-2: #a855f7;
+    --v58-acc-soft: rgba(244, 63, 94, 0.22);
+    --v58-acc-bg: linear-gradient(180deg, rgba(244, 63, 94, 0.36) 0%, rgba(88, 28, 135, 0.90) 100%);
+    --v58-acc-glow: rgba(244, 63, 94, 0.32);
+    --v58-acc-text: #fff1f2;
+    --v58-sec: #c084fc;
+    --v58-sec-bg: rgba(192, 132, 252, 0.22);
+    --v58-sec-border: #d8b4fe;
+    --v58-sec-text: #faf5ff;
+    --v58-cta: linear-gradient(180deg, #fda4af 0%, #e11d48 100%);
+    --v58-cta-border: #fecdd3;
+    --v58-cta-text: #ffffff;
+    --v58-fader: linear-gradient(90deg, #9333ea 0%, #ec4899 55%, #fb7185 100%);
+    --v58-thumb: linear-gradient(180deg, #ffffff 0%, #fbcfe8 58%, #f43f5e 100%);
+  }
+
+  /* MOTYW 4: SZMARAGD & ZŁOTO CNC */
+  body[data-ui-theme="emerald"] {
+    --v58-bg: #070b10;
+    --v58-topbar: #0b121b;
+    --v58-panel: #090f17;
+    --v58-card: #101925;
+    --v58-card-alt: #0c131d;
+    --v58-head: #132030;
+    --v58-head-open: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, #131e2c 78%);
+    --v58-border: #213349;
+    --v58-border-hi: #34d399;
+    --v58-text: #f1f5f9;
+    --v58-muted: #b0c0d4;
+    --v58-acc: #34d399;
+    --v58-acc-2: #10b981;
+    --v58-acc-soft: rgba(16, 185, 129, 0.22);
+    --v58-acc-bg: linear-gradient(180deg, rgba(16, 185, 129, 0.30) 0%, rgba(11, 46, 38, 0.94) 100%);
+    --v58-acc-glow: rgba(16, 185, 129, 0.26);
+    --v58-acc-text: #ecfdf5;
+    --v58-sec: #e5c389;
+    --v58-sec-bg: rgba(212, 180, 131, 0.22);
+    --v58-sec-border: #e5c389;
+    --v58-sec-text: #fef3c7;
+    --v58-cta: linear-gradient(180deg, #f3e3c6 0%, #c7ad83 100%);
+    --v58-cta-border: #f3e3c6;
+    --v58-cta-text: #07090c;
+    --v58-fader: linear-gradient(90deg, #0e9f74 0%, #34d399 60%, #e5c389 100%);
+    --v58-thumb: linear-gradient(180deg, #fff9ec 0%, #d4b483 62%, #9d7e4e 100%);
+  }
+
+  /* POWIĄZANIE PALETY Z CAŁYM INTERFEJSEM + REALNA WYSOKOŚĆ 100dvh */
+  html, body {
+    background: var(--v58-bg) !important;
+    color: var(--v58-text) !important;
+    height: var(--v58-app-h, 100dvh) !important;
+    max-height: var(--v58-app-h, 100dvh) !important;
+  }
+  #app-shell,
+  body.mode-pc #app-shell {
+    height: var(--v58-app-h, 100dvh) !important;
+    max-height: var(--v58-app-h, 100dvh) !important;
+    background: var(--v58-bg) !important;
+  }
+  #studio-topbar,
+  #stage-layer-bar,
+  #tab-bar,
+  #mk-ios-nav,
+  #pc-quick-dock {
+    background: var(--v58-topbar) !important;
+    border-color: var(--v58-border) !important;
+  }
+  #inspector-pane,
+  #lucky-mockup-shell,
+  #mk-catalog-pane,
+  #mk-inspector-pane {
+    background: var(--v58-panel) !important;
+    border-color: var(--v58-border) !important;
+  }
+  .quick-nav-sticky {
+    background: color-mix(in srgb, var(--v58-panel) 94%, transparent) !important;
+    border-bottom: 1px solid var(--v58-border) !important;
+  }
+  .acc-card,
+  .font-cat-wrap {
+    background: var(--v58-card) !important;
+    border-color: var(--v58-border) !important;
+  }
+  .acc-card.is-open {
+    border-color: var(--v58-border-hi) !important;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--v58-acc-glow) !important;
+  }
+  .acc-head,
+  .font-cat-head {
+    background: var(--v58-head) !important;
+    color: var(--v58-text) !important;
+  }
+  .acc-card.is-open > .acc-head {
+    border-left-color: var(--v58-acc) !important;
+    background: var(--v58-head-open) !important;
+  }
+  .acc-body,
+  .font-cat-panel {
+    background: var(--v58-card) !important;
+  }
+  .slider-card,
+  .subcard,
+  .opt-search-bar,
+  .cat-item-card,
+  .font-opt-card,
+  .chk-sec-bar {
+    background: var(--v58-card-alt) !important;
+    border-color: var(--v58-border) !important;
+  }
+  .slider-card.hi {
+    border-color: color-mix(in srgb, var(--v58-acc) 55%, var(--v58-border)) !important;
+  }
+  .fader-rail {
+    background: color-mix(in srgb, var(--v58-border) 68%, #000000) !important;
+  }
+  .fader-fill {
+    background: var(--v58-fader) !important;
+  }
+  .fader-thumb {
+    background: var(--v58-thumb) !important;
+  }
+  .top-view-seg,
+  .subtab-bar {
+    background: var(--v58-bg) !important;
+    border-color: var(--v58-border) !important;
+  }
+  .top-sw-btn,
+  .pill-btn,
+  .qnav-pill,
+  .slayer-item,
+  .slayer-tool-btn,
+  .step-btn,
+  .chk-tile {
+    background: var(--v58-card-alt) !important;
+    border-color: var(--v58-border) !important;
+    color: var(--v58-muted) !important;
+  }
+  .slayer-item .slayer-btn {
+    background: transparent !important;
+    color: var(--v58-muted) !important;
+  }
+  .tab-btn,
+  .subtab-btn,
+  .top-view-tab {
+    color: var(--v58-muted) !important;
+  }
+  .tab-btn.active,
+  body.mode-pc .tab-btn.active,
+  .qnav-pill.active,
+  .subtab-btn.active,
+  .pill-btn.on,
+  .top-sw-btn.is-on,
+  .top-view-tab.is-active,
+  .chk-tile.is-checked,
+  .chk-sec-bar.is-checked,
+  .font-opt-card.is-sel,
+  .slayer-btn.is-sel,
+  .slayer-item.is-sel .slayer-btn,
+  .slayer-tool-btn.is-on {
+    background: var(--v58-acc-bg) !important;
+    border-color: var(--v58-border-hi) !important;
+    color: var(--v58-acc-text) !important;
+    box-shadow: 0 0 14px var(--v58-acc-glow) !important;
+  }
+  .slayer-item.is-sel {
+    border-color: var(--v58-border-hi) !important;
+    box-shadow: 0 0 12px var(--v58-acc-glow) !important;
+  }
+  .slayer-eye.is-vis,
+  .slayer-item.has-content .slayer-eye {
+    background: var(--v58-acc-soft) !important;
+    color: var(--v58-acc) !important;
+  }
+  .is-checked .chk-box,
+  .chk-box.on {
+    background: linear-gradient(180deg, var(--v58-acc) 0%, var(--v58-acc-2) 100%) !important;
+    border-color: #ffffff !important;
+    color: #04101c !important;
+    box-shadow: 0 0 8px var(--v58-acc-glow) !important;
+  }
+  .is-checked .chk-meta {
+    background: var(--v58-acc-soft) !important;
+    color: var(--v58-acc-text) !important;
+  }
+  .pill-btn.gold-on,
+  .top-sw-btn.is-gold,
+  .qnav-pill.focus-pill.on {
+    background: var(--v58-sec-bg) !important;
+    border-color: var(--v58-sec-border) !important;
+    color: var(--v58-sec-text) !important;
+  }
+  .top-sw-btn.is-cta {
+    background: var(--v58-cta) !important;
+    border-color: var(--v58-cta-border) !important;
+    color: var(--v58-cta-text) !important;
+  }
+  #scroll-rail-visual {
+    background: color-mix(in srgb, var(--v58-topbar) 94%, transparent) !important;
+    border-left-color: var(--v58-border) !important;
+  }
+  #scroll-rail-thumb {
+    background: var(--v58-fader) !important;
+    box-shadow: 0 0 12px var(--v58-acc-glow) !important;
+  }
+
+  /* Dopasowanie dawnych zielonych/beżowych akcentów tekstowych do aktywnego motywu */
+  body:not([data-ui-theme="emerald"]) #inspector-pane .text-emerald-300,
+  body:not([data-ui-theme="emerald"]) #inspector-pane .text-emerald-200,
+  body:not([data-ui-theme="emerald"]) #mk-catalog-pane .text-emerald-300,
+  body:not([data-ui-theme="emerald"]) #mk-inspector-pane .text-emerald-300 {
+    color: var(--v58-acc) !important;
+  }
+  body:not([data-ui-theme="emerald"]) #inspector-pane .bg-emerald-500\/15,
+  body:not([data-ui-theme="emerald"]) #inspector-pane .bg-emerald-500\/20 {
+    background-color: var(--v58-acc-soft) !important;
+  }
+  body:not([data-ui-theme="emerald"]) #inspector-pane .border-emerald-500\/30,
+  body:not([data-ui-theme="emerald"]) #inspector-pane .border-emerald-500\/35,
+  body:not([data-ui-theme="emerald"]) #inspector-pane .border-emerald-500\/40,
+  body:not([data-ui-theme="emerald"]) #inspector-pane .border-emerald-400\/45,
+  body:not([data-ui-theme="emerald"]) #inspector-pane .border-emerald-400\/50 {
+    border-color: color-mix(in srgb, var(--v58-acc) 46%, var(--v58-border)) !important;
+  }
+
+  /* Wysoki kontrast tekstów i pól w trybie Jasny iOS (wyłącznie panele UI — zero wpływu na SVG!) */
+  body[data-ui-theme="light"] #inspector-pane .text-white,
+  body[data-ui-theme="light"] #inspector-pane .text-slate-100,
+  body[data-ui-theme="light"] #inspector-pane .text-slate-200,
+  body[data-ui-theme="light"] #inspector-pane .opt-search-inp,
+  body[data-ui-theme="light"] #mk-catalog-pane .text-white,
+  body[data-ui-theme="light"] #mk-inspector-pane .text-white,
+  body[data-ui-theme="light"] #mk-inspector-pane .text-slate-200 {
+    color: #0f172a !important;
+  }
+  body[data-ui-theme="light"] #inspector-pane .text-slate-300,
+  body[data-ui-theme="light"] #inspector-pane .text-slate-400,
+  body[data-ui-theme="light"] #mk-inspector-pane .text-slate-300,
+  body[data-ui-theme="light"] #mk-inspector-pane .text-slate-400 {
+    color: #334155 !important;
+  }
+  body[data-ui-theme="light"] #inspector-pane .text-\[\#e5cfa9\],
+  body[data-ui-theme="light"] #inspector-pane .text-\[\#f3dfc0\],
+  body[data-ui-theme="light"] #inspector-pane .text-sky-200,
+  body[data-ui-theme="light"] #inspector-pane .text-sky-300 {
+    color: #0369a1 !important;
+  }
+  body[data-ui-theme="light"] #inspector-pane input[type="text"],
+  body[data-ui-theme="light"] #mk-inspector-pane input[type="text"],
+  body[data-ui-theme="light"] #inspector-pane select {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+  }
+
+  /* =========================================================================
+     2. NAPRAWA PASKÓW MENU I PRZEWIJANIA NA iPHONIE (body.mode-ios)
+     ========================================================================= */
+
+  /* Górny pasek (#studio-topbar): 1 przewijany wiersz zamiast 3-4 łamanych linii */
+  body.mode-ios #studio-topbar {
+    flex: 0 0 auto !important;
+    min-height: 52px !important;
+    padding: 6px 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+  body.mode-ios #studio-topbar::-webkit-scrollbar { display: none; }
+  body.mode-ios #studio-topbar > div {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+  body.mode-ios #studio-topbar > div:last-child {
+    padding-right: 16px !important;
+  }
+  body.mode-ios #studio-topbar .top-sw-btn,
+  body.mode-ios #studio-topbar .top-view-tab {
+    font-size: 13.2px !important;
+    padding: 8px 12.5px !important;
+    min-height: 38px !important;
+    border-radius: 11px !important;
+    touch-action: pan-x manipulation !important;
+  }
+
+  /* Podgląd #top-stage i pigułki narożne */
+  body.mode-ios #top-stage {
+    height: 22dvh;
+    min-height: 154px;
+    max-height: 215px;
+    padding: 34px 8px 34px;
+  }
+  body.mode-ios #top-stage .v58-corner-scroll {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
+    max-width: calc(100% - 132px) !important;
+    padding-bottom: 2px;
+  }
+  body.mode-ios #top-stage .v58-corner-scroll::-webkit-scrollbar { display: none; }
+  body.mode-ios .corner-pill {
+    font-size: 12.2px !important;
+    padding: 5.5px 10px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  body.mode-ios #zoom-hud {
+    padding: 3px 7px !important;
+    gap: 4px !important;
+  }
+  body.mode-ios #zoom-hud .zm-btn {
+    font-size: 12.2px !important;
+    height: 27px !important;
+    padding: 0 8.5px !important;
+  }
+
+  /* Pasek warstw (#stage-layer-bar): flex-start zamiast space-between, duże przyciski 13.5px i oczka 👁 */
+  #stage-layer-bar {
+    justify-content: flex-start !important;
+  }
+  body.mode-ios #stage-layer-bar {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    min-height: 54px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
+  }
+  body.mode-ios #stage-layer-bar .slayer-group {
+    gap: 7px !important;
+    flex-shrink: 0 !important;
+  }
+  body.mode-ios #stage-layer-bar .slayer-group:last-child {
+    padding-right: 18px !important;
+  }
+  body.mode-ios #stage-layer-bar .slayer-item {
+    border-radius: 12px !important;
+    min-height: 38px !important;
+    flex-shrink: 0 !important;
+  }
+  body.mode-ios #stage-layer-bar .slayer-btn {
+    font-size: 13.5px !important;
+    padding: 8px 13px !important;
+    min-height: 38px !important;
+    flex-shrink: 0 !important;
+    touch-action: pan-x manipulation !important;
+  }
+  body.mode-ios #stage-layer-bar .slayer-eye {
+    font-size: 14.5px !important;
+    padding: 8px 10.5px !important;
+    min-width: 36px !important;
+    touch-action: pan-x manipulation !important;
+  }
+  body.mode-ios #stage-layer-bar .slayer-tool-btn {
+    font-size: 13.2px !important;
+    padding: 8px 12.5px !important;
+    min-height: 38px !important;
+    border-radius: 11px !important;
+    flex-shrink: 0 !important;
+    touch-action: pan-x manipulation !important;
+  }
+
+  /* GŁÓWNY PASEK 5 ZAKŁADEK (#tab-bar): DUŻY, CZYTELNY, PRZEWIJANY POZIOMO BEZ UCINANIA */
+  body.mode-ios #tab-bar {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 8px 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
+  }
+  body.mode-ios #tab-bar::-webkit-scrollbar { display: none; }
+  body.mode-ios #tab-bar::after {
+    content: '';
+    flex: 0 0 12px;
+    height: 1px;
+  }
+  body.mode-ios #tab-bar .tab-btn {
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    padding: 10px 16px !important;
+    min-height: 44px !important;
+    border-radius: 14px !important;
+    border: 1.5px solid var(--v58-border) !important;
+    background: var(--v58-card-alt) !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    touch-action: pan-x manipulation !important;
+  }
+  body.ui-xl.mode-ios #tab-bar .tab-btn {
+    font-size: 15.5px !important;
+    padding: 11px 18px !important;
+  }
+  body.mode-ios #tab-bar .tab-btn .tb-ico {
+    font-size: 17px !important;
+  }
+  body.mode-ios #tab-bar .tab-btn .tb-lbl {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+  }
+  body.mode-ios #tab-bar .tab-btn.active {
+    background: var(--v58-acc-bg) !important;
+    border-color: var(--v58-border-hi) !important;
+    color: var(--v58-acc-text) !important;
+  }
+
+  /* OPCJA DOKU DOLNEGO NA iPHONIE (body.mode-ios.ios-bottom-dock):
+     Przykleja główny przewijany pasek menu #tab-bar na samym dole ekranu pod kciukiem! */
+  body.mode-ios.ios-bottom-dock #tab-bar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    z-index: 46 !important;
+    border-top: 1.5px solid var(--v58-border-hi) !important;
+    border-bottom: 0 !important;
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 12px)) !important;
+    min-height: calc(62px + env(safe-area-inset-bottom, 12px)) !important;
+    box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.55) !important;
+  }
+  body.mode-ios.ios-bottom-dock.view-mockup #tab-bar {
+    display: none !important;
+  }
+
+  /* PRZEWIJANY PASEK POD-SEKCJI (.quick-nav-sticky): duże pigułki 13.8px i pełny dostęp do końca paska */
+  body.mode-ios .quick-nav-sticky {
+    padding: 9px 4px 10px !important;
+    gap: 8px !important;
+    touch-action: pan-x !important;
+  }
+  body.mode-ios .quick-nav-sticky::after {
+    content: '';
+    flex: 0 0 14px;
+    height: 1px;
+  }
+  body.mode-ios .quick-nav-sticky .qnav-pill {
+    font-size: 13.8px !important;
+    padding: 9px 14.5px !important;
+    min-height: 40px !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    touch-action: pan-x manipulation !important;
+  }
+  body.mode-ios .quick-nav-sticky .qnav-pill.focus-pill {
+    margin-left: 0 !important;
+  }
+
+  /* Wewnętrzne pod-zakładki (.subtab-bar) oraz kafelki i nagłówki akordeonów */
+  body.mode-ios .subtab-bar {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
+    padding: 6px !important;
+    gap: 7px !important;
+  }
+  body.mode-ios .subtab-bar::-webkit-scrollbar { display: none; }
+  body.mode-ios .subtab-btn {
+    flex: 0 0 auto !important;
+    font-size: 13.5px !important;
+    padding: 9.5px 14px !important;
+    min-height: 40px !important;
+    border-radius: 11px !important;
+    touch-action: pan-x manipulation !important;
+  }
+  body.mode-ios .pill-btn {
+    font-size: 13.5px !important;
+    padding: 10.5px 12.5px !important;
+  }
+  body.mode-ios .acc-head {
+    padding: 14px 15px !important;
+  }
+  body.mode-ios .acc-head span:first-child {
+    font-size: 14.5px !important;
+  }
+  body.mode-ios .slider-card .text-xs {
+    font-size: 13.5px !important;
+  }
+
+  /* Pełna szerokość przestrzeni roboczej na telefonach (bez obcinania prawego boku przez 44px szynę) */
+  @media (max-width: 760px) {
+    body.mode-ios #scroll-rail-visual {
+      display: none !important;
+    }
+    body.mode-ios #workspace {
+      padding: 6px 12px calc(130px + env(safe-area-inset-bottom, 24px)) 12px !important;
+    }
+  }
+
+  /* 3. TRYB PEŁNEGO PRZEWIJANIA CAŁEGO EKRANU NA iPHONIE (body.mode-ios.ios-full-scroll) */
+  body.mode-ios.ios-full-scroll #studio-split {
+    display: block !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+  }
+  body.mode-ios.ios-full-scroll #stage-pane {
+    width: 100% !important;
+  }
+  body.mode-ios.ios-full-scroll #top-stage {
+    height: 25dvh !important;
+    min-height: 176px !important;
+    max-height: 238px !important;
+  }
+  body.mode-ios.ios-full-scroll #inspector-pane {
+    display: block !important;
+    height: auto !important;
+    min-height: calc(var(--v58-app-h, 100dvh) - 52px) !important;
+    overflow: visible !important;
+  }
+  body.mode-ios.ios-full-scroll:not(.ios-bottom-dock) #tab-bar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 34 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34) !important;
+  }
+  body.mode-ios.ios-full-scroll #workspace-wrap {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body.mode-ios.ios-full-scroll #workspace {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 6px 12px calc(140px + env(safe-area-inset-bottom, 26px)) 12px !important;
+  }
+  body.mode-ios.ios-full-scroll:not(.ios-bottom-dock) .quick-nav-sticky {
+    position: sticky !important;
+    top: 60px !important;
+    z-index: 31 !important;
+  }
+  body.mode-ios.ios-full-scroll.ios-bottom-dock .quick-nav-sticky {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 31 !important;
+  }
+  body.mode-ios.ios-full-scroll #scroll-rail-visual {
+    display: none !important;
+  }
+
+  /* 4. WIDOK „📱 MAKIETA LUCKY” NA iPHONIE — CZYTELNY PRZEWIJANY DÓŁ EKRANU + SAFE-AREA */
+  body.mode-ios #mk-phone-pane {
+    flex: 0 0 38dvh !important;
+    height: 38dvh !important;
+    min-height: 215px !important;
+  }
+  body.mode-ios.mk-ios-fullphone #mk-phone-pane {
+    flex: 1 1 auto !important;
+    height: auto !important;
+  }
+  body.mode-ios #mk-phone-pane > div:first-child {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
+    padding: 7px 10px !important;
+    gap: 7px !important;
+  }
+  body.mode-ios #mk-phone-pane > div:first-child::-webkit-scrollbar { display: none; }
+  body.mode-ios #mk-screen-tabs,
+  body.mode-ios #mk-phone-pane > div:first-child > div:last-child {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  @media (max-width: 430px) {
+    body.mode-ios #mk-phone-device {
+      zoom: 0.82;
+    }
+  }
+  body.mode-ios #mk-ios-nav {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: calc(60px + env(safe-area-inset-bottom, 12px)) !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 12px)) !important;
+    gap: 7px !important;
+    touch-action: pan-x !important;
+    z-index: 45 !important;
+    border-top: 1.5px solid var(--v58-border-hi) !important;
+  }
+  body.mode-ios #mk-ios-nav::-webkit-scrollbar { display: none; }
+  body.mode-ios #mk-ios-nav .subtab-btn {
+    flex: 1 0 auto !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    padding: 10px 12px !important;
+    min-height: 42px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--v58-border) !important;
+    background: var(--v58-card-alt) !important;
+    white-space: nowrap !important;
+    touch-action: pan-x manipulation !important;
+  }
+  body.mode-ios #mk-ios-nav .subtab-btn.active {
+    background: var(--v58-acc-bg) !important;
+    border-color: var(--v58-border-hi) !important;
+    color: var(--v58-acc-text) !important;
+  }
+  body.mode-ios .mk-scroll {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+
+  /* Pływający przycisk powrotu do podglądu na górę w trybie Pełnego Scrollu */
+  #v58-float-top {
+    position: fixed;
+    right: 14px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 12px));
+    z-index: 48;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    font-size: 13.5px !important;
+    font-weight: 800;
+    background: var(--v58-acc-bg);
+    border: 1.5px solid var(--v58-border-hi);
+    color: var(--v58-acc-text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+  }
+  body.mode-ios.ios-bottom-dock #v58-float-top {
+    bottom: calc(78px + env(safe-area-inset-bottom, 12px));
+  }
+  #v58-float-top.is-vis {
+    display: inline-flex;
+  }
+</style>
+
+<button type="button" id="v58-float-top" title="Wróć na górę do podglądu kafelka">⬆ Podgląd</button>
+
+<script id="v58-ios-controller">
+(function () {
+  'use strict';
+
+  const THEME_KEY = 'sw_v58_ui_theme';
+  const SCROLL_KEY = 'sw_v58_ios_scroll_mode';
+  const DOCK_KEY = 'sw_v58_ios_dock_pos';
+  const THEMES = [
+    { id: 'sapphire', lbl: '💎 Szafir Pro', meta: '#070c18' },
+    { id: 'light',    lbl: '☀️ Jasny iOS',  meta: '#ffffff' },
+    { id: 'ruby',     lbl: '🔥 Rubin Neon', meta: '#0c0716' },
+    { id: 'emerald',  lbl: '🌿 Szmaragd',   meta: '#070b10' }
+  ];
+
+  function readPref(k, fb) {
+    try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; }
+  }
+  function savePref(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  /* 1. Dokładna wysokość widocznego ekranu iPhone'a (VisualViewport + 100dvh) */
+  function syncRealViewportHeight() {
+    const h = (window.visualViewport && window.visualViewport.height)
+      ? Math.round(window.visualViewport.height)
+      : window.innerHeight;
+    if (h > 120) {
+      document.documentElement.style.setProperty('--v58-app-h', h + 'px');
+    }
+  }
+  syncRealViewportHeight();
+  window.addEventListener('resize', syncRealViewportHeight, { passive: true });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(syncRealViewportHeight, 120);
+  }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncRealViewportHeight, { passive: true });
+    window.visualViewport.addEventListener('scroll', syncRealViewportHeight, { passive: true });
+  }
+
+  /* 2. Zarządzanie 4 motywami kolorystycznymi, Pełnym Scrollem i pozycją paska Menu (Góra / Dół) */
+  let curTheme = readPref(THEME_KEY, 'sapphire');
+  if (!THEMES.some(function (t) { return t.id === curTheme; })) curTheme = 'sapphire';
+
+  let fullScrollOn = readPref(SCROLL_KEY, 'full') !== 'pinned';
+  let bottomDockOn = readPref(DOCK_KEY, 'bottom') !== 'top';
+
+  const topbarLeft = document.querySelector('#studio-topbar > div:first-child');
+
+  const btnTheme = document.createElement('button');
+  btnTheme.type = 'button';
+  btnTheme.id = 'btn-v58-theme';
+  btnTheme.className = 'top-sw-btn is-gold';
+  btnTheme.title = 'Zmień kolorystykę całego interfejsu Studia (4 motywy)';
+
+  const btnScrollMode = document.createElement('button');
+  btnScrollMode.type = 'button';
+  btnScrollMode.id = 'btn-v58-scrollmode';
+  btnScrollMode.className = 'top-sw-btn is-on';
+  btnScrollMode.title = 'Przełącz między przewijaniem całego ekranu a przypiętym podglądem u góry';
+
+  const btnDockPos = document.createElement('button');
+  btnDockPos.type = 'button';
+  btnDockPos.id = 'btn-v58-dockpos';
+  btnDockPos.className = 'top-sw-btn';
+  btnDockPos.title = 'Przełącz pozycję głównego paska 5 zakładek na iPhonie: Na Dole pod kciukiem lub Pod Podglądem';
+
+  if (topbarLeft) {
+    topbarLeft.appendChild(btnTheme);
+    topbarLeft.appendChild(btnScrollMode);
+    topbarLeft.appendChild(btnDockPos);
+  }
+
+  function applyTheme(tid) {
+    curTheme = tid;
+    document.body.setAttribute('data-ui-theme', tid);
+    const metaObj = THEMES.find(function (t) { return t.id === tid; }) || THEMES[0];
+    btnTheme.textContent = '🎨 ' + metaObj.lbl;
+    const metaTag = document.querySelector('meta[name="theme-color"]');
+    if (metaTag) metaTag.setAttribute('content', metaObj.meta);
+    savePref(THEME_KEY, tid);
+  }
+
+  function syncIosModes() {
+    const isIos = document.body.classList.contains('mode-ios');
+    btnScrollMode.style.display = isIos ? 'inline-flex' : 'none';
+    btnDockPos.style.display = isIos ? 'inline-flex' : 'none';
+
+    document.body.classList.toggle('ios-full-scroll', isIos && fullScrollOn);
+    btnScrollMode.textContent = fullScrollOn ? '📜 Pełny Scroll' : '📌 Przypnij Podgląd';
+    btnScrollMode.classList.toggle('is-on', fullScrollOn);
+
+    document.body.classList.toggle('ios-bottom-dock', isIos && bottomDockOn);
+    btnDockPos.textContent = bottomDockOn ? '⬇ Menu: Na Dole' : '⬆ Menu: Pod Sceną';
+    btnDockPos.classList.toggle('is-on', bottomDockOn);
+  }
+
+  btnTheme.addEventListener('click', function () {
+    const idx = THEMES.findIndex(function (t) { return t.id === curTheme; });
+    const nxt = THEMES[(idx + 1) % THEMES.length];
+    applyTheme(nxt.id);
+  });
+
+  btnScrollMode.addEventListener('click', function () {
+    fullScrollOn = !fullScrollOn;
+    savePref(SCROLL_KEY, fullScrollOn ? 'full' : 'pinned');
+    syncIosModes();
+  });
+
+  btnDockPos.addEventListener('click', function () {
+    bottomDockOn = !bottomDockOn;
+    savePref(DOCK_KEY, bottomDockOn ? 'bottom' : 'top');
+    syncIosModes();
+  });
+
+  applyTheme(curTheme);
+  syncIosModes();
+
+  const bodyObs = new MutationObserver(function () {
+    syncIosModes();
+  });
+  bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  /* 3. Płynne przewijanie do sekcji w trybie Pełnego Scrollu, wyrównanie po zmianie zakładki
+        oraz auto-centrowanie klikniętych pigułek w paskach menu */
+  const studioSplit = document.getElementById('studio-split');
+  const workspace = document.getElementById('workspace');
+  const tabBar = document.getElementById('tab-bar');
+  const floatTop = document.getElementById('v58-float-top');
+
+  function getWorkspaceTopInSplit() {
+    if (!workspace || !studioSplit) return 0;
+    const wsR = workspace.getBoundingClientRect();
+    const spR = studioSplit.getBoundingClientRect();
+    return Math.max(0, wsR.top - spR.top + studioSplit.scrollTop);
+  }
+
+  if (workspace && studioSplit) {
+    const origScrollTo = workspace.scrollTo.bind(workspace);
+    workspace.scrollTo = function (optsOrX, y) {
+      if (document.body.classList.contains('ios-full-scroll') && !document.body.classList.contains('view-mockup')) {
+        const topVal = (typeof optsOrX === 'object' && optsOrX !== null) ? Number(optsOrX.top || 0) : Number(y || 0);
+        const wsTop = getWorkspaceTopInSplit();
+        const stickyExtra = document.body.classList.contains('ios-bottom-dock') ? 8 : 64;
+        studioSplit.scrollTo({
+          top: topVal <= 2 ? 0 : Math.max(0, wsTop + topVal - stickyExtra),
+          behavior: (typeof optsOrX === 'object' && optsOrX && optsOrX.behavior) || 'smooth'
+        });
+        return;
+      }
+      origScrollTo(optsOrX, y);
+    };
+
+    studioSplit.addEventListener('scroll', function () {
+      if (!floatTop) return;
+      const show = document.body.classList.contains('ios-full-scroll') &&
+        !document.body.classList.contains('view-mockup') &&
+        studioSplit.scrollTop > 165;
+      floatTop.classList.toggle('is-vis', show);
+    }, { passive: true });
+  }
+
+  if (floatTop && studioSplit) {
+    floatTop.addEventListener('click', function () {
+      studioSplit.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  if (tabBar) {
+    tabBar.addEventListener('click', function (e) {
+      const btn = e.target && e.target.closest('.tab-btn');
+      if (!btn) return;
+      try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (err) {}
+      if (studioSplit && document.body.classList.contains('ios-full-scroll') && !document.body.classList.contains('view-mockup')) {
+        const wsTop = getWorkspaceTopInSplit();
+        const stickyExtra = document.body.classList.contains('ios-bottom-dock') ? 4 : 60;
+        const panelStart = Math.max(0, wsTop - stickyExtra);
+        if (studioSplit.scrollTop > panelStart + 24) {
+          studioSplit.scrollTo({ top: panelStart, behavior: 'smooth' });
+        }
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    const pill = e.target && e.target.closest('.qnav-pill, #stage-layer-bar .slayer-btn, #studio-topbar .top-sw-btn, #mk-ios-nav .subtab-btn');
+    if (!pill) return;
+    try { pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (err) {}
+  });
+})();
+</script>
+
 </body>
 </html>
