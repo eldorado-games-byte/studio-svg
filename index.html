@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#070c18" />
-<title>Lucky Cash & Spin Win — Studio SVG V61 (Fixed PC UI + Warstwa fx 3D + Cień Renderowy SAT + Zapis .JSON/.SVG + IndexedDB 1:1)</title>
+<title>Lucky Cash & Spin Win — Studio SVG V62 (Baza Szablonów 🔒 + Warstwy Obraz/Napis PNG + Baza Piktogramów + Stały Kadr 1:1)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1648,7 +1648,7 @@ body.mode-ios #mk-inspector-pane {
   </div>
   <div class="flex items-center gap-1.5 shrink-0">
     <button type="button" id="top-btn-addcat" class="top-sw-btn is-gold workshop-only-btn" title="Wrzuć bieżący kafelek / przycisk prosto do Szuflady Katalogu Makiety Lucky Cash">📥 Do Katalogu</button>
-    <button type="button" id="top-btn-picto" class="top-sw-btn workshop-only-btn pc-only-el" title="Dodaj lub edytuj piktogram PNG obok napisu">🕒 Piktogram</button>
+    <button type="button" id="top-btn-picto" class="top-sw-btn workshop-only-btn pc-only-el" title="Dodaj lub edytuj piktogram PNG obok napisu">⭐ Piktogram</button>
     <button type="button" id="top-btn-png" class="top-sw-btn workshop-only-btn" title="Wgraj wycięty obrazek PNG (lub wklej przez Ctrl+V prosto z Photoshopa)">📂 PNG</button>
     <button type="button" id="top-btn-loadsvg" class="top-sw-btn workshop-only-btn pc-only-el" title="Wczytaj plik .SVG do dalszej edycji">📂 .SVG</button>
     <button type="button" id="top-btn-save" class="top-sw-btn workshop-only-btn pc-only-el" title="Zapisz w szablonach (Ctrl+S)">💾 Zapisz</button>
@@ -1711,7 +1711,7 @@ body.mode-ios #mk-inspector-pane {
         </div>
         <div class="slayer-item" data-slayer-wrap="picto">
           <button type="button" data-slayer-eye="picto" class="slayer-eye" title="Pokaż / Ukryj Piktogram obok napisu">👁</button>
-          <button type="button" data-slayer="picto" class="slayer-btn" title="Zaznacz i przesuwaj Piktogram obok napisu">🕒 Piktogram</button>
+          <button type="button" data-slayer="picto" class="slayer-btn" title="Zaznacz i przesuwaj Piktogram obok napisu">⭐ Piktogram</button>
         </div>
         <div class="slayer-item" data-slayer-wrap="ledLayer">
           <button type="button" data-slayer-eye="ledLayer" class="slayer-eye" title="Pokaż / Ukryj dodatkowy Kształt LED">👁</button>
@@ -7129,12 +7129,12 @@ on: false,
 uri: '',
 name: '',
 fitMode: 'contain',
-zOrder: 'underGlass',
-clipToTile: true,
+zOrder: 'underText',
+clipToTile: false,
 insetPx: 0,
 scalePct: 84,
 ox: 0,
-oy: -8,
+oy: 0,
 rot: 0,
 flipX: false,
 opacity: 100,
@@ -7202,7 +7202,7 @@ name: '',
 color: '#ffffff',
 color2: '#38bdf8',
 twoTone: true,
-layout: 'left',
+layout: 'free',
 zOrder: 'overFrost',
 scalePct: 58,
 ox: 0,
@@ -7489,12 +7489,286 @@ corner: 'topRight',
 scalePct: 100,
 ox: 0,
 oy: 0
+},
+baseTemplatePng: {
+on: false,
+tplId: '',
+name: '',
+uri: '',
+fitMode: 'contain',
+scalePct: 100,
+ox: 0,
+oy: 0,
+opacity: 100
+},
+pngLayers: [],
+layerLocks: {
+tileBase: true
 }
 };
 return s;
 }
 let st = createDefaultState();
 let userTemplates = [];
+const V62_BASE_TPL_KEY = 'sw_v62_base_templates';
+const V62_USER_PICTO_KEY = 'sw_v62_user_pictograms';
+let userBaseTemplates = [];
+let userPictograms = [];
+
+function createDefaultRenderShadowV62() {
+  return {
+    on: false, preset: 'bujak', contactY: 94, aoOp: 90, aoZone: 12, aoBlur: 3.5,
+    castOp: 58, angleDeg: 20, tiltY: 36, lengthPct: 36, blurStart: 1.5, blurEnd: 34,
+    falloffPct: 70, squashPct: 48, ambOp: 34, ambSpread: 106, tintMode: 'studioCool', tintHex: '#0b1326'
+  };
+}
+
+function createV62PngLayer(kind, raw) {
+  const isLbl = (kind === 'label') || (raw && raw.kind === 'label');
+  const def = {
+    id: (raw && raw.id) ? String(raw.id) : ('png_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 9999)),
+    kind: isLbl ? 'label' : 'image',
+    on: true,
+    locked: false,
+    uri: '',
+    name: '',
+    fitMode: 'contain',
+    zOrder: isLbl ? 'overText' : 'underText',
+    clipToTile: false,
+    insetPx: 0,
+    scalePct: isLbl ? 76 : 84,
+    ox: 0,
+    oy: 0,
+    rot: 0,
+    flipX: false,
+    opacity: 100,
+    bgRemoveMode: 'none',
+    bgTol: 26,
+    bgSoft: 14,
+    bgDefringe: 35,
+    bgPickHex: '#ffffff',
+    tintOn: false,
+    tintHex: '#38bdf8',
+    tintPct: 60,
+    strokeOn: false,
+    strokeW: 2.5,
+    strokeHex: '#ffffff',
+    strokeOp: 95,
+    glowOn: false,
+    glowPwr: 95,
+    glowBlur: 14,
+    glowSpread: 2,
+    glowMode: 'autoGlass',
+    glowHex: '#38bdf8',
+    shadowOn: false,
+    shadowOp: 54,
+    shadowBlur: 11,
+    shadowX: 0,
+    shadowY: 7,
+    shadowMode: 'auto',
+    shadowHex: '#070510',
+    renderShadow: createDefaultRenderShadowV62()
+  };
+  if (raw && typeof raw === 'object') {
+    const rsh = Object.assign(createDefaultRenderShadowV62(), (raw.renderShadow && typeof raw.renderShadow === 'object') ? clone(raw.renderShadow) : {});
+    Object.assign(def, clone(raw));
+    def.kind = isLbl ? 'label' : 'image';
+    def.renderShadow = rsh;
+  }
+  return def;
+}
+
+function getV62PngLayerByLid(s, lid) {
+  if (!s || !Array.isArray(s.pngLayers) || typeof lid !== 'string' || !lid.startsWith('png:')) return null;
+  const pid = lid.slice(4);
+  return s.pngLayers.find(x => x && x.id === pid) || null;
+}
+
+function getV62PngLayerNumberedTitle(s, item, includeFile) {
+  if (!item) return '🖼 Obraz PNG';
+  const arr = (s && Array.isArray(s.pngLayers)) ? s.pngLayers : [];
+  const sameKind = arr.filter(x => x && x.kind === item.kind);
+  const idx = Math.max(0, sameKind.findIndex(x => x.id === item.id)) + 1;
+  const baseLbl = item.kind === 'label' ? ('🏷️ ' + idx + '. Napis PNG') : ('🖼 ' + idx + '. Obraz PNG');
+  if (includeFile && item.name) {
+    const shortNm = String(item.name).replace(/\.[a-z0-9]+$/i, '').slice(0, 22);
+    if (shortNm && !shortNm.toLowerCase().startsWith('obraz') && !shortNm.toLowerCase().startsWith('napis')) {
+      return baseLbl + ' (' + shortNm + ')';
+    }
+  }
+  return baseLbl;
+}
+
+function isStageLayerLocked(s, lid) {
+  if (!s || !lid) return false;
+  if (!s.layerLocks || typeof s.layerLocks !== 'object') s.layerLocks = { tileBase: true };
+  if (lid === 'tileBase') return s.layerLocks.tileBase !== false;
+  const pl = getV62PngLayerByLid(s, lid);
+  if (pl && pl.locked) return true;
+  return Boolean(s.layerLocks[lid]);
+}
+
+function setStageLayerLocked(s, lid, lockedVal) {
+  if (!s || !lid) return;
+  if (!s.layerLocks || typeof s.layerLocks !== 'object') s.layerLocks = { tileBase: true };
+  const v = Boolean(lockedVal);
+  s.layerLocks[lid] = v;
+  const pl = getV62PngLayerByLid(s, lid);
+  if (pl) pl.locked = v;
+}
+
+function calcV62TypoVisualCenterOy(s, which) {
+  const SH = (s && s.shape) || { w: 560, h: 257 };
+  const W = clamp(num(SH.w, 560), 220, 640);
+  const GT = (s && s.glassTile) || {};
+  const BP = (s && s.baseTemplatePng) || {};
+  const isFullBox = Boolean((BP && BP.on && BP.uri) || (GT.on && GT.frameMode !== 'insideCnc'));
+  const fW = clamp(num(s && s.frame && s.frame.w, 12), 4, 28);
+  const colW = (s && s.frame && s.frame.innerOn !== false) ? clamp(num(s.frame.collarW, 5), 0, 20) : 0;
+  const approxPBoxW = isFullBox ? W : Math.max(32, W - 2 * (fW + colW + 4));
+  const sc = clamp(approxPBoxW / 400, 0.62, 1.35);
+  const T = (s && s.typo) || {};
+  if (which === 'typo2') {
+    const s2Num = num(T.s2, 14.5) * sc;
+    return Math.round(-(4 + s2Num * 0.67 + 4.5 * sc));
+  }
+  const s1Num = num(T.s1, 27) * sc;
+  const has2 = Boolean(T.on && T.l2On !== false && String(T.l2 || '').trim().length > 0);
+  if (has2) return Math.round(5 * sc + s1Num * 0.33 - 4);
+  return -4;
+}
+
+function centerLayerOnTileV62(s, lid) {
+  if (!s || !lid) return false;
+  const pl = getV62PngLayerByLid(s, lid);
+  if (pl) {
+    pl.ox = 0; pl.oy = 0; pl.rot = 0;
+    return true;
+  }
+  if (lid === 'art' && s.machineArt) {
+    s.machineArt.ox = 0; s.machineArt.oy = 0; s.machineArt.rot = 0;
+    return true;
+  }
+  if (lid === 'picto' && s.pictogram) {
+    s.pictogram.layout = 'free'; s.pictogram.ox = 0; s.pictogram.oy = 0; s.pictogram.rot = 0;
+    return true;
+  }
+  if (lid === 'typo1' && s.typo) {
+    if (s.typo.align2 === undefined || s.typo.align2 === 'sync') s.typo.align2 = s.typo.align || 'left';
+    if (s.typo.ox2 === undefined) s.typo.ox2 = num(s.typo.ox, 0);
+    if (s.typo.oy2 === undefined) s.typo.oy2 = num(s.typo.oy, 4);
+    s.typo.align = 'center';
+    s.typo.ox = 0;
+    s.typo.oy = calcV62TypoVisualCenterOy(s, 'typo1');
+    return true;
+  }
+  if (lid === 'typo2' && s.typo) {
+    s.typo.align2 = 'center';
+    s.typo.ox2 = 0;
+    s.typo.oy2 = calcV62TypoVisualCenterOy(s, 'typo2');
+    return true;
+  }
+  if (lid === 'statusLine' && s.statusLine) {
+    s.statusLine.xOffPx = 0;
+    s.statusLine.yPct = 49;
+    return true;
+  }
+  if (lid === 'ledLayer' && s.ledLayers && Array.isArray(s.ledLayers.items) && s.ledLayers.items.length) {
+    const ly = s.ledLayers.items[clamp(s.ledLayers.activeIdx, 0, s.ledLayers.items.length - 1)];
+    if (ly) { ly.ox = 0; ly.oy = 0; ly.rot = 0; return true; }
+  }
+  if (lid === 'readyPng' && s.readyPng) {
+    s.readyPng.ox = 0; s.readyPng.oy = 0;
+    return true;
+  }
+  if (lid === 'progressBar' && s.progressBar) {
+    s.progressBar.ox = 0; s.progressBar.yPct = 50;
+    return true;
+  }
+  if (lid === 'wtokuBadge' && s.wtokuBadge) {
+    s.wtokuBadge.ox = 0; s.wtokuBadge.oy = 0;
+    return true;
+  }
+  if (lid === 'tileBase' && s.baseTemplatePng && s.baseTemplatePng.on) {
+    s.baseTemplatePng.ox = 0; s.baseTemplatePng.oy = 0;
+    return true;
+  }
+  return false;
+}
+
+function loadV62LibrariesLocal() {
+  try {
+    const rawB = safeGet(V62_BASE_TPL_KEY);
+    if (rawB) {
+      const arrB = JSON.parse(rawB);
+      if (Array.isArray(arrB)) {
+        userBaseTemplates = arrB;
+        arrB.forEach(t => { if (t && t.uri) preloadCustomImage(t.uri); });
+      }
+    }
+  } catch (e) {}
+  try {
+    const rawP = safeGet(V62_USER_PICTO_KEY);
+    if (rawP) {
+      const arrP = JSON.parse(rawP);
+      if (Array.isArray(arrP)) {
+        userPictograms = arrP;
+        arrP.forEach(p => { if (p && p.uri) preloadCustomImage(p.uri); });
+      }
+    }
+  } catch (e) {}
+}
+
+function persistV62BaseTemplates() {
+  try { safeSet(V62_BASE_TPL_KEY, JSON.stringify(userBaseTemplates)); } catch (e) {}
+  if (window.__V60_IDB && typeof window.__V60_IDB.saveV62BaseTemplates === 'function') {
+    window.__V60_IDB.saveV62BaseTemplates(clone(userBaseTemplates));
+  }
+}
+
+function persistV62UserPictograms() {
+  try { safeSet(V62_USER_PICTO_KEY, JSON.stringify(userPictograms)); } catch (e) {}
+  if (window.__V60_IDB && typeof window.__V60_IDB.saveV62Pictograms === 'function') {
+    window.__V60_IDB.saveV62Pictograms(clone(userPictograms));
+  }
+}
+
+function applyUserBaseTemplateToStateV62(tpl) {
+  if (!tpl || !tpl.uri) return;
+  const prevSnap = captureLedSnapObj(st);
+  if (!st.baseTemplatePng) st.baseTemplatePng = createDefaultState().baseTemplatePng;
+  st.baseTemplatePng.on = true;
+  st.baseTemplatePng.tplId = tpl.id;
+  st.baseTemplatePng.name = tpl.name || 'Mój Szablon';
+  st.baseTemplatePng.uri = fixDataUriMime(tpl.uri);
+  st.baseTemplatePng.scalePct = 100;
+  st.baseTemplatePng.ox = 0;
+  st.baseTemplatePng.oy = 0;
+  st.baseTemplatePng.opacity = 100;
+  st.factoryId = 'userBasePng:' + tpl.id;
+  st.shape.tileBaseOn = true;
+  if (st.readyPng) st.readyPng.on = false;
+  if (st.pictogram) st.pictogram.soloCleanBg = false;
+  if (tpl.w && tpl.h) {
+    const maxW = 560, maxH = 440;
+    const k = Math.min(maxW / Math.max(40, tpl.w), maxH / Math.max(40, tpl.h));
+    st.shape.w = clamp(Math.round((tpl.w * k) / 2) * 2, 220, 640);
+    st.shape.h = clamp(Math.round((tpl.h * k) / 2) * 2, 110, 480);
+  }
+  if (st.frame) st.frame.dropShadowOn = false;
+  if (!st.layerLocks) st.layerLocks = { tileBase: true };
+  st.layerLocks.tileBase = true;
+  preloadCustomImage(st.baseTemplatePng.uri).then(() => { syncUI(); renderStage(); });
+  pushExplicitHistoryStep(prevSnap);
+  mkThumbSvgCache.clear();
+  if (window.__V59 && typeof window.__V59.openLayerFx === 'function') {
+    window.__V59.openLayerFx('tileBase');
+  } else {
+    buildActiveTab();
+  }
+  renderStage();
+  toast('🔒 Załadowano szablon bazowy: ' + (tpl.name || 'Szablon') + ' (warstwa zablokowana na spodzie)');
+}
 let refBaselineState = null;
 let refBaselineName = '';
 const USER_BG_KEY = 'sw_v25_user_bgs';
@@ -8207,9 +8481,12 @@ return notchedBuilderFn(dClamped);
 const obW = clamp(num(F.outerBevelW, 2.6), 0.5, Math.max(1.2, fW * 0.48));
 const rdW = clamp(num(F.outerRidgeW, 1.1), 0.35, 3.2);
 const dOuter0 = boxOutlinePath(W, H, R, 0, isChamfer, SH);
+const BP_V62 = design.baseTemplatePng || {};
+const isBasePngOn = Boolean(BP_V62.on && BP_V62.uri);
 const GT = design.glassTile || {};
-const isGlassOn = Boolean(GT.on);
-const isFullGlass = isGlassOn && GT.frameMode !== 'insideCnc';
+const isGlassOn = Boolean(GT.on && !isBasePngOn);
+const isFullGlass = isBasePngOn || (isGlassOn && GT.frameMode !== 'insideCnc');
+if (isBasePngOn) { pBox = { x: ox0, y: oy0, w: W, h: H }; dPlate = dOuter0; }
 const plateBleedPx = (!isFullGlass && innerActive && colW > 0.2 && maxPlateDelta >= 0.45)
   ? Math.min(0.95, maxPlateDelta * 0.45)
   : 0;
@@ -10917,7 +11194,7 @@ const glassAuraPad = hasGlassAura ? Math.round(clamp(num(GT.auraSpread, 12), 1, 
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (haloEnabled && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
 const rshReachPad = calcRenderShadowPad(design, W, H);
-const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad, rshReachPad);
+const padH = tight ? 0 : ((opts.interactiveStage && !opts.isExport) ? 58 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad, rshReachPad));
 if (opts.isExport && GT.pressFxOn !== false && GT.exportPressCss !== false) {
   const pyE = f2(clamp(num(GT.pressDepthPx, 5), 0, 16));
   const pscE = f2(clamp(num(GT.pressScalePct, 96.5) / 100, 0.88, 1));
@@ -11923,6 +12200,113 @@ if (MA.on && MA.uri) {
   }
 }
 
+let v62PngUnderGlassXml = '', v62PngUnderTextXml = '', v62PngOverTextXml = '';
+if (Array.isArray(design.pngLayers) && design.pngLayers.length) {
+  const boxRefP = isFullGlass ? { x: ox0, y: oy0, w: W, h: H } : pBox;
+  const boxCxP = boxRefP.x + boxRefP.w * 0.5, boxCyP = boxRefP.y + boxRefP.h * 0.5;
+  design.pngLayers.forEach((PL, plIdx) => {
+    if (!PL || !PL.on || !PL.uri) return;
+    const rawCleanPl = fixDataUriMime(PL.uri);
+    const imNatP = imgObjCache.get(rawCleanPl);
+    if (!imNatP) preloadCustomImage(rawCleanPl);
+    const wandPl = PL.bgRemoveMode && PL.bgRemoveMode !== 'none';
+    let plHref = rawCleanPl;
+    if (opts.isExport) {
+      const epPl = getActiveExportParams(opts);
+      if (epPl.mode === 'notex') plHref = '';
+      else if (wandPl) plHref = processMachineArtBgSync(rawCleanPl, PL, { maxPx: epPl.mode === 'orig' ? 1400 : Math.max(512, epPl.maxPx), qual: epPl.mode === 'orig' ? 94 : Math.max(82, epPl.qual), isExport: true });
+      else if (epPl.mode !== 'orig') plHref = getOptimizedCustomTexSync(rawCleanPl, Math.max(512, epPl.maxPx), Math.max(84, epPl.qual), '__KEEP_ALPHA__');
+    } else if (wandPl) {
+      plHref = processMachineArtBgSync(rawCleanPl, PL, { maxPx: ledScrubbing ? 440 : 768, qual: 86 });
+    }
+    if (!plHref) return;
+    const fitPl = PL.fitMode || 'contain';
+    const defScPl = PL.kind === 'label' ? 76 : 84;
+    const scPl = clamp(num(PL.scalePct, defScPl) / 100, 0.08, 3.0);
+    let drawWP = boxRefP.w * scPl, drawHP = boxRefP.h * scPl, parPl = 'xMidYMid meet';
+    if (fitPl === 'cover') {
+      if (imNatP && imNatP.naturalWidth > 0 && imNatP.naturalHeight > 0) {
+        const kCovP = Math.max(boxRefP.w / imNatP.naturalWidth, boxRefP.h / imNatP.naturalHeight) * scPl;
+        drawWP = imNatP.naturalWidth * kCovP;
+        drawHP = imNatP.naturalHeight * kCovP;
+        parPl = 'none';
+      } else {
+        parPl = 'xMidYMid slice';
+      }
+    } else if (fitPl === 'stretch') {
+      parPl = 'none';
+    }
+    const pcxL = boxCxP + num(PL.ox, 0), pcyL = boxCyP + num(PL.oy, 0);
+    const rotL = num(PL.rot, 0);
+    const opL = f2(clamp(num(PL.opacity, 100) / 100, 0.05, 1));
+    let effWP = drawWP, effHP = drawHP;
+    if (fitPl === 'contain' && imNatP && imNatP.naturalWidth > 0 && imNatP.naturalHeight > 0) {
+      const fkP = Math.min(drawWP / imNatP.naturalWidth, drawHP / imNatP.naturalHeight);
+      effWP = Math.max(24, imNatP.naturalWidth * fkP);
+      effHP = Math.max(24, imNatP.naturalHeight * fkP);
+    }
+    const lidKey = 'png:' + PL.id;
+    const zOrdPl = PL.zOrder || (PL.kind === 'label' ? 'overText' : 'underText');
+    if (trackBounds) {
+      stageHits[lidKey] = {
+        id: lidKey, cx: pcxL, cy: pcyL, w: effWP, h: effHP, rot: rotL, canRot: true,
+        zOrder: zOrdPl, stackIdx: plIdx,
+        label: getV62PngLayerNumberedTitle(design, PL, false),
+        meta: 'X:' + Math.round(num(PL.ox, 0)) + ' Y:' + Math.round(num(PL.oy, 0)) + ' • ' + Math.round(num(PL.scalePct, defScPl)) + '%' + (Math.abs(rotL) > 0.4 ? (' • ' + Math.round(rotL) + '°') : '')
+      };
+    }
+    let fltPlAttr = '';
+    const plShadAct = Boolean(PL.shadowOn && num(PL.shadowOp, 54) > 0);
+    if (plShadAct || PL.strokeOn || PL.glowOn || PL.tintOn) {
+      const fPlId = id('fpl-' + plIdx);
+      const shColPl = PL.shadowMode === 'custom' ? (PL.shadowHex || '#070510') : '#05070c';
+      const glColPl = PL.glowMode === 'led' ? rawLed : (PL.glowMode === 'custom' ? (PL.glowHex || '#38bdf8') : (isGlassOn ? (GT.hex || '#38bdf8') : rawLed));
+      const fltXmlPl = buildV59ObjectFxFilterXml(fPlId, {
+        tintOn: PL.tintOn, tintHex: PL.tintHex || '#38bdf8', tintPct: num(PL.tintPct, 60),
+        strokeOn: PL.strokeOn, strokeW: num(PL.strokeW, 2.5), strokeHex: PL.strokeHex || '#ffffff', strokeOp: num(PL.strokeOp, 95),
+        glowOn: PL.glowOn, glowPwr: num(PL.glowPwr, 95), glowBlur: num(PL.glowBlur, 14), glowSpread: num(PL.glowSpread, 2), glowHex: glColPl,
+        shadowOn: plShadAct, shadowOp: num(PL.shadowOp, 54), shadowBlur: num(PL.shadowBlur, 11), shadowX: num(PL.shadowX, 0), shadowY: num(PL.shadowY, 7), shadowHex: shColPl
+      });
+      if (fltXmlPl) {
+        defs.push(fltXmlPl);
+        fltPlAttr = ' filter="url(#' + fPlId + ')"';
+      }
+    }
+    const trPl = 'translate(' + f2(pcxL) + ',' + f2(pcyL) + ')' +
+      (Math.abs(rotL) > 0.2 ? ' rotate(' + f2(rotL) + ')' : '') +
+      (PL.flipX ? ' scale(-1,1)' : '');
+    const plRshXml = (PL.renderShadow && PL.renderShadow.on && fitPl === 'contain' && typeof window.__V60_BUILD_RSH_XML === 'function')
+      ? window.__V60_BUILD_RSH_XML(plHref, pcxL, pcyL, drawWP, drawHP, PL.renderShadow, {
+          fitMode: fitPl, rot: rotL, flipX: Boolean(PL.flipX),
+          opacity: clamp(num(PL.opacity, 100) / 100, 0.05, 1),
+          isExport: Boolean(opts.isExport), design
+        })
+      : '';
+    let plNode = plRshXml + '<g id="' + id('v62png-' + plIdx) + '" transform="' + trPl + '" opacity="' + opL + '"' + fltPlAttr + ' pointer-events="none">' +
+      '<image href="' + plHref + '" x="' + f2(-drawWP * 0.5) + '" y="' + f2(-drawHP * 0.5) + '" width="' + f2(drawWP) + '" height="' + f2(drawHP) + '" preserveAspectRatio="' + parPl + '"/></g>';
+    if (PL.clipToTile) {
+      const clpIdP = isFullGlass ? id('cglass') : id('cplate');
+      plNode = '<g clip-path="url(#' + clpIdP + ')">' + plNode + '</g>';
+    }
+    if (zOrdPl === 'underGlass' && !isBasePngOn) {
+      v62PngUnderGlassXml += plNode;
+    } else if (zOrdPl === 'overText') {
+      v62PngOverTextXml += plNode;
+    } else {
+      v62PngUnderTextXml += plNode;
+    }
+  });
+  if (v62PngUnderGlassXml) {
+    if (isGlassOn && glassFullXml) {
+      glassFullXml = glassFullXml.replace('<g clip-path="url(#' + id('cglass') + ')">', v62PngUnderGlassXml + '<g clip-path="url(#' + id('cglass') + ')">');
+    } else if (isGlassOn && glassInsidePlateXml) {
+      glassInsidePlateXml = glassInsidePlateXml.replace('<g clip-path="url(#' + id('cplate') + ')">', v62PngUnderGlassXml + '<g clip-path="url(#' + id('cplate') + ')">');
+    } else {
+      v62PngUnderTextXml = v62PngUnderGlassXml + v62PngUnderTextXml;
+    }
+  }
+}
+
 let frostedOverlayXml = '';
 if (isFrostOn) {
   const boxFg = isFullGlass ? { x: ox0, y: oy0, w: W, h: H } : pBox;
@@ -12616,7 +13000,7 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
   }
 }
 
-return '<svg xmlns="http://www.w3.org/2000/svg"' + (trackBounds ? ' data-stage-main="1"' : '') + ' viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
+return '<svg xmlns="http://www.w3.org/2000/svg"' + (trackBounds ? ' data-stage-main="1" style="overflow:visible"' : '') + ' viewBox="' + vb + '" class="' + (opts.svgCls || 'w-full h-full max-h-full block mx-auto') + '">' + metaDesc +
 '<defs>' +
 ((fontImport || animStyle) ? '<style>' + fontImport + animStyle + '</style>' : '') +
 '<clipPath id="' + id('cframe') + '"><path shape-rendering="geometricPrecision" fill-rule="evenodd" clip-rule="evenodd" d="' + dOuter0 + ' ' + dFrameIn + '"/></clipPath>' +
@@ -12638,7 +13022,26 @@ glassAuraXml +
 '<g class="sw-press-body">' +
 outerHaloXml +
 ((!isFullGlass || GT.showLedOnGlass) ? haloXml : '') +
-(isFullGlass
+(isBasePngOn
+  ? (() => {
+      const rawBp = fixDataUriMime(BP_V62.uri);
+      if (!imgObjCache.get(rawBp)) preloadCustomImage(rawBp);
+      let bpHref = rawBp;
+      if (opts.isExport) {
+        const epBp = getActiveExportParams(opts);
+        if (epBp.mode !== 'orig' && epBp.mode !== 'notex') {
+          bpHref = getOptimizedCustomTexSync(rawBp, Math.max(640, epBp.maxPx), Math.max(86, epBp.qual), '__KEEP_ALPHA__');
+        }
+      }
+      const scBp = clamp(num(BP_V62.scalePct, 100) / 100, 0.2, 2.5);
+      const bpw = W * scBp, bph = H * scBp;
+      const bpx = CX + num(BP_V62.ox, 0) - bpw * 0.5;
+      const bpy = CY + num(BP_V62.oy, 0) - bph * 0.5;
+      const bpPar = BP_V62.fitMode === 'stretch' ? 'none' : (BP_V62.fitMode === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet');
+      const bpOp = f2(clamp(num(BP_V62.opacity, 100) / 100, 0.05, 1));
+      return '<g id="' + id('v62-base-tpl-png') + '" opacity="' + bpOp + '" pointer-events="none"><image href="' + bpHref + '" x="' + f2(bpx) + '" y="' + f2(bpy) + '" width="' + f2(bpw) + '" height="' + f2(bph) + '" preserveAspectRatio="' + bpPar + '"/></g>';
+    })()
+  : (isFullGlass
   ? glassFullXml
   : (
     '<!-- Ramka Zewnętrzna CNC -->' +
@@ -12683,7 +13086,7 @@ outerHaloXml +
     plateEdgeXml +
     '</g>' +
     '</g>'
-  )
+  ))
 ))))) +
 (() => {
   // V45: Gotowy Przycisk PNG 1:1 z Photoshopa (readyPng) + Piktogram obok napisu (pictogram)
@@ -12860,19 +13263,21 @@ outerHaloXml +
   return (showTileChrome && isFrostOn && frostSubBlurAttr ? ('<g' + frostSubBlurAttr + '>' + ledLayersUnderXml + '</g>') : ledLayersUnderXml) +
     (showTileChrome && artIsPopOut ? innerBezelOverXml : '') +
     machineArtUnderXml +
+    v62PngUnderTextXml +
     v51SweepUnderXml +
     pictoUnderFrostXml +
     typoUnderFrostXml +
-    (showTileChrome ? frostedOverlayXml : '') +
+    (showTileChrome && !isBasePngOn ? frostedOverlayXml : '') +
     pictoOverFrostXml +
-    (showTileChrome ? glassTopLensOverXml : '') +
+    (showTileChrome && !isBasePngOn ? glassTopLensOverXml : '') +
     typoOverFrostXml +
     machineArtOverXml +
+    v62PngOverTextXml +
     v51StatusLineXml +
     v51SweepOverXml +
     ledLayersOverTextXml +
-    (showTileChrome && !artIsPopOut ? innerBezelOverXml : '') +
-    (showTileChrome && (!isFullGlass || GT.showLedOnGlass) ? ledXml : '') +
+    (showTileChrome && !isBasePngOn && !artIsPopOut ? innerBezelOverXml : '') +
+    (showTileChrome && !isBasePngOn && (!isFullGlass || GT.showLedOnGlass) ? ledXml : '') +
     ledLayersOverFrameXml +
     v51ProgressBarXml +
     v51WtokuBadgeXml +
@@ -12906,7 +13311,7 @@ for (const [tok, val] of histBlobVault.entries()) {
 }
 const tok = '__HBLOB_' + (++histBlobSeq) + '__';
 histBlobVault.set(tok, uri);
-if (histBlobVault.size > 32) {
+if (histBlobVault.size > 96) {
   const firstK = histBlobVault.keys().next().value;
   histBlobVault.delete(firstK);
 }
@@ -12940,6 +13345,14 @@ if (snap.progressBar && snap.progressBar.headPictoUri) {
 if (snap.typo && snap.typo.customFontUri) {
   snap.typo.customFontUri = stashHeavyUri(s.typo.customFontUri);
 }
+if (snap.baseTemplatePng && snap.baseTemplatePng.uri) {
+  snap.baseTemplatePng.uri = stashHeavyUri(s.baseTemplatePng.uri);
+}
+if (Array.isArray(snap.pngLayers)) {
+  snap.pngLayers.forEach((pl, idx) => {
+    if (pl && pl.uri && s.pngLayers[idx]) pl.uri = stashHeavyUri(s.pngLayers[idx].uri);
+  });
+}
 return {
   fullProject: true,
   state: snap,
@@ -12971,6 +13384,14 @@ if (snap.fullProject && snap.state) {
   if (rest.typo && rest.typo.customFontUri) {
     rest.typo.customFontUri = unstashHeavyUri(rest.typo.customFontUri);
     registerCustomFontInDom(rest.typo.customFontUri, rest.typo.customFontFamily);
+  }
+  if (rest.baseTemplatePng && rest.baseTemplatePng.uri) {
+    rest.baseTemplatePng.uri = unstashHeavyUri(rest.baseTemplatePng.uri);
+  }
+  if (Array.isArray(rest.pngLayers)) {
+    rest.pngLayers.forEach(pl => {
+      if (pl && pl.uri) pl.uri = unstashHeavyUri(pl.uri);
+    });
   }
   Object.keys(rest).forEach(k => { s[k] = rest[k]; });
   if (snap.uiBg) ui.bg = snap.uiBg;
@@ -13998,8 +14419,7 @@ const dsReachPad = dsOn ? Math.round(Math.max(0, clamp(num(F.dropShadowSpread, 1
 const glassAuraPad = (GTb.on && GTb.frameMode !== 'insideCnc' && GTb.auraOn && num(GTb.auraPwr, 0) > 0) ? Math.round(clamp(num(GTb.auraSpread, 12), 1, 38) * 0.85 + clamp(num(GTb.auraBlur, 22), 3, 56) * 1.45 + 10) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (L.haloOn !== false && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const rshReachPad = calcRenderShadowPad(design, W, H);
-const padH = Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad, rshReachPad);
+const padH = 58;
 return { W, H, padH, baseW: W + padH * 2, baseH: H + padH * 2 };
 }
 function calcRenderShadowPad(design, W, H) {
@@ -14020,6 +14440,7 @@ function calcRenderShadowPad(design, W, H) {
   if (design.machineArt && design.machineArt.uri) checkL(design.machineArt, 84, Boolean(design.machineArt.clipToTile));
   if (design.pictogram) checkL(design.pictogram, design.pictogram.soloCleanBg ? 82 : 58, Boolean(design.pictogram.clipToTile));
   if (design.readyPng && design.readyPng.uri) checkL(design.readyPng, 100, false);
+  if (Array.isArray(design.pngLayers)) { design.pngLayers.forEach(pl => { if (pl && pl.uri) checkL(pl, pl.kind === 'label' ? 76 : 84, Boolean(pl.clipToTile)); }); }
   return clamp(p, 0, 280);
 }
 function getDominantDesignColor(design, hexOv) {
@@ -14359,6 +14780,7 @@ syncZoomHud();
 }
 function buildStageGizmoXml(hits) {
   if (!hits || !ui.showLayerGizmo || !ui.stageLayer || ui.stageLayer === 'cam') return '';
+  if (isStageLayerLocked(st, ui.stageLayer)) return '';
   const b = hits[ui.stageLayer];
   if (!b) return '';
   const zInv = 1 / clamp(ui.zoom || 1, 1, 4.2);
@@ -14463,12 +14885,13 @@ targets.forEach(k => { st.sides[k][prop] = val; });
 }
 const TAB_SECTIONS_META = {
 1: [
+{ id: 't1_sbase_v62', short: '📂 00. Dodane Szablony' },
 { id: 't1_sliq', short: '💎 00A. Szkło V56' },
 { id: 't1_sv51', short: '🌈 00B. Wzorce V51' },
 { id: 't1_sg', short: '🫧 0A. Szkliste V41' },
 { id: 't1_s0', short: '📸 0B. Foto 1:1' },
 { id: 't1_s1', short: '🏭 1. Fabryczne' },
-{ id: 't1_s2', short: '💾 2. Zapisane' }
+{ id: 't1_s2', short: '💾 2. Zapisane Projekty' }
 ],
 2: [
 { id: 't2_s1', short: '💡 1. Dioda i Klosz' },
@@ -14497,7 +14920,7 @@ const TAB_SECTIONS_META = {
 { id: 't4_s5', short: '🌑 5. Tło i Cień' }
 ],
 5: [
-{ id: 't5_spicto', short: '🕒 0. Piktogram PNG' },
+{ id: 't5_spicto', short: '⭐ 0. Baza Piktogramów' },
 { id: 't5_s1', short: '🔤 1. Napisy 3D' },
 { id: 't5_s2', short: '⬇ 2. Plik .SVG' }
 ]
@@ -14509,6 +14932,9 @@ resetSyncHooks();
 host.appendChild(makeQuickNavBar(TAB_SECTIONS_META[ui.tab] || []));
 setTimeout(updateScrollRail, 50);
 if (ui.tab === 1) {
+if (!Array.isArray(ui.openSec[1]) || !ui.openSec[1].length) ui.openSec[1] = ['t1_sbase_v62', 't1_sliq'];
+else if (!ui.openSec[1].includes('t1_sbase_v62')) ui.openSec[1] = ['t1_sbase_v62'].concat(ui.openSec[1]);
+host.appendChild(createV62AddedBaseTemplatesSection());
 host.appendChild(createV56LiquidTemplatesSection());
 host.appendChild(createV51TemplatesSection00());
 host.appendChild(createGlassTemplatesSectionV40());
@@ -22655,13 +23081,132 @@ grid.appendChild(card);
 body.appendChild(grid);
 });
 }
+function createV62AddedBaseTemplatesSection() {
+  return makeAccordion('t1_sbase_v62', '📂 00. Dodane Szablony (Twoja Biblioteka Szablonów Bazowych PNG z Dysku)', () => userBaseTemplates.length + ' w bazie', body => {
+    const info = el('div', 'text-[11.5px] text-sky-100/90 bg-sky-500/10 border border-sky-400/30 rounded-xl px-3 py-2 leading-relaxed',
+      '🔒 Każdy wgrany tutaj szablon zapisuje się na stałe w Twojej bibliotece. Po wybraniu zawsze leży na samym dole jako zablokowana baza (nie przesunie się przypadkiem podczas układania obrazów, napisów i piktogramów).');
+    body.appendChild(info);
+
+    const addRow = el('div', 'flex flex-col sm:flex-row gap-2 items-stretch sm:items-center');
+    const nameIn = document.createElement('input');
+    nameIn.type = 'text';
+    nameIn.placeholder = '1. Wpisz nazwę szablonu (np. Ramka Złota, Kafelek Szkło)...';
+    nameIn.className = 'flex-1 bg-[#0c1527] border border-sky-400/45 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none';
+
+    const fIn = document.createElement('input');
+    fIn.type = 'file';
+    fIn.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+    fIn.className = 'hidden';
+
+    const bAdd = el('button', 'py-2.5 px-4 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#38bdf8] to-[#34d399] text-[#04121d] cursor-pointer shrink-0 shadow', '➕ Dodaj Szablon z Dysku');
+    bAdd.type = 'button';
+    bAdd.addEventListener('click', () => fIn.click());
+
+    fIn.addEventListener('change', ev => {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      const suggested = (nameIn.value || '').trim() || file.name.replace(/\.[a-z0-9]+$/i, '') || ('Szablon #' + (userBaseTemplates.length + 1));
+      let finalName = (nameIn.value || '').trim();
+      if (!finalName) {
+        const asked = window.prompt('Nadaj nazwę nowemu szablonowi w bibliotece:', suggested);
+        if (asked === null) return;
+        finalName = String(asked).trim() || suggested;
+      }
+      const rd = new FileReader();
+      rd.onload = e => {
+        const cleanUri = fixDataUriMime(String(e.target.result || ''));
+        if (!cleanUri) return;
+        preloadCustomImage(cleanUri).then(im => {
+          const nw = (im && im.naturalWidth) ? im.naturalWidth : 520;
+          const nh = (im && im.naturalHeight) ? im.naturalHeight : 380;
+          const newTpl = {
+            id: 'ubtpl_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            name: finalName,
+            uri: cleanUri,
+            w: nw,
+            h: nh,
+            addedAt: new Date().toISOString()
+          };
+          userBaseTemplates.unshift(newTpl);
+          persistV62BaseTemplates();
+          nameIn.value = '';
+          applyUserBaseTemplateToStateV62(newTpl);
+        });
+      };
+      rd.readAsDataURL(file);
+    });
+
+    addRow.append(nameIn, bAdd, fIn);
+    body.appendChild(addRow);
+
+    if (!userBaseTemplates.length) {
+      body.appendChild(el('div', 'text-xs text-slate-400 text-center py-3.5 subcard',
+        'Brak dodanych zewnętrznych szablonów. Wpisz nazwę wyżej i kliknij „➕ Dodaj Szablon z Dysku”, aby zbudować własną bazę podkładów.'));
+      return;
+    }
+
+    const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1');
+    userBaseTemplates.forEach(tpl => {
+      const isAct = Boolean(st.baseTemplatePng && st.baseTemplatePng.on && st.baseTemplatePng.tplId === tpl.id);
+      const card = el('div', 'subcard p-2.5 flex items-center justify-between gap-2.5 border ' + (isAct ? 'border-emerald-400 bg-emerald-500/10' : 'border-white/10'));
+      const left = el('div', 'flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer');
+      const thumb = el('div', 'w-12 h-12 rounded-lg bg-[#070c18] border border-white/15 flex items-center justify-center overflow-hidden shrink-0');
+      thumb.innerHTML = '<img src="' + tpl.uri + '" class="max-w-full max-h-full object-contain" alt=""/>';
+      const meta = el('div', 'min-w-0 flex-1');
+      meta.appendChild(el('div', 'text-xs font-extrabold text-white truncate', esc((isAct ? '🔒 ' : '') + tpl.name)));
+      meta.appendChild(el('div', 'mono text-[10px] text-slate-400', (tpl.w || 520) + '×' + (tpl.h || 380) + ' px' + (isAct ? ' • AKTYWNA BAZA' : '')));
+      left.append(thumb, meta);
+      left.addEventListener('click', () => applyUserBaseTemplateToStateV62(tpl));
+
+      const btns = el('div', 'flex items-center gap-1 shrink-0');
+      const bUse = el('button', 'px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer ' + (isAct ? 'bg-emerald-500/30 text-emerald-100 border border-emerald-400/60' : 'bg-sky-500/25 text-sky-100 border border-sky-400/50'), isAct ? '✓ Baza' : 'Użyj');
+      bUse.type = 'button';
+      bUse.addEventListener('click', () => applyUserBaseTemplateToStateV62(tpl));
+
+      const bRen = el('button', 'px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white/10 text-slate-200 cursor-pointer', '✎');
+      bRen.type = 'button';
+      bRen.title = 'Zmień nazwę szablonu';
+      bRen.addEventListener('click', () => {
+        const nn = window.prompt('Nowa nazwa szablonu:', tpl.name || '');
+        if (nn && String(nn).trim()) {
+          tpl.name = String(nn).trim();
+          if (st.baseTemplatePng && st.baseTemplatePng.tplId === tpl.id) st.baseTemplatePng.name = tpl.name;
+          persistV62BaseTemplates();
+          buildActiveTab();
+          renderStage();
+        }
+      });
+
+      const bDel = el('button', 'px-2 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/35 cursor-pointer', '🗑');
+      bDel.type = 'button';
+      bDel.title = 'Usuń szablon z biblioteki';
+      bDel.addEventListener('click', () => {
+        userBaseTemplates = userBaseTemplates.filter(x => x.id !== tpl.id);
+        if (st.baseTemplatePng && st.baseTemplatePng.tplId === tpl.id) {
+          st.baseTemplatePng.on = false;
+        }
+        persistV62BaseTemplates();
+        buildActiveTab();
+        renderStage();
+        toast('🗑 Usunięto szablon z biblioteki: ' + tpl.name);
+      });
+
+      btns.append(bUse, bRen, bDel);
+      card.append(left, btns);
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  });
+}
+
 function createTemplatesSection2() {
-return makeAccordion('t1_s2', '2. Moje Zapisane Szablony i Kopia (.JSON / .SVG)', () => userTemplates.length + ' zapis.', body => {
+return makeAccordion('t1_s2', '💾 2. Moje Zapisane Projekty (Gotowe Prace) i Kopia (.JSON / .SVG)', () => userTemplates.length + ' proj.', body => {
 const saveRow = el('div', 'flex flex-col sm:flex-row gap-2');
 const inp = document.createElement('input');
 inp.type = 'text';
 inp.value = ui.saveName;
-inp.placeholder = 'Nazwa Twojego szablonu...';
+inp.placeholder = 'Nazwa Twojej gotowej pracy / projektu...';
 inp.className = 'flex-1 bg-[#121a28] border border-white/15 rounded-xl px-3 py-2 text-white outline-none';
 inp.addEventListener('input', () => { ui.saveName = inp.value; });
 const bSave = el('button', 'py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer shrink-0', '💾 Zapisz bieżący projekt');
@@ -22694,7 +23239,7 @@ ioRow.append(bFullOut, bJsonIn, bSvgIn, bJsonOut);
 body.appendChild(ioRow);
 const listWrap = el('div', 'space-y-1.5 pt-1');
 if (!userTemplates.length) {
-listWrap.appendChild(el('div', 'text-xs text-slate-400 text-center py-3 subcard', 'Brak zapisanych własnych szablonów — kliknij „💾 Zapisz” powyżej.'));
+listWrap.appendChild(el('div', 'text-xs text-slate-400 text-center py-3 subcard', 'Brak zapisanych gotowych prac — wpisz nazwę wyżej i kliknij „💾 Zapisz bieżący projekt”.'));
 } else {
 userTemplates.forEach(ut => {
 const row = el('div', 'subcard p-2.5 flex flex-wrap items-center justify-between gap-2');
@@ -22831,6 +23376,26 @@ if (raw.sweep45 && raw.sweep45.durationSec === undefined && raw.sweep45.cycleSec
   base.sweep45.durationSec = Number((cycOld * 0.46).toFixed(2));
   base.sweep45.pauseSec = Number((cycOld * 0.54).toFixed(2));
 }
+if (raw.baseTemplatePng && typeof raw.baseTemplatePng === 'object') {
+  Object.assign(base.baseTemplatePng, clone(raw.baseTemplatePng));
+  if (base.baseTemplatePng.uri) {
+    base.baseTemplatePng.uri = fixDataUriMime(base.baseTemplatePng.uri);
+    preloadCustomImage(base.baseTemplatePng.uri);
+  }
+}
+if (Array.isArray(raw.pngLayers)) {
+  base.pngLayers = raw.pngLayers.map(it => {
+    const cl = createV62PngLayer(it && it.kind, it);
+    if (cl.uri) {
+      cl.uri = fixDataUriMime(cl.uri);
+      preloadCustomImage(cl.uri);
+    }
+    return cl;
+  });
+}
+if (raw.layerLocks && typeof raw.layerLocks === 'object') {
+  base.layerLocks = Object.assign({ tileBase: true }, clone(raw.layerLocks));
+}
 if (raw.factoryId) base.factoryId = raw.factoryId;
 base.ring360 = Boolean(raw.ring360);
 if (raw.ringH) base.ringH = raw.ringH;
@@ -22849,6 +23414,8 @@ function preloadAllTemplateAssets(arr) {
     if (d.readyPng && d.readyPng.uri) preloadCustomImage(d.readyPng.uri);
     if (d.progressBar && d.progressBar.headPictoUri) preloadCustomImage(d.progressBar.headPictoUri);
     if (d.typo && d.typo.customFontUri) registerCustomFontInDom(d.typo.customFontUri, d.typo.customFontFamily);
+    if (d.baseTemplatePng && d.baseTemplatePng.uri) preloadCustomImage(d.baseTemplatePng.uri);
+    if (Array.isArray(d.pngLayers)) d.pngLayers.forEach(p => { if (p && p.uri) preloadCustomImage(p.uri); });
   });
 }
 function loadPersistedTemplates() {
@@ -23315,8 +23882,16 @@ function selectStageLayer(layerId, opts = {}) {
 }
 
 function centerSelectedStageLayer() {
-  const lid = ui.stageLayer || 'cam';
+  const activeV59 = (window.__V59 && typeof window.__V59.getActiveLayer === 'function') ? window.__V59.getActiveLayer() : '';
+  const lid = (ui.stageLayer && ui.stageLayer !== 'cam') ? ui.stageLayer : ((activeV59 && activeV59 !== 'tileBase') ? activeV59 : 'cam');
   if (lid === 'cam') { resetCamera1to1(); toast('👁 Wyśrodkowano kamerę 1:1'); return; }
+  if (centerLayerOnTileV62(st, lid)) {
+    recordLedHistoryStep();
+    syncUI();
+    renderStage();
+    toast('⊕ Wyśrodkowano warstwę dokładnie na środku szablonu (0, 0)');
+    return;
+  }
   if (lid === 'art' && st.machineArt) {
     st.machineArt.ox = 0; st.machineArt.oy = 0; st.machineArt.rot = 0;
   } else if (lid === 'typo1' && st.typo) {
@@ -23352,7 +23927,10 @@ function stepSelectedLayerScale(dir) {
     return;
   }
   ledScrubbing = true;
-  if (lid === 'art' && st.machineArt) {
+  const plStep = getV62PngLayerByLid(st, lid);
+  if (plStep) {
+    plStep.scalePct = clamp(Math.round(num(plStep.scalePct, plStep.kind === 'label' ? 76 : 84) + dir * 4), 10, 250);
+  } else if (lid === 'art' && st.machineArt) {
     st.machineArt.scalePct = clamp(Math.round(num(st.machineArt.scalePct, 84) + dir * 4), 10, 250);
   } else if (lid === 'typo1' && st.typo) {
     st.typo.s1 = clamp(Number((num(st.typo.s1, 27) + dir * 2).toFixed(1)), 14, 140);
@@ -23386,9 +23964,14 @@ function nudgeSelectedStageLayer(dx, dy) {
   const lid = ui.stageLayer || 'cam';
   if (lid === 'cam' || !isLayerPresentOnTile(lid)) return false;
   ledScrubbing = true;
-  if (lid === 'art' && st.machineArt) {
+  if (isStageLayerLocked(st, lid)) { toast('🔒 Ta warstwa jest zablokowana kłódką'); return false; }
+  const plNudge = getV62PngLayerByLid(st, lid);
+  if (plNudge) {
+    plNudge.ox = clamp(Math.round(num(plNudge.ox, 0) + dx), -420, 420);
+    plNudge.oy = clamp(Math.round(num(plNudge.oy, 0) + dy), -340, 340);
+  } else if (lid === 'art' && st.machineArt) {
     st.machineArt.ox = clamp(Math.round(num(st.machineArt.ox, 0) + dx), -420, 420);
-    st.machineArt.oy = clamp(Math.round(num(st.machineArt.oy, -8) + dy), -340, 340);
+    st.machineArt.oy = clamp(Math.round(num(st.machineArt.oy, 0) + dy), -340, 340);
   } else if (lid === 'typo1' && st.typo) {
     if (st.typo.ox2 === undefined) st.typo.ox2 = num(st.typo.ox, 0);
     if (st.typo.oy2 === undefined) st.typo.oy2 = num(st.typo.oy, 4);
@@ -23512,10 +24095,17 @@ function nudgeSelectedStageLayer(dx, dy) {
         if (it.zOrder === 'overFrame' || it.zOrder === 'overText') order.push({ layer: 'ledLayer', ledIdx: it.layerIdx, box: it });
       }
     }
+    const pngKeys = Object.keys(h).filter(k => k.startsWith('png:')).sort((a, b) => num(h[b].stackIdx, 0) - num(h[a].stackIdx, 0));
+    pngKeys.forEach(pk => {
+      if (h[pk] && h[pk].zOrder === 'overText') order.push({ layer: pk, box: h[pk] });
+    });
     if (h.art && h.art.zOrder === 'overText') order.push({ layer: 'art', box: h.art });
     if (h.typo2) order.push({ layer: 'typo2', box: h.typo2 });
     if (h.typo1) order.push({ layer: 'typo1', box: h.typo1 });
     if (h.picto) order.push({ layer: 'picto', box: h.picto });
+    pngKeys.forEach(pk => {
+      if (h[pk] && h[pk].zOrder !== 'overText') order.push({ layer: pk, box: h[pk] });
+    });
     if (h.art && h.art.zOrder !== 'overText') order.push({ layer: 'art', box: h.art });
     if (Array.isArray(h.ledLayerItems)) {
       for (let i = h.ledLayerItems.length - 1; i >= 0; i--) {
@@ -23524,15 +24114,20 @@ function nudgeSelectedStageLayer(dx, dy) {
       }
     }
     for (let i = 0; i < order.length; i++) {
+      if (isStageLayerLocked(st, order[i].layer)) continue;
       if (pointHitsBox(pt, order[i].box, 6)) return order[i];
     }
     return null;
   }
 
   function captureLayerStartValues(lid, ledIdx) {
+    const plStart = getV62PngLayerByLid(st, lid);
+    if (plStart) {
+      return { ox: num(plStart.ox, 0), oy: num(plStart.oy, 0), scale: num(plStart.scalePct, plStart.kind === 'label' ? 76 : 84), rot: num(plStart.rot, 0) };
+    }
     if (lid === 'art') {
       const m = st.machineArt || {};
-      return { ox: num(m.ox, 0), oy: num(m.oy, -8), scale: num(m.scalePct, m.fitMode === 'cover' ? 100 : 84), rot: num(m.rot, 0) };
+      return { ox: num(m.ox, 0), oy: num(m.oy, 0), scale: num(m.scalePct, m.fitMode === 'cover' ? 100 : 84), rot: num(m.rot, 0) };
     }
     if (lid === 'typo1') {
       if (st.typo.ox2 === undefined) st.typo.ox2 = num(st.typo.ox, 0);
@@ -23639,7 +24234,7 @@ function nudgeSelectedStageLayer(dx, dy) {
 
     const forceCam = spaceHeld || (e.pointerType === 'mouse' && e.button === 1);
     const svgPt = clientToSvgPt(e.clientX, e.clientY);
-    const curLid = ui.stageLayer || 'cam';
+    const curLid = (ui.stageLayer && !isStageLayerLocked(st, ui.stageLayer)) ? ui.stageLayer : 'cam';
     const curBox = (curLid !== 'cam' && lastStageBounds) ? lastStageBounds[curLid] : null;
     const handleEl = (!forceCam && e.target && e.target.closest) ? e.target.closest('[data-gizmo-handle]') : null;
     const handleKind = handleEl ? handleEl.getAttribute('data-gizmo-handle') : '';
@@ -23753,8 +24348,12 @@ function nudgeSelectedStageLayer(dx, dy) {
       return;
     }
 
+    const plDrag = getV62PngLayerByLid(st, lid);
     if (pSession.action === 'move') {
-      if (lid === 'art' && st.machineArt) {
+      if (plDrag) {
+        plDrag.ox = clamp(Math.round(iv.ox + dxSvg), -420, 420);
+        plDrag.oy = clamp(Math.round(iv.oy + dySvg), -340, 340);
+      } else if (lid === 'art' && st.machineArt) {
         st.machineArt.ox = clamp(Math.round(iv.ox + dxSvg), -420, 420);
         st.machineArt.oy = clamp(Math.round(iv.oy + dySvg), -340, 340);
       } else if (lid === 'typo1' && st.typo) {
@@ -23790,7 +24389,9 @@ function nudgeSelectedStageLayer(dx, dy) {
     } else if (pSession.action === 'scale') {
       const curDist = Math.max(6, Math.hypot(curPt.x - pSession.boxCx, curPt.y - pSession.boxCy));
       const ratio = clamp(curDist / pSession.startDist, 0.2, 4.5);
-      if (lid === 'art' && st.machineArt) {
+      if (plDrag) {
+        plDrag.scalePct = clamp(Math.round(iv.scale * ratio), 10, 250);
+      } else if (lid === 'art' && st.machineArt) {
         st.machineArt.scalePct = clamp(Math.round(iv.scale * ratio), 10, 250);
       } else if (lid === 'typo1' && st.typo) {
         st.typo.s1 = clamp(Number((iv.scale * ratio).toFixed(1)), 14, 140);
@@ -23815,7 +24416,11 @@ function nudgeSelectedStageLayer(dx, dy) {
       const curAng = Math.atan2(curPt.y - pSession.boxCy, curPt.x - pSession.boxCx) * 180 / Math.PI;
       let nextRot = iv.rot + (curAng - pSession.startAngle);
       if (e.shiftKey) nextRot = Math.round(nextRot / 15) * 15;
-      if (lid === 'art' && st.machineArt) {
+      if (plDrag) {
+        while (nextRot > 180) nextRot -= 360;
+        while (nextRot < -180) nextRot += 360;
+        plDrag.rot = Math.round(nextRot);
+      } else if (lid === 'art' && st.machineArt) {
         while (nextRot > 180) nextRot -= 360;
         while (nextRot < -180) nextRot += 360;
         st.machineArt.rot = Math.round(nextRot);
@@ -24348,28 +24953,61 @@ toast('Wgrano teksturę ramki zewnętrznej: ' + f.name);
 rd.readAsDataURL(f);
 ev.target.value = '';
 });
-function ingestMachineArtDataUri(rawDataUri, fileName, sourceLabel) {
+function ingestV62PngLayerDataUri(rawDataUri, fileName, kindPref, targetLayerId, sourceLabel) {
   const cleanUri = fixDataUriMime(String(rawDataUri || ''));
   if (!cleanUri) return;
-  if (!st.machineArt) st.machineArt = createDefaultState().machineArt;
-  st.machineArt.uri = cleanUri;
-  st.machineArt.name = fileName || 'Automat.png';
-  st.machineArt.on = true;
-  st.machineArt.bgRemoveMode = 'none';
+  const prevSnap = captureLedSnapObj(st);
+  if (!Array.isArray(st.pngLayers)) st.pngLayers = [];
+  let target = targetLayerId ? getV62PngLayerByLid(st, targetLayerId) : null;
+  if (!target && ui.stageLayer && String(ui.stageLayer).startsWith('png:')) {
+    const cand = getV62PngLayerByLid(st, ui.stageLayer);
+    if (cand && !cand.uri) target = cand;
+  }
+  if (!target) {
+    target = createV62PngLayer(kindPref === 'label' ? 'label' : 'image');
+    st.pngLayers.push(target);
+  }
+  target.uri = cleanUri;
+  target.name = fileName || (target.kind === 'label' ? 'Napis.png' : 'Obraz.png');
+  target.on = true;
+  target.bgRemoveMode = 'none';
+  const lid = 'png:' + target.id;
   preloadCustomImage(cleanUri).then(im => {
     if (im) {
       const inf = detectArtAlphaInfo(cleanUri, im);
-      st.machineArt.bgPickHex = inf.cornerHex || '#ffffff';
+      target.bgPickHex = inf.cornerHex || '#ffffff';
     }
     syncUI();
     renderStage();
   });
-  ui.stageLayer = 'art';
+  pushExplicitHistoryStep(prevSnap);
+  ui.stageLayer = lid;
   ui.showLayerGizmo = true;
-  if (ui.autoJumpLayerPanel) jumpToLayerInspector('art', false);
-  else syncUI();
+  if (window.__V59 && typeof window.__V59.openLayerFx === 'function') {
+    window.__V59.openLayerFx(lid);
+  } else {
+    syncUI();
+  }
   schedulePreview();
-  toast((sourceLabel || 'Wgrano obrazek: ') + (fileName || 'Automat.png') + ' — złap myszką na podglądzie, aby przesuwać!');
+  toast((sourceLabel || '➕ Dodano na środek: ') + getV62PngLayerNumberedTitle(st, target, true));
+}
+
+function ingestMachineArtDataUri(rawDataUri, fileName, sourceLabel) {
+  if (ui.stageLayer === 'art' && st.machineArt && st.machineArt.on) {
+    const cleanUri = fixDataUriMime(String(rawDataUri || ''));
+    if (!cleanUri) return;
+    const prevSnap = captureLedSnapObj(st);
+    st.machineArt.uri = cleanUri;
+    st.machineArt.name = fileName || 'Automat.png';
+    st.machineArt.on = true;
+    preloadCustomImage(cleanUri).then(() => { syncUI(); renderStage(); });
+    pushExplicitHistoryStep(prevSnap);
+    syncUI();
+    schedulePreview();
+    toast('🔄 Podmieniono plik warstwy Obraz PNG: ' + (fileName || 'Automat.png'));
+    return;
+  }
+  ingestV62PngLayerDataUri(rawDataUri, fileName, 'image', null, sourceLabel || '➕ Dodano nową warstwę: ');
 }
 document.getElementById('art-file-in').addEventListener('change', ev => {
   const f = ev.target.files && ev.target.files[0];
@@ -24604,6 +25242,7 @@ rd.readAsText(f);
 ev.target.value = '';
 });
 loadPersistedTemplates();
+loadV62LibrariesLocal();
 loadUserBgs();
 st.factoryId = 'p14';
 PHOTO_TEMPLATES_8[0].apply(st);
@@ -27996,6 +28635,24 @@ window.__SW58_API = {
   setSt: next => { st = mergeState(next); return st; },
   getUserTemplates: () => userTemplates,
   setUserTemplates: arr => { userTemplates = Array.isArray(arr) ? arr : []; preloadAllTemplateAssets(userTemplates); },
+  getUserBaseTemplates: () => userBaseTemplates,
+  setUserBaseTemplates: arr => { userBaseTemplates = Array.isArray(arr) ? arr : []; userBaseTemplates.forEach(t => { if (t && t.uri) preloadCustomImage(t.uri); }); },
+  persistV62BaseTemplates,
+  applyUserBaseTemplateToStateV62,
+  getUserPictograms: () => userPictograms,
+  setUserPictograms: arr => { userPictograms = Array.isArray(arr) ? arr : []; userPictograms.forEach(p => { if (p && p.uri) preloadCustomImage(p.uri); }); },
+  persistV62UserPictograms,
+  createV62PngLayer,
+  getV62PngLayerByLid,
+  getV62PngLayerNumberedTitle,
+  ingestV62PngLayerDataUri,
+  isStageLayerLocked,
+  setStageLayerLocked,
+  centerLayerOnTileV62,
+  undoLedStep,
+  redoLedStep,
+  getUndoCounts: () => ({ u: ledUndoStack.length + (ledPendingSnapStr ? 1 : 0), r: ledRedoStack.length }),
+  fixDataUriMime,
   getMkCatalog: () => mkCatalog,
   setMkCatalog: arr => { if (Array.isArray(arr)) mkCatalog = arr; },
   getMkProj: () => mkProj,
@@ -29163,10 +29820,16 @@ if (document.fonts && document.fonts.ready) {
     makeAccordion, makeQuickNavBar, makeWallpaperTestBar,
     VECTOR_PICTOGRAMS_20, applyRecolorToGlassState,
     resetSyncHooks, onSync, syncUI, schedulePreview, renderStage,
-    recordLedHistoryStep, scrollAndFlashTargets, updateScrollRail,
+    recordLedHistoryStep, pushExplicitHistoryStep, captureLedSnapObj,
+    scrollAndFlashTargets, updateScrollRail,
     toast, selectStageLayer, toggleStageLayerVisibility,
     centerSelectedStageLayer, isTypoLine1Visible, isTypoLine2Visible,
-    buildActiveTab
+    buildActiveTab, preloadCustomImage,
+    getUserBaseTemplates, applyUserBaseTemplateToStateV62,
+    getUserPictograms, setUserPictograms, persistV62UserPictograms,
+    createV62PngLayer, getV62PngLayerByLid, getV62PngLayerNumberedTitle,
+    ingestV62PngLayerDataUri, isStageLayerLocked, setStageLayerLocked,
+    centerLayerOnTileV62, undoLedStep, redoLedStep, getUndoCounts, fixDataUriMime
   } = API;
 
   const GLASS_PALETTE_12 = [
@@ -29196,24 +29859,24 @@ if (document.fonts && document.fonts.ready) {
   ];
 
   const LAYER_META = {
-    tileBase:    { ico: '🫧', name: 'Tło: Szkło / Kafelek' },
-    picto:       { ico: '🕒', name: 'Piktogram 3D / PNG' },
-    art:         { ico: '🖼', name: 'Obraz / Render PNG' },
-    typo1:       { ico: '🔤', name: 'Napis Główny 3D' },
-    typo2:       { ico: '🔢', name: 'Numer SN / Opis' },
-    snDot:       { ico: '🟢', name: 'Diodka przy SN' },
-    ledLayer:    { ico: '★',  name: 'Kształt Neon LED' },
-    sweep45:     { ico: '🌈', name: 'Smuga 45°' },
-    statusLine:  { ico: '💡', name: 'Pasek Stanu LED' },
+    tileBase:    { ico: '🧱', name: 'Szablon Bazowy' },
+    picto:       { ico: '⭐', name: 'Piktogram' },
+    art:         { ico: '🖼', name: 'Obraz PNG (Bazowy)' },
+    typo1:       { ico: '🔤', name: 'Napis Automatu' },
+    typo2:       { ico: '🔢', name: 'Numer SN' },
+    statusLine:  { ico: '💡', name: 'Dioda Migająca (Pozioma)' },
+    snDot:       { ico: '🟢', name: 'Mała Diodka przy SN' },
+    ledLayer:    { ico: '★',  name: 'Ramka / Kształt Neon LED' },
+    sweep45:     { ico: '🌈', name: 'Smuga Świetlna 45°' },
     progressBar: { ico: '🎚', name: 'Pasek Postępu' },
     wtokuBadge:  { ico: '🟢', name: 'Kapsuła W TOKU' },
     readyPng:    { ico: '🎨', name: 'Gotowiec PSD' }
   };
 
   const V59_SECTIONS_META = [
-    { id: 'v59_fx_color',  short: '🎨 1. Kolor i Tinta' },
-    { id: 'v59_fx_dim',    short: '📐 2. Wymiar i Pozycja' },
-    { id: 'v59_fx_stroke', short: '⭕ 3. Obrys i Rant' },
+    { id: 'v59_fx_color',  short: '🎨 1. Plik / Styl / Baza' },
+    { id: 'v59_fx_dim',    short: '📐 2. Rozmiar i Środek' },
+    { id: 'v59_fx_stroke', short: '⭕ 3. Obrys' },
     { id: 'v59_fx_glow',   short: '🌟 4. Poświata' },
     { id: 'v59_fx_shadow', short: '🌑 5. Cień 2D' },
     { id: 'v59_fx_rsh3d',  short: '🎬 6. Cień Render 3D' }
@@ -29221,12 +29884,67 @@ if (document.fonts && document.fonts.ready) {
 
   let activeV59Layer = 'tileBase';
   let lastFactorySig = '';
-  const pinnedLayers = new Set(['tileBase']);
+  let addMenuOpen = false;
+  let pictoCatFilter = 'menu';
+  const sessionHiddenLayers = new Set();
   ui.openSec[0] = ['v59_fx_color', 'v59_fx_dim', 'v59_fx_stroke', 'v59_fx_glow', 'v59_fx_shadow', 'v59_fx_rsh3d'];
+
+  /* Hidden file inputs for 1-click "Dodaj Obraz PNG", "Dodaj Napis PNG", and "Podmień PNG" */
+  const addImgFileIn = document.createElement('input');
+  addImgFileIn.type = 'file';
+  addImgFileIn.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+  addImgFileIn.className = 'hidden';
+  document.body.appendChild(addImgFileIn);
+
+  const addLblFileIn = document.createElement('input');
+  addLblFileIn.type = 'file';
+  addLblFileIn.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+  addLblFileIn.className = 'hidden';
+  document.body.appendChild(addLblFileIn);
+
+  let pendingReplaceLid = '';
+  const replacePngFileIn = document.createElement('input');
+  replacePngFileIn.type = 'file';
+  replacePngFileIn.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+  replacePngFileIn.className = 'hidden';
+  document.body.appendChild(replacePngFileIn);
+
+  addImgFileIn.addEventListener('change', ev => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = e => ingestV62PngLayerDataUri(e.target.result, f.name, 'image', null, '➕ Dodano na środek: ');
+    rd.readAsDataURL(f);
+  });
+
+  addLblFileIn.addEventListener('change', ev => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = e => ingestV62PngLayerDataUri(e.target.result, f.name, 'label', null, '➕ Dodano na wierzch: ');
+    rd.readAsDataURL(f);
+  });
+
+  replacePngFileIn.addEventListener('change', ev => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!f || !pendingReplaceLid) return;
+    const targetLid = pendingReplaceLid;
+    pendingReplaceLid = '';
+    const rd = new FileReader();
+    rd.onload = e => ingestV62PngLayerDataUri(e.target.result, f.name, null, targetLid, '🔄 Podmieniono plik: ');
+    rd.readAsDataURL(f);
+  });
 
   function ensureV59StateFields(s) {
     if (!s) return;
     if (s.shape && s.shape.tileBaseOn === undefined) s.shape.tileBaseOn = true;
+    if (!s.baseTemplatePng) s.baseTemplatePng = createDefaultState().baseTemplatePng;
+    if (!Array.isArray(s.pngLayers)) s.pngLayers = [];
+    if (!s.layerLocks || typeof s.layerLocks !== 'object') s.layerLocks = { tileBase: true };
+    if (s.layerLocks.tileBase === undefined) s.layerLocks.tileBase = true;
     if (s.pictogram) {
       const P = s.pictogram;
       if (P.strokeOn === undefined) { P.strokeOn = false; P.strokeW = 2.5; P.strokeHex = '#ffffff'; P.strokeOp = 95; }
@@ -29249,24 +29967,43 @@ if (document.fonts && document.fonts.ready) {
   }
 
   function getTileLayerDynamicTitle(s) {
-    if (!s) return '🫧 Tło: Szkło / Kafelek';
+    if (!s) return '🧱 Szablon Bazowy';
     if ((s.shape && s.shape.tileBaseOn === false) || (s.pictogram && s.pictogram.on && s.pictogram.soloCleanBg)) {
-      return '🫧 Tło Kafelka (Ukryte)';
+      return '🧱 Szablon Bazowy (Ukryty)';
+    }
+    if (s.baseTemplatePng && s.baseTemplatePng.on && s.baseTemplatePng.uri) {
+      return '🧱 Szablon: ' + (s.baseTemplatePng.name || 'Własna Baza PNG');
     }
     const GT = s.glassTile || {};
     if (GT.on) {
-      if (GT.model === 'liquidCrystal') return '💎 Tło: Przezroczyste Szkło 3D';
-      if (GT.model === 'softgelCapsule') return '🍬 Tło: Kapsułka Softgel';
-      if (GT.model === 'neonGlassUi') return '⚡ Tło: Szkło Neon UI';
-      if (String(GT.model || '').toLowerCase().includes('matte')) return '🛋 Tło: Gładki Mat';
-      return '🫧 Tło: Szkło Candy 3D';
+      if (GT.model === 'liquidCrystal') return '💎 Szablon: Grube Szkło 3D';
+      if (GT.model === 'softgelCapsule') return '🍬 Szablon: Kapsułka Softgel';
+      if (GT.model === 'neonGlassUi') return '⚡ Szablon: Szkło Neon UI';
+      if (String(GT.model || '').toLowerCase().includes('matte')) return '🛋 Szablon: Gładki Mat';
+      return '🫧 Szablon: Szkło Candy 3D';
     }
-    return '🔩 Tło: Stal CNC';
+    return '🔩 Szablon: Stal CNC';
+  }
+
+  function getAnyLayerDisplayTitle(s, lid) {
+    if (!lid || lid === 'tileBase') return getTileLayerDynamicTitle(s);
+    const pl = getV62PngLayerByLid(s, lid);
+    if (pl) return getV62PngLayerNumberedTitle(s, pl, true);
+    if (lid === 'picto' && s && s.pictogram) {
+      if (s.pictogram.mode === 'png' && s.pictogram.name) {
+        return '⭐ Piktogram (' + String(s.pictogram.name).replace(/\.[a-z0-9]+$/i, '').slice(0, 18) + ')';
+      }
+      return '⭐ Piktogram';
+    }
+    const m = LAYER_META[lid];
+    return m ? (m.ico + ' ' + m.name) : String(lid);
   }
 
   function isLayerOn(s, lid) {
     if (!s) return false;
     if (lid === 'tileBase') return !(s.shape && s.shape.tileBaseOn === false) && !(s.pictogram && s.pictogram.on && s.pictogram.soloCleanBg);
+    const pl = getV62PngLayerByLid(s, lid);
+    if (pl) return Boolean(pl.on && pl.uri);
     if (lid === 'picto') return Boolean(s.pictogram && s.pictogram.on);
     if (lid === 'art') return Boolean(s.machineArt && s.machineArt.on && s.machineArt.uri);
     if (lid === 'typo1') return Boolean(isTypoLine1Visible(s));
@@ -29281,12 +30018,179 @@ if (document.fonts && document.fonts.ready) {
     return false;
   }
 
+  function toggleAnyLayerVisibilityV62(s, lid) {
+    if (lid === 'tileBase') {
+      toggleTileBaseVisibility();
+      return;
+    }
+    const prevSnap = captureLedSnapObj(s);
+    const pl = getV62PngLayerByLid(s, lid);
+    if (pl) {
+      pl.on = !pl.on;
+      if (!pl.on) sessionHiddenLayers.add(lid);
+      else sessionHiddenLayers.delete(lid);
+      pushExplicitHistoryStep(prevSnap);
+      syncUI();
+      renderStage();
+      if (ui.tab === 0) buildActiveTab();
+      refreshV59HudAndBar();
+      return;
+    }
+    const wasOn = isLayerOn(s, lid);
+    if (wasOn) sessionHiddenLayers.add(lid);
+    else sessionHiddenLayers.delete(lid);
+    toggleStageLayerVisibility(lid);
+    if (ui.tab === 0) buildActiveTab();
+    refreshV59HudAndBar();
+  }
+
+  function deleteLayerPermanentlyV62(s, lid) {
+    if (!s || !lid || lid === 'tileBase') return;
+    const prevSnap = captureLedSnapObj(s);
+    const title = getAnyLayerDisplayTitle(s, lid);
+    sessionHiddenLayers.delete(lid);
+    if (s.layerLocks) delete s.layerLocks[lid];
+
+    if (String(lid).startsWith('png:')) {
+      const pid = lid.slice(4);
+      s.pngLayers = (s.pngLayers || []).filter(x => x && x.id !== pid);
+    } else if (lid === 'art' && s.machineArt) {
+      s.machineArt.on = false;
+      s.machineArt.uri = '';
+      s.machineArt.name = '';
+    } else if (lid === 'picto' && s.pictogram) {
+      s.pictogram.on = false;
+      s.pictogram.soloCleanBg = false;
+      s.pictogram.uri = '';
+      s.pictogram.name = '';
+      s.pictogram.mode = 'preset';
+    } else if (lid === 'typo1' && s.typo) {
+      s.typo.l1On = false;
+      if (!isTypoLine2Visible(s) && !s.typo.snDotOn) s.typo.on = false;
+    } else if (lid === 'typo2' && s.typo) {
+      s.typo.l2On = false;
+      if (!isTypoLine1Visible(s) && !s.typo.snDotOn) s.typo.on = false;
+    } else if (lid === 'statusLine' && s.statusLine) {
+      s.statusLine.on = false;
+    } else if (lid === 'snDot' && s.typo) {
+      s.typo.snDotOn = false;
+    } else if (lid === 'ledLayer' && s.ledLayers) {
+      s.ledLayers.items = [];
+      s.ledLayers.masterOn = false;
+    } else if (lid === 'sweep45' && s.sweep45) {
+      s.sweep45.on = false;
+    } else if (lid === 'progressBar' && s.progressBar) {
+      s.progressBar.on = false;
+    } else if (lid === 'wtokuBadge' && s.wtokuBadge) {
+      s.wtokuBadge.on = false;
+    } else if (lid === 'readyPng' && s.readyPng) {
+      s.readyPng.on = false;
+      s.readyPng.uri = '';
+    }
+
+    if (activeV59Layer === lid) activeV59Layer = 'tileBase';
+    if (ui.stageLayer === lid) ui.stageLayer = 'cam';
+    pushExplicitHistoryStep(prevSnap);
+    buildActiveTab();
+    renderStage();
+    refreshV59HudAndBar();
+    toast('🗑 Usunięto warstwę: ' + title + ' (możesz cofnąć przyciskiem ↩ Cofnij)');
+  }
+
+  function addNewElementToTileV62(kind) {
+    const s = getSt();
+    ensureV59StateFields(s);
+    addMenuOpen = false;
+
+    if (kind === 'pngImage') {
+      addImgFileIn.click();
+      buildActiveTab();
+      return;
+    }
+    if (kind === 'pngLabel') {
+      addLblFileIn.click();
+      buildActiveTab();
+      return;
+    }
+
+    const prevSnap = captureLedSnapObj(s);
+    if (kind === 'picto') {
+      if (!s.pictogram) s.pictogram = createDefaultState().pictogram;
+      s.pictogram.on = true;
+      s.pictogram.soloCleanBg = false;
+      s.pictogram.layout = 'free';
+      s.pictogram.ox = 0;
+      s.pictogram.oy = 0;
+      s.pictogram.rot = 0;
+      setStageLayerLocked(s, 'picto', false);
+      activeV59Layer = 'picto';
+      ui.stageLayer = 'picto';
+      toast('⭐ Dodano wyśrodkowany Piktogram — wybierz symbol z Bazy Piktogramów poniżej');
+    } else if (kind === 'typo1') {
+      if (!s.typo) s.typo = createDefaultState().typo;
+      const hadSn = isTypoLine2Visible(s);
+      s.typo.on = true;
+      if (s.typo.presetId === 'none') s.typo.presetId = 'ios';
+      s.typo.l1On = true;
+      if (!hadSn) s.typo.l2On = false;
+      if (!String(s.typo.l1 || '').trim()) s.typo.l1 = 'Spin Win';
+      centerLayerOnTileV62(s, 'typo1');
+      setStageLayerLocked(s, 'typo1', false);
+      activeV59Layer = 'typo1';
+      ui.stageLayer = 'typo1';
+      toast('🔤 Dodano wyśrodkowany Napis Automatu');
+    } else if (kind === 'typo2') {
+      if (!s.typo) s.typo = createDefaultState().typo;
+      const hadL1 = isTypoLine1Visible(s);
+      s.typo.on = true;
+      if (s.typo.presetId === 'none') s.typo.presetId = 'ios';
+      if (!hadL1) s.typo.l1On = false;
+      s.typo.l2On = true;
+      if (!String(s.typo.l2 || '').trim()) s.typo.l2 = 'SN: 001';
+      centerLayerOnTileV62(s, 'typo2');
+      setStageLayerLocked(s, 'typo2', false);
+      activeV59Layer = 'typo2';
+      ui.stageLayer = 'typo2';
+      toast('🔢 Dodano wyśrodkowany Numer SN');
+    } else if (kind === 'statusLine') {
+      if (!s.statusLine) s.statusLine = createDefaultState().statusLine;
+      s.statusLine.on = true;
+      s.statusLine.xOffPx = 0;
+      s.statusLine.yPct = 88;
+      setStageLayerLocked(s, 'statusLine', false);
+      activeV59Layer = 'statusLine';
+      ui.stageLayer = 'statusLine';
+      toast('💡 Dodano poziomą Diodę Migającą LED');
+    } else if (kind === 'ledLayer') {
+      selectStageLayer('ledLayer', { ensureVisible: true, jumpPanel: false });
+      activeV59Layer = 'ledLayer';
+    } else if (kind === 'sweep45') {
+      if (!s.sweep45) s.sweep45 = createDefaultState().sweep45;
+      s.sweep45.on = true;
+      activeV59Layer = 'sweep45';
+      ui.stageLayer = 'sweep45';
+    } else if (kind === 'snDot') {
+      if (!s.typo) s.typo = createDefaultState().typo;
+      s.typo.snDotOn = true;
+      s.typo.snDotAlways = true;
+      activeV59Layer = 'snDot';
+      ui.stageLayer = 'snDot';
+    }
+
+    pushExplicitHistoryStep(prevSnap);
+    ui.tab = 0;
+    if (tabBar) tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 0));
+    buildActiveTab();
+    renderStage();
+    refreshV59HudAndBar();
+  }
+
   function isPictoEffectiveShadowOn(s) {
     const P = (s && s.pictogram) || {};
     const GT = (s && s.glassTile) || {};
     if (P.shadowDisabled) return false;
     if (P.shadowOn && num(P.shadowOp, 0) > 0) return true;
-    const autoSock = Boolean(!P.soloCleanBg && !(s.shape && s.shape.tileBaseOn === false) && GT.on && ['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model) && GT.socketShadowOn !== false && num(GT.socketShadowOp, 52) > 0);
+    const autoSock = Boolean(!P.soloCleanBg && !(s.shape && s.shape.tileBaseOn === false) && !(s.baseTemplatePng && s.baseTemplatePng.on) && GT.on && ['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model) && GT.socketShadowOn !== false && num(GT.socketShadowOp, 52) > 0);
     return autoSock;
   }
 
@@ -29321,6 +30225,16 @@ if (document.fonts && document.fonts.ready) {
     }
   }
 
+  /* Categorizer for the 55 built-in pictograms so the Pictogram Database is ordered and readable */
+  function getBuiltInPictoCategory(vp) {
+    const id = String((vp && vp.id) || '').toLowerCase();
+    const lbl = String((vp && (vp.lbl || vp.catName)) || '').toLowerCase();
+    if (!vp.is3d) return 'flat2d';
+    if (/csv|cash|money|bank|chart|calc|wallet|coin|raport|protok|save|load|upload|download|copy|kopi/.test(id + ' ' + lbl)) return 'finance';
+    if (/wheel|spin|star|teddy|puck|car|bujak|gift|prize|trophy|crown|game|arcade|dice|heart|fire|bolt/.test(id + ' ' + lbl)) return 'arcade';
+    return 'menu';
+  }
+
   /* DOM references */
   const tabBar = document.getElementById('tab-bar');
   const activeHud = document.getElementById('v59-active-layer-hud');
@@ -29336,8 +30250,8 @@ if (document.fonts && document.fonts.ready) {
     tilePillWrap.className = 'slayer-item has-content is-sel';
     tilePillWrap.setAttribute('data-v59-tile-wrap', '1');
     tilePillWrap.innerHTML =
-      '<button type="button" id="v59-tile-eye" class="slayer-eye is-vis" title="Włącz / Wyłącz Tło Kafelka (Szkło 3D / Stal CNC)">✓</button>' +
-      '<button type="button" id="v59-tile-sel" class="slayer-btn has-content is-sel" title="Edytuj Tło Kafelka (Kolor, Tinta, Wymiary, Obrys, Poświata, Cień)">🫧 Tło: Szkło / Kafelek</button>';
+      '<button type="button" id="v59-tile-eye" class="slayer-eye is-vis" title="Włącz / Wyłącz Szablon Bazowy">✓</button>' +
+      '<button type="button" id="v59-tile-sel" class="slayer-btn has-content is-sel" title="Szablon Bazowy (Zablokowany fundament na dole)">🧱 Szablon Bazowy</button>';
     const camBtn = pillsWrap.querySelector('[data-slayer="cam"]');
     if (camBtn && camBtn.nextSibling) pillsWrap.insertBefore(tilePillWrap, camBtn.nextSibling);
     else pillsWrap.appendChild(tilePillWrap);
@@ -29346,8 +30260,8 @@ if (document.fonts && document.fonts.ready) {
     btnAdd.type = 'button';
     btnAdd.id = 'v59-btn-add-layer';
     btnAdd.className = 'slayer-tool-btn is-on';
-    btnAdd.textContent = '➕ Warstwa';
-    btnAdd.title = 'Włącz lub dodaj kolejną warstwę na tę ikonę';
+    btnAdd.textContent = '➕ Dodaj ▾';
+    btnAdd.title = 'Dodaj element na szablon (Obraz PNG, Napis PNG, Piktogram, Numer SN, Diodę Migającą)';
     pillsWrap.appendChild(btnAdd);
 
     addTray = document.createElement('div');
@@ -29382,15 +30296,14 @@ if (document.fonts && document.fonts.ready) {
     renderStage();
     refreshV59HudAndBar();
     if (ui.tab === 0) buildActiveTab();
-    toast(s.shape.tileBaseOn !== false ? '✓ Włączono warstwę Tła Kafelka' : '🙈 Ukryto Tło Kafelka (przezroczyste tło pod warstwami)');
+    toast(s.shape.tileBaseOn !== false ? '✓ Włączono Szablon Bazowy' : '🙈 Ukryto Szablon Bazowy');
   }
 
   function activateV59Layer(lid, switchToFxTab) {
     const s = getSt();
     ensureV59StateFields(s);
     activeV59Layer = lid || 'tileBase';
-    pinnedLayers.add(activeV59Layer);
-    if (activeV59Layer === 'tileBase') {
+    if (activeV59Layer === 'tileBase' || isStageLayerLocked(s, activeV59Layer)) {
       ui.stageLayer = 'cam';
     } else {
       ui.stageLayer = activeV59Layer;
@@ -29428,29 +30341,77 @@ if (document.fonts && document.fonts.ready) {
     if (secId) scrollAndFlashTargets(['sec-' + secId]);
   }
 
+  function collectOrderedStackIdsV62(s) {
+    const topItems = [];
+    if (isLayerOn(s, 'wtokuBadge') || sessionHiddenLayers.has('wtokuBadge')) topItems.push('wtokuBadge');
+    if (isLayerOn(s, 'progressBar') || sessionHiddenLayers.has('progressBar')) topItems.push('progressBar');
+    if (isLayerOn(s, 'statusLine') || sessionHiddenLayers.has('statusLine')) topItems.push('statusLine');
+    if (isLayerOn(s, 'sweep45') || sessionHiddenLayers.has('sweep45')) topItems.push('sweep45');
+    if (isLayerOn(s, 'ledLayer') || sessionHiddenLayers.has('ledLayer')) topItems.push('ledLayer');
+
+    /* Warstwy PNG od najwyższej (ostatnio dodanej / na wierzchu) do najniższej */
+    if (Array.isArray(s.pngLayers)) {
+      for (let i = s.pngLayers.length - 1; i >= 0; i--) {
+        const pl = s.pngLayers[i];
+        if (pl && (pl.uri || activeV59Layer === ('png:' + pl.id))) {
+          if ((pl.zOrder || (pl.kind === 'label' ? 'overText' : 'underText')) === 'overText') {
+            topItems.push('png:' + pl.id);
+          }
+        }
+      }
+    }
+
+    if (isLayerOn(s, 'snDot') || sessionHiddenLayers.has('snDot')) topItems.push('snDot');
+    if (isLayerOn(s, 'typo2') || sessionHiddenLayers.has('typo2')) topItems.push('typo2');
+    if (isLayerOn(s, 'typo1') || sessionHiddenLayers.has('typo1')) topItems.push('typo1');
+    if (isLayerOn(s, 'picto') || sessionHiddenLayers.has('picto')) topItems.push('picto');
+
+    if (Array.isArray(s.pngLayers)) {
+      for (let i = s.pngLayers.length - 1; i >= 0; i--) {
+        const pl = s.pngLayers[i];
+        if (pl && (pl.uri || activeV59Layer === ('png:' + pl.id))) {
+          if ((pl.zOrder || (pl.kind === 'label' ? 'overText' : 'underText')) !== 'overText') {
+            topItems.push('png:' + pl.id);
+          }
+        }
+      }
+    }
+
+    if (isLayerOn(s, 'art') || sessionHiddenLayers.has('art')) topItems.push('art');
+    if (isLayerOn(s, 'readyPng') || sessionHiddenLayers.has('readyPng')) topItems.push('readyPng');
+    topItems.push('tileBase');
+    return topItems;
+  }
+
   function refreshV59HudAndBar() {
     const s = getSt();
     if (!s) return;
     ensureV59StateFields(s);
 
-    /* Po zmianie szablonu wyczyść przypięte puste warstwy, by pasek był zawsze czysty */
-    const curSig = String(s.factoryId || '') + '|' + (s.glassTile && s.glassTile.model || '') + '|' + (s.pictogram && s.pictogram.presetId || '');
-    if (curSig !== lastFactorySig && s.factoryId !== 'custom') {
+    /* Jeśli użytkownik wybrał szablon fabryczny w zakładce Szablony, wyłącz zewnętrzną bazę PNG i zablokuj spód */
+    const fIdStr = String(s.factoryId || '');
+    const curSig = fIdStr + '|' + (s.glassTile && s.glassTile.model || '');
+    if (curSig !== lastFactorySig && fIdStr && fIdStr !== 'custom' && !fIdStr.startsWith('userBasePng:')) {
       lastFactorySig = curSig;
-      pinnedLayers.clear();
-      pinnedLayers.add('tileBase');
-      if (s.pictogram && s.pictogram.on && s.pictogram.soloCleanBg) activeV59Layer = 'picto';
-      else if (!isLayerOn(s, activeV59Layer)) activeV59Layer = 'tileBase';
+      if (s.baseTemplatePng && s.baseTemplatePng.on) s.baseTemplatePng.on = false;
+      setStageLayerLocked(s, 'tileBase', true);
+      sessionHiddenLayers.clear();
+      if (!isLayerOn(s, activeV59Layer)) activeV59Layer = 'tileBase';
+    } else if (fIdStr.startsWith('userBasePng:')) {
+      lastFactorySig = curSig;
     }
 
     if (ui.stageLayer && ui.stageLayer !== 'cam') {
       activeV59Layer = ui.stageLayer;
-      pinnedLayers.add(activeV59Layer);
+    }
+    const stackIds = collectOrderedStackIdsV62(s);
+    if (!stackIds.includes(activeV59Layer)) {
+      activeV59Layer = 'tileBase';
     }
 
     const tileVisible = isLayerOn(s, 'tileBase');
     if (tilePillWrap) {
-      const isTileSel = activeV59Layer === 'tileBase' && ui.stageLayer === 'cam';
+      const isTileSel = activeV59Layer === 'tileBase';
       tilePillWrap.classList.toggle('is-sel', isTileSel);
       tilePillWrap.classList.toggle('has-content', tileVisible);
       const tEye = document.getElementById('v59-tile-eye');
@@ -29459,63 +30420,63 @@ if (document.fonts && document.fonts.ready) {
       if (tBtn) {
         tBtn.classList.toggle('is-sel', isTileSel);
         tBtn.classList.toggle('has-content', tileVisible);
-        tBtn.textContent = getTileLayerDynamicTitle(s);
+        tBtn.textContent = (isStageLayerLocked(s, 'tileBase') ? '🔒 ' : '') + getTileLayerDynamicTitle(s);
       }
       const camBtn = pillsWrap && pillsWrap.querySelector('[data-slayer="cam"]');
       if (camBtn && isTileSel) camBtn.classList.remove('is-sel');
     }
 
-    const inactiveIds = [];
-    const activeIds = ['tileBase'];
     if (pillsWrap) {
+      /* Dynamiczne pigułki dla dodanych warstw Obraz PNG / Napis PNG */
+      pillsWrap.querySelectorAll('[data-v62-dyn-pill]').forEach(n => n.remove());
+      if (Array.isArray(s.pngLayers)) {
+        const addBtnRef = document.getElementById('v59-btn-add-layer');
+        s.pngLayers.forEach(pl => {
+          if (!pl || !pl.uri) return;
+          const lid = 'png:' + pl.id;
+          const wrap = el('div', 'slayer-item has-content' + (activeV59Layer === lid ? ' is-sel' : ''));
+          wrap.setAttribute('data-v62-dyn-pill', lid);
+          const eye = el('button', 'slayer-eye' + (pl.on ? ' is-vis' : ''), '✓');
+          eye.type = 'button';
+          eye.addEventListener('click', e => { e.stopPropagation(); toggleAnyLayerVisibilityV62(s, lid); });
+          const b = el('button', 'slayer-btn has-content' + (activeV59Layer === lid ? ' is-sel' : ''), esc((isStageLayerLocked(s, lid) ? '🔒 ' : '') + getV62PngLayerNumberedTitle(s, pl, false)));
+          b.type = 'button';
+          b.addEventListener('click', () => activateV59Layer(lid, true));
+          wrap.append(eye, b);
+          if (addBtnRef) pillsWrap.insertBefore(wrap, addBtnRef);
+          else pillsWrap.appendChild(wrap);
+        });
+      }
+
       pillsWrap.querySelectorAll('.slayer-item[data-slayer-wrap]').forEach(it => {
         const lid = it.getAttribute('data-slayer-wrap');
-        if (lid === 'readyPng' && !(s.readyPng && s.readyPng.uri)) return;
         const on = isLayerOn(s, lid);
-        if (on) {
-          pinnedLayers.add(lid);
-          activeIds.push(lid);
-        } else {
-          inactiveIds.push(lid);
-        }
-        const park = !on && !pinnedLayers.has(lid) && activeV59Layer !== lid;
+        const park = !on && !sessionHiddenLayers.has(lid) && activeV59Layer !== lid;
         it.classList.toggle('v59-parked', park);
       });
     }
 
     if (addTray && addTray.classList.contains('is-open')) {
-      addTray.innerHTML = '<span class="text-xs font-extrabold mr-1">➕ Włącz i edytuj warstwę:</span>';
-      inactiveIds.forEach(lid => {
-        const m = LAYER_META[lid];
-        if (!m) return;
-        const b = el('button', 'slayer-tool-btn', esc('+ ' + m.ico + ' ' + m.name));
+      addTray.innerHTML = '<span class="text-xs font-extrabold mr-1">➕ Dodaj do szablonu:</span>';
+      [
+        { k: 'pngImage',   lbl: '+ 🖼 Obraz PNG (Automat)' },
+        { k: 'pngLabel',   lbl: '+ 🏷️ Napis PNG (Podpis)' },
+        { k: 'picto',      lbl: '+ ⭐ Piktogram z Bazy' },
+        { k: 'typo1',      lbl: '+ 🔤 Napis (Tekst)' },
+        { k: 'typo2',      lbl: '+ 🔢 Numer SN' },
+        { k: 'statusLine', lbl: '+ 💡 Dioda Migająca LED' }
+      ].forEach(it => {
+        const b = el('button', 'slayer-tool-btn', esc(it.lbl));
         b.type = 'button';
         b.addEventListener('click', () => {
-          pinnedLayers.add(lid);
           addTray.classList.remove('is-open');
-          selectStageLayer(lid, { ensureVisible: true, promptUploadIfEmpty: lid === 'art', jumpPanel: false });
-          activeV59Layer = lid;
-          ui.tab = 0;
-          if (tabBar) tabBar.querySelectorAll('.tab-btn').forEach(tb => tb.classList.toggle('active', Number(tb.dataset.tab) === 0));
-          buildActiveTab();
-          renderStage();
-          refreshV59HudAndBar();
+          addNewElementToTileV62(it.k);
         });
         addTray.appendChild(b);
       });
-      const bShowAll = el('button', 'slayer-tool-btn', document.body.classList.contains('v59-show-all-layers') ? '🧹 Ukryj puste pigułki' : '👁 Pokaż wszystkie pigułki');
-      bShowAll.type = 'button';
-      bShowAll.addEventListener('click', () => {
-        document.body.classList.toggle('v59-show-all-layers');
-        refreshV59HudAndBar();
-      });
-      addTray.appendChild(bShowAll);
     }
 
-    const curTitle = activeV59Layer === 'tileBase'
-      ? getTileLayerDynamicTitle(s)
-      : ((LAYER_META[activeV59Layer] || LAYER_META.tileBase).ico + ' ' + (LAYER_META[activeV59Layer] || LAYER_META.tileBase).name);
-
+    const curTitle = (isStageLayerLocked(s, activeV59Layer) ? '🔒 ' : '') + getAnyLayerDisplayTitle(s, activeV59Layer);
     if (stageTargetPill) {
       stageTargetPill.textContent = '🎯 Warstwa: ' + curTitle;
     }
@@ -29523,18 +30484,17 @@ if (document.fonts && document.fonts.ready) {
     if (activeHud) {
       activeHud.innerHTML = '';
       const left = el('div', 'flex items-center gap-2 flex-wrap');
-      left.appendChild(el('span', 'text-[11px] font-extrabold opacity-80', '🎯 TERAZ EDYTUJESZ:'));
+      left.appendChild(el('span', 'text-[11px] font-extrabold opacity-80', '🎯 AKTYWNA WARSTWA:'));
       const curBtn = el('button', 'v59-hud-current cursor-pointer', esc(curTitle));
       curBtn.type = 'button';
-      curBtn.title = 'Kliknij, aby otworzyć panel funkcji fx tej warstwy';
       curBtn.addEventListener('click', () => activateV59Layer(activeV59Layer, true));
       left.appendChild(curBtn);
       activeHud.appendChild(left);
 
-      if (activeIds.length > 1) {
+      if (stackIds.length > 1) {
         const right = el('div', 'flex items-center gap-1 flex-wrap');
-        activeIds.forEach(lid => {
-          const lbl = lid === 'tileBase' ? getTileLayerDynamicTitle(s) : ((LAYER_META[lid].ico + ' ' + LAYER_META[lid].name));
+        stackIds.slice().reverse().forEach(lid => {
+          const lbl = (isStageLayerLocked(s, lid) ? '🔒 ' : '') + getAnyLayerDisplayTitle(s, lid);
           const p = el('button', 'v59-hud-pill' + (activeV59Layer === lid ? ' is-active' : ''), esc(lbl));
           p.type = 'button';
           p.addEventListener('click', () => activateV59Layer(lid, true));
@@ -29545,7 +30505,7 @@ if (document.fonts && document.fonts.ready) {
     }
   }
 
-  /* Kliknięcie na scenę: trafienie w piktogram/napis/PNG otwiera jego fx, trafienie obok w szkło zaznacza Tło Kafelka */
+  /* Kliknięcie na podglądzie: zablokowany Szablon Bazowy nie przesuwa się myszką */
   if (stageBox) {
     const svgObs = new MutationObserver(function () { refreshV59HudAndBar(); });
     svgObs.observe(stageBox, { childList: true });
@@ -29573,20 +30533,13 @@ if (document.fonts && document.fonts.ready) {
             e.clientY >= r.top + r.height * 0.06 && e.clientY <= r.bottom - r.height * 0.06) {
           const prev = activeV59Layer;
           activeV59Layer = 'tileBase';
-          if (ui.autoJumpLayerPanel && ui.tab !== 0) {
-            ui.tab = 0;
-            if (tabBar) tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 0));
-            buildActiveTab();
-          } else if (ui.tab === 0 && prev !== 'tileBase') {
-            buildActiveTab();
-          }
+          if (ui.tab === 0 && prev !== 'tileBase') buildActiveTab();
           refreshV59HudAndBar();
         }
       }, 18);
     });
   }
 
-  /* Budowa ujednoliconej zakładki 0: "🎛 Warstwa fx" */
   function makeModePillsRow(items, getVal, setVal) {
     const row = el('div', 'flex flex-wrap items-center gap-1.5');
     items.forEach(it => {
@@ -29604,185 +30557,343 @@ if (document.fonts && document.fonts.ready) {
     return row;
   }
 
-  function buildLayersCard(host, s) {
-    const card = el('div', 'subcard p-2.5 mb-2.5 space-y-2 border border-sky-400/50');
-    const head = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-    head.appendChild(el('span', 'text-xs font-extrabold text-sky-200', '🗂 Warstwy tej ikony (kliknij warstwę, aby ją edytować • ptaszek [✓] włącza/ukrywa):'));
-    const bTpl = el('button', 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-100 cursor-pointer', '✨ Zmień Szablon ➔');
-    bTpl.type = 'button';
-    bTpl.addEventListener('click', () => jumpToLegacyTab(1, 't1_sliq'));
-    head.appendChild(bTpl);
-    card.appendChild(head);
+  function buildTopUndoAndCenterStripV62(host, s) {
+    const bar = el('div', 'subcard p-2 mb-2.5 flex flex-wrap items-center justify-between gap-1.5 border border-sky-400/40');
+    const left = el('div', 'flex items-center gap-1.5 flex-wrap');
+    const bUndo = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition-all', '↩ Cofnij');
+    bUndo.type = 'button';
+    bUndo.addEventListener('click', () => { undoLedStep(); if (ui.tab === 0) buildActiveTab(); refreshV59HudAndBar(); });
 
-    const list = el('div', 'space-y-1.5');
-    const allOrder = ['picto', 'art', 'typo1', 'typo2', 'snDot', 'ledLayer', 'sweep45', 'statusLine', 'progressBar', 'wtokuBadge', 'readyPng', 'tileBase'];
-    allOrder.forEach(lid => {
-      const on = isLayerOn(s, lid);
-      if (!on && lid !== 'tileBase' && activeV59Layer !== lid && !pinnedLayers.has(lid)) return;
-      const row = el('div', 'v59-ps-layer-row' + (activeV59Layer === lid ? ' is-sel' : ''));
-      const left = el('div', 'flex items-center gap-2.5 min-w-0');
-      const chk = el('button', 'v59-ps-chk' + (on ? ' is-on' : ''), '✓');
-      chk.type = 'button';
-      chk.title = 'Włącz / Wyłącz widoczność tej warstwy';
-      chk.addEventListener('click', e => {
-        e.stopPropagation();
-        if (lid === 'tileBase') toggleTileBaseVisibility();
-        else {
-          toggleStageLayerVisibility(lid);
-          buildActiveTab();
+    const bRedo = el('button', 'px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-all', '↪ Ponów');
+    bRedo.type = 'button';
+    bRedo.addEventListener('click', () => { redoLedStep(); if (ui.tab === 0) buildActiveTab(); refreshV59HudAndBar(); });
+
+    onSync(() => {
+      const cnt = getUndoCounts ? getUndoCounts() : { u: 0, r: 0 };
+      bUndo.textContent = cnt.u > 0 ? ('↩ Cofnij (' + cnt.u + ')') : '↩ Cofnij';
+      bUndo.disabled = cnt.u === 0;
+      bUndo.style.opacity = cnt.u > 0 ? '1' : '0.45';
+      bUndo.style.borderColor = cnt.u > 0 ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+      bRedo.textContent = cnt.r > 0 ? ('↪ Ponów (' + cnt.r + ')') : '↪ Ponów';
+      bRedo.disabled = cnt.r === 0;
+      bRedo.style.opacity = cnt.r > 0 ? '1' : '0.45';
+      bRedo.style.borderColor = cnt.r > 0 ? 'var(--v58-border-hi)' : 'var(--v58-border)';
+    });
+    left.append(bUndo, bRedo);
+
+    const right = el('div', 'flex items-center gap-1.5 flex-wrap');
+    if (activeV59Layer && activeV59Layer !== 'tileBase') {
+      const bCenter = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 border border-emerald-400/60 text-emerald-100 cursor-pointer', '⊕ Wyśrodkuj na szablonie');
+      bCenter.type = 'button';
+      bCenter.addEventListener('click', () => {
+        const prevSnap = captureLedSnapObj(s);
+        if (centerLayerOnTileV62(s, activeV59Layer)) {
+          pushExplicitHistoryStep(prevSnap);
+          syncUI();
+          renderStage();
+          toast('⊕ Wyśrodkowano na środku szablonu (0, 0)');
         }
       });
-      const titleTxt = lid === 'tileBase' ? getTileLayerDynamicTitle(s) : (LAYER_META[lid].ico + ' ' + LAYER_META[lid].name);
-      left.append(chk, el('span', 'text-xs font-extrabold text-white truncate', esc(titleTxt)));
-      const tag = el('span', 'mono text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-sky-100 shrink-0', activeV59Layer === lid ? '🎯 EDYTUJESZ' : (on ? 'Widoczna' : 'Ukryta'));
-      row.append(left, tag);
-      row.addEventListener('click', () => activateV59Layer(lid, false));
-      list.appendChild(row);
-    });
-    card.appendChild(list);
+      right.appendChild(bCenter);
+    }
+    bar.append(left, right);
+    host.appendChild(bar);
+  }
 
-    const addRow = el('div', 'flex flex-wrap items-center gap-1 pt-1.5 border-t border-white/10');
-    addRow.appendChild(el('span', 'text-[10.5px] font-bold text-slate-300 mr-1', '➕ Dodaj warstwę:'));
-    [
-      { id: 'picto',    lbl: '+ 🕒 Piktogram' },
-      { id: 'art',      lbl: '+ 🖼 Obraz PNG' },
-      { id: 'typo1',    lbl: '+ 🔤 Napis 1' },
-      { id: 'typo2',    lbl: '+ 🔢 Numer SN' },
-      { id: 'ledLayer', lbl: '+ ★ Ramka LED' },
-      { id: 'sweep45',  lbl: '+ 🌈 Smuga 45°' }
-    ].forEach(addIt => {
-      if (isLayerOn(s, addIt.id)) return;
-      const b = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-white/5 border border-white/15 text-slate-200 cursor-pointer', esc(addIt.lbl));
-      b.type = 'button';
-      b.addEventListener('click', () => {
-        pinnedLayers.add(addIt.id);
-        selectStageLayer(addIt.id, { ensureVisible: true, promptUploadIfEmpty: addIt.id === 'art', jumpPanel: false });
-        activeV59Layer = addIt.id;
+  function buildPhotoshopLayersCard(host, s) {
+    const card = el('div', 'subcard p-2.5 mb-2.5 space-y-2 border border-sky-400/45');
+
+    /* Nagłówek: Zmień Szablon + Rozwijany przycisk "➕ Dodaj do warstwy ▾" */
+    const head = el('div', 'flex items-center justify-between gap-1.5 flex-wrap');
+    head.appendChild(el('span', 'text-xs font-extrabold text-sky-200', '🗂 Warstwy projektu (Szablon Bazowy 🔒 zawsze na dole):'));
+
+    const headBtns = el('div', 'flex items-center gap-1.5 flex-wrap');
+    const bAddDrop = el('button', 'px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#38bdf8] to-[#34d399] text-[#04121d] cursor-pointer shadow', addMenuOpen ? '➕ Dodaj do warstwy ▴' : '➕ Dodaj do warstwy ▾');
+    bAddDrop.type = 'button';
+    bAddDrop.addEventListener('click', () => {
+      addMenuOpen = !addMenuOpen;
+      buildActiveTab();
+    });
+
+    const bTpl = el('button', 'px-2.5 py-1.5 rounded-xl text-[11.5px] font-extrabold bg-amber-500/20 border border-amber-400/55 text-amber-100 cursor-pointer', '📂 Szablony ➔');
+    bTpl.type = 'button';
+    bTpl.title = 'Otwórz Bibliotekę Szablonów (Dodaj własny szablon PNG z dysku lub wybierz gotowy)';
+    bTpl.addEventListener('click', () => jumpToLegacyTab(1, 't1_sbase_v62'));
+
+    headBtns.append(bAddDrop, bTpl);
+    head.appendChild(headBtns);
+    card.appendChild(head);
+
+    /* Rozwijane Menu "Dodaj do warstwy ▾" */
+    if (addMenuOpen) {
+      const menu = el('div', 'p-2.5 rounded-xl bg-[#070e1c] border border-emerald-400/55 space-y-2');
+      menu.appendChild(el('div', 'text-[11px] font-extrabold text-emerald-200', 'Wybierz element, który chcesz dołożyć na środek aktualnego szablonu:'));
+      const mGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+      [
+        { k: 'pngImage',   ico: '🖼', title: 'Dodaj Obraz PNG', sub: 'Zdjęcie / render automatu z dysku (1. Obraz PNG, 2. Obraz PNG...)' },
+        { k: 'pngLabel',   ico: '🏷️', title: 'Dodaj Napis PNG', sub: 'Twój kolorowy podpis PNG na wierzch (1. Napis PNG, 2. Napis PNG...)' },
+        { k: 'picto',      ico: '⭐', title: 'Dodaj Piktogram', sub: 'Wybierz z uporządkowanej Bazy Piktogramów lub własnych symboli' },
+        { k: 'statusLine', ico: '💡', title: 'Dodaj Diodę Migającą', sub: 'Pozioma migająca / płynąca dioda LED na kafelku' },
+        { k: 'typo1',      ico: '🔤', title: 'Dodaj Napis Automatu', sub: 'Tekst wpisywany z klawiatury (wyśrodkowany)' },
+        { k: 'typo2',      ico: '🔢', title: 'Dodaj Numer SN', sub: 'Numer seryjny wyśrodkowany na kafelku' }
+      ].forEach(opt => {
+        const b = el('button', 'p-2 rounded-xl border border-white/15 bg-[#0e192d] hover:border-sky-400 text-left cursor-pointer flex items-start gap-2');
+        b.type = 'button';
+        b.appendChild(el('span', 'text-base leading-none mt-0.5', opt.ico));
+        const tx = el('div', 'min-w-0');
+        tx.appendChild(el('div', 'text-xs font-extrabold text-white', esc(opt.title)));
+        tx.appendChild(el('div', 'text-[10.5px] text-slate-300 leading-tight mt-0.5', esc(opt.sub)));
+        b.appendChild(tx);
+        b.addEventListener('click', () => addNewElementToTileV62(opt.k));
+        mGrid.appendChild(b);
+      });
+      menu.appendChild(mGrid);
+
+      const extraRow = el('div', 'flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/10');
+      extraRow.appendChild(el('span', 'text-[10.5px] font-bold text-slate-400 mr-1', 'Dodatkowe efekty LED:'));
+      [
+        { k: 'ledLayer', lbl: '+ ★ Ramka Neon LED' },
+        { k: 'sweep45',  lbl: '+ 🌈 Smuga 45°' },
+        { k: 'snDot',    lbl: '+ 🟢 Mała Diodka SN' }
+      ].forEach(ex => {
+        const b = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-white/5 border border-white/15 text-slate-200 cursor-pointer', esc(ex.lbl));
+        b.type = 'button';
+        b.addEventListener('click', () => addNewElementToTileV62(ex.k));
+        extraRow.appendChild(b);
+      });
+      menu.appendChild(extraRow);
+      card.appendChild(menu);
+    }
+
+    /* Lista Warstw (od wierzchu do Szablonu Bazowego na samym dole) */
+    const list = el('div', 'space-y-1.5');
+    const stackIds = collectOrderedStackIdsV62(s);
+
+    stackIds.forEach(lid => {
+      const isBase = (lid === 'tileBase');
+      const on = isLayerOn(s, lid);
+      const locked = isStageLayerLocked(s, lid);
+      const isSel = (activeV59Layer === lid);
+      const row = el('div', 'v59-ps-layer-row' + (isSel ? ' is-sel' : ''));
+
+      const left = el('div', 'flex items-center gap-1.5 min-w-0 flex-1');
+
+      /* 1. Ptaszek widoczności [✓] */
+      const chk = el('button', 'v59-ps-chk' + (on ? ' is-on' : ''), '✓');
+      chk.type = 'button';
+      chk.title = on ? 'Ukryj tymczasowo warstwę' : 'Pokaż warstwę';
+      chk.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleAnyLayerVisibilityV62(s, lid);
+      });
+
+      /* 2. Kłódka blokady przesuwania 🔒 / 🔓 */
+      const bLock = el('button', 'px-1.5 py-0.5 rounded-md text-[11px] border cursor-pointer shrink-0 ' +
+        (locked ? 'bg-amber-500/25 border-amber-400/60 text-amber-200' : 'bg-white/5 border-white/15 text-slate-400'),
+        locked ? '🔒' : '🔓');
+      bLock.type = 'button';
+      bLock.title = locked
+        ? 'Warstwa zablokowana (nie przesunie się przypadkiem myszką — kliknij, aby odblokować)'
+        : 'Zablokuj warstwę przed przesuwaniem myszką';
+      bLock.addEventListener('click', e => {
+        e.stopPropagation();
+        const nextL = !locked;
+        setStageLayerLocked(s, lid, nextL);
+        if (nextL && ui.stageLayer === lid) ui.stageLayer = 'cam';
+        else if (!nextL && activeV59Layer === lid && lid !== 'tileBase') ui.stageLayer = lid;
+        recordLedHistoryStep();
         buildActiveTab();
         renderStage();
         refreshV59HudAndBar();
+        toast(nextL ? '🔒 Zablokowano pozycję warstwy' : '🔓 Odblokowano przesuwanie warstwy');
       });
-      addRow.appendChild(b);
+
+      const titleTxt = getAnyLayerDisplayTitle(s, lid);
+      const titleSpan = el('span', 'text-xs font-extrabold truncate ' + (on ? 'text-white' : 'text-slate-400 line-through'), esc(titleTxt));
+      left.append(chk, bLock, titleSpan);
+
+      /* Prawa strona wiersza: kolejność ▲/▼ dla PNG, Wyśrodkuj ⊕, Kosz 🗑 (lub BAZA dla szablonu) */
+      const right = el('div', 'flex items-center gap-1 shrink-0');
+
+      if (String(lid).startsWith('png:') && Array.isArray(s.pngLayers) && s.pngLayers.length > 1) {
+        const pid = lid.slice(4);
+        const idxP = s.pngLayers.findIndex(x => x && x.id === pid);
+        const bUp = el('button', 'px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold text-slate-200 cursor-pointer', '▲');
+        bUp.type = 'button';
+        bUp.title = 'Przesuń warstwę wyżej (na wierzch)';
+        bUp.disabled = idxP >= s.pngLayers.length - 1;
+        bUp.style.opacity = bUp.disabled ? '0.35' : '1';
+        bUp.addEventListener('click', e => {
+          e.stopPropagation();
+          if (idxP < s.pngLayers.length - 1) {
+            const tmp = s.pngLayers[idxP];
+            s.pngLayers[idxP] = s.pngLayers[idxP + 1];
+            s.pngLayers[idxP + 1] = tmp;
+            recordLedHistoryStep();
+            buildActiveTab();
+            renderStage();
+          }
+        });
+        const bDn = el('button', 'px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold text-slate-200 cursor-pointer', '▼');
+        bDn.type = 'button';
+        bDn.title = 'Przesuń warstwę niżej (pod spód)';
+        bDn.disabled = idxP <= 0;
+        bDn.style.opacity = bDn.disabled ? '0.35' : '1';
+        bDn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (idxP > 0) {
+            const tmp = s.pngLayers[idxP];
+            s.pngLayers[idxP] = s.pngLayers[idxP - 1];
+            s.pngLayers[idxP - 1] = tmp;
+            recordLedHistoryStep();
+            buildActiveTab();
+            renderStage();
+          }
+        });
+        right.append(bUp, bDn);
+      }
+
+      if (!isBase) {
+        const bCent = el('button', 'px-1.5 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-500/20 border border-emerald-400/45 text-emerald-100 cursor-pointer', '⊕');
+        bCent.type = 'button';
+        bCent.title = 'Wyśrodkuj ten element na środku szablonu (0, 0)';
+        bCent.addEventListener('click', e => {
+          e.stopPropagation();
+          const prevSnap = captureLedSnapObj(s);
+          if (centerLayerOnTileV62(s, lid)) {
+            pushExplicitHistoryStep(prevSnap);
+            syncUI();
+            renderStage();
+            toast('⊕ Wyśrodkowano: ' + titleTxt);
+          }
+        });
+
+        const bDel = el('button', 'px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/20 border border-rose-400/45 text-rose-200 cursor-pointer', '🗑');
+        bDel.type = 'button';
+        bDel.title = 'Usuń tę warstwę całkowicie z projektu';
+        bDel.addEventListener('click', e => {
+          e.stopPropagation();
+          deleteLayerPermanentlyV62(s, lid);
+        });
+        right.append(bCent, bDel);
+      } else {
+        right.appendChild(el('span', 'mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-100', isSel ? '🎯 BAZA' : 'BAZA'));
+      }
+
+      row.append(left, right);
+      row.addEventListener('click', () => activateV59Layer(lid, false));
+      list.appendChild(row);
     });
-    card.appendChild(addRow);
+
+    card.appendChild(list);
     host.appendChild(card);
   }
 
-  function buildFxChecklistCard(host, s, lid) {
-    const card = el('div', 'subcard p-2.5 mb-2.5 space-y-2 border border-emerald-400/45');
-    const layerTitle = lid === 'tileBase' ? getTileLayerDynamicTitle(s) : ((LAYER_META[lid] || LAYER_META.tileBase).ico + ' ' + (LAYER_META[lid] || LAYER_META.tileBase).name);
-    card.appendChild(el('div', 'text-xs font-extrabold text-emerald-200', '☑️ Efekty (fx) aktywnej warstwy: ' + esc(layerTitle) + ' — odznacz [✓] lub kliknij ✎ Suwaki:'));
-    const grid = el('div', 'grid grid-cols-2 sm:grid-cols-3 gap-1.5');
+  function buildObjectFxInspectorSectionsV62(host, s, O, opts) {
+    const isPic = Boolean(opts && opts.isPic);
+    const isMultiPng = Boolean(opts && opts.isMultiPng);
+    const rshModalKey = opts.rshKey;
 
-    if (lid === 'tileBase') {
-      const GT = s.glassTile || {};
-      const F = s.frame || {};
-      const FG = s.frostedGlass || {};
-      grid.appendChild(makeCheckTile('🎨 Tinta / Szkło 3D', () => Boolean(GT.on), v => {
-        if (!s.glassTile) s.glassTile = createDefaultState().glassTile;
-        s.glassTile.on = v;
-        if (v && !s.glassTile.model) s.glassTile.model = 'liquidCrystal';
-        buildActiveTab();
-      }, () => GT.on ? ('Tinta ' + Math.round(num(GT.tintPct, 100)) + '% • Krycie ' + Math.round(num(GT.alphaPct, 100)) + '%') : 'Stal CNC', { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_color') }));
+    host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Wyśrodkowanie, Wielkość, Pozycja X/Y i Obrót', () => Math.round(num(O.scalePct, isPic ? 58 : 84)) + '%', body => {
+      const posTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+      const bCent = el('button', 'py-2 px-3.5 rounded-xl text-xs font-black bg-emerald-500/25 border border-emerald-400/70 text-emerald-100 cursor-pointer', '⊕ Wyśrodkuj idealnie na środku (0, 0)');
+      bCent.type = 'button';
+      bCent.addEventListener('click', () => {
+        const prevSnap = captureLedSnapObj(s);
+        if (isPic) O.layout = 'free';
+        O.ox = 0; O.oy = 0; O.rot = 0;
+        pushExplicitHistoryStep(prevSnap);
+        syncUI();
+        schedulePreview();
+        toast('⊕ Wyśrodkowano na środku szablonu (0, 0)');
+      });
+      posTop.appendChild(bCent);
 
-      grid.appendChild(makeCheckTile('📐 Wymiar W×H×R', () => s.shape.tileBaseOn !== false, () => toggleTileBaseVisibility(),
-        () => Math.round(s.shape.w) + '×' + Math.round(s.shape.h) + ' • R' + Math.round(s.shape.r),
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_dim') }));
+      if (isPic) {
+        posTop.appendChild(makeModePillsRow([
+          { id: 'free',  lbl: '⊕ Środek' },
+          { id: 'left',  lbl: '◀ Lewo' },
+          { id: 'right', lbl: '▶ Prawo' },
+          { id: 'top',   lbl: '▲ Góra' }
+        ], () => O.layout || 'free', l => { O.layout = l; O.ox = 0; O.oy = 0; }));
+      }
+      body.appendChild(posTop);
 
-      grid.appendChild(makeCheckTile('⭕ Rurki / Obrys LED', () => GT.on ? Boolean(GT.neonRimsOn) : Boolean(F.rimGlowOn && num(F.rimGlow, 0) > 0), v => {
-        if (GT.on) { s.glassTile.neonRimsOn = v; }
-        else { s.frame.rimGlowOn = v; if (v && num(s.frame.rimGlow, 0) < 15) s.frame.rimGlow = 75; }
-      }, () => GT.on ? (GT.neonRimsOn ? (Math.round(num(GT.neonRimPwr, 115)) + '%') : 'WYŁ') : (num(F.rimGlow, 0) > 0 ? (Math.round(F.rimGlow) + '%') : 'WYŁ'),
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_stroke') }));
+      body.appendChild(makeSlider({ hi: true, label: '🔍 Wielkość / Skala Obiektu', min: 10, max: 240, step: 1, unit: '%', get: () => num(O.scalePct, isPic ? 58 : (O.kind === 'label' ? 76 : 84)), set: v => { O.on = true; O.scalePct = v; } }));
+      body.appendChild(makeSlider({ label: '↔ Pozycja Pozioma (X)', min: -360, max: 360, step: 1, unit: ' px', get: () => num(O.ox, 0), set: v => { O.ox = v; } }));
+      body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa (Y)', min: -280, max: 280, step: 1, unit: ' px', get: () => num(O.oy, 0), set: v => { O.oy = v; } }));
+      body.appendChild(makeSlider({ label: '↻ Obrót Obiektu', min: -180, max: 180, step: 1, unit: '°', get: () => num(O.rot, 0), set: v => { O.rot = v; } }));
+      body.appendChild(makeSlider({ label: '🫧 Krycie / Widoczność Warstwy', min: 5, max: 100, step: 1, unit: '%', get: () => num(O.opacity, 100), set: v => { O.opacity = v; } }));
+    }));
 
-      grid.appendChild(makeCheckTile('🌟 Poświata Zewn.', () => GT.on ? Boolean(GT.auraOn && num(GT.auraPwr, 0) > 0) : Boolean(s.led.outerGlowOn && num(s.led.outerGlow, 0) > 0), v => {
-        if (GT.on) { s.glassTile.auraOn = v; if (v && num(s.glassTile.auraPwr, 0) < 15) s.glassTile.auraPwr = 95; }
-        else { s.led.outerGlowOn = v; s.led.outerGlow = v ? Math.max(85, num(s.led.outerGlow, 0)) : 0; }
-      }, () => GT.on ? (GT.auraOn ? (Math.round(num(GT.auraPwr, 90)) + '% • ' + Math.round(num(GT.auraSpread, 12)) + 'px') : 'WYŁ') : (num(s.led.outerGlow, 0) > 0 ? (Math.round(s.led.outerGlow) + '%') : 'WYŁ'),
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_glow') }));
+    host.appendChild(makeAccordion('v59_fx_stroke', '⭕ 3. Obrys Wokół Obiektu (Stroke fx)', () => O.strokeOn ? (f2(num(O.strokeW, 2.5)) + 'px') : 'WYŁ', body => {
+      const stHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+      stHead.appendChild(makeCheckTile('⭕ Włącz Obrys Wokół Krawędzi', () => Boolean(O.strokeOn), v => { O.strokeOn = v; }, () => O.strokeOn ? 'WŁ' : 'WYŁ'));
+      stHead.appendChild(makeColorChip('🎨 Kolor Obrysu', () => O.strokeHex || '#ffffff', hx => { O.strokeOn = true; O.strokeHex = hx; }, () => Boolean(O.strokeOn)));
+      body.appendChild(stHead);
+      body.appendChild(makeSlider({ hi: true, label: '⭕ Grubość Obrysu', min: 0.5, max: 16, step: 0.5, unit: ' px', get: () => num(O.strokeW, 2.5), set: v => { O.strokeOn = true; O.strokeW = v; } }));
+      body.appendChild(makeSlider({ label: 'Krycie Obrysu', min: 5, max: 100, step: 1, unit: '%', get: () => num(O.strokeOp, 95), set: v => { O.strokeOn = true; O.strokeOp = v; } }));
+    }));
 
-      grid.appendChild(makeCheckTile('🌑 Cień Kafelka', () => Boolean(F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0), v => {
-        s.frame.dropShadowOn = v;
-        if (v && num(s.frame.dropShadowPwr, 0) < 10) s.frame.dropShadowPwr = 55;
-      }, () => (F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0) ? (Math.round(num(F.dropShadowPwr, 55)) + '% • B' + Math.round(num(F.dropShadowBlur, 14))) : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_shadow') }));
+    host.appendChild(makeAccordion('v59_fx_glow', '🌟 4. Poświata Zewnętrzna Obiektu (Outer Glow fx)', () => O.glowOn ? (Math.round(num(O.glowPwr, 95)) + '%') : 'WYŁ', body => {
+      body.appendChild(makeCheckTile('🌟 Włącz Poświatę Wokół Obiektu', () => Boolean(O.glowOn), v => { O.glowOn = v; }, () => O.glowOn ? 'WŁ' : 'WYŁ'));
+      const glRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+      glRow.appendChild(makeModePillsRow([
+        { id: 'autoGlass', lbl: '🫧 Pod Kolor Szkła' },
+        { id: 'led',       lbl: '💡 Pod Diodę LED' },
+        { id: 'custom',    lbl: '🎨 Własny Kolor' }
+      ], () => O.glowMode || 'autoGlass', m => { O.glowOn = true; O.glowMode = m; }));
+      glRow.appendChild(makeColorChip('🎨 Kolor Poświaty', () => O.glowHex || '#38bdf8', hx => { O.glowOn = true; O.glowMode = 'custom'; O.glowHex = hx; }, () => O.glowMode === 'custom'));
+      body.appendChild(glRow);
+      body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty', min: 0, max: 200, step: 2, unit: '%', get: () => num(O.glowPwr, 95), set: v => { O.glowOn = v > 0; O.glowPwr = v; } }));
+      body.appendChild(makeSlider({ hi: true, label: '↔ Zasięg Poświaty', min: 0, max: 20, step: 0.5, unit: ' px', get: () => num(O.glowSpread, 2), set: v => { O.glowOn = true; O.glowSpread = v; } }));
+      body.appendChild(makeSlider({ label: '☁️ Rozmycie Poświaty (Blur)', min: 2, max: 44, step: 1, unit: ' px', get: () => num(O.glowBlur, 12), set: v => { O.glowOn = true; O.glowBlur = v; } }));
+    }));
 
-      grid.appendChild(makeCheckTile('🌫 Matowa Szybka', () => Boolean(FG.on), v => { s.frostedGlass.on = v; },
-        () => FG.on ? ('Blur ' + f2(num(FG.blurPx, 1.1)) + 'px') : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_color') }));
-    } else if (lid === 'picto' || lid === 'art') {
-      const O = lid === 'picto' ? s.pictogram : s.machineArt;
-      grid.appendChild(makeCheckTile('🎨 Tinta Kolorem', () => Boolean(O.tintOn), v => { O.tintOn = v; },
-        () => O.tintOn ? (Math.round(num(O.tintPct, 65)) + '%') : 'Oryginał',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_color') }));
+    host.appendChild(makeAccordion('v59_fx_shadow', '🌑 5. Płaski Cień 2D pod Obiektem', () => (isPic ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn)) ? 'WŁ' : 'WYŁ', body => {
+      body.appendChild(makeCheckTile('🌑 Włącz Płaski Cień 2D pod Obiektem',
+        () => isPic ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn && num(O.shadowOp, 54) > 0),
+        v => { if (isPic) setPictoEffectiveShadow(s, v); else { O.shadowOn = v; if (v && num(O.shadowOp, 0) < 10) O.shadowOp = 54; } },
+        () => (isPic ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn)) ? 'WŁ' : 'WYŁ'));
+      body.appendChild(makeSlider({ hi: true, label: '🌑 Moc Cienia 2D', min: 0, max: 100, step: 1, unit: '%',
+        get: () => isPic ? (O.shadowOn ? num(O.shadowOp, 48) : (isPictoEffectiveShadowOn(s) ? num(s.glassTile.socketShadowOp, 52) : 0)) : num(O.shadowOp, 54),
+        set: v => { if (isPic) { setPictoEffectiveShadow(s, v > 0); O.shadowOp = v; } else { O.shadowOn = v > 0; O.shadowOp = v; } }
+      }));
+      body.appendChild(makeSlider({ label: '☁️ Rozmycie Cienia (Blur)', min: 1, max: 36, step: 1, unit: ' px', get: () => num(O.shadowBlur, 10), set: v => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowBlur = v; } }));
+      body.appendChild(makeSlider({ label: '↕ Przesunięcie Pionowe (Y)', min: -24, max: 36, step: 1, unit: ' px', get: () => num(O.shadowY, 6), set: v => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowY = v; } }));
+      body.appendChild(makeSlider({ label: '↔ Przesunięcie Poziome (X)', min: -24, max: 24, step: 1, unit: ' px', get: () => num(O.shadowX, 0), set: v => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowX = v; } }));
+    }));
 
-      grid.appendChild(makeCheckTile('📐 Wymiar i Pozycja', () => isLayerOn(s, lid), () => toggleStageLayerVisibility(lid),
-        () => Math.round(num(O.scalePct, 58)) + '% • X:' + Math.round(num(O.ox, 0)) + ' Y:' + Math.round(num(O.oy, 0)),
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_dim') }));
+    if (!O.renderShadow) O.renderShadow = createDefaultState().machineArt.renderShadow;
+    const RS = O.renderShadow;
+    host.appendChild(makeAccordion('v59_fx_rsh3d', '🎬 6. Cień Renderowy 3D — Podstawa i Rozmydlanie na Podłodze', () => RS.on ? ('Podłoga ' + Math.round(num(RS.aoOp, 90)) + '%') : 'WYŁ', body => {
+      const bBigModal = el('button', 'w-full py-2.5 px-3.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#38bdf8] via-[#34d399] to-[#fde68a] text-[#04121d] cursor-pointer shadow-lg', '🎬 Otwórz Nakładkę Cienia Renderowego 3D (Podgląd Podłogi i Linia Styku Y) ➔');
+      bBigModal.type = 'button';
+      bBigModal.addEventListener('click', () => {
+        if (window.__V60_RENDER_SHADOW_3D && window.__V60_RENDER_SHADOW_3D.openModal) {
+          window.__V60_RENDER_SHADOW_3D.openModal(rshModalKey);
+        }
+      });
+      body.appendChild(bBigModal);
 
-      grid.appendChild(makeCheckTile('⭕ Obrys Obiektu', () => Boolean(O.strokeOn), v => { O.strokeOn = v; },
-        () => O.strokeOn ? (f2(num(O.strokeW, 2.5)) + 'px') : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_stroke') }));
-
-      grid.appendChild(makeCheckTile('🌟 Poświata Obiektu', () => Boolean(O.glowOn), v => { O.glowOn = v; },
-        () => O.glowOn ? (Math.round(num(O.glowPwr, 95)) + '% • B' + Math.round(num(O.glowBlur, 12))) : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_glow') }));
-
-      grid.appendChild(makeCheckTile('🌑 Cień Obiektu (2D)',
-        () => lid === 'picto' ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn && num(O.shadowOp, 54) > 0),
-        v => { if (lid === 'picto') setPictoEffectiveShadow(s, v); else { O.shadowOn = v; if (v && num(O.shadowOp, 0) < 10) O.shadowOp = 54; } },
-        () => (lid === 'picto' ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn)) ? 'WŁ' : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_shadow') }));
-
-      if (!O.renderShadow) O.renderShadow = createDefaultState().machineArt.renderShadow;
-      grid.appendChild(makeCheckTile('🎬 Cień Render 3D',
-        () => Boolean(O.renderShadow && O.renderShadow.on),
+      body.appendChild(makeCheckTile('🎬 Włącz Cień Renderowy 3D pod Podstawą (bez skakania wielkości podglądu)',
+        () => Boolean(RS.on),
         v => {
-          if (!O.renderShadow) O.renderShadow = createDefaultState().machineArt.renderShadow;
-          O.renderShadow.on = Boolean(v);
+          RS.on = Boolean(v);
           if (v) {
-            if (lid === 'picto') setPictoEffectiveShadow(s, false);
+            if (isPic) setPictoEffectiveShadow(s, false);
             else O.shadowOn = false;
           }
         },
-        () => (O.renderShadow && O.renderShadow.on) ? ('Podłoga ' + Math.round(num(O.renderShadow.aoOp, 90)) + '%') : 'WYŁ',
-        {
-          gridCard: true,
-          editLabel: '🎬 Nakładka',
-          onEdit: () => {
-            if (window.__V60_RENDER_SHADOW_3D && window.__V60_RENDER_SHADOW_3D.openModal) {
-              window.__V60_RENDER_SHADOW_3D.openModal(lid === 'picto' ? 'pictogram' : 'machineArt');
-            } else {
-              jumpToFxSection('v59_fx_rsh3d');
-            }
-          }
-        }));
-    } else if (lid === 'typo1' || lid === 'typo2') {
-      const T = s.typo;
-      grid.appendChild(makeCheckTile('🎨 Styl Balon / 3D', () => T.style !== 'solid', v => {
-        T.on = true;
-        T.style = v ? 'latexBalloon' : 'solid';
-        T.presetId = v ? 'latexBalloon' : 'ios';
-        if (v) { T.pastelRandOn = true; if (num(T.balloonPuff, 0) < 30) T.balloonPuff = 68; }
-      },
-        () => T.style === 'solid' ? 'Płaski' : T.style,
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_color') }));
+        () => RS.on ? 'AKTYWNY 3D' : 'WYŁ'));
 
-      grid.appendChild(makeCheckTile('⭕ Obrys Liter 3D', () => num(T.stickerOutline, 0) > 2, v => { T.stickerOutline = v ? 105 : 0; },
-        () => num(T.stickerOutline, 0) > 2 ? (Math.round(T.stickerOutline) + '%') : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_stroke') }));
-
-      grid.appendChild(makeCheckTile('🌟 Poświata Napisu', () => Boolean(T.fxGlowOn), v => { T.fxGlowOn = v; },
-        () => T.fxGlowOn ? (Math.round(num(T.fxGlowPwr, 95)) + '%') : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_glow') }));
-
-      grid.appendChild(makeCheckTile('🌑 Cień Napisu', () => Boolean(T.fxShadowOn), v => { T.fxShadowOn = v; },
-        () => T.fxShadowOn ? (Math.round(num(T.fxShadowOp, 78)) + '%') : 'WYŁ',
-        { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_shadow') }));
-    }
-
-    card.appendChild(grid);
-    host.appendChild(card);
+      body.appendChild(makeSlider({ hi: true, label: '↕ Linia Podstawy / Punktów Styku (Styk Y)', min: 45, max: 106, step: 1, unit: '%', get: () => num(RS.contactY, 94), set: v => { RS.on = true; RS.contactY = v; } }));
+      body.appendChild(makeSlider({ hi: true, label: '🌑 Moc Przyklejenia Podstawy do Podłogi (AO)', min: 0, max: 100, step: 1, unit: '%', get: () => num(RS.aoOp, 90), set: v => { RS.on = true; RS.aoOp = v; } }));
+      body.appendChild(makeSlider({ hi: true, label: '🌑 Gęstość Cienia Rzutowanego Sylwetki', min: 0, max: 100, step: 1, unit: '%', get: () => num(RS.castOp, 58), set: v => { RS.on = true; RS.castOp = v; } }));
+      body.appendChild(makeSlider({ label: '☁️ Rozmydlenie Końcówki Cienia (Blur SAT)', min: 4, max: 95, step: 1, unit: ' px', get: () => num(RS.blurEnd, 34), set: v => { RS.on = true; RS.blurEnd = v; } }));
+      body.appendChild(makeSlider({ label: '📐 Długość Cienia na Podłodze', min: 8, max: 135, step: 1, unit: '%', get: () => num(RS.lengthPct, 36), set: v => { RS.on = true; RS.lengthPct = v; } }));
+      body.appendChild(makeSlider({ label: '☀ Kąt Padania Światła (Lewo ↔ Prawo)', min: -82, max: 82, step: 1, unit: '°', get: () => num(RS.angleDeg, 20), set: v => { RS.on = true; RS.angleDeg = v; } }));
+    }));
   }
 
   function buildV59Tab(host) {
@@ -29790,111 +30901,102 @@ if (document.fonts && document.fonts.ready) {
     ensureV59StateFields(s);
     const lid = activeV59Layer || 'tileBase';
 
-    host.appendChild(makeQuickNavBar(V59_SECTIONS_META));
-    buildLayersCard(host, s);
-    buildFxChecklistCard(host, s, lid);
+    buildTopUndoAndCenterStripV62(host, s);
+    buildPhotoshopLayersCard(host, s);
 
-    /* ================= WARSTWA 1: TŁO KAFELKA (SZKŁO 3D / STAL CNC) ================= */
+    /* ================= WARSTWA 0: SZABLON BAZOWY (WŁASNA BAZA PNG LUB FABRYCZNY) ================= */
     if (lid === 'tileBase') {
-      const GT = s.glassTile;
-      const F = s.frame;
-      const FG = s.frostedGlass;
+      const BP = s.baseTemplatePng || {};
+      const F = s.frame || {};
 
-      host.appendChild(makeAccordion('v59_fx_color', '🎨 1. Kolor, Tinta i Przezroczystość Szkła / Tła', () => GT.on ? ('Tinta ' + Math.round(num(GT.tintPct, 100)) + '%') : 'Stal CNC', body => {
+      if (BP.on && BP.uri) {
+        const bpCard = el('div', 'subcard p-3 mb-2.5 space-y-2.5 border border-emerald-400/55');
+        bpCard.appendChild(el('div', 'text-xs font-extrabold text-emerald-200', '🔒 Aktywny Szablon Bazowy z Twojej Biblioteki: ' + esc(BP.name || 'Mój Szablon')));
+        const rowBtns = el('div', 'flex flex-wrap items-center gap-2');
+        const bGoLib = el('button', 'py-2 px-3.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#38bdf8] to-[#34d399] text-[#04121d] cursor-pointer', '📂 Otwórz Moje Dodane Szablony (Zmień / Dodaj nowy) ➔');
+        bGoLib.type = 'button';
+        bGoLib.addEventListener('click', () => jumpToLegacyTab(1, 't1_sbase_v62'));
+        rowBtns.appendChild(bGoLib);
+        bpCard.appendChild(rowBtns);
+
+        bpCard.appendChild(makeSlider({ hi: true, label: '↔ Szerokość Kadru Szablonu (W)', min: 220, max: 640, step: 2, unit: ' px', get: () => num(s.shape.w, 520), set: v => { s.shape.w = v; } }));
+        bpCard.appendChild(makeSlider({ hi: true, label: '↕ Wysokość Kadru Szablonu (H)', min: 110, max: 480, step: 2, unit: ' px', get: () => num(s.shape.h, 380), set: v => { s.shape.h = v; } }));
+        bpCard.appendChild(makeSlider({ label: '🔍 Dopasowanie Skali Szablonu', min: 40, max: 160, step: 1, unit: '%', get: () => num(BP.scalePct, 100), set: v => { BP.scalePct = v; } }));
+        bpCard.appendChild(makeCheckTile('🌑 Dodatkowy Cień Zewnętrzny pod Szablonem', () => Boolean(F.dropShadowOn && num(F.dropShadowPwr, 0) > 0), v => { F.dropShadowOn = v; if (v && num(F.dropShadowPwr, 0) < 15) F.dropShadowPwr = 55; }, () => F.dropShadowOn ? 'WŁ' : 'WYŁ'));
+        host.appendChild(bpCard);
+        return;
+      }
+
+      /* Szablon Fabryczny Studia (Szkło 3D / Stal CNC) */
+      if (!s.glassTile) s.glassTile = createDefaultState().glassTile;
+      const GT = s.glassTile;
+
+      host.appendChild(makeAccordion('v59_fx_color', '🎨 1. Szablon Bazowy: Kolor, Tinta i Biblioteka Szablonów', () => GT.on ? ('Tinta ' + Math.round(num(GT.tintPct, 100)) + '%') : 'Stal CNC', body => {
+        const libBar = el('div', 'flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-amber-500/10 border border-amber-400/40');
+        libBar.appendChild(el('span', 'text-xs font-bold text-amber-100', 'Chcesz użyć własnego kafelka PNG jako szablonu bazowego?'));
+        const bOpenLib = el('button', 'px-3 py-1.5 rounded-xl text-xs font-black bg-amber-400 text-[#090d16] cursor-pointer', '📂 Dodaj / Wybierz w Szablonach ➔');
+        bOpenLib.type = 'button';
+        bOpenLib.addEventListener('click', () => jumpToLegacyTab(1, 't1_sbase_v62'));
+        libBar.appendChild(bOpenLib);
+        body.appendChild(libBar);
+
         body.appendChild(makeModePillsRow([
-          { id: 'liquidCrystal',   lbl: '💎 Przezroczyste Szkło 3D' },
-          { id: 'softgelCapsule',  lbl: '🍬 Kapsułka Żelowa Softgel' },
-          { id: 'v51UltraGlass',   lbl: '🫧 Kryjące Szkło Candy' },
-          { id: 'softMatteLight',  lbl: '🛋 Gładki Mat' },
-          { id: 'cncSteel',        lbl: '🔩 Metal / Stal CNC' }
-        ], () => !GT.on ? 'cncSteel' : (GT.model === 'softMatteDeep' ? 'softMatteLight' : (GT.model || 'liquidCrystal')), m => {
+          { id: 'liquidCrystal',  lbl: '💎 Grube Szkło 3D' },
+          { id: 'softgelCapsule', lbl: '🍬 Kapsułka Softgel' },
+          { id: 'neonGlassUi',    lbl: '⚡ Szkło Neon UI' },
+          { id: 'sparkleWave',    lbl: '🫧 Pełny Candy 3D' },
+          { id: 'softMatteLight', lbl: '🛋 Gładki Mat' },
+          { id: 'steelCnc',       lbl: '🔩 Metal / Stal CNC' }
+        ], () => GT.on ? (GT.model || 'liquidCrystal') : 'steelCnc', m => {
           s.factoryId = 'custom';
-          s.shape.tileBaseOn = true;
-          if (m === 'cncSteel') { GT.on = false; }
-          else {
-            GT.on = true; GT.model = m;
-            if (m === 'liquidCrystal' && num(GT.alphaPct, 100) > 70) GT.alphaPct = 30;
-            if (m === 'softgelCapsule' && num(GT.alphaPct, 100) > 90) GT.alphaPct = 76;
+          if (m === 'steelCnc') {
+            GT.on = false;
+          } else {
+            GT.on = true;
+            GT.model = m;
+            if (['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(m) && num(GT.alphaPct, 100) > 85) GT.alphaPct = 36;
           }
           buildActiveTab();
         }));
 
+        const palGrid = el('div', 'grid grid-cols-3 sm:grid-cols-6 gap-1.5');
+        GLASS_PALETTE_12.forEach(sw => {
+          const b = el('button', 'p-1.5 rounded-xl border border-white/15 bg-[#0c1527] text-left flex items-center gap-1.5 cursor-pointer');
+          b.type = 'button';
+          const dot = el('span', 'w-3.5 h-3.5 rounded-full shrink-0 border border-white/35');
+          dot.style.background = sw.hex;
+          b.append(dot, el('span', 'text-[10.5px] font-bold text-white truncate', esc(sw.lbl)));
+          b.addEventListener('click', () => {
+            applyGlassColorSmartTint(s, sw.hex);
+            recordLedHistoryStep();
+            syncUI();
+            schedulePreview();
+          });
+          palGrid.appendChild(b);
+        });
+        body.appendChild(palGrid);
+
+        const pickRow = el('div', 'flex flex-wrap items-center gap-2');
+        pickRow.appendChild(makeColorChip('🎨 Własny Kolor Szkła', () => GT.hex || '#38bdf8', hx => applyGlassColorSmartTint(s, hx), () => true));
+        pickRow.appendChild(makeColorChip('🎨 Drugi Odcień (Dół 3D)', () => GT.hex2 || GT.hex || '#0284c7', hx => {
+          s.factoryId = 'custom'; GT.on = true; GT.colorMode = 'custom'; GT.hex2 = hx;
+        }, () => Boolean(GT.on)));
+        body.appendChild(pickRow);
+
         if (GT.on) {
-          const swCard = el('div', 'subcard p-2 space-y-2 border border-sky-400/45');
-          const topC = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-          topC.appendChild(el('span', 'text-xs font-extrabold text-sky-200', '🎨 Wybierz kolor szkła (automatycznie ustawia widoczną tintę):'));
-          const pickRow = el('div', 'flex flex-wrap items-center gap-1.5');
-          pickRow.appendChild(makeColorChip('🎨 Kolor Szkła', () => GT.hex || '#38bdf8', hx => applyGlassColorSmartTint(s, hx), () => true));
-          pickRow.appendChild(makeColorChip('🎨 Głębia Dołu', () => GT.hex2 || GT.hex || '#1d4ed8', hx => {
-            applyRecolorToGlassState(s, GT.hex || '#38bdf8', hx, 'custom');
-          }, () => true));
-          topC.appendChild(pickRow);
-          swCard.appendChild(topC);
-
-          const palGrid = el('div', 'grid grid-cols-3 sm:grid-cols-6 gap-1');
-          GLASS_PALETTE_12.forEach(c => {
-            const b = el('button', 'px-2 py-1.5 rounded-lg border border-white/15 bg-[#0c1527] text-left flex items-center gap-1.5 cursor-pointer');
-            b.type = 'button';
-            b.innerHTML = '<span style="background:' + c.hex + '" class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/40"></span><span class="text-[11px] font-bold text-white truncate">' + esc(c.lbl.replace(/^[^\s]+\s/, '')) + '</span>';
-            b.addEventListener('click', () => {
-              applyGlassColorSmartTint(s, c.hex);
-              recordLedHistoryStep(); syncUI(); schedulePreview();
-            });
-            palGrid.appendChild(b);
-          });
-          swCard.appendChild(palGrid);
-
-          const tintPresets = el('div', 'flex flex-wrap items-center gap-1 pt-1 border-t border-white/10');
-          tintPresets.appendChild(el('span', 'text-[11px] font-bold text-slate-300 mr-1', 'Szybki tryb tinty:'));
-          [
-            { lbl: '🧊 Czysty Lód (0%)',        t: 0,   a: 22 },
-            { lbl: '💎 Lekka Tinta (35%)',      t: 35,  a: 28 },
-            { lbl: '🍯 Barwione Szkło (68%)',   t: 68,  a: 38 },
-            { lbl: '🍬 Pełny Żel / Kolor (100%)', t: 100, a: 84 }
-          ].forEach(tp => {
-            const b = el('button', 'pill-btn', esc(tp.lbl));
-            b.type = 'button';
-            b.addEventListener('click', () => {
-              GT.tintPct = tp.t; GT.alphaPct = tp.a;
-              recordLedHistoryStep(); syncUI(); schedulePreview();
-            });
-            tintPresets.appendChild(b);
-          });
-          swCard.appendChild(tintPresets);
-          body.appendChild(swCard);
-
-          body.appendChild(makeSlider({ hi: true, label: '🎨 Moc Tinty / Zafarbu Kolorem (0% Lód ↔ 100% Pełna Barwa)', min: 0, max: 100, step: 1, unit: '%', get: () => num(GT.tintPct, 100), set: v => { GT.tintPct = v; } }));
-          body.appendChild(makeSlider({ hi: true, label: '🫧 Przezroczystość / Gęstość Szkła (5% Kryształ ↔ 100% Pełne)', min: 5, max: 100, step: 1, unit: '%', get: () => num(GT.alphaPct, 100), set: v => { GT.alphaPct = v; } }));
-          body.appendChild(makeSlider({ label: '☀️ Jasność / Przyciemnienie Bazy Szkła', min: -65, max: 40, step: 1, unit: '%', get: () => num(GT.matteLumAdj, 0), set: v => { GT.matteLumAdj = v; } }));
-          body.appendChild(makeSlider({ label: '✨ Moc Białych Refleksów Szkła', min: 0, max: 160, step: 2, unit: '%', get: () => num(GT.glossOp, 100), set: v => { GT.glossOp = v; } }));
-          body.appendChild(makeSlider({ label: '🔭 Soczewka Szkła nad Piktogramem / PNG', min: 0, max: 140, step: 2, unit: '%', get: () => num(GT.lensOverPct, 45), set: v => { GT.lensOverPct = v; } }));
-          body.appendChild(makeModePillsRow([
-            { id: 'neutralGrey', lbl: '⚪ Refleks Rogu: Neutralny' },
-            { id: 'autoGlass',   lbl: '🫧 Refleks: Pod Kolor Szkła' },
-            { id: 'warmAmber',   lbl: '🍯 Refleks: Ciepły Złoty' }
-          ], () => (GT.causticTintMode === 'warmGold' ? 'warmAmber' : (GT.causticTintMode || 'neutralGrey')), m => { GT.causticTintMode = m; }));
-          body.appendChild(makeWallpaperTestBar());
-        } else {
-          body.appendChild(makeColorChip('🎨 Kolor Zabarwienia PVD Stali', () => s.steel.pvdHex || '#1cb892', hx => { s.steel.pvdAuto = false; s.steel.pvdHex = hx; if (num(s.steel.pvdOp, 0) < 15) s.steel.pvdOp = 55; }, () => num(s.steel.pvdOp, 0) > 0));
-          body.appendChild(makeSlider({ hi: true, label: '🎨 Moc Zabarwienia PVD Stali', min: 0, max: 100, step: 1, unit: '%', get: () => num(s.steel.pvdOp, 0), set: v => { s.steel.pvdOp = v; } }));
-          body.appendChild(makeSlider({ label: '🌑 Przyciemnienie Tafli Stali', min: 0, max: 100, step: 1, unit: '%', get: () => num(s.steel.dark, 56), set: v => { s.steel.dark = v; } }));
-          body.appendChild(makeSlider({ label: '🔩 Widoczność Tekstury Stali CNC', min: 0, max: 100, step: 1, unit: '%', get: () => num(s.steel.texOp, 76), set: v => { s.steel.texOp = v; } }));
+          body.appendChild(makeSlider({ hi: true, label: '🎨 Nasycenie Barwy (Tinta Szkła)', min: 0, max: 100, step: 1, unit: '%', get: () => num(GT.tintPct, 100), set: v => { s.factoryId = 'custom'; GT.tintPct = v; } }));
+          body.appendChild(makeSlider({ hi: true, label: '🫧 Gęstość / Krycie Tafli Szkła', min: 4, max: 100, step: 1, unit: '%', get: () => num(GT.alphaPct, 100), set: v => { s.factoryId = 'custom'; GT.alphaPct = v; } }));
         }
-
-        const frostBox = el('div', 'subcard p-2 space-y-2 border border-white/15');
-        frostBox.appendChild(makeCheckTile('🌫 Nakładka Matowej Szybki (Frosted Glass)', () => Boolean(FG.on), v => { FG.on = v; }, () => FG.on ? 'WŁ' : 'WYŁ'));
-        frostBox.appendChild(makeSlider({ label: 'Rozmycie pod Matową Szybką (Blur)', min: 0, max: 6, step: 0.1, unit: ' px', get: () => num(FG.blurPx, 1.1), set: v => { FG.on = true; FG.blurPx = v; } }));
-        frostBox.appendChild(makeSlider({ label: 'Mleczna Mgiełka Matu (Haze)', min: 0, max: 85, step: 1, unit: '%', get: () => num(FG.hazeOp, 26), set: v => { FG.on = true; FG.hazeOp = v; } }));
-        body.appendChild(frostBox);
+        body.appendChild(makeWallpaperTestBar());
       }));
 
-      host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Wymiary i Proporcje Kafelka (W × H × R)', () => Math.round(s.shape.w) + '×' + Math.round(s.shape.h), body => {
-        const qRow = el('div', 'flex flex-wrap items-center gap-1.5');
+      host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Kształt i Wymiary Szablonu (Szerokość, Wysokość, Zaokrąglenie)', () => Math.round(s.shape.w) + '×' + Math.round(s.shape.h), body => {
+        const qRow = el('div', 'flex flex-wrap gap-1.5');
         [
-          { lbl: '🧊 Ikona 1:1 (260×260)', w: 260, h: 260, r: 62 },
-          { lbl: '⚪ Kółko (260×260)',     w: 260, h: 260, r: 130 },
-          { lbl: '💊 Kapsuła (460×190)',   w: 460, h: 190, r: 95 },
-          { lbl: '🎛 Kafelek (560×264)',   w: 560, h: 264, r: 42 }
+          { lbl: '📱 Ikona 380×380 (R92)', w: 380, h: 380, r: 92 },
+          { lbl: '🎰 Automat 520×402 (R66)', w: 520, h: 402, r: 66 },
+          { lbl: '▬ Pasek 580×206 (R58)', w: 580, h: 206, r: 58 },
+          { lbl: '⚪ Okrąg 360×360 (R180)', w: 360, h: 360, r: 180 }
         ].forEach(p => {
           const b = el('button', 'pill-btn', esc(p.lbl));
           b.type = 'button';
@@ -29914,273 +31016,350 @@ if (document.fonts && document.fonts.ready) {
       host.appendChild(makeAccordion('v59_fx_stroke', '⭕ 3. Obrys, Szklana Ścianka 3D i Rurki LED', () => GT.on ? ('Rant ' + Math.round(num(GT.rimThickPct, 100)) + '%') : 'Ramka CNC', body => {
         if (GT.on) {
           body.appendChild(makeSlider({ hi: true, label: '🧊 Grubość Szklanej Ścianki / Rantu 3D', min: 35, max: 190, step: 2, unit: '%', get: () => num(GT.rimThickPct, 100), set: v => { GT.rimThickPct = v; } }));
-          body.appendChild(makeSlider({ label: '💎 Głębia Wewnętrznego Obrysu 3D', min: 0, max: 160, step: 2, unit: '%', get: () => num(GT.depthOp, 100), set: v => { GT.depthOp = v; } }));
-          body.appendChild(makeCheckTile('⚡ Świetliste Rurki Obrysu LED (Góra / Dół / 360°)', () => Boolean(GT.neonRimsOn), v => { GT.neonRimsOn = v; }, () => GT.neonRimsOn ? 'WŁ' : 'WYŁ'));
-          body.appendChild(makeModePillsRow([
-            { id: 'topBot', lbl: '═ Góra + Dół' },
-            { id: 'all360', lbl: '⭕ Pełny Obrys 360°' }
-          ], () => GT.neonRimMode || 'topBot', m => { GT.neonRimsOn = true; GT.neonRimMode = m; }));
+          body.appendChild(makeCheckTile('⚡ Świetliste Rurki Obrysu LED', () => Boolean(GT.neonRimsOn), v => { GT.neonRimsOn = v; }, () => GT.neonRimsOn ? 'WŁ' : 'WYŁ'));
           body.appendChild(makeSlider({ label: '⚡ Moc Świecenia Rurek Obrysu', min: 0, max: 180, step: 2, unit: '%', get: () => num(GT.neonRimPwr, 115), set: v => { GT.neonRimsOn = true; GT.neonRimPwr = v; } }));
-          body.appendChild(makeModePillsRow([
-            { id: 'fullGlass', lbl: '🫧 100% Czyste Szkło (Bez Metalowej Ramki)' },
-            { id: 'insideCnc', lbl: '🔩 Osadź Szkło Wewnątrz Ramki CNC' }
-          ], () => GT.frameMode || 'fullGlass', m => { GT.frameMode = m; }));
         } else {
           body.appendChild(makeCheckTile('⚡ Świecący Kontur 360° w Szczelinie CNC', () => Boolean(F.rimGlowOn && num(F.rimGlow, 0) > 0), v => { F.rimGlowOn = v; F.rimGlow = v ? Math.max(80, num(F.rimGlow, 0)) : 0; }, () => Math.round(num(F.rimGlow, 0)) + '%'));
           body.appendChild(makeSlider({ hi: true, label: '⚡ Moc Konturu 360°', min: 0, max: 180, step: 2, unit: '%', get: () => num(F.rimGlow, 0), set: v => { F.rimGlowOn = v > 0; F.rimGlow = v; } }));
         }
       }));
 
-      host.appendChild(makeAccordion('v59_fx_glow', '🌟 4. Poświata Zewnętrzna (Blask Wokół Kafelka)', () => (GT.on ? GT.auraOn : (num(s.led.outerGlow, 0) > 0)) ? 'WŁ' : 'WYŁ', body => {
+      host.appendChild(makeAccordion('v59_fx_glow', '🌟 4. Poświata Zewnętrzna Szablonu', () => (GT.on ? GT.auraOn : (num(s.led.outerGlow, 0) > 0)) ? 'WŁ' : 'WYŁ', body => {
         if (GT.on) {
-          body.appendChild(makeCheckTile('🌟 Włącz Poświatę Zewnętrzną Szkła (Aurę)', () => Boolean(GT.auraOn), v => { GT.auraOn = v; if (v && num(GT.auraPwr, 0) < 15) GT.auraPwr = 95; }, () => GT.auraOn ? (Math.round(num(GT.auraPwr, 90)) + '%') : 'WYŁ'));
-          const colRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-          colRow.appendChild(makeModePillsRow([
-            { id: 'autoGlass', lbl: '🔗 Pod Kolor Szkła' },
-            { id: 'led',       lbl: '💡 Pod Diodę LED' },
-            { id: 'custom',    lbl: '🎨 Własny Kolor' }
-          ], () => GT.auraMode || 'autoGlass', m => { GT.auraOn = true; GT.auraMode = m; }));
-          colRow.appendChild(makeColorChip('🎨 Barwa Poświaty', () => GT.auraHex || GT.hex || '#38bdf8', hx => { GT.auraOn = true; GT.auraMode = 'custom'; GT.auraHex = hx; }, () => GT.auraMode === 'custom'));
-          body.appendChild(colRow);
-          body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty Zewnętrznej', min: 0, max: 200, step: 2, unit: '%', get: () => num(GT.auraPwr, 90), set: v => { GT.auraOn = v > 0; GT.auraPwr = v; } }));
-          body.appendChild(makeSlider({ hi: true, label: '↔ Wysunięcie Poświaty Poza Krawędź (Zasięg)', min: 1, max: 38, step: 1, unit: ' px', get: () => num(GT.auraSpread, 12), set: v => { GT.auraOn = true; GT.auraSpread = v; } }));
-          body.appendChild(makeSlider({ label: '☁️ Rozmycie / Miękkość Poświaty (Blur)', min: 3, max: 56, step: 1, unit: ' px', get: () => num(GT.auraBlur, 22), set: v => { GT.auraOn = true; GT.auraBlur = v; } }));
-          body.appendChild(makeCheckTile('🌊 Pulsowanie Poświaty (Oddech)', () => Boolean(GT.auraPulse), v => { GT.auraOn = true; GT.auraPulse = v; }, () => GT.auraPulse ? 'Pulsuje' : 'Stała'));
+          body.appendChild(makeCheckTile('🌟 Włącz Poświatę Zewnętrzną Szkła', () => Boolean(GT.auraOn), v => { GT.auraOn = v; if (v && num(GT.auraPwr, 0) < 15) GT.auraPwr = 95; }, () => GT.auraOn ? 'WŁ' : 'WYŁ'));
+          body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty', min: 0, max: 200, step: 2, unit: '%', get: () => num(GT.auraPwr, 90), set: v => { GT.auraOn = v > 0; GT.auraPwr = v; } }));
         } else {
           body.appendChild(makeCheckTile('🌟 Włącz Poświatę Zewnętrzną LED', () => Boolean(s.led.outerGlowOn && num(s.led.outerGlow, 0) > 0), v => { s.led.outerGlowOn = v; s.led.outerGlow = v ? Math.max(90, num(s.led.outerGlow, 0)) : 0; }, () => Math.round(num(s.led.outerGlow, 0)) + '%'));
-          body.appendChild(makeColorChip('🎨 Kolor Poświaty', () => s.led.outerHex || s.led.hex || '#1cb892', hx => { s.led.outerGlowOn = true; s.led.outerColorMode = 'custom'; s.led.outerHex = hx; if (num(s.led.outerGlow, 0) < 15) s.led.outerGlow = 90; }, () => true));
-          body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty Zewnętrznej', min: 0, max: 180, step: 2, unit: '%', get: () => num(s.led.outerGlow, 0), set: v => { s.led.outerGlowOn = v > 0; s.led.outerGlow = v; } }));
-          body.appendChild(makeSlider({ hi: true, label: '↔ Wysunięcie Poza Ramkę (Spread)', min: 2, max: 46, step: 1, unit: ' px', get: () => num(s.led.outerSpread, 16), set: v => { s.led.outerSpread = v; } }));
-          body.appendChild(makeSlider({ label: '☁️ Rozmycie Poświaty (Blur)', min: 4, max: 58, step: 1, unit: ' px', get: () => num(s.led.outerBlur, 24), set: v => { s.led.outerBlur = v; } }));
+          body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty', min: 0, max: 180, step: 2, unit: '%', get: () => num(s.led.outerGlow, 0), set: v => { s.led.outerGlowOn = v > 0; s.led.outerGlow = v; } }));
         }
       }));
 
-      host.appendChild(makeAccordion('v59_fx_shadow', '🌑 5. Cień Zewnętrzny pod Kafelkiem', () => (F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0) ? (Math.round(num(F.dropShadowPwr, 55)) + '%') : 'WYŁ', body => {
-        body.appendChild(makeCheckTile('🌑 Włącz Cień pod Kafelkiem (Drop Shadow)', () => Boolean(F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0), v => { F.dropShadowOn = v; if (v && num(F.dropShadowPwr, 0) < 10) F.dropShadowPwr = 55; }, () => F.dropShadowOn !== false ? 'WŁ' : 'WYŁ'));
-        const shRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-        shRow.appendChild(makeModePillsRow([
-          { id: 'causticGlass', lbl: '🍯 Kolorowy Kaustyczny (Szkło)' },
-          { id: 'autoGlass',    lbl: '🫧 Auto pod Kolor Szkła' },
-          { id: 'black',        lbl: '⬛ Czarny' },
-          { id: 'custom',       lbl: '🎨 Własny' }
-        ], () => F.dropShadowColorMode || 'black', m => { F.dropShadowOn = true; F.dropShadowColorMode = m; }));
-        shRow.appendChild(makeColorChip('🎨 Kolor Cienia', () => F.dropShadowHex || '#000000', hx => { F.dropShadowOn = true; F.dropShadowColorMode = 'custom'; F.dropShadowHex = hx; }, () => F.dropShadowColorMode === 'custom'));
-        body.appendChild(shRow);
-        body.appendChild(makeSlider({ hi: true, label: '🌑 Moc / Głębokość Cienia', min: 0, max: 180, step: 2, unit: '%', get: () => num(F.dropShadowPwr, 55), set: v => { F.dropShadowOn = v > 0; F.dropShadowPwr = v; } }));
+      host.appendChild(makeAccordion('v59_fx_shadow', '🌑 5. Cień pod Szablonem', () => (F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0) ? (Math.round(num(F.dropShadowPwr, 55)) + '%') : 'WYŁ', body => {
+        body.appendChild(makeCheckTile('🌑 Włącz Cień pod Kafelkiem', () => Boolean(F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0), v => { F.dropShadowOn = v; if (v && num(F.dropShadowPwr, 0) < 10) F.dropShadowPwr = 55; }, () => F.dropShadowOn !== false ? 'WŁ' : 'WYŁ'));
+        body.appendChild(makeSlider({ hi: true, label: '🌑 Moc Cienia', min: 0, max: 180, step: 2, unit: '%', get: () => num(F.dropShadowPwr, 55), set: v => { F.dropShadowOn = v > 0; F.dropShadowPwr = v; } }));
         body.appendChild(makeSlider({ label: '☁️ Rozmycie Cienia (Blur)', min: 0, max: 48, step: 1, unit: ' px', get: () => num(F.dropShadowBlur, 14), set: v => { F.dropShadowBlur = v; } }));
-        body.appendChild(makeSlider({ label: '↕ Przesunięcie Pionowe (Y)', min: -24, max: 42, step: 1, unit: ' px', get: () => num(F.dropShadowY, 7), set: v => { F.dropShadowY = v; } }));
-        body.appendChild(makeSlider({ label: '↔ Przesunięcie Poziome (X)', min: -32, max: 32, step: 1, unit: ' px', get: () => num(F.dropShadowX, 0), set: v => { F.dropShadowX = v; } }));
-        body.appendChild(makeSlider({ label: '⇔ Rozlanie Cienia (Spread)', min: -8, max: 28, step: 1, unit: ' px', get: () => num(F.dropShadowSpread, 1), set: v => { F.dropShadowSpread = v; } }));
       }));
       return;
     }
 
-    /* ================= WARSTWA 2 & 3: PIKTOGRAM 3D / OBRAZ PNG ================= */
-    if (lid === 'picto' || lid === 'art') {
-      const isPic = (lid === 'picto');
-      const O = isPic ? s.pictogram : s.machineArt;
+    /* ================= WARSTWY MULTI-PNG V62: 1. OBRAZ PNG / 1. NAPIS PNG ================= */
+    if (String(lid).startsWith('png:')) {
+      const PL = getV62PngLayerByLid(s, lid);
+      if (!PL) {
+        activeV59Layer = 'tileBase';
+        buildActiveTab();
+        return;
+      }
+      const layerLbl = getV62PngLayerNumberedTitle(s, PL, true);
+      host.appendChild(makeAccordion('v59_fx_color', '🎨 1. ' + layerLbl + ' — Plik, Kolejność i Tło', () => PL.kind === 'label' ? 'Napis PNG' : 'Obraz PNG', body => {
+        const upRow = el('div', 'flex flex-wrap items-center gap-2');
+        const bRep = el('button', 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-500/25 border border-sky-400/65 text-sky-100 cursor-pointer', '📂 Podmień plik tej warstwy (' + (PL.name || 'PNG') + ')');
+        bRep.type = 'button';
+        bRep.addEventListener('click', () => {
+          pendingReplaceLid = lid;
+          replacePngFileIn.click();
+        });
+        upRow.appendChild(bRep);
 
-      host.appendChild(makeAccordion('v59_fx_color', isPic ? '🎨 1. Wybór Piktogramu, Kolory 3D i Tinta' : '🎨 1. Plik PNG, Kadr w Szkle i Tinta', () => O.tintOn ? ('Tinta ' + Math.round(num(O.tintPct, 65)) + '%') : 'Aktywny', body => {
-        if (isPic) {
-          const topP = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-          topP.appendChild(makeModePillsRow([
-            { id: 'preset', lbl: '🧊 Biblioteka Brył 3D i Wektorów' },
-            { id: 'png',    lbl: '📂 Własny Plik PNG' }
-          ], () => O.mode || 'preset', m => { O.on = true; O.mode = m; buildActiveTab(); }));
-          const bUpPic = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500/25 border border-sky-400/60 text-sky-100 cursor-pointer', '📂 Wgraj Piktogram PNG');
-          bUpPic.type = 'button';
-          bUpPic.addEventListener('click', () => { const fi = document.getElementById('picto-file-in'); if (fi) fi.click(); });
-          topP.appendChild(bUpPic);
-          body.appendChild(topP);
+        const bKind = el('button', 'pill-btn', PL.kind === 'label' ? '🏷️ Typ: Napis PNG (Na wierzchu)' : '🖼 Typ: Obraz PNG (Zdjęcie)');
+        bKind.type = 'button';
+        bKind.addEventListener('click', () => {
+          PL.kind = PL.kind === 'label' ? 'image' : 'label';
+          PL.zOrder = PL.kind === 'label' ? 'overText' : 'underText';
+          recordLedHistoryStep();
+          buildActiveTab();
+          renderStage();
+        });
+        upRow.appendChild(bKind);
+        body.appendChild(upRow);
 
-          if ((O.mode || 'preset') === 'preset' && Array.isArray(VECTOR_PICTOGRAMS_20)) {
-            const thRow = el('div', 'flex flex-wrap items-center gap-1');
-            PICTO_THEMES_8.forEach(pt => {
-              const b = el('button', 'px-2 py-1 rounded-lg text-[11px] font-bold border border-white/15 bg-[#0c1527] text-white cursor-pointer', esc(pt.lbl));
-              b.type = 'button';
-              b.addEventListener('click', () => {
-                O.on = true; O.color = pt.c1; O.color2 = pt.c2; O.twoTone = true;
-                recordLedHistoryStep(); syncUI(); schedulePreview();
-              });
-              thRow.appendChild(b);
-            });
-            body.appendChild(thRow);
+        body.appendChild(makeModePillsRow([
+          { id: 'underText',  lbl: '🖼 Pod Napisami (Warstwa Obrazu)' },
+          { id: 'overText',   lbl: '🔝 Na Samym Wierzchu (Warstwa Napisu PNG)' },
+          { id: 'underGlass', lbl: '🫧 Pod Soczewką Szkła' }
+        ], () => PL.zOrder || (PL.kind === 'label' ? 'overText' : 'underText'), z => { PL.zOrder = z; buildActiveTab(); }));
 
-            const colPick = el('div', 'flex flex-wrap items-center gap-1.5');
-            colPick.appendChild(makeColorChip('🎨 Kolor Główny Bryły', () => O.color || '#ffffff', hx => { O.on = true; O.color = hx; }, () => true));
-            colPick.appendChild(makeColorChip('🎨 Drugi Kolor / Akcent', () => O.color2 || '#38bdf8', hx => { O.on = true; O.twoTone = true; O.color2 = hx; }, () => O.twoTone !== false));
-            body.appendChild(colPick);
+        body.appendChild(makeModePillsRow([
+          { id: 'none',  lbl: '🪄 Tło PNG: Oryginalne' },
+          { id: 'white', lbl: '🪄 Usuń Białe Tło' },
+          { id: 'black', lbl: '🪄 Usuń Czarne Tło' }
+        ], () => PL.bgRemoveMode || 'none', m => { PL.bgRemoveMode = m; }));
 
-            const pGrid = el('div', 'v59-picto-mini-grid subcard');
-            VECTOR_PICTOGRAMS_20.forEach(vp => {
-              const b = el('button', 'p-1.5 rounded-lg border border-white/10 bg-[#0b1322] flex flex-col items-center justify-center gap-1 cursor-pointer');
-              b.type = 'button';
-              b.title = vp.name || vp.id;
-              b.innerHTML = '<svg class="w-7 h-7" viewBox="' + vp.vb + '">' + vp.svg(O.color || '#ffffff', O.color2 || '#38bdf8') + '</svg>';
-              b.addEventListener('click', () => {
-                O.on = true; O.mode = 'preset'; O.presetId = vp.id;
-                recordLedHistoryStep(); syncUI(); schedulePreview();
-              });
-              onSync(() => { b.style.borderColor = (O.presetId === vp.id) ? 'var(--v58-border-hi)' : 'rgba(255,255,255,0.1)'; });
-              pGrid.appendChild(b);
-            });
-            body.appendChild(pGrid);
-          }
-
-          body.appendChild(makeModePillsRow([
-            { id: 'overFrost',  lbl: '🔝 Nad Szkłem (Maksymalna Ostrość)' },
-            { id: 'underGlass', lbl: '🫧 Wewnątrz Szkła (Pod Soczewką 3D)' }
-          ], () => O.zOrder || 'overFrost', z => { O.zOrder = z; }));
-        } else {
-          const upRow = el('div', 'flex flex-wrap items-center gap-2');
-          const bUpArt = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/25 border border-emerald-400/60 text-emerald-100 cursor-pointer', '📂 Wgraj / Zmień Obraz PNG');
-          bUpArt.type = 'button';
-          bUpArt.addEventListener('click', () => { const fi = document.getElementById('art-file-in'); if (fi) fi.click(); });
-          upRow.appendChild(bUpArt);
-          upRow.appendChild(makeModePillsRow([
-            { id: 'contain', lbl: '🖼 Cały Obiekt' },
-            { id: 'cover',   lbl: '⛶ Wypełnij Kafelek' }
-          ], () => O.fitMode || 'contain', m => { O.fitMode = m; }));
-          body.appendChild(upRow);
-
-          body.appendChild(makeModePillsRow([
-            { id: 'underGlass', lbl: '🫧 Pod Soczewką Szkła' },
-            { id: 'underText',  lbl: '🔤 Pod Napisem' },
-            { id: 'overText',   lbl: '🔝 Na Samym Wierzchu' }
-          ], () => O.zOrder || 'underGlass', z => { O.zOrder = z; }));
-
-          body.appendChild(makeModePillsRow([
-            { id: 'none',  lbl: '🪄 Tło PNG: Oryginalne' },
-            { id: 'white', lbl: '🪄 Usuń Białe Tło' },
-            { id: 'black', lbl: '🪄 Usuń Czarne Tło' }
-          ], () => O.bgRemoveMode || 'none', m => { O.bgRemoveMode = m; }));
-        }
+        body.appendChild(makeCheckTile('✂ Przytnij obraz do krawędzi szablonu', () => Boolean(PL.clipToTile), v => { PL.clipToTile = v; }, () => PL.clipToTile ? 'Przycięty' : 'Pełny'));
 
         const tintBox = el('div', 'subcard p-2 space-y-2 border border-white/15');
         const tHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-        tHead.appendChild(makeCheckTile('🎨 Zabarw Obiekt Tintą Koloru', () => Boolean(O.tintOn), v => { O.tintOn = v; }, () => O.tintOn ? (Math.round(num(O.tintPct, 65)) + '%') : 'WYŁ'));
-        tHead.appendChild(makeColorChip('🎨 Kolor Tinty', () => O.tintHex || '#38bdf8', hx => { O.tintOn = true; O.tintHex = hx; }, () => Boolean(O.tintOn)));
+        tHead.appendChild(makeCheckTile('🎨 Zabarw Tintą Koloru', () => Boolean(PL.tintOn), v => { PL.tintOn = v; }, () => PL.tintOn ? (Math.round(num(PL.tintPct, 60)) + '%') : 'WYŁ'));
+        tHead.appendChild(makeColorChip('🎨 Kolor Tinty', () => PL.tintHex || '#38bdf8', hx => { PL.tintOn = true; PL.tintHex = hx; }, () => Boolean(PL.tintOn)));
         tintBox.appendChild(tHead);
-        tintBox.appendChild(makeSlider({ label: 'Moc Tinty na Obiekcie', min: 0, max: 100, step: 1, unit: '%', get: () => num(O.tintPct, 65), set: v => { O.tintOn = v > 0; O.tintPct = v; } }));
+        tintBox.appendChild(makeSlider({ label: 'Moc Tinty', min: 0, max: 100, step: 1, unit: '%', get: () => num(PL.tintPct, 60), set: v => { PL.tintOn = v > 0; PL.tintPct = v; } }));
         body.appendChild(tintBox);
       }));
 
-      host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Wielkość, Pozycja X/Y, Obrót i Krycie', () => Math.round(num(O.scalePct, 58)) + '%', body => {
-        const posTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-        if (isPic) {
-          posTop.appendChild(makeModePillsRow([
-            { id: 'free',  lbl: '⊕ Środek Kafelka' },
-            { id: 'left',  lbl: '◀ Po Lewej' },
-            { id: 'right', lbl: '▶ Po Prawej' },
-            { id: 'top',   lbl: '▲ U Góry' }
-          ], () => O.layout || 'free', l => { O.layout = l; O.ox = 0; O.oy = 0; }));
-        }
-        const bCent = el('button', 'pill-btn', '⊕ Wyśrodkuj X=0 Y=0');
-        bCent.type = 'button';
-        bCent.addEventListener('click', () => { O.ox = 0; O.oy = 0; O.rot = 0; recordLedHistoryStep(); syncUI(); schedulePreview(); });
-        posTop.appendChild(bCent);
-        body.appendChild(posTop);
+      buildObjectFxInspectorSectionsV62(host, s, PL, { isPic: false, isMultiPng: true, rshKey: lid });
+      return;
+    }
 
-        body.appendChild(makeSlider({ hi: true, label: '🔍 Wielkość / Skala Obiektu', min: 10, max: 220, step: 1, unit: '%', get: () => num(O.scalePct, isPic ? 58 : 84), set: v => { O.on = true; O.scalePct = v; } }));
-        body.appendChild(makeSlider({ label: '↔ Pozycja Pozioma (X)', min: -360, max: 360, step: 1, unit: ' px', get: () => num(O.ox, 0), set: v => { O.ox = v; } }));
-        body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa (Y)', min: -280, max: 280, step: 1, unit: ' px', get: () => num(O.oy, 0), set: v => { O.oy = v; } }));
-        body.appendChild(makeSlider({ label: '↻ Obrót Obiektu', min: -180, max: 180, step: 1, unit: '°', get: () => num(O.rot, 0), set: v => { O.rot = v; } }));
-        body.appendChild(makeSlider({ label: '🫧 Krycie / Widoczność Warstwy', min: 5, max: 100, step: 1, unit: '%', get: () => num(O.opacity, 100), set: v => { O.opacity = v; } }));
-      }));
+    /* ================= WARSTWA PIKTOGRAMU: ⭐ BAZA PIKTOGRAMÓW ================= */
+    if (lid === 'picto') {
+      const O = s.pictogram;
+      host.appendChild(makeAccordion('v59_fx_color', '⭐ 1. Baza Piktogramów (Moje Dodane Piktogramy + Uporządkowana Lista)', () => O.mode === 'png' ? (O.name || 'Własny') : 'Z bazy', body => {
+        /* CZĘŚĆ A: MOJE DODANE PIKTOGRAMY (ZAPISYWANE NA STAŁE W BAZIE) */
+        const myBox = el('div', 'subcard p-2.5 space-y-2 border border-emerald-400/45');
+        myBox.appendChild(el('div', 'text-xs font-extrabold text-emerald-200', '📂 Moje Dodane Piktogramy (Własna Baza Symboli z Dysku):'));
 
-      host.appendChild(makeAccordion('v59_fx_stroke', '⭕ 3. Obrys Wokół Obiektu (Stroke fx)', () => O.strokeOn ? (f2(num(O.strokeW, 2.5)) + 'px') : 'WYŁ', body => {
-        const stHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-        stHead.appendChild(makeCheckTile('⭕ Włącz Obrys Wokół Krawędzi Obiektu', () => Boolean(O.strokeOn), v => { O.strokeOn = v; }, () => O.strokeOn ? 'WŁ' : 'WYŁ'));
-        stHead.appendChild(makeColorChip('🎨 Kolor Obrysu', () => O.strokeHex || '#ffffff', hx => { O.strokeOn = true; O.strokeHex = hx; }, () => Boolean(O.strokeOn)));
-        body.appendChild(stHead);
-        body.appendChild(makeSlider({ hi: true, label: '⭕ Grubość Obrysu', min: 0.5, max: 16, step: 0.5, unit: ' px', get: () => num(O.strokeW, 2.5), set: v => { O.strokeOn = true; O.strokeW = v; } }));
-        body.appendChild(makeSlider({ label: 'Krycie Obrysu', min: 5, max: 100, step: 1, unit: '%', get: () => num(O.strokeOp, 95), set: v => { O.strokeOn = true; O.strokeOp = v; } }));
-      }));
+        const addRow = el('div', 'flex flex-col sm:flex-row gap-1.5 items-stretch sm:items-center');
+        const pNameIn = document.createElement('input');
+        pNameIn.type = 'text';
+        pNameIn.placeholder = 'Nazwa piktogramu (np. Nayax, Moneta, Klucz)...';
+        pNameIn.className = 'flex-1 bg-[#0b1322] border border-emerald-400/40 rounded-xl px-3 py-1.5 text-xs font-bold text-white outline-none';
 
-      host.appendChild(makeAccordion('v59_fx_glow', '🌟 4. Poświata Zewnętrzna Obiektu (Outer Glow fx)', () => O.glowOn ? (Math.round(num(O.glowPwr, 95)) + '%') : 'WYŁ', body => {
-        body.appendChild(makeCheckTile('🌟 Włącz Poświatę Wokół Obiektu', () => Boolean(O.glowOn), v => { O.glowOn = v; }, () => O.glowOn ? 'WŁ' : 'WYŁ'));
-        const glRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-        glRow.appendChild(makeModePillsRow([
-          { id: 'autoGlass', lbl: '🫧 Pod Kolor Szkła' },
-          { id: 'led',       lbl: '💡 Pod Diodę LED' },
-          { id: 'custom',    lbl: '🎨 Własny Kolor' }
-        ], () => O.glowMode || 'autoGlass', m => { O.glowOn = true; O.glowMode = m; }));
-        glRow.appendChild(makeColorChip('🎨 Kolor Poświaty', () => O.glowHex || '#38bdf8', hx => { O.glowOn = true; O.glowMode = 'custom'; O.glowHex = hx; }, () => O.glowMode === 'custom'));
-        body.appendChild(glRow);
-        body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty', min: 0, max: 200, step: 2, unit: '%', get: () => num(O.glowPwr, 95), set: v => { O.glowOn = v > 0; O.glowPwr = v; } }));
-        body.appendChild(makeSlider({ hi: true, label: '↔ Rozszerzenie / Zasięg Poświaty', min: 0, max: 20, step: 0.5, unit: ' px', get: () => num(O.glowSpread, 2), set: v => { O.glowOn = true; O.glowSpread = v; } }));
-        body.appendChild(makeSlider({ label: '☁️ Rozmycie Poświaty (Blur)', min: 2, max: 44, step: 1, unit: ' px', get: () => num(O.glowBlur, 12), set: v => { O.glowOn = true; O.glowBlur = v; } }));
-      }));
+        const pFileIn = document.createElement('input');
+        pFileIn.type = 'file';
+        pFileIn.accept = 'image/png,image/svg+xml,image/webp,image/jpeg';
+        pFileIn.className = 'hidden';
 
-      host.appendChild(makeAccordion('v59_fx_shadow', '🌑 5. Cień pod Obiektem (Drop Shadow fx)', () => (isPic ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn)) ? 'WŁ' : 'WYŁ', body => {
-        body.appendChild(makeCheckTile('🌑 Włącz Cień pod Obiektem (odznaczenie wyłącza też cień gniazda szkła)',
-          () => isPic ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn && num(O.shadowOp, 54) > 0),
-          v => { if (isPic) setPictoEffectiveShadow(s, v); else { O.shadowOn = v; if (v && num(O.shadowOp, 0) < 10) O.shadowOp = 54; } },
-          () => (isPic ? isPictoEffectiveShadowOn(s) : Boolean(O.shadowOn)) ? 'WŁ' : 'WYŁ'));
+        const bAddPicDb = el('button', 'py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-100 cursor-pointer shrink-0', '➕ Dodaj Piktogram do Bazy');
+        bAddPicDb.type = 'button';
+        bAddPicDb.addEventListener('click', () => pFileIn.click());
 
-        const shRow = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
-        shRow.appendChild(makeModePillsRow([
-          { id: 'auto',   lbl: '🫧 Miękki pod Szkło' },
-          { id: 'black',  lbl: '⬛ Czarny' },
-          { id: 'custom', lbl: '🎨 Własny Kolor' }
-        ], () => O.shadowMode || 'auto', m => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowMode = m; }));
-        shRow.appendChild(makeColorChip('🎨 Kolor Cienia', () => O.shadowHex || '#070810', hx => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowMode = 'custom'; O.shadowHex = hx; }, () => O.shadowMode === 'custom'));
-        body.appendChild(shRow);
-
-        body.appendChild(makeSlider({ hi: true, label: '🌑 Moc Cienia', min: 0, max: 100, step: 1, unit: '%',
-          get: () => isPic ? (O.shadowOn ? num(O.shadowOp, 48) : (isPictoEffectiveShadowOn(s) ? num(s.glassTile.socketShadowOp, 52) : 0)) : num(O.shadowOp, 54),
-          set: v => { if (isPic) { setPictoEffectiveShadow(s, v > 0); O.shadowOp = v; } else { O.shadowOn = v > 0; O.shadowOp = v; } }
-        }));
-        body.appendChild(makeSlider({ label: '☁️ Rozmycie Cienia (Blur)', min: 1, max: 36, step: 1, unit: ' px', get: () => num(O.shadowBlur, 10), set: v => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowBlur = v; } }));
-        body.appendChild(makeSlider({ label: '↕ Przesunięcie Pionowe (Y)', min: -24, max: 36, step: 1, unit: ' px', get: () => num(O.shadowY, 6), set: v => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowY = v; } }));
-        body.appendChild(makeSlider({ label: '↔ Przesunięcie Poziome (X)', min: -24, max: 24, step: 1, unit: ' px', get: () => num(O.shadowX, 0), set: v => { if (isPic) setPictoEffectiveShadow(s, true); else O.shadowOn = true; O.shadowX = v; } }));
-      }));
-
-      if (!O.renderShadow) O.renderShadow = createDefaultState().machineArt.renderShadow;
-      const RS = O.renderShadow;
-      host.appendChild(makeAccordion('v59_fx_rsh3d', '🎬 6. Cień Renderowy 3D — Podstawa i Rozmydlanie (Osobna Opcja)', () => RS.on ? ('Podłoga ' + Math.round(num(RS.aoOp, 90)) + '%') : 'WYŁ', body => {
-        const bBigModal = el('button', 'w-full py-2.5 px-3.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#38bdf8] via-[#34d399] to-[#fde68a] text-[#04121d] cursor-pointer shadow-lg', '🎬 Otwórz Nakładkę Cienia Renderowego 3D (Podgląd Podłogi i Linia Styku Y) ➔');
-        bBigModal.type = 'button';
-        bBigModal.addEventListener('click', () => {
-          if (window.__V60_RENDER_SHADOW_3D && window.__V60_RENDER_SHADOW_3D.openModal) {
-            window.__V60_RENDER_SHADOW_3D.openModal(isPic ? 'pictogram' : 'machineArt');
+        pFileIn.addEventListener('change', ev => {
+          const file = ev.target.files && ev.target.files[0];
+          ev.target.value = '';
+          if (!file) return;
+          const suggested = (pNameIn.value || '').trim() || file.name.replace(/\.[a-z0-9]+$/i, '') || ('Piktogram #' + (getUserPictograms().length + 1));
+          let finalName = (pNameIn.value || '').trim();
+          if (!finalName) {
+            const asked = window.prompt('Podaj nazwę piktogramu zapisywanego w Bazie Piktogramów:', suggested);
+            if (asked === null) return;
+            finalName = String(asked).trim() || suggested;
           }
+          const rd = new FileReader();
+          rd.onload = e => {
+            const cleanUri = fixDataUriMime(String(e.target.result || ''));
+            if (!cleanUri) return;
+            const listP = getUserPictograms();
+            const newPic = {
+              id: 'upic_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+              name: finalName,
+              uri: cleanUri
+            };
+            listP.unshift(newPic);
+            setUserPictograms(listP);
+            persistV62UserPictograms();
+            pNameIn.value = '';
+
+            const prevSnap = captureLedSnapObj(s);
+            O.on = true;
+            O.mode = 'png';
+            O.uri = cleanUri;
+            O.name = finalName;
+            O.layout = 'free';
+            O.ox = 0;
+            O.oy = 0;
+            preloadCustomImage(cleanUri).then(() => { syncUI(); renderStage(); });
+            pushExplicitHistoryStep(prevSnap);
+            buildActiveTab();
+            renderStage();
+            toast('⭐ Zapisano w Bazie Piktogramów i wstawiono: ' + finalName);
+          };
+          rd.readAsDataURL(file);
         });
-        body.appendChild(bBigModal);
 
-        body.appendChild(makeCheckTile('🎬 Włącz Cień Renderowy 3D pod Podstawą (wyłącza płaski cień 2D wokół góry)',
-          () => Boolean(RS.on),
-          v => {
-            RS.on = Boolean(v);
-            if (v) {
-              if (isPic) setPictoEffectiveShadow(s, false);
-              else O.shadowOn = false;
-            }
-          },
-          () => RS.on ? 'AKTYWNY 3D' : 'WYŁ'));
+        addRow.append(pNameIn, bAddPicDb, pFileIn);
+        myBox.appendChild(addRow);
 
-        body.appendChild(makeSlider({ hi: true, label: '↕ Linia Podstawy / Punktów Styku (Styk Y)', min: 45, max: 106, step: 1, unit: '%', get: () => num(RS.contactY, 94), set: v => { RS.on = true; RS.contactY = v; } }));
-        body.appendChild(makeSlider({ hi: true, label: '🌑 Moc Przyklejenia Podstawy do Podłogi (AO)', min: 0, max: 100, step: 1, unit: '%', get: () => num(RS.aoOp, 90), set: v => { RS.on = true; RS.aoOp = v; } }));
-        body.appendChild(makeSlider({ label: '📏 Strefa Styku (Mała = 4 Nóżki, Duża = Pełna Baza Bujaka)', min: 2, max: 35, step: 0.5, unit: '%', get: () => num(RS.aoZone, 12), set: v => { RS.on = true; RS.aoZone = v; } }));
-        body.appendChild(makeSlider({ hi: true, label: '🌑 Gęstość Cienia Rzutowanego Sylwetki', min: 0, max: 100, step: 1, unit: '%', get: () => num(RS.castOp, 58), set: v => { RS.on = true; RS.castOp = v; } }));
-        body.appendChild(makeSlider({ label: '☁️ Rozmydlenie Końcówki Cienia (Progresywny Blur SAT)', min: 4, max: 95, step: 1, unit: ' px', get: () => num(RS.blurEnd, 34), set: v => { RS.on = true; RS.blurEnd = v; } }));
-        body.appendChild(makeSlider({ label: '📐 Długość Cienia na Podłodze', min: 8, max: 135, step: 1, unit: '%', get: () => num(RS.lengthPct, 36), set: v => { RS.on = true; RS.lengthPct = v; } }));
-        body.appendChild(makeSlider({ label: '☀ Kąt Padania Światła (Lewo ↔ Prawo)', min: -82, max: 82, step: 1, unit: '°', get: () => num(RS.angleDeg, 20), set: v => { RS.on = true; RS.angleDeg = v; } }));
-        body.appendChild(makeSlider({ label: '☁️ Miękka Poduszka Ambientu Podłoża', min: 0, max: 100, step: 1, unit: '%', get: () => num(RS.ambOp, 34), set: v => { RS.on = true; RS.ambOp = v; } }));
+        const savedPics = getUserPictograms();
+        if (!savedPics.length) {
+          myBox.appendChild(el('div', 'text-[11px] text-slate-400 py-1.5', 'Brak własnych piktogramów w bazie — kliknij „➕ Dodaj Piktogram do Bazy”, aby zapisać własne symbole PNG/SVG.'));
+        } else {
+          const uGrid = el('div', 'grid grid-cols-3 sm:grid-cols-5 gap-1.5');
+          savedPics.forEach(up => {
+            const isSelP = (O.mode === 'png' && O.uri === up.uri);
+            const cell = el('div', 'relative p-1.5 rounded-xl border bg-[#0b1322] flex flex-col items-center gap-1 cursor-pointer ' + (isSelP ? 'border-emerald-400' : 'border-white/10'));
+            const imWrap = el('div', 'w-8 h-8 flex items-center justify-center overflow-hidden');
+            imWrap.innerHTML = '<img src="' + up.uri + '" class="max-w-full max-h-full object-contain" alt=""/>';
+            const nm = el('div', 'text-[10px] font-bold text-white truncate w-full text-center', esc(up.name));
+            const bDelP = el('button', 'absolute top-0.5 right-0.5 px-1 rounded bg-rose-500/30 text-[9px] text-rose-200 cursor-pointer', '✕');
+            bDelP.type = 'button';
+            bDelP.title = 'Usuń z Bazy Piktogramów';
+            bDelP.addEventListener('click', e => {
+              e.stopPropagation();
+              setUserPictograms(getUserPictograms().filter(x => x.id !== up.id));
+              persistV62UserPictograms();
+              buildActiveTab();
+            });
+            cell.append(imWrap, nm, bDelP);
+            cell.addEventListener('click', () => {
+              const prevSnap = captureLedSnapObj(s);
+              O.on = true;
+              O.mode = 'png';
+              O.uri = up.uri;
+              O.name = up.name;
+              pushExplicitHistoryStep(prevSnap);
+              buildActiveTab();
+              renderStage();
+            });
+            uGrid.appendChild(cell);
+          });
+          myBox.appendChild(uGrid);
+        }
+        body.appendChild(myBox);
+
+        /* CZĘŚĆ B: UPORZĄDKOWANA LISTA ROZWIJANA WBUDOWANYCH PIKTOGRAMÓW */
+        const libBox = el('div', 'subcard p-2.5 space-y-2 border border-sky-400/35');
+        libBox.appendChild(el('div', 'text-xs font-extrabold text-sky-200', '📚 Wbudowana Baza Piktogramów (wybierz kategorię z listy):'));
+
+        const catSel = document.createElement('select');
+        catSel.className = 'w-full bg-[#0b1322] border border-sky-400/50 rounded-xl px-3 py-2 text-xs font-extrabold text-white outline-none cursor-pointer';
+        [
+          { id: 'menu',    lbl: '⚙️ 1. Menu, Ustawienia, Dźwięk i Nawigacja' },
+          { id: 'finance', lbl: '💵 2. Finanse, Pliki CSV, Zapis i Raporty' },
+          { id: 'arcade',  lbl: '🎡 3. Automaty, Gry i Nagrody' },
+          { id: 'flat2d',  lbl: '✏️ 4. Proste Płaskie Symbole 2D' },
+          { id: 'all',     lbl: '📋 Wszystkie Wbudowane Piktogramy (' + VECTOR_PICTOGRAMS_20.length + ')' }
+        ].forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.lbl;
+          if (pictoCatFilter === c.id) opt.selected = true;
+          catSel.appendChild(opt);
+        });
+        catSel.addEventListener('change', () => {
+          pictoCatFilter = catSel.value;
+          buildActiveTab();
+        });
+        libBox.appendChild(catSel);
+
+        const colPick = el('div', 'flex flex-wrap items-center gap-1.5');
+        colPick.appendChild(makeColorChip('🎨 Kolor Główny', () => O.color || '#ffffff', hx => { O.on = true; O.color = hx; }, () => true));
+        colPick.appendChild(makeColorChip('🎨 Akcent', () => O.color2 || '#38bdf8', hx => { O.on = true; O.twoTone = true; O.color2 = hx; }, () => true));
+        PICTO_THEMES_8.slice(0, 4).forEach(pt => {
+          const b = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold border border-white/15 bg-[#0c1527] text-white cursor-pointer', esc(pt.lbl));
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            O.on = true; O.color = pt.c1; O.color2 = pt.c2; O.twoTone = true;
+            recordLedHistoryStep(); syncUI(); schedulePreview();
+          });
+          colPick.appendChild(b);
+        });
+        libBox.appendChild(colPick);
+
+        const filteredList = VECTOR_PICTOGRAMS_20.filter(vp => pictoCatFilter === 'all' || getBuiltInPictoCategory(vp) === pictoCatFilter);
+        const pGrid = el('div', 'grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-[270px] overflow-y-auto p-1');
+        filteredList.forEach(vp => {
+          const shortTitle = String(vp.lbl || vp.catName || vp.id).replace(/^[^\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+/u, '').replace(/\s*3D$/i, '').trim();
+          const b = el('button', 'p-2 rounded-xl border bg-[#0b1322] flex flex-col items-center justify-center gap-1 cursor-pointer');
+          b.type = 'button';
+          b.innerHTML =
+            '<svg class="w-8 h-8 shrink-0" viewBox="' + vp.vb + '">' + vp.svg(O.color || '#ffffff', O.color2 || '#38bdf8') + '</svg>' +
+            '<span class="text-[10px] font-bold text-slate-200 truncate w-full text-center">' + esc(shortTitle) + '</span>';
+          b.addEventListener('click', () => {
+            O.on = true; O.mode = 'preset'; O.presetId = vp.id;
+            recordLedHistoryStep(); syncUI(); schedulePreview();
+          });
+          onSync(() => {
+            b.style.borderColor = (O.mode !== 'png' && O.presetId === vp.id) ? 'var(--v58-border-hi)' : 'rgba(255,255,255,0.1)';
+          });
+          pGrid.appendChild(b);
+        });
+        libBox.appendChild(pGrid);
+        body.appendChild(libBox);
+
+        const tintBox = el('div', 'subcard p-2 space-y-2 border border-white/15');
+        const tHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+        tHead.appendChild(makeCheckTile('🎨 Zabarw Piktogram Tintą', () => Boolean(O.tintOn), v => { O.tintOn = v; }, () => O.tintOn ? 'WŁ' : 'WYŁ'));
+        tHead.appendChild(makeColorChip('🎨 Kolor Tinty', () => O.tintHex || '#38bdf8', hx => { O.tintOn = true; O.tintHex = hx; }, () => Boolean(O.tintOn)));
+        tintBox.appendChild(tHead);
+        tintBox.appendChild(makeSlider({ label: 'Moc Tinty', min: 0, max: 100, step: 1, unit: '%', get: () => num(O.tintPct, 65), set: v => { O.tintOn = v > 0; O.tintPct = v; } }));
+        body.appendChild(tintBox);
+      }));
+
+      buildObjectFxInspectorSectionsV62(host, s, O, { isPic: true, isMultiPng: false, rshKey: 'pictogram' });
+      return;
+    }
+
+    /* ================= STARSZA WARSTWA BAZOWEGO OBRAZU PNG (art) ================= */
+    if (lid === 'art') {
+      const O = s.machineArt;
+      host.appendChild(makeAccordion('v59_fx_color', '🎨 1. Obraz PNG — Plik i Tło', () => O.name || 'PNG', body => {
+        const bUpArt = el('button', 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/25 border border-emerald-400/60 text-emerald-100 cursor-pointer', '📂 Podmień Obraz PNG');
+        bUpArt.type = 'button';
+        bUpArt.addEventListener('click', () => { const fi = document.getElementById('art-file-in'); if (fi) fi.click(); });
+        body.appendChild(bUpArt);
+        body.appendChild(makeModePillsRow([
+          { id: 'none',  lbl: '🪄 Tło PNG: Oryginalne' },
+          { id: 'white', lbl: '🪄 Usuń Białe Tło' },
+          { id: 'black', lbl: '🪄 Usuń Czarne Tło' }
+        ], () => O.bgRemoveMode || 'none', m => { O.bgRemoveMode = m; }));
+      }));
+      buildObjectFxInspectorSectionsV62(host, s, O, { isPic: false, isMultiPng: false, rshKey: 'machineArt' });
+      return;
+    }
+
+    /* ================= WARSTWA: 💡 DIODA MIGAJĄCA (POZIOMA) ================= */
+    if (lid === 'statusLine') {
+      if (!s.statusLine) s.statusLine = createDefaultState().statusLine;
+      const SL = s.statusLine;
+      host.appendChild(makeAccordion('v59_fx_color', '💡 1. Dioda Migająca (Pozioma) — Styl Migania i Kolory', () => SL.on ? 'WŁ' : 'WYŁ', body => {
+        body.appendChild(makeModePillsRow([
+          { id: 'leds',      lbl: '💡 Migające Punkty LED' },
+          { id: 'comet',     lbl: '☄️ Płynąca Kometa LED' },
+          { id: 'microTube', lbl: '⚡ Świetlna Rurka' },
+          { id: 'gradient',  lbl: '🌈 Płynny Gradient' }
+        ], () => SL.mode || 'leds', m => { SL.on = true; SL.mode = m; }));
+
+        body.appendChild(makeModePillsRow([
+          { id: 'custom3', lbl: '🎨 Własne Kolory Diody' },
+          { id: 'led',     lbl: '🔗 Pod Główny Kolor LED' },
+          { id: 'bar',     lbl: '🌈 Wielokolorowa Candy' }
+        ], () => SL.colorSource || 'bar', cs => { SL.on = true; SL.colorSource = cs; buildActiveTab(); }));
+
+        const cRow = el('div', 'flex flex-wrap items-center gap-2');
+        cRow.appendChild(makeColorChip('Kolor 1', () => SL.hex1 || '#22c55e', hx => { SL.on = true; SL.colorSource = 'custom3'; SL.hex1 = hx; }, () => true));
+        cRow.appendChild(makeColorChip('Kolor 2', () => SL.hex2 || '#38bdf8', hx => { SL.on = true; SL.colorSource = 'custom3'; SL.hex2 = hx; }, () => true));
+        cRow.appendChild(makeColorChip('Kolor 3', () => SL.hex3 || '#fde047', hx => { SL.on = true; SL.colorSource = 'custom3'; SL.hex3 = hx; }, () => true));
+        body.appendChild(cRow);
+
+        body.appendChild(makeSlider({ hi: true, label: '⚡ Szybkość Migania / Ruchu (mniejsza = szybciej)', min: 0.4, max: 6.0, step: 0.1, unit: ' s', get: () => num(SL.speedSec, 1.85), set: v => { SL.on = true; SL.speedSec = v; } }));
+      }));
+
+      host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Pozycja Diody, Wyśrodkowanie, Szerokość i Grubość', () => Math.round(num(SL.widthPct, 78)) + '%', body => {
+        const pRow = el('div', 'flex flex-wrap items-center gap-1.5');
+        [
+          { lbl: '⊕ Wyśrodkuj na środku', x: 0, y: 49 },
+          { lbl: '▼ Ustaw na dole',       x: 0, y: 88 },
+          { lbl: '▲ Ustaw u góry',        x: 0, y: 12 }
+        ].forEach(p => {
+          const b = el('button', 'pill-btn', esc(p.lbl));
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            SL.xOffPx = p.x; SL.yPct = p.y;
+            recordLedHistoryStep(); syncUI(); schedulePreview();
+          });
+          pRow.appendChild(b);
+        });
+        body.appendChild(pRow);
+
+        body.appendChild(makeSlider({ hi: true, label: '↔ Szerokość Diody Poziomej', min: 25, max: 96, step: 1, unit: '%', get: () => num(SL.widthPct, 78), set: v => { SL.on = true; SL.widthPct = v; } }));
+        body.appendChild(makeSlider({ hi: true, label: '↕ Grubość Diody (Wysokość)', min: 3, max: 26, step: 0.5, unit: ' px', get: () => num(SL.heightPx, 8), set: v => { SL.on = true; SL.heightPx = v; } }));
+        body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa (Góra ↔ Dół)', min: 6, max: 92, step: 1, unit: '%', get: () => num(SL.yPct, 88), set: v => { SL.on = true; SL.yPct = v; } }));
+        body.appendChild(makeSlider({ label: '↔ Przesunięcie Poziome (X)', min: -160, max: 160, step: 1, unit: ' px', get: () => num(SL.xOffPx, 0), set: v => { SL.on = true; SL.xOffPx = v; } }));
+        body.appendChild(makeSlider({ label: '🌑 Ciemna Oprawka / Korytko pod Diodą', min: 0, max: 85, step: 1, unit: '%', get: () => num(SL.troughPct, 42), set: v => { SL.troughPct = v; } }));
       }));
       return;
     }
 
-    /* ================= WARSTWA 4 & 5: NAPIS GŁÓWNY 1 & NUMER SN ================= */
+    /* ================= WARSTWY TEKSTOWE: NAPIS AUTOMATU & NUMER SN ================= */
     if (lid === 'typo1' || lid === 'typo2') {
       const isSn = (lid === 'typo2');
       const T = s.typo;
 
-      host.appendChild(makeAccordion('v59_fx_color', isSn ? '🎨 1. Tekst Numeru SN, Kolor i Czcionka' : '🎨 1. Tekst Napisu 1, Styl 3D i Kolory', () => T.style, body => {
+      host.appendChild(makeAccordion('v59_fx_color', isSn ? '🔢 1. Tekst Numeru SN, Kolor i Czcionka' : '🔤 1. Tekst Napisu Automatu, Styl 3D i Kolory', () => T.style, body => {
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.className = 'w-full px-3 py-2 rounded-xl bg-[#0b1322] border border-sky-400/50 text-white font-extrabold text-sm outline-none';
-        inp.placeholder = isSn ? 'Wpisz Numer SN / Opis...' : 'Wpisz główny napis...';
+        inp.placeholder = isSn ? 'Wpisz Numer SN (np. SN: 001)...' : 'Wpisz nazwę automatu...';
         inp.value = isSn ? (T.l2 || '') : (T.l1 || '');
         inp.addEventListener('input', () => {
           T.on = true;
@@ -30216,26 +31395,52 @@ if (document.fonts && document.fonts.ready) {
 
         const cRow = el('div', 'flex flex-wrap items-center gap-1.5');
         if (isSn) {
-          cRow.appendChild(makeColorChip('🎨 Osobny Kolor SN', () => T.useSnColor ? (T.snColor || '#e2e8f0') : (T.color || '#ffffff'), hx => { T.useSnColor = true; T.snColor = hx; }, () => Boolean(T.useSnColor)));
+          cRow.appendChild(makeColorChip('🎨 Kolor Numeru SN', () => T.useSnColor ? (T.snColor || '#e2e8f0') : (T.color || '#ffffff'), hx => { T.useSnColor = true; T.snColor = hx; }, () => true));
         } else {
           cRow.appendChild(makeColorChip('🎨 Kolor Liter', () => T.color || '#ffffff', hx => { T.pastelRandOn = false; T.cakeMulti = false; T.color = hx; }, () => true));
         }
-        const bFonts = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-100 cursor-pointer', '🔤 Pełny Katalog Czcionek PL ➔');
+        const bFonts = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-100 cursor-pointer', '🔤 Katalog Czcionek PL ➔');
         bFonts.type = 'button';
         bFonts.addEventListener('click', () => jumpToLegacyTab(5, 't5_s1'));
         cRow.appendChild(bFonts);
         body.appendChild(cRow);
       }));
 
-      host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Rozmiar Czcionki i Pozycja X/Y', () => (isSn ? f2(T.s2) : f2(T.s1)) + 'px', body => {
+      host.appendChild(makeAccordion('v59_fx_dim', '📐 2. Wyśrodkowanie, Rozmiar Czcionki i Pozycja X/Y', () => (isSn ? f2(T.s2) : f2(T.s1)) + 'px', body => {
+        const cBar = el('div', 'flex flex-wrap items-center gap-1.5');
+        const bCenterTxt = el('button', 'py-2 px-3.5 rounded-xl text-xs font-black bg-emerald-500/25 border border-emerald-400/70 text-emerald-100 cursor-pointer', '⊕ Wyśrodkuj idealnie na środku szablonu');
+        bCenterTxt.type = 'button';
+        bCenterTxt.addEventListener('click', () => {
+          const prevSnap = captureLedSnapObj(s);
+          centerLayerOnTileV62(s, lid);
+          pushExplicitHistoryStep(prevSnap);
+          syncUI();
+          schedulePreview();
+          toast('⊕ Wyśrodkowano napis na środku szablonu');
+        });
+        cBar.appendChild(bCenterTxt);
+
         if (isSn) {
-          body.appendChild(makeSlider({ hi: true, label: '🔍 Rozmiar Czcionki SN', min: 9, max: 56, step: 0.5, unit: ' px', get: () => num(T.s2, 14.5), set: v => { T.on = true; T.l2On = true; T.s2 = v; } }));
+          const bBotSn = el('button', 'pill-btn', '▼ Ustaw na dole kafelka');
+          bBotSn.type = 'button';
+          bBotSn.addEventListener('click', () => {
+            T.align2 = 'center';
+            T.ox2 = 0;
+            T.oy2 = Math.round(num(s.shape.h, 260) * 0.28);
+            recordLedHistoryStep(); syncUI(); schedulePreview();
+          });
+          cBar.appendChild(bBotSn);
+        }
+        body.appendChild(cBar);
+
+        if (isSn) {
+          body.appendChild(makeSlider({ hi: true, label: '🔍 Rozmiar Czcionki SN', min: 9, max: 68, step: 0.5, unit: ' px', get: () => num(T.s2, 14.5), set: v => { T.on = true; T.l2On = true; T.s2 = v; } }));
           body.appendChild(makeSlider({ label: '↔ Pozycja Pozioma SN (X)', min: -360, max: 360, step: 1, unit: ' px', get: () => num(T.ox2 !== undefined ? T.ox2 : T.ox, 0), set: v => { T.ox2 = v; } }));
-          body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa SN (Y)', min: -220, max: 220, step: 1, unit: ' px', get: () => num(T.oy2 !== undefined ? T.oy2 : T.oy, 4), set: v => { T.oy2 = v; } }));
+          body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa SN (Y)', min: -240, max: 240, step: 1, unit: ' px', get: () => num(T.oy2 !== undefined ? T.oy2 : T.oy, 4), set: v => { T.oy2 = v; } }));
         } else {
-          body.appendChild(makeSlider({ hi: true, label: '🔍 Rozmiar Napisu Głównego', min: 14, max: 140, step: 1, unit: ' px', get: () => num(T.s1, 27), set: v => { T.on = true; T.l1On = true; T.s1 = v; } }));
+          body.appendChild(makeSlider({ hi: true, label: '🔍 Rozmiar Napisu Automatu', min: 14, max: 140, step: 1, unit: ' px', get: () => num(T.s1, 27), set: v => { T.on = true; T.l1On = true; T.s1 = v; } }));
           body.appendChild(makeSlider({ label: '↔ Pozycja Pozioma Napisu (X)', min: -360, max: 360, step: 1, unit: ' px', get: () => num(T.ox, 0), set: v => { T.ox = v; } }));
-          body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa Napisu (Y)', min: -220, max: 220, step: 1, unit: ' px', get: () => num(T.oy, 4), set: v => { T.oy = v; } }));
+          body.appendChild(makeSlider({ label: '↕ Pozycja Pionowa Napisu (Y)', min: -240, max: 240, step: 1, unit: ' px', get: () => num(T.oy, 4), set: v => { T.oy = v; } }));
           body.appendChild(makeSlider({ label: '⇔ Odstępy Między Literami', min: -4, max: 24, step: 0.5, unit: ' px', get: () => num(T.tracking, 0), set: v => { T.tracking = v; } }));
         }
       }));
@@ -30246,31 +31451,24 @@ if (document.fonts && document.fonts.ready) {
         body.appendChild(makeSlider({ label: '🎈 Głębokość Bryły 3D Liter', min: 0, max: 200, step: 5, unit: '%', get: () => num(T.depth3d, 100), set: v => { T.depth3d = v; } }));
       }));
 
-      host.appendChild(makeAccordion('v59_fx_glow', '🌟 4. Poświata Wokół Napisu (Aura fx)', () => T.fxGlowOn ? 'WŁ' : 'WYŁ', body => {
+      host.appendChild(makeAccordion('v59_fx_glow', '🌟 4. Poświata Wokół Napisu', () => T.fxGlowOn ? 'WŁ' : 'WYŁ', body => {
         body.appendChild(makeCheckTile('🌟 Włącz Poświatę Napisu', () => Boolean(T.fxGlowOn), v => { T.fxGlowOn = v; }, () => T.fxGlowOn ? 'WŁ' : 'WYŁ'));
-        body.appendChild(makeColorChip('🎨 Kolor Poświaty Napisu', () => T.fxGlowHex || '#38bdf8', hx => { T.fxGlowOn = true; T.fxGlowColorMode = 'custom'; T.fxGlowHex = hx; }, () => Boolean(T.fxGlowOn)));
-        body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty Napisu', min: 0, max: 200, step: 2, unit: '%', get: () => num(T.fxGlowPwr, 95), set: v => { T.fxGlowOn = v > 0; T.fxGlowPwr = v; } }));
-        body.appendChild(makeSlider({ label: '↔ Zasięg Poświaty (Spread)', min: 0, max: 18, step: 0.5, unit: ' px', get: () => num(T.fxGlowSpread, 3.5), set: v => { T.fxGlowOn = true; T.fxGlowSpread = v; } }));
-        body.appendChild(makeSlider({ label: '☁️ Rozmycie Poświaty (Blur)', min: 1, max: 36, step: 0.5, unit: ' px', get: () => num(T.fxGlowBlur, 11), set: v => { T.fxGlowOn = true; T.fxGlowBlur = v; } }));
+        body.appendChild(makeColorChip('🎨 Kolor Poświaty', () => T.fxGlowHex || '#38bdf8', hx => { T.fxGlowOn = true; T.fxGlowColorMode = 'custom'; T.fxGlowHex = hx; }, () => Boolean(T.fxGlowOn)));
+        body.appendChild(makeSlider({ hi: true, label: '🌟 Moc Poświaty', min: 0, max: 200, step: 2, unit: '%', get: () => num(T.fxGlowPwr, 95), set: v => { T.fxGlowOn = v > 0; T.fxGlowPwr = v; } }));
       }));
 
       host.appendChild(makeAccordion('v59_fx_shadow', '🌑 5. Cień pod Napisem', () => T.fxShadowOn ? 'WŁ' : 'WYŁ', body => {
         body.appendChild(makeCheckTile('🌑 Włącz Cień pod Napisem', () => Boolean(T.fxShadowOn), v => { T.fxShadowOn = v; }, () => T.fxShadowOn ? 'WŁ' : 'WYŁ'));
-        body.appendChild(makeColorChip('🎨 Kolor Cienia Napisu', () => T.fxShadowHex || '#000000', hx => { T.fxShadowOn = true; T.fxShadowHex = hx; }, () => Boolean(T.fxShadowOn)));
         body.appendChild(makeSlider({ hi: true, label: '🌑 Moc Cienia', min: 0, max: 100, step: 1, unit: '%', get: () => num(T.fxShadowOp, 78), set: v => { T.fxShadowOn = v > 0; T.fxShadowOp = v; } }));
-        body.appendChild(makeSlider({ label: '☁️ Rozmycie Cienia (Blur)', min: 0, max: 28, step: 0.5, unit: ' px', get: () => num(T.fxShadowBlur, 6.5), set: v => { T.fxShadowOn = true; T.fxShadowBlur = v; } }));
-        body.appendChild(makeSlider({ label: '↕ Przesunięcie Y', min: -24, max: 32, step: 0.5, unit: ' px', get: () => num(T.fxShadowY, 5.5), set: v => { T.fxShadowOn = true; T.fxShadowY = v; } }));
-        body.appendChild(makeSlider({ label: '↔ Przesunięcie X', min: -24, max: 24, step: 0.5, unit: ' px', get: () => num(T.fxShadowX, 0), set: v => { T.fxShadowOn = true; T.fxShadowX = v; } }));
       }));
       return;
     }
 
-    /* ================= WARSTWY SPECJALNE LED / V51 ================= */
+    /* ================= POZOSTAŁE WARSTWY SPECJALNE ================= */
     const specMap = {
-      snDot:       { tab: 5, sec: 't5_s1',     lbl: '🟢 Diodka Kontrolna przy SN' },
-      ledLayer:    { tab: 2, sec: 't2_s4',     lbl: '★ Dodatkowy Kształt Neon LED' },
-      sweep45:     { tab: 2, sec: 't2_s5',     lbl: '🌈 Smuga Aktywności 45°' },
-      statusLine:  { tab: 2, sec: 't2_s6',     lbl: '💡 Poziomy Pasek Stanu LED' },
+      snDot:       { tab: 5, sec: 't5_s1',     lbl: '🟢 Mała Diodka Kontrolna przy SN' },
+      ledLayer:    { tab: 2, sec: 't2_s4',     lbl: '★ Dodatkowa Ramka / Kształt Neon LED' },
+      sweep45:     { tab: 2, sec: 't2_s5',     lbl: '🌈 Smuga Świetlna 45°' },
       progressBar: { tab: 2, sec: 't2_s7',     lbl: '🎚 Pasek Postępu z Kulką' },
       wtokuBadge:  { tab: 2, sec: 't2_s7',     lbl: '🟢 Kapsuła Statusu W TOKU' },
       readyPng:    { tab: 3, sec: 't3_sready', lbl: '🎨 Gotowiec PNG 1:1 z Photoshopa' }
@@ -30278,8 +31476,8 @@ if (document.fonts && document.fonts.ready) {
     const sp = specMap[lid];
     if (sp) {
       const box = el('div', 'subcard p-3 space-y-2.5 border border-sky-400/50');
-      box.appendChild(el('div', 'text-xs font-extrabold text-white', esc('Wybrana warstwa specjalna: ' + sp.lbl)));
-      const bGo = el('button', 'w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-sky-500/25 border border-sky-400 text-white cursor-pointer', esc('⚙ Otwórz pełny panel suwaków dla: ' + sp.lbl + ' ➔'));
+      box.appendChild(el('div', 'text-xs font-extrabold text-white', esc('Wybrana warstwa: ' + sp.lbl)));
+      const bGo = el('button', 'w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-sky-500/25 border border-sky-400 text-white cursor-pointer', esc('⚙ Otwórz szczegółowe suwaki dla: ' + sp.lbl + ' ➔'));
       bGo.type = 'button';
       bGo.addEventListener('click', () => jumpToLegacyTab(sp.tab, sp.sec));
       box.appendChild(bGo);
@@ -30290,9 +31488,10 @@ if (document.fonts && document.fonts.ready) {
   window.__V59 = {
     getActiveLayer: function () { return activeV59Layer; },
     openLayerFx: function (lid) {
+      const s = getSt();
+      ensureV59StateFields(s);
       activeV59Layer = lid || 'tileBase';
-      pinnedLayers.add(activeV59Layer);
-      ui.stageLayer = activeV59Layer === 'tileBase' ? 'cam' : activeV59Layer;
+      ui.stageLayer = (activeV59Layer === 'tileBase' || isStageLayerLocked(s, activeV59Layer)) ? 'cam' : activeV59Layer;
       ui.tab = 0;
       if (tabBar) tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 0));
       buildActiveTab();
@@ -30300,15 +31499,10 @@ if (document.fonts && document.fonts.ready) {
     },
     autoPickLayer: function (s) {
       ensureV59StateFields(s);
-      pinnedLayers.clear();
-      pinnedLayers.add('tileBase');
-      if (s && s.pictogram && s.pictogram.on && s.pictogram.soloCleanBg) {
-        activeV59Layer = 'picto';
-        ui.stageLayer = 'picto';
-      } else {
-        activeV59Layer = 'tileBase';
-        ui.stageLayer = 'cam';
-      }
+      sessionHiddenLayers.clear();
+      setStageLayerLocked(s, 'tileBase', true);
+      activeV59Layer = 'tileBase';
+      ui.stageLayer = 'cam';
     },
     buildTab: function () {
       if (ui.tab !== 0) {
@@ -30326,7 +31520,7 @@ if (document.fonts && document.fonts.ready) {
     }
   };
 
-  /* Inicjalizacja na zakładce 0 (🎛 Warstwa fx) */
+  /* Inicjalizacja na zakładce 0 (🎛 Warstwa fx) z zablokowanym Szablonem Bazowym */
   const s0 = getSt();
   ensureV59StateFields(s0);
   window.__V59.autoPickLayer(s0);
@@ -30465,7 +31659,9 @@ if (document.fonts && document.fonts.ready) {
   window.__V60_IDB = {
     saveTemplates: arr => idbSet('user_templates_full', arr),
     saveMockup: obj => idbSet('mockup_state_full', obj),
-    saveLive: obj => idbSet('live_session_v60', obj)
+    saveLive: obj => idbSet('live_session_v60', obj),
+    saveV62BaseTemplates: arr => idbSet('user_base_templates_v62', arr),
+    saveV62Pictograms: arr => idbSet('user_pictograms_v62', arr)
   };
 
   /* -----------------------------------------------------------------------
@@ -30744,7 +31940,7 @@ if (document.fonts && document.fonts.ready) {
     const slug = String(rawTitle).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'projekt-studio';
 
     const pkg = {
-      format: 'STUDIO_FULL_PROJECT_V61',
+      format: 'STUDIO_FULL_PROJECT_V62',
       exportedAt: new Date().toISOString(),
       projectName: rawTitle,
       currentMainView: API.ui.mainView || 'workshop',
@@ -30752,6 +31948,8 @@ if (document.fonts && document.fonts.ready) {
       currentSaveName: API.ui.saveName || rawTitle,
       currentWorkshopState: curSt,
       workshopUserTemplates: API.clone(userTemplates),
+      workshopBaseTemplates: API.getUserBaseTemplates ? API.clone(API.getUserBaseTemplates()) : [],
+      workshopUserPictograms: API.getUserPictograms ? API.clone(API.getUserPictograms()) : [],
       themeName: mkProj.themeName,
       layoutConfig: {
         machineGridMode: mkProj.machineGridMode,
@@ -30768,7 +31966,7 @@ if (document.fonts && document.fonts.ready) {
 
     const jsonStr = JSON.stringify(pkg, null, 2);
     const bytes = new Blob([jsonStr]).size;
-    API.downloadFile(slug + '-projekt-v61.json', jsonStr, 'application/json;charset=utf-8');
+    API.downloadFile(slug + '-projekt-v62.json', jsonStr, 'application/json;charset=utf-8');
     API.toast('💾 Pobrano pełny projekt 1:1: ' + slug + '-projekt-v61.json (' + formatFileSize(bytes) + ')');
   }
 
@@ -30807,10 +32005,18 @@ if (document.fonts && document.fonts.ready) {
         }
 
         /* A. Kompletny projekt V60 (lub V60 pakiet Makiety zawierający currentWorkshopState) */
-        if (pkg.format === 'STUDIO_FULL_PROJECT_V61' || pkg.format === 'STUDIO_FULL_PROJECT_V60' || pkg.currentWorkshopState) {
+        if (pkg.format === 'STUDIO_FULL_PROJECT_V62' || pkg.format === 'STUDIO_FULL_PROJECT_V61' || pkg.format === 'STUDIO_FULL_PROJECT_V60' || pkg.currentWorkshopState) {
           if (Array.isArray(pkg.workshopUserTemplates) && pkg.workshopUserTemplates.length) {
             API.setUserTemplates(pkg.workshopUserTemplates);
             API.persistTemplates();
+          }
+          if (Array.isArray(pkg.workshopBaseTemplates) && pkg.workshopBaseTemplates.length && API.setUserBaseTemplates) {
+            API.setUserBaseTemplates(pkg.workshopBaseTemplates);
+            if (API.persistV62BaseTemplates) API.persistV62BaseTemplates();
+          }
+          if (Array.isArray(pkg.workshopUserPictograms) && pkg.workshopUserPictograms.length && API.setUserPictograms) {
+            API.setUserPictograms(pkg.workshopUserPictograms);
+            if (API.persistV62UserPictograms) API.persistV62UserPictograms();
           }
           if (pkg.slotsMap) {
             applyMockupPackageOverwrite(pkg);
@@ -31049,6 +32255,14 @@ if (document.fonts && document.fonts.ready) {
       const fullTemplates = await idbGet('user_templates_full');
       if (Array.isArray(fullTemplates) && fullTemplates.length) {
         API.setUserTemplates(fullTemplates);
+      }
+      const v62BaseTpls = await idbGet('user_base_templates_v62');
+      if (Array.isArray(v62BaseTpls) && v62BaseTpls.length && API.setUserBaseTemplates) {
+        API.setUserBaseTemplates(v62BaseTpls);
+      }
+      const v62Pics = await idbGet('user_pictograms_v62');
+      if (Array.isArray(v62Pics) && v62Pics.length && API.setUserPictograms) {
+        API.setUserPictograms(v62Pics);
       }
       const fullMockup = await idbGet('mockup_state_full');
       if (fullMockup && fullMockup.proj && fullMockup.proj.slots) {
@@ -31395,11 +32609,20 @@ if (document.fonts && document.fonts.ready) {
     return layerObj.renderShadow;
   }
 
+  function resolveRshLayerObjV62(s, key) {
+    if (!s || !key) return null;
+    if (String(key).startsWith('png:') && API.getV62PngLayerByLid) {
+      return API.getV62PngLayerByLid(s, key);
+    }
+    return s[key] || null;
+  }
+
   function ensureAllRenderShadows(s) {
     if (!s) return;
     if (s.machineArt) ensureLayerRenderShadow(s.machineArt);
     if (s.pictogram) ensureLayerRenderShadow(s.pictogram);
     if (s.readyPng) ensureLayerRenderShadow(s.readyPng);
+    if (Array.isArray(s.pngLayers)) s.pngLayers.forEach(pl => { if (pl) ensureLayerRenderShadow(pl); });
   }
 
   ensureAllRenderShadows(API.getSt());
@@ -31847,7 +33070,8 @@ if (document.fonts && document.fonts.ready) {
     const anyOn = Boolean(
       (st.machineArt && st.machineArt.on && st.machineArt.renderShadow && st.machineArt.renderShadow.on) ||
       (st.pictogram && st.pictogram.on && st.pictogram.renderShadow && st.pictogram.renderShadow.on) ||
-      (st.readyPng && st.readyPng.on && st.readyPng.renderShadow && st.readyPng.renderShadow.on)
+      (st.readyPng && st.readyPng.on && st.readyPng.renderShadow && st.readyPng.renderShadow.on) ||
+      (Array.isArray(st.pngLayers) && st.pngLayers.some(pl => pl && pl.on && pl.renderShadow && pl.renderShadow.on))
     );
     topBtn.classList.toggle('has-rsh-on', anyOn);
     topBtn.textContent = anyOn ? '🎬 Cień 3D: WŁ ✓' : '🎬 Cień 3D';
@@ -31865,9 +33089,15 @@ if (document.fonts && document.fonts.ready) {
   function getTargetLayerKey(s) {
     const v59Lid = (window.__V59 && typeof window.__V59.getActiveLayer === 'function') ? window.__V59.getActiveLayer() : '';
     const effLid = (v59Lid && v59Lid !== 'tileBase') ? v59Lid : API.ui.stageLayer;
+    if (effLid && String(effLid).startsWith('png:') && resolveRshLayerObjV62(s, effLid)) return effLid;
     if (effLid === 'picto') return 'pictogram';
     if (effLid === 'readyPng') return 'readyPng';
     if (effLid === 'art') return 'machineArt';
+    if (Array.isArray(s.pngLayers)) {
+      for (let i = s.pngLayers.length - 1; i >= 0; i--) {
+        if (s.pngLayers[i] && s.pngLayers[i].on && s.pngLayers[i].uri) return 'png:' + s.pngLayers[i].id;
+      }
+    }
     if (s.readyPng && s.readyPng.on && s.readyPng.uri) return 'readyPng';
     if (s.machineArt && s.machineArt.on && s.machineArt.uri) return 'machineArt';
     if (s.pictogram && s.pictogram.on) return 'pictogram';
@@ -31877,7 +33107,7 @@ if (document.fonts && document.fonts.ready) {
   function applyPresetToLayer(layerKey, presetId) {
     const s = API.getSt();
     ensureAllRenderShadows(s);
-    const layer = s[layerKey];
+    const layer = resolveRshLayerObjV62(s, layerKey);
     if (!layer) return;
     const pr = RSH_PRESETS_5.find(p => p.id === presetId) || RSH_PRESETS_5[0];
     Object.assign(layer.renderShadow, API.clone(pr.cfg));
@@ -32098,10 +33328,11 @@ if (document.fonts && document.fonts.ready) {
   function getModalActiveSource() {
     const s = API.getSt();
     ensureAllRenderShadows(s);
-    const layer = s[modalLayerKey] || s.machineArt;
+    const layer = resolveRshLayerObjV62(s, modalLayerKey) || s.machineArt;
     const rs = ensureLayerRenderShadow(layer);
     let uri = '';
-    if (modalLayerKey === 'machineArt') uri = layer.uri || '';
+    if (String(modalLayerKey).startsWith('png:')) uri = layer.uri || '';
+    else if (modalLayerKey === 'machineArt') uri = layer.uri || '';
     else if (modalLayerKey === 'readyPng') uri = layer.uri || '';
     else if (modalLayerKey === 'pictogram') {
       if (layer.mode === 'png' && layer.uri) {
@@ -32439,7 +33670,7 @@ if (document.fonts && document.fonts.ready) {
     const s = API.getSt();
     ensureAllRenderShadows(s);
     modalLayerKey = preferLayerKey || getTargetLayerKey(s);
-    const layer = s[modalLayerKey] || s.machineArt;
+    const layer = resolveRshLayerObjV62(s, modalLayerKey) || s.machineArt;
     const rs = ensureLayerRenderShadow(layer);
     if (!rs.on) {
       rs.on = true;
