@@ -12629,7 +12629,7 @@ outerHaloXml +
     '</g>' +
     '</g>'
   )
-)))) +
+))))) +
 (() => {
   // V45: Gotowy Przycisk PNG 1:1 z Photoshopa (readyPng) + Piktogram obok napisu (pictogram)
   const RP = opts.readyPngOv || design.readyPng || {};
@@ -30188,9 +30188,11 @@ if (document.fonts && document.fonts.ready) {
   }
 
   window.__V59 = {
+    getActiveLayer: function () { return activeV59Layer; },
     openLayerFx: function (lid) {
       activeV59Layer = lid || 'tileBase';
       pinnedLayers.add(activeV59Layer);
+      ui.stageLayer = activeV59Layer === 'tileBase' ? 'cam' : activeV59Layer;
       ui.tab = 0;
       if (tabBar) tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 0));
       buildActiveTab();
@@ -31733,9 +31735,11 @@ if (document.fonts && document.fonts.ready) {
      3. AUTOMATYCZNA OPCJA PRZY WGRYWANIU PLIKU PNG / WKLEJANIU / UPUSZCZANIU
      ----------------------------------------------------------------------- */
   function getTargetLayerKey(s) {
-    if (API.ui.stageLayer === 'picto') return 'pictogram';
-    if (API.ui.stageLayer === 'readyPng') return 'readyPng';
-    if (API.ui.stageLayer === 'art') return 'machineArt';
+    const v59Lid = (window.__V59 && typeof window.__V59.getActiveLayer === 'function') ? window.__V59.getActiveLayer() : '';
+    const effLid = (v59Lid && v59Lid !== 'tileBase') ? v59Lid : API.ui.stageLayer;
+    if (effLid === 'picto') return 'pictogram';
+    if (effLid === 'readyPng') return 'readyPng';
+    if (effLid === 'art') return 'machineArt';
     if (s.readyPng && s.readyPng.on && s.readyPng.uri) return 'readyPng';
     if (s.machineArt && s.machineArt.on && s.machineArt.uri) return 'machineArt';
     if (s.pictogram && s.pictogram.on) return 'pictogram';
@@ -31864,9 +31868,11 @@ if (document.fonts && document.fonts.ready) {
     const host = document.getElementById('panel-host');
     if (!host) return;
 
-    /* 1. Zakładka 0 (Warstwa fx): bezpośrednio przy wgrywaniu pliku PNG / Piktogramu */
+    /* 1. Zakładka 0 (Warstwa fx): bezpośrednio przy wgrywaniu pliku PNG / Piktogramu / Gotowca */
     if (API.ui.tab === 0 && !host.querySelector('[data-v60-rsh-inline]')) {
-      const lid = API.ui.stageLayer;
+      const lid = (window.__V59 && typeof window.__V59.getActiveLayer === 'function')
+        ? window.__V59.getActiveLayer()
+        : API.ui.stageLayer;
       let targetKey = null;
       if (lid === 'art') targetKey = 'machineArt';
       else if (lid === 'picto') targetKey = 'pictogram';
@@ -31877,6 +31883,8 @@ if (document.fonts && document.fonts.ready) {
           const bodyEl = colSec.querySelector('.acc-body');
           if (bodyEl.children[1]) bodyEl.insertBefore(buildInlineRenderShadowBox(targetKey), bodyEl.children[1]);
           else bodyEl.appendChild(buildInlineRenderShadowBox(targetKey));
+        } else if (lid === 'readyPng') {
+          host.appendChild(buildInlineRenderShadowBox('readyPng'));
         }
       }
     }
