@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#07090c" />
-<title>Lucky Cash & Spin Win — Studio SVG V53 (Strzałka Wyboru Punktów + Płynne Logo Lucky Cash & Rząd Ikonek + Głowica Paska LED)</title>
+<title>Lucky Cash & Spin Win — Studio SVG V56 (Grube Przezroczyste Szkło Liquid Glass 3D + Żelowa Kapsułka Softgel + Neon UI + Żyjący Cień Kliknięcia)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1536,6 +1536,61 @@ body.mode-ios #mk-inspector-pane {
   display: block;
 }
 
+/* ==========================================================================
+   V56: TAPETY TESTOWE LIQUID GLASS + FIZYKA ŻYJĄCEGO GUZIKA 3D (:ACTIVE)
+   ========================================================================== */
+.bg-stage-honey {
+  background: linear-gradient(135deg, #fde068 0%, #f7b74a 50%, #e88e38 100%) !important;
+  border-bottom-color: #d97706 !important;
+}
+.bg-stage-cosmic {
+  background:
+    radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 80% 72%, rgba(168, 85, 247, 0.44) 0%, transparent 52%),
+    linear-gradient(180deg, #0f1734 0%, #1e1b4b 48%, #0c1224 100%) !important;
+}
+.bg-stage-aurora {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(52, 211, 153, 0.40) 0%, transparent 50%),
+    radial-gradient(circle at 78% 68%, rgba(56, 189, 248, 0.38) 0%, transparent 52%),
+    linear-gradient(135deg, #061820 0%, #0d2c36 52%, #101b36 100%) !important;
+}
+.corner-pill.press-pill-on {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.34) 0%, rgba(14, 52, 78, 0.95) 100%);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+#stage-svg-box.press-test-on {
+  cursor: pointer !important;
+}
+#stage-svg-box .sw-press-body,
+#stage-svg-box .sw-press-shd {
+  transform-origin: 340px 260px;
+  transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), filter 0.13s ease, opacity 0.13s ease;
+}
+#stage-svg-box.is-pressing .sw-press-body,
+#stage-svg-box.is-press-demo .sw-press-body {
+  transform: translate(0px, var(--sw-press-y, 5px)) scale(var(--sw-press-sc, 0.965));
+  filter: brightness(var(--sw-press-br, 1.14));
+}
+#stage-svg-box.is-pressing .sw-press-shd,
+#stage-svg-box.is-press-demo .sw-press-shd {
+  transform: translate(0px, calc(-0.58 * var(--sw-press-y, 5px))) scale(0.945);
+  opacity: 0.80;
+}
+#mk-phone-device .mk-slot {
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.12s ease, outline-color 0.14s ease, box-shadow 0.14s ease;
+}
+#mk-phone-device .mk-slot:active {
+  transform: translateY(3.5px) scale(0.965);
+  filter: brightness(1.10);
+}
+#mk-phone-device .mk-slot:active .mk-native-media {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38)) !important;
+}
+
 </style>
 </head>
 <body>
@@ -1613,6 +1668,7 @@ body.mode-ios #mk-inspector-pane {
         <button type="button" id="pill-cam" class="corner-pill">👁 1:1</button>
         <button type="button" id="pill-bg" class="corner-pill">Tło: Czarne</button>
         <button type="button" id="pill-size" class="corner-pill" title="Rozmiar podglądu">↕ Std</button>
+        <button type="button" id="pill-press" class="corner-pill" title="Włącz tryb żywego klikania guzika 3D na podglądzie (cień i bryła pracują pod palcem/myszką)">👆 Klik 3D</button>
       </div>
       <div class="absolute top-1.5 right-2 z-20 flex items-center gap-1">
         <button type="button" id="pill-fs" class="corner-pill fs-pill" title="Przełącz tryb 100% pełnoekranowy jak w Photoshopie (klawisz F)">⛶ Pełny Ekran</button>
@@ -1696,6 +1752,7 @@ body.mode-ios #mk-inspector-pane {
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" id="pcd-chip-shape" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#111927] border border-sky-400/40 text-sky-200 cursor-pointer" title="Kliknij, aby przejść do edycji kształtu W×H×R">📐 560×264 • R39.5</button>
           <button type="button" id="pcd-chip-mat" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#111927] border border-emerald-400/40 text-emerald-200 cursor-pointer" title="Kliknij, aby przejść do wyboru Matu / Szkła / Stali">🔩 Stal CNC</button>
+          <label id="pcd-glass-col-wrap" class="hidden items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#111927] border border-pink-400/50 text-pink-100 cursor-pointer" title="Zmień od razu kolor szklistego kafelka Candy z zachowaniem 100% połysku 3D"><span>🎨 Barwa</span><input id="pcd-inp-glass-col" type="color" value="#ff92c7" class="w-5 h-5" /></label>
           <button type="button" id="pcd-btn-frost" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#111927] border border-white/15 text-slate-300 cursor-pointer" title="Szybkie WŁ/WYŁ nakładki matowego szkła (Frosted Glass)">🌫 Matowa Szybka: WYŁ</button>
         </div>
         <div class="flex items-center gap-1">
@@ -2538,7 +2595,52 @@ const PASTEL_MOODS_4 = [
 ];
 
 
+let _vp3dSeq = 0;
 const VECTOR_PICTOGRAMS_20 = [
+  {
+    id: 'ceramicGear3d', lbl: '⚙️ Zębatka 3D Ceramika', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      _vp3dSeq = (_vp3dSeq + 1) % 90000;
+      const u = 'cg3d_' + _vp3dSeq;
+      const usePure = !c1 || c1.toLowerCase() === '#ffffff';
+      const topC = usePure ? '#ffffff' : mix(c1, '#ffffff', 0.62);
+      const midC = usePure ? '#eef2fa' : mix(c1, '#e8edf7', 0.25);
+      const botC = (!c2 || c2.toLowerCase() === '#38bdf8' || c2.toLowerCase() === '#f59e0b')
+        ? (usePure ? '#b4bfd6' : mix(c1, '#64748b', 0.44))
+        : mix(c2, '#8b97b3', 0.35);
+      const dGear = 'M 44.83 20.14 L 44.22 12.64 Q 44.68 10.36 46.46 10.16 A 40.00 40.00 0 0 1 53.54 10.16 Q 55.32 10.36 55.78 12.64 L 55.17 20.14 Q 55.56 22.05 56.81 22.33 A 28.50 28.50 0 0 1 64.75 25.61 Q 65.83 26.30 67.46 25.24 L 72.33 19.50 Q 74.27 18.20 75.67 19.33 A 40.00 40.00 0 0 1 80.67 24.33 Q 81.80 25.73 80.50 27.67 L 74.76 32.54 Q 73.70 34.17 74.39 35.25 A 28.50 28.50 0 0 1 77.67 43.19 Q 77.95 44.44 79.86 44.83 L 87.36 44.22 Q 89.64 44.68 89.84 46.46 A 40.00 40.00 0 0 1 89.84 53.54 Q 89.64 55.32 87.36 55.78 L 79.86 55.17 Q 77.95 55.56 77.67 56.81 A 28.50 28.50 0 0 1 74.39 64.75 Q 73.70 65.83 74.76 67.46 L 80.50 72.33 Q 81.80 74.27 80.67 75.67 A 40.00 40.00 0 0 1 75.67 80.67 Q 74.27 81.80 72.33 80.50 L 67.46 74.76 Q 65.83 73.70 64.75 74.39 A 28.50 28.50 0 0 1 56.81 77.67 Q 55.56 77.95 55.17 79.86 L 55.78 87.36 Q 55.32 89.64 53.54 89.84 A 40.00 40.00 0 0 1 46.46 89.84 Q 44.68 89.64 44.22 87.36 L 44.83 79.86 Q 44.44 77.95 43.19 77.67 A 28.50 28.50 0 0 1 35.25 74.39 Q 34.17 73.70 32.54 74.76 L 27.67 80.50 Q 25.73 81.80 24.33 80.67 A 40.00 40.00 0 0 1 19.33 75.67 Q 18.20 74.27 19.50 72.33 L 25.24 67.46 Q 26.30 65.83 25.61 64.75 A 28.50 28.50 0 0 1 22.33 56.81 Q 22.05 55.56 20.14 55.17 L 12.64 55.78 Q 10.36 55.32 10.16 53.54 A 40.00 40.00 0 0 1 10.16 46.46 Q 10.36 44.68 12.64 44.22 L 20.14 44.83 Q 22.05 44.44 22.33 43.19 A 28.50 28.50 0 0 1 25.61 35.25 Q 26.30 34.17 25.24 32.54 L 19.50 27.67 Q 18.20 25.73 19.33 24.33 A 40.00 40.00 0 0 1 24.33 19.33 Q 25.73 18.20 27.67 19.50 L 32.54 25.24 Q 34.17 26.30 35.25 25.61 A 28.50 28.50 0 0 1 43.19 22.33 Q 44.44 22.05 44.83 20.14 Z M 50.00 35.40 A 14.60 14.60 0 1 0 50.00 64.60 A 14.60 14.60 0 1 0 50.00 35.40 Z';
+      return '<defs>' +
+        '<linearGradient id="'+u+'b" x1="20%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="'+topC+'"/><stop offset="52%" stop-color="'+midC+'"/><stop offset="100%" stop-color="'+botC+'"/></linearGradient>' +
+        '<linearGradient id="'+u+'r" x1="16%" y1="10%" x2="84%" y2="90%"><stop offset="0%" stop-color="#ffffff"/><stop offset="54%" stop-color="'+midC+'"/><stop offset="100%" stop-color="'+mix(botC, '#5b6682', 0.48)+'"/></linearGradient>' +
+        '<linearGradient id="'+u+'h" x1="20%" y1="15%" x2="82%" y2="85%"><stop offset="0%" stop-color="'+mix(botC, '#535e78', 0.52)+'"/><stop offset="48%" stop-color="'+midC+'"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>' +
+      '</defs>' +
+      '<path fill-rule="evenodd" d="'+dGear+'" fill="url(#'+u+'b)" stroke="url(#'+u+'r)" stroke-width="1.9" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="50" r="15.1" fill="none" stroke="url(#'+u+'h)" stroke-width="2.7"/>';
+    }
+  },
+  {
+    id: 'ceramicBell3d', lbl: '🔔 Dzwonek 3D Ceramika', vb: '0 0 100 100',
+    svg: (c1, c2) => {
+      _vp3dSeq = (_vp3dSeq + 1) % 90000;
+      const u = 'cb3d_' + _vp3dSeq;
+      const usePure = !c1 || c1.toLowerCase() === '#ffffff';
+      const topC = usePure ? '#ffffff' : mix(c1, '#ffffff', 0.65);
+      const midC = usePure ? '#e8ecf6' : mix(c1, '#e2e8f0', 0.28);
+      const shdC = (!c2 || c2.toLowerCase() === '#38bdf8' || c2.toLowerCase() === '#f59e0b')
+        ? (usePure ? '#95a0b8' : mix(c1, '#475569', 0.48))
+        : mix(c2, '#78849e', 0.4);
+      return '<defs>' +
+        '<radialGradient id="'+u+'d" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="'+topC+'"/><stop offset="46%" stop-color="'+midC+'"/><stop offset="85%" stop-color="'+shdC+'"/><stop offset="100%" stop-color="'+mix(shdC, '#475066', 0.45)+'"/></radialGradient>' +
+        '<linearGradient id="'+u+'u" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4e566b"/><stop offset="50%" stop-color="#262c3b"/><stop offset="100%" stop-color="#586178"/></linearGradient>' +
+        '<radialGradient id="'+u+'k" cx="36%" cy="32%" r="66%"><stop offset="0%" stop-color="#ffffff"/><stop offset="54%" stop-color="'+midC+'"/><stop offset="100%" stop-color="'+mix(shdC, '#4c556b', 0.4)+'"/></radialGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="18.2" r="6.3" fill="url(#'+u+'k)"/>' +
+      '<ellipse cx="50" cy="72.5" rx="31.2" ry="6.4" fill="url(#'+u+'u)"/>' +
+      '<circle cx="50" cy="78.8" r="8.4" fill="url(#'+u+'k)"/>' +
+      '<path d="M 50 22 C 32.5 22 24.8 34 23.8 52 C 23.1 62 17.6 67.5 17.6 71.2 C 17.6 74.3 23 75.6 50 75.6 C 77 75.6 82.4 74.3 82.4 71.2 C 82.4 67.5 76.9 62 76.2 52 C 75.2 34 67.5 22 50 22 Z" fill="url(#'+u+'d)"/>' +
+      '<path d="M 20.5 71.0 Q 50 75.0 79.5 71.0" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+  },
   { id: 'clock',    lbl: '⏰ Budzik',      vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="35" r="21" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5"/><circle cx="32" cy="35" r="15.5" fill="#fffdf9" stroke="'+c2+'" stroke-width="2"/><path d="M13 18 C9 13 14 7 20 11 L24 15 Z M51 18 C55 13 50 7 44 11 L40 15 Z" fill="'+c2+'" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round"/><path d="M32 25 V35 L39 40" fill="none" stroke="#1e1b2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 53 L16 58 M43 53 L48 58" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round"/>' },
   { id: 'wheel',    lbl: '🎡 Spin Win',    vb: '0 0 64 64', svg: (c1, c2) => '<circle cx="32" cy="30" r="22" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5"/><path d="M32 8 A22 22 0 0 1 51 19 L32 30 Z" fill="'+c2+'"/><path d="M51 41 A22 22 0 0 1 32 52 L32 30 Z" fill="#fde047"/><path d="M13 41 A22 22 0 0 1 13 19 L32 30 Z" fill="#6ee7b7"/><circle cx="32" cy="30" r="22" fill="none" stroke="#1e1b2e" stroke-width="3.4"/><circle cx="32" cy="30" r="5.5" fill="#ffffff" stroke="#1e1b2e" stroke-width="3"/><path d="M22 57 H42 M27 50 L24 57 M37 50 L40 57" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round"/>' },
   { id: 'star',     lbl: '⭐ Lucky Star',  vb: '0 0 64 64', svg: (c1, c2) => '<path d="M32 7 L39.8 22.8 L57.2 25.3 L44.6 37.6 L47.6 55 L32 46.8 L16.4 55 L19.4 37.6 L6.8 25.3 L24.2 22.8 Z" fill="'+c1+'" stroke="#1e1b2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 22 Q32 16 37 22" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>' },
@@ -2574,12 +2676,17 @@ const GLASS_MODELS_3 = [
   { id: 'candyComma', name: '5. Kostka Candy 3D (Wzór #3)', sub: 'Błysk przecinek + 2 kropelki + jasny dolny rant (#3408)' },
   { id: 'v51UltraGlass', name: '6. Ultra-Szkło 3D Gloss (V51)', sub: 'Podwójny rant szkła + 2 ukośne soczewkowe bliki 3D' },
   { id: 'v51MuseSilk', name: '7. Pastel Muse Silk (V51)', sub: 'Jedwabista kopuła + dolna podwójna fala refrakcji' },
-  { id: 'v51Titanium', name: '8. iPhone Tytan / Anoda 4K (V51)', sub: 'Szczotkowany mikro-szlif tytanu + metaliczny rant iOS' }
+  { id: 'v51Titanium', name: '8. iPhone Tytan / Anoda 4K (V51)', sub: 'Szczotkowany mikro-szlif tytanu + metaliczny rant iOS' },
+  { id: 'liquidCrystal', name: '9. Grube Szkło / Liquid Crystal 3D (V56)', sub: 'Przezroczysta tafla łapiąca tło + gruby szklany rant + gniazdo PNG' },
+  { id: 'softgelCapsule', name: '10. Żelowa Kapsułka Softgel 3D (Omega V56)', sub: 'Ścianka Fresnela + świetliste jądro + kolorowy cień kaustyczny' },
+  { id: 'neonGlassUi', name: '11. Neon Glass UI (Styl Claim +$50 V56)', sub: 'Półprzezroczyste szkło + świecące rurki LED góra/dół + poświata' }
 ];
 
 const V51_TILE_BASES_18 = [
   { id: 'ultra-pink', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Cukierkowy Róż 3D', top: '#ffd9f1', mid: '#ff92c7', bot: '#d8458b', border: '#c4568d', rim: '#ffffff', gShadow: '#b53575', gMid: '#ee89bc', gLight: '#fcd1e7', drop: '#d6488b' },
+  { id: 'ultra-sky', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Błękitny Candy 3D', top: '#dff3ff', mid: '#5cb8ff', bot: '#1565c0', border: '#255fa8', rim: '#ffffff', gShadow: '#1253a3', gMid: '#4aa3ef', gLight: '#bce3ff', drop: '#1868c4' },
   { id: 'ultra-cobalt', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Królewski Kobalt 3D', top: '#c4dcff', mid: '#5285ea', bot: '#163894', border: '#29458a', rim: '#ffffff', gShadow: '#16348a', gMid: '#4674db', gLight: '#92b6f9', drop: '#1b40a3' },
+  { id: 'ultra-violet', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Fioletowy Candy 3D', top: '#f3dfff', mid: '#a86bf4', bot: '#5b21b6', border: '#6432b3', rim: '#ffffff', gShadow: '#4c1d95', gMid: '#9353e6', gLight: '#e3c7ff', drop: '#6326c2' },
   { id: 'ultra-mint', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Jasna Mięta 3D', top: '#edffed', mid: '#b0ecb9', bot: '#53ad6c', border: '#60a676', rim: '#ffffff', gShadow: '#3d9155', gMid: '#99dfa7', gLight: '#ddf9e4', drop: '#52a66c' },
   { id: 'ultra-emerald', cat: 'ultra3d', model: 'v51UltraGlass', name: 'Szmaragdowa Zieleń 3D', top: '#ccf9d6', mid: '#5fce80', bot: '#1a7436', border: '#317248', rim: '#ffffff', gShadow: '#186d35', gMid: '#50bf70', gLight: '#aaedc1', drop: '#1f7e3f' },
 
@@ -2763,6 +2870,206 @@ function resolveV51DotObj(pbCfg) {
   };
 }
 
+const CANDY_QUICK_RECOLORS_12 = [
+  { id: 'qc_sky',      name: 'Błękit Candy',      hex: '#5cb8ff' },
+  { id: 'qc_ice',      name: 'Niebieski Lód',     hex: '#8fd3fe' },
+  { id: 'qc_cobalt',   name: 'Królewski Kobalt',  hex: '#5285ea' },
+  { id: 'qc_cyan',     name: 'Turkus Cyjan',      hex: '#38d9e8' },
+  { id: 'qc_pink',     name: 'Cukierkowy Róż',    hex: '#ff92c7' },
+  { id: 'qc_mint',     name: 'Jasna Mięta',       hex: '#94e9b8' },
+  { id: 'qc_emerald',  name: 'Szmaragd 3D',       hex: '#4fd182' },
+  { id: 'qc_lavender', name: 'Lawenda Pastel',    hex: '#cba0fa' },
+  { id: 'qc_violet',   name: 'Fiolet Candy',      hex: '#a86bf4' },
+  { id: 'qc_yellow',   name: 'Słoneczny Żółty',   hex: '#fcd667' },
+  { id: 'qc_amber',    name: 'Brzoskwinia-Złoto', hex: '#fbab68' },
+  { id: 'qc_coral',    name: 'Koral Rubin',       hex: '#fb6f84' }
+];
+
+function deriveGlass3dPalette(modelId, midHex, explicitBotHex) {
+  const m = modelId || 'sparkleWave';
+  const mid = midHex || '#d2aef6';
+  const hsl = hexToHsl(mid);
+  const rgbM = hexToRgb(mid);
+  const isDk = (0.299 * rgbM.r + 0.587 * rgbM.g + 0.114 * rgbM.b) / 255 < 0.38;
+
+  if (m === 'liquidCrystal' || m === 'neonGlassUi') {
+    const top = mix(mid, '#ffffff', 0.64);
+    const bot = explicitBotHex || hslToHex((hsl.h + 4) % 360, clamp(hsl.s - 8, 14, 92), clamp(hsl.l - (isDk ? 14 : 20), 16, 78));
+    const border = mix(mid, '#ffffff', 0.55);
+    return {
+      top, mid, bot, border, rim: '#ffffff',
+      gShadow: mix(bot, '#080c18', 0.28),
+      gMid: mix(mid, bot, 0.25),
+      gLight: mix(mid, '#ffffff', 0.52),
+      drop: mix(bot, '#0f172a', 0.34),
+      isDk
+    };
+  }
+  if (m === 'softgelCapsule') {
+    const top = mix(mid, '#ffffe8', 0.68);
+    const bot = explicitBotHex || hslToHex((hsl.h - 4 + 360) % 360, clamp(hsl.s + 6, 28, 98), clamp(hsl.l - 22, 16, 68));
+    const border = mix(bot, '#291702', 0.28);
+    return {
+      top, mid, bot, border, rim: '#fffbeb',
+      gShadow: mix(bot, '#1c1002', 0.32),
+      gMid: mix(mid, bot, 0.24),
+      gLight: mix(mid, '#ffffe0', 0.58),
+      drop: mix(mid, bot, 0.35),
+      isDk
+    };
+  }
+  if (m === 'v51UltraGlass') {
+    const top = mix(mid, '#ffffff', isDk ? 0.44 : 0.62);
+    const bot = explicitBotHex || hslToHex((hsl.h + 4) % 360, clamp(hsl.s - 10, 24, 94), clamp(hsl.l - (isDk ? 18 : 25), 14, 74));
+    const border = isDk ? mix(mid, '#ffffff', 0.24) : mix(bot, '#1e293b', 0.16);
+    return {
+      top, mid, bot, border, rim: '#ffffff',
+      gShadow: mix(bot, '#070a14', 0.18),
+      gMid: mix(mid, bot, 0.22),
+      gLight: mix(mid, '#ffffff', isDk ? 0.34 : 0.50),
+      drop: mix(bot, '#0f172a', 0.06),
+      isDk
+    };
+  }
+  if (m === 'v51MuseSilk') {
+    const top = mix(mid, '#ffffff', isDk ? 0.40 : 0.58);
+    const bot = explicitBotHex || hslToHex((hsl.h + 4) % 360, clamp(hsl.s - 16, 22, 90), clamp(hsl.l - (isDk ? 15 : 20), 16, 76));
+    const border = isDk ? mix(mid, '#ffffff', 0.22) : mix(bot, mid, 0.26);
+    return {
+      top, mid, bot, border, rim: '#ffffff',
+      gShadow: mix(bot, '#090c16', 0.16),
+      gMid: mix(mid, bot, 0.20),
+      gLight: mix(mid, '#ffffff', isDk ? 0.32 : 0.52),
+      drop: mix(bot, mid, 0.18),
+      isDk
+    };
+  }
+  if (m === 'v51Titanium') {
+    const top = mix(mid, '#ffffff', isDk ? 0.18 : 0.38);
+    const bot = explicitBotHex || hslToHex(hsl.h, clamp(hsl.s, 3, 86), clamp(hsl.l - (isDk ? 9 : 13), 6, 84));
+    const border = isDk ? mix(mid, '#ffffff', 0.28) : mix(bot, '#0f172a', 0.24);
+    const rim = isDk ? mix(mid, '#ffffff', 0.34) : '#ffffff';
+    return {
+      top, mid, bot, border, rim,
+      gShadow: mix(bot, '#05070c', isDk ? 0.52 : 0.26),
+      gMid: mix(mid, bot, 0.35),
+      gLight: mix(mid, '#ffffff', isDk ? 0.16 : 0.38),
+      drop: isDk ? '#030508' : mix(bot, '#1e222b', 0.36),
+      isDk
+    };
+  }
+  if (m === 'softMatteLight' || m === 'softMatteDeep') {
+    const isDeep = m === 'softMatteDeep';
+    const top = mix(mid, '#ffffff', isDeep ? 0.30 : 0.38);
+    const bot = explicitBotHex || hslToHex(hsl.h, clamp(hsl.s + 2, 3, 92), clamp(hsl.l - (isDeep ? 10 : 6), 8, 88));
+    const border = mix(bot, '#3f3d4a', isDeep ? 0.32 : 0.22);
+    return {
+      top, mid, bot, border, rim: '#ffffff',
+      gShadow: mix(bot, '#3b3946', isDk ? 0.52 : 0.32),
+      gMid: mix(mid, bot, 0.45),
+      gLight: mix(mid, '#ffffff', isDk ? 0.16 : 0.40),
+      drop: isDk ? '#050609' : mix(bot, '#4b4a54', 0.62),
+      isDk
+    };
+  }
+  const top = mix(mid, '#ffffff', 0.38);
+  const bot = explicitBotHex || hslToHex((hsl.h + 8) % 360, clamp(hsl.s + 5, 12, 98), clamp(hsl.l - 10, 16, 86));
+  const border = mix(bot, '#1e1633', 0.32);
+  return {
+    top, mid, bot, border, rim: '#ffffff',
+    gShadow: mix(bot, '#06080e', isDk ? 0.55 : 0.30),
+    gMid: mix(mid, '#0f172a', isDk ? 0.20 : 0.08),
+    gLight: mix(mid, '#ffffff', isDk ? 0.16 : 0.44),
+    drop: mix(bot, '#1e1633', 0.54),
+    isDk
+  };
+}
+
+function applyRecolorToGlassState(s, midHex, explicitBotHex, colorModeOv) {
+  if (!s) return;
+  if (!s.glassTile) s.glassTile = createDefaultState().glassTile;
+  const GT = s.glassTile;
+  if (!GT.on && !GT.model) GT.model = 'v51UltraGlass';
+  GT.on = true;
+  GT.v51BaseId = '';
+  const pal = deriveGlass3dPalette(GT.model || 'sparkleWave', midHex, explicitBotHex);
+  const hsl = hexToHsl(pal.mid);
+  GT.colorMode = colorModeOv || 'custom';
+  GT.hex = pal.mid;
+  GT.hex2 = pal.bot;
+  GT.topHex = pal.top;
+  GT.botHex = pal.bot;
+  GT.borderHex = pal.border;
+  GT.rimHex = pal.rim;
+  GT.gShadow = pal.gShadow;
+  GT.gMid = pal.gMid;
+  GT.gLight = pal.gLight;
+  if (colorModeOv !== 'hsl') {
+    GT.h = hsl.h; GT.s = hsl.s; GT.l = hsl.l;
+  }
+  if (s.frame && GT.autoSyncShadow !== false) {
+    if (!['black', 'autoDark', 'ledTint'].includes(s.frame.dropShadowColorMode)) {
+      s.frame.dropShadowColorMode = 'autoGlass';
+    }
+    s.frame.dropShadowHex = pal.drop;
+  }
+  // Harmonizuj ciemnoróżowy/fioletowy płaski napis z szablonów V51 (np. Winner Time #831843), jeśli użytkownik zmienia kolor bazy
+  if (s.typo && s.typo.on && s.typo.style === 'solid') {
+    const curTc = String(s.typo.color || '').toLowerCase();
+    if (curTc === '#831843' || curTc === '#4c1d95' || s.typo._autoTintedFromGlass) {
+      s.typo._autoTintedFromGlass = true;
+      const lumMid = (0.299 * hexToRgb(pal.mid).r + 0.587 * hexToRgb(pal.mid).g + 0.114 * hexToRgb(pal.mid).b) / 255;
+      if (lumMid < 0.56) {
+        s.typo.color = '#ffffff';
+        if (s.typo.useSnColor) s.typo.snColor = mix(pal.top, '#ffffff', 0.55);
+      } else {
+        s.typo.color = mix(pal.bot, '#0f172a', 0.52);
+        if (s.typo.useSnColor) s.typo.snColor = mix(pal.bot, '#090d16', 0.66);
+      }
+    }
+  }
+}
+
+function makeCandyQuickRecolorBar(titleTxt) {
+  const box = el('div', 'subcard p-2 space-y-1.5 border border-sky-400/50 bg-[#0b1322]');
+  const top = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+  top.appendChild(el('span', 'text-[11px] font-extrabold text-sky-200', esc(titleTxt || '🎨 Zmień Sam Kolor Kafelka Candy 3D (Zachowuje 100% Połysku, Kształtu i Napisów):')));
+  top.appendChild(makeColorChip('🎨 Dowolny Kolor', () => (st.glassTile && st.glassTile.hex) || '#5cb8ff', hx => {
+    st.factoryId = 'custom';
+    if (!st.glassTile) st.glassTile = createDefaultState().glassTile;
+    if (!st.glassTile.on) st.glassTile.model = 'v51UltraGlass';
+    applyRecolorToGlassState(st, hx, null, 'custom');
+  }, () => Boolean(st.glassTile && st.glassTile.on)));
+  box.appendChild(top);
+
+  const row = el('div', 'grid grid-cols-3 sm:grid-cols-6 gap-1');
+  CANDY_QUICK_RECOLORS_12.forEach(qc => {
+    const b = el('button', 'px-1.5 py-1 rounded-lg border text-left flex items-center gap-1.5 cursor-pointer transition-all');
+    b.type = 'button';
+    const palP = deriveGlass3dPalette('v51UltraGlass', qc.hex, null);
+    const dot = el('span', 'w-4 h-4 rounded-md shrink-0 border border-white/40 block');
+    dot.style.background = 'linear-gradient(180deg,' + palP.top + ',' + palP.mid + ',' + palP.bot + ')';
+    b.append(dot, el('span', 'text-[10px] font-bold text-slate-100 truncate', esc(qc.name)));
+    b.addEventListener('click', () => {
+      st.factoryId = 'custom';
+      if (!st.glassTile) st.glassTile = createDefaultState().glassTile;
+      if (!st.glassTile.on) st.glassTile.model = 'v51UltraGlass';
+      st.glassTile.matteLumAdj = 0;
+      applyRecolorToGlassState(st, qc.hex, null, 'custom');
+      syncUI(); schedulePreview();
+      toast('🎨 Zmieniono barwę szklistego kafelka na: ' + qc.name + ' (połysk 3D zachowany)');
+    });
+    onSync(() => {
+      const act = Boolean(st.glassTile && st.glassTile.on && (st.glassTile.hex || '').toLowerCase() === qc.hex.toLowerCase());
+      b.style.borderColor = act ? '#38bdf8' : '#1b283d';
+      b.style.background = act ? 'rgba(56,189,248,0.22)' : '#0e1626';
+    });
+    row.appendChild(b);
+  });
+  box.appendChild(row);
+  return box;
+}
+
 function applyV51TileBaseToState(s, baseId, keepShape) {
   const tb = V51_TILE_BASES_18.find(x => x.id === baseId) || V51_TILE_BASES_18[0];
   if (!keepShape && !s.shape) {
@@ -2777,6 +3084,8 @@ function applyV51TileBaseToState(s, baseId, keepShape) {
     matteLumAdj: 0,
     frameMode: 'fullGlass',
     colorMode: 'custom',
+    autoSyncShadow: true,
+    lockModelOnSwatch: true,
     hex: tb.mid,
     hex2: tb.bot,
     topHex: tb.top,
@@ -2788,7 +3097,12 @@ function applyV51TileBaseToState(s, baseId, keepShape) {
     gLight: tb.gLight,
     h: hsl.h, s: hsl.s, l: hsl.l,
     glossOp: 100,
-    depthOp: 100
+    depthOp: 100,
+    alphaPct: 100,
+    tintPct: 100,
+    auraOn: false,
+    neonRimsOn: false,
+    cornerBadgeOn: false
   });
   const rgbM = hexToRgb(tb.mid);
   const isDk = (0.299 * rgbM.r + 0.587 * rgbM.g + 0.114 * rgbM.b) / 255 < 0.38;
@@ -2799,7 +3113,7 @@ function applyV51TileBaseToState(s, baseId, keepShape) {
     dropShadowY: 8,
     dropShadowX: 0,
     dropShadowSpread: 0.5,
-    dropShadowColorMode: 'custom',
+    dropShadowColorMode: 'autoGlass',
     dropShadowHex: tb.drop
   });
   return tb;
@@ -3947,6 +4261,9 @@ function applyGlassPresetHelper(s, modelId, hex1, hex2, w, h, r, showLed) {
     indepCorners: false, rTL: r, rTR: r, rBR: r, rBL: r
   };
   const hsl = hexToHsl(hex1);
+  const isLiq = modelId === 'liquidCrystal';
+  const isSg = modelId === 'softgelCapsule';
+  const isNui = modelId === 'neonGlassUi';
   Object.assign(s.glassTile, {
     on: true,
     model: modelId,
@@ -3961,11 +4278,28 @@ function applyGlassPresetHelper(s, modelId, hex1, hex2, w, h, r, showLed) {
     depthOp: isMatteM && modelId === 'softMatteDeep' ? 106 : 100,
     sparkleOn: modelId === 'sparkleWave',
     waveOn: modelId === 'sparkleWave',
-    showLedOnGlass: Boolean(showLed)
+    showLedOnGlass: Boolean(showLed),
+    alphaPct: isLiq ? 24 : (isSg ? 78 : (isNui ? 42 : 100)),
+    tintPct: isLiq ? 32 : (isNui ? 84 : 100),
+    rimThickPct: 105,
+    lensOverPct: isSg ? 62 : 44,
+    causticCornerPct: isSg ? 108 : 88,
+    socketShadowOn: true,
+    auraOn: isNui,
+    neonRimsOn: isNui,
+    cornerBadgeOn: false
   });
+  const dPal = deriveGlass3dPalette(modelId, hex1, hex2 || null);
   s.glassTile.v51BaseId = '';
-  s.glassTile.topHex = '';
-  s.glassTile.botHex = '';
+  s.glassTile.autoSyncShadow = true;
+  s.glassTile.lockModelOnSwatch = true;
+  s.glassTile.topHex = dPal.top;
+  s.glassTile.botHex = dPal.bot;
+  s.glassTile.borderHex = dPal.border;
+  s.glassTile.rimHex = dPal.rim;
+  s.glassTile.gShadow = dPal.gShadow;
+  s.glassTile.gMid = dPal.gMid;
+  s.glassTile.gLight = dPal.gLight;
   if (s.frostedGlass && !(typeof ui !== 'undefined' && ui.keepFrostedGlass)) {
     s.frostedGlass.on = false;
   }
@@ -3982,7 +4316,7 @@ function applyGlassPresetHelper(s, modelId, hex1, hex2, w, h, r, showLed) {
     dropShadowY: isMatteM ? 11 : 8,
     dropShadowX: 0,
     dropShadowSpread: isMatteM ? 0.5 : 0.5,
-    dropShadowColorMode: 'custom',
+    dropShadowColorMode: 'autoGlass',
     dropShadowHex: isMatteM ? mix(hex2 || hex1, '#4b4a54', 0.65) : mix(hex1, '#1e1633', 0.62)
   });
 }
@@ -6247,6 +6581,8 @@ outerTexContrastPct: 100
 glassTile: {
 on: false,
 model: 'sparkleWave',
+autoSyncShadow: true,
+lockModelOnSwatch: true,
 matteLumAdj: 0,
 frameMode: 'fullGlass',
 colorMode: 'custom',
@@ -6260,7 +6596,37 @@ glossOp: 100,
 depthOp: 100,
 sparkleOn: true,
 waveOn: true,
-showLedOnGlass: false
+showLedOnGlass: false,
+alphaPct: 100,
+tintPct: 100,
+rimThickPct: 100,
+lensOverPct: 45,
+causticCornerPct: 85,
+socketShadowOn: true,
+socketShadowOp: 52,
+socketShadowBlur: 12,
+socketShadowY: 8,
+socketShadowTint: 'autoGlass',
+auraOn: false,
+auraPwr: 90,
+auraBlur: 22,
+auraSpread: 12,
+auraMode: 'autoGlass',
+auraHex: '#a855f7',
+auraPulse: false,
+neonRimsOn: false,
+neonRimMode: 'topBot',
+neonRimPwr: 115,
+neonRimSyncGlass: true,
+neonRimHex: '#e9d5ff',
+cornerBadgeOn: false,
+cornerBadgeColor: '#fbbf24',
+cornerBadgeScale: 100,
+pressFxOn: true,
+pressDepthPx: 5,
+pressScalePct: 96.5,
+pressGlowBoost: 14,
+exportPressCss: true
 },
 frostedGlass: {
 on: false,
@@ -6358,6 +6724,7 @@ style: 'solid',
 l1: 'Spin Win',
 l2: 'SN: SPW-01',
 badge: '',
+badgeOn: true,
 fontId: 'inter',
 align: 'left',
 s1: 27,
@@ -6598,12 +6965,13 @@ keepV51Fx: false,
 compareBarFinish: false,
 pbAutoTest: false,
 v51TileCat: 'ultra3d',
+pressTestMode: false,
 texMaskPreview: false,
 exportFontMode: 'embedBase64',
 sampleWordOnPreset: true,
 activeCharEditIdx: -1,
 openSec: {
-1: ['t1_sv51'],
+1: ['t1_sliq'],
 2: ['t2_s1'],
 3: ['t3_s1'],
 4: ['t4_s1'],
@@ -8499,7 +8867,9 @@ const dispStr2 = caps2 ? rawStr2.toUpperCase() : rawStr2;
 const r1 = esc(dispStr1);
 const r2 = esc(dispStr2);
 const snFillCustom = (T.useSnColor && T.snColor) ? T.snColor : '';
-const bTxt = esc(opts.txtOv && opts.txtOv.badge !== undefined ? opts.txtOv.badge : T.badge);
+const rawBadgeVal = (opts.txtOv && opts.txtOv.badge !== undefined) ? opts.txtOv.badge : (T.badgeOn !== false ? T.badge : '');
+const trimBadgeVal = String(rawBadgeVal ?? '').trim();
+const bTxt = (trimBadgeVal === '●' || trimBadgeVal === '•') ? '' : esc(rawBadgeVal);
 const sc = clamp(pBox.w / 400, 0.62, 1.35);
 const padL = (!design.ring360 && design.sides.left.on) ? pBox.w * 0.11 : pBox.w * 0.075;
 const padR = (!design.ring360 && design.sides.right.on) ? pBox.w * 0.11 : pBox.w * 0.075;
@@ -9818,23 +10188,66 @@ const dsBlur = clamp(num(F.dropShadowBlur, 14), 0, 48);
 const dsY = clamp(num(F.dropShadowY, 7), -28, 44);
 const dsX = clamp(num(F.dropShadowX, 0), -36, 36);
 const dsSpread = clamp(num(F.dropShadowSpread, 1), -8, 28);
+const isTranslucentGlass = Boolean(isFullGlass && (
+  ['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model) || num(GT.alphaPct, 100) < 96
+));
+const isCausticSh = (F.dropShadowColorMode === 'causticGlass') || (isFullGlass && GT.model === 'softgelCapsule' && F.dropShadowColorMode !== 'black' && F.dropShadowColorMode !== 'custom');
+const hasGlassAura = Boolean(!tight && isFullGlass && GT.auraOn && num(GT.auraPwr, 0) > 0);
+let extGlassClipAttr = '';
+if (!tight && (isTranslucentGlass || hasGlassAura)) {
+  const extPadG = Math.round(Math.max(dsBlur, num(GT.auraBlur, 22)) * 3.0 + Math.abs(dsY) + Math.abs(dsX) + 84);
+  const cExtG = id('cgl-ext');
+  defs.push('<clipPath id="' + cExtG + '"><path fill-rule="evenodd" clip-rule="evenodd" d="M ' + f2(ox0 - extPadG) + ' ' + f2(oy0 - extPadG) + ' H ' + f2(ox0 + W + extPadG) + ' V ' + f2(oy0 + H + extPadG) + ' H ' + f2(ox0 - extPadG) + ' Z ' + dOuter0 + '"/></clipPath>');
+  extGlassClipAttr = ' clip-path="url(#' + cExtG + ')"';
+}
 let dropShadowXml = '';
 if (dsOn && dsPwrK > 0.01) {
-  const shCol = bdInfo.shadowHex;
-  const dShMain = boxOutlinePath(Math.max(40, W + dsSpread * 2), Math.max(40, H + dsSpread * 2), Math.max(4, R + dsSpread), 0, isChamfer, SH, dsSpread);
-  const dShContact = boxOutlinePath(W + 1.0, H + 1.0, R + 0.5, 0, isChamfer, SH, 0.5);
-  let castBody = '<path fill="' + shCol + '" opacity="' + f2(clamp(0.62 * dsPwrK, 0, 0.96)) + '" transform="translate(' + f2(dsX) + ',' + f2(dsY) + ')" d="' + dShMain + '"/>';
-  let contactBody = '<path fill="' + shCol + '" opacity="' + f2(clamp(0.68 * dsPwrK, 0, 0.98)) + '" transform="translate(' + f2(dsX * 0.30) + ',' + f2(dsY * 0.36) + ')" d="' + dShContact + '"/>';
-  if (dsBlur > 0.5) {
-    const fDsId = id('fds-shd');
-    const fDsCId = id('fdsc-shd');
-    const dsPad = Math.round(Math.abs(dsSpread) + dsBlur * 2.4 + Math.max(Math.abs(dsX), Math.abs(dsY)) + 34);
-    defs.push('<filter id="' + fDsId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(dsBlur * 0.58) + '"/></filter>');
-    defs.push('<filter id="' + fDsCId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(Math.max(1.8, dsBlur * 0.22)) + '"/></filter>');
-    castBody = '<g filter="url(#' + fDsId + ')">' + castBody + '</g>';
-    contactBody = '<g filter="url(#' + fDsCId + ')">' + contactBody + '</g>';
+  if (isCausticSh) {
+    const cCausticCore = mix(GT.hex || '#facc15', '#fffbeb', 0.26);
+    const cCausticRim = mix(GT.hex2 || GT.hex || '#ca8a04', '#1c1204', 0.36);
+    const fCsWide = id('fcs-wd'), fCsCon = id('fcs-cn');
+    const csPad = Math.round(dsBlur * 3.2 + Math.abs(dsY) + Math.abs(dsX) + 64);
+    defs.push(
+      '<filter id="' + fCsWide + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - csPad) + '" y="' + f2(oy0 - csPad) + '" width="' + f2(W + csPad * 2) + '" height="' + f2(H + csPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(Math.max(6, dsBlur * 0.86)) + '"/></filter>' +
+      '<filter id="' + fCsCon + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - csPad) + '" y="' + f2(oy0 - csPad) + '" width="' + f2(W + csPad * 2) + '" height="' + f2(H + csPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(Math.max(2, dsBlur * 0.24)) + '"/></filter>'
+    );
+    const dCsPool = boxOutlinePath(Math.max(40, W + dsSpread * 2 + 8), Math.max(40, H + dsSpread * 2 + 4), Math.max(6, R + dsSpread + 2), 0, isChamfer, SH, dsSpread + 2);
+    dropShadowXml = '<g class="sw-press-shd"' + extGlassClipAttr + '>' +
+      '<g filter="url(#' + fCsWide + ')"><path fill="' + cCausticCore + '" opacity="' + f2(clamp(0.78 * dsPwrK, 0, 0.98)) + '" transform="translate(' + f2(dsX) + ',' + f2(dsY * 1.25) + ')" d="' + dCsPool + '"/></g>' +
+      '<g filter="url(#' + fCsCon + ')"><path fill="' + cCausticRim + '" opacity="' + f2(clamp(0.56 * dsPwrK, 0, 0.94)) + '" transform="translate(' + f2(dsX * 0.30) + ',' + f2(dsY * 0.38) + ')" d="' + dOuter0 + '"/></g>' +
+    '</g>';
+  } else {
+    const shCol = bdInfo.shadowHex;
+    const dShMain = boxOutlinePath(Math.max(40, W + dsSpread * 2), Math.max(40, H + dsSpread * 2), Math.max(4, R + dsSpread), 0, isChamfer, SH, dsSpread);
+    const dShContact = boxOutlinePath(W + 1.0, H + 1.0, R + 0.5, 0, isChamfer, SH, 0.5);
+    let castBody = '<path fill="' + shCol + '" opacity="' + f2(clamp(0.62 * dsPwrK, 0, 0.96)) + '" transform="translate(' + f2(dsX) + ',' + f2(dsY) + ')" d="' + dShMain + '"/>';
+    let contactBody = '<path fill="' + shCol + '" opacity="' + f2(clamp(0.68 * dsPwrK, 0, 0.98)) + '" transform="translate(' + f2(dsX * 0.30) + ',' + f2(dsY * 0.36) + ')" d="' + dShContact + '"/>';
+    if (dsBlur > 0.5) {
+      const fDsId = id('fds-shd');
+      const fDsCId = id('fdsc-shd');
+      const dsPad = Math.round(Math.abs(dsSpread) + dsBlur * 2.4 + Math.max(Math.abs(dsX), Math.abs(dsY)) + 34);
+      defs.push('<filter id="' + fDsId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(dsBlur * 0.58) + '"/></filter>');
+      defs.push('<filter id="' + fDsCId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - dsPad) + '" y="' + f2(oy0 - dsPad) + '" width="' + f2(W + dsPad * 2) + '" height="' + f2(H + dsPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(Math.max(1.8, dsBlur * 0.22)) + '"/></filter>');
+      castBody = '<g filter="url(#' + fDsId + ')">' + castBody + '</g>';
+      contactBody = '<g filter="url(#' + fDsCId + ')">' + contactBody + '</g>';
+    }
+    dropShadowXml = '<g class="sw-press-shd"' + extGlassClipAttr + '>' + castBody + contactBody + '</g>';
   }
-  dropShadowXml = castBody + contactBody;
+}
+let glassAuraXml = '';
+if (hasGlassAura) {
+  const auK = clamp(num(GT.auraPwr, 90) / 100, 0, 2.0);
+  const auBlr = clamp(num(GT.auraBlur, 22), 3, 56);
+  const auSpr = clamp(num(GT.auraSpread, 12), 1, 38);
+  const auCol = GT.auraMode === 'led' ? rawLed : (GT.auraMode === 'custom' ? (GT.auraHex || '#a855f7') : (GT.hex || '#a855f7'));
+  const fAuId = id('fgl-aura');
+  const auPad = Math.round(auSpr + auBlr * 2.6 + 44);
+  defs.push('<filter id="' + fAuId + '" filterUnits="userSpaceOnUse" x="' + f2(ox0 - auPad) + '" y="' + f2(oy0 - auPad) + '" width="' + f2(W + auPad * 2) + '" height="' + f2(H + auPad * 2) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(auBlr * 0.54) + '"/></filter>');
+  const dAu = boxOutlinePath(W + auSpr * 2, H + auSpr * 2, R + auSpr, 0, isChamfer, SH, auSpr);
+  glassAuraXml = '<g' + extGlassClipAttr + (GT.auraPulse && isAnim ? clsPeak : '') + ' pointer-events="none"><g filter="url(#' + fAuId + ')">' +
+    '<path fill="none" stroke="' + auCol + '" stroke-width="' + f2(auSpr * 1.55 + auBlr * 0.34) + '" opacity="' + f2(clamp(0.62 * auK, 0, 0.96)) + '" stroke-linejoin="round" d="' + dAu + '"/>' +
+    '<path fill="none" stroke="' + mix(auCol, '#ffffff', 0.48) + '" stroke-width="' + f2(Math.max(2.6, auSpr * 0.55)) + '" opacity="' + f2(clamp(0.76 * auK, 0, 1)) + '" stroke-linejoin="round" d="' + dOuter0 + '"/>' +
+  '</g></g>';
 }
 let outerFrame3dXml = '';
 const pilK = clamp(num(F.outerPillow, 0) / 100, 0, 1.4);
@@ -9868,10 +10281,18 @@ layerPad = Math.max(layerPad, Math.round(num(ly.blur, 12) * 1.25 + num(ly.thickn
 }
 });
 }
-const dsReachPad = dsOn ? Math.round(Math.max(0, dsSpread) + dsBlur * 1.35 + Math.max(Math.abs(dsX), Math.abs(dsY)) + 8) : 0;
+const dsReachPad = dsOn ? Math.round(Math.max(0, dsSpread) + dsBlur * (isCausticSh ? 1.85 : 1.35) + Math.max(Math.abs(dsX), Math.abs(dsY)) + 10) : 0;
+const glassAuraPad = hasGlassAura ? Math.round(clamp(num(GT.auraSpread, 12), 1, 38) * 0.85 + clamp(num(GT.auraBlur, 22), 3, 56) * 1.45 + 10) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (haloEnabled && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad);
+const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad);
+if (opts.isExport && GT.pressFxOn !== false && GT.exportPressCss !== false) {
+  const pyE = f2(clamp(num(GT.pressDepthPx, 5), 0, 16));
+  const pscE = f2(clamp(num(GT.pressScalePct, 96.5) / 100, 0.88, 1));
+  const pbrE = f2(1 + clamp(num(GT.pressGlowBoost, 14), 0, 45) / 100);
+  const psyE = f2(-0.58 * clamp(num(GT.pressDepthPx, 5), 0, 16));
+  animStyle += 'svg{cursor:pointer;}svg .sw-press-body,svg .sw-press-shd{transform-origin:340px 260px;transition:transform .13s cubic-bezier(.22,1,.36,1),filter .13s ease,opacity .13s ease;}svg:active .sw-press-body{transform:translate(0px,' + pyE + 'px) scale(' + pscE + ');filter:brightness(' + pbrE + ');}svg:active .sw-press-shd{transform:translate(0px,' + psyE + 'px) scale(.945);opacity:.8;}';
+}
 const vb = opts.customVb || (f2(ox0 - padH) + ' ' + f2(oy0 - padH) + ' ' + f2(W + padH * 2) + ' ' + f2(H + padH * 2));
 let svgBackdropXml = '';
 if (opts.isExport && !tight && design.stageBg && design.stageBg.bgInSvg) {
@@ -10277,7 +10698,7 @@ emitBrushMaskXml(dGrv2End + ' ' + dPlate, true, BM.inner3On, BM.inner3Op, BM.inn
 }
 }
 defs.push('<clipPath id="' + id('cglass') + '"><path shape-rendering="geometricPrecision" d="' + dOuter0 + '"/></clipPath>');
-let glassFullXml = '', glassInsidePlateXml = '';
+let glassFullXml = '', glassInsidePlateXml = '', glassTopLensOverXml = '';
 if (isGlassOn) {
   const gx = isFullGlass ? ox0 : pBox.x;
   const gy = isFullGlass ? oy0 : pBox.y;
@@ -10292,15 +10713,15 @@ if (isGlassOn) {
     : 1;
   const glossGK = clamp(num(GT.glossOp, 100) / 100, 0, 1.8) * _ugMul;
   const depthGK = clamp(num(GT.depthOp, 100) / 100, 0, 1.8) * clamp(_ugMul, 0, 1.35);
+  const isDynGlassCol = Boolean(GT.colorMode === 'syncLed' || GT.colorMode === 'hsl' || opts.hexOv);
   let gc1 = GT.hex || '#d2aef6', gc2 = GT.hex2 || mix(gc1, '#000000', 0.08);
   if (GT.colorMode === 'syncLed' || opts.hexOv) {
     const pMix = clamp(num(GT.pastelMixPct, 55) / 100, 0, 0.88);
     gc1 = mix(rawLed, '#ffffff', pMix);
-    const hslS = hexToHsl(gc1);
-    gc2 = hslToHex((hslS.h + 10) % 360, clamp(hslS.s + 6, 12, 98), clamp(hslS.l - 7, 15, 88));
+    gc2 = deriveGlass3dPalette(gModel, gc1, null).bot;
   } else if (GT.colorMode === 'hsl') {
     gc1 = hslToHex(num(GT.h, 268), num(GT.s, 82), num(GT.l, 82));
-    gc2 = hslToHex((num(GT.h, 268) + 10) % 360, clamp(num(GT.s, 82) + 5, 10, 98), clamp(num(GT.l, 82) - 7, 15, 88));
+    gc2 = deriveGlass3dPalette(gModel, gc1, null).bot;
   }
   const gBodyId = id('ggl-bd');
   const gTopTubeId = id('ggl-tb');
@@ -10325,31 +10746,173 @@ if (isGlassOn) {
   }
   const _rgbG = hexToRgb(gc1);
   const _lumG = (0.299 * _rgbG.r + 0.587 * _rgbG.g + 0.114 * _rgbG.b) / 255;
-  if (gModel === 'v51UltraGlass' || gModel === 'v51MuseSilk' || gModel === 'v51Titanium') {
+  const _isV56Model = (gModel === 'liquidCrystal' || gModel === 'softgelCapsule' || gModel === 'neonGlassUi');
+  const _defAlpha = gModel === 'liquidCrystal' ? 24 : (gModel === 'softgelCapsule' ? 78 : (gModel === 'neonGlassUi' ? 42 : 100));
+  const alphaGK = clamp(num(GT.alphaPct !== undefined ? GT.alphaPct : _defAlpha, _defAlpha) / 100, 0.04, 1.0);
+  const tintGK = clamp(num(GT.tintPct !== undefined ? GT.tintPct : 100, 100) / 100, 0, 1.0);
+  const rimThK = clamp(num(GT.rimThickPct, 100) / 100, 0.25, 2.2);
+  const lensOvK = clamp(num(GT.lensOverPct, 45) / 100, 0, 1.45);
+  const caustK = clamp(num(GT.causticCornerPct, 85) / 100, 0, 1.85);
+  const baseFillAlphaAttr = (!_isV56Model && alphaGK < 0.995) ? (' fill-opacity="' + f2(alphaGK) + '"') : '';
+
+  if (_isV56Model) {
+    const isSoftgel = gModel === 'softgelCapsule';
+    const isNeonUi = gModel === 'neonGlassUi';
+    const cNeuTop = '#f2f6fc', cNeuMid = '#cbd5e8', cNeuBot = '#8e9bb3';
+    const effTop = mix(cNeuTop, mix(gc1, '#ffffff', 0.44), tintGK);
+    const effMid = mix(cNeuMid, gc1, tintGK);
+    const effBot = mix(cNeuBot, gc2, tintGK);
+    const fWallBlur = id('flq-wb');
+    defs.push('<filter id="' + fWallBlur + '" filterUnits="userSpaceOnUse" x="' + f2(gx - 55) + '" y="' + f2(gy - 55) + '" width="' + f2(gw + 110) + '" height="' + f2(gh + 110) + '" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="' + f2(clamp(minDim * 0.038 * rimThK, 4, 22)) + '"/></filter>');
+
+    if (isSoftgel) {
+      const gSgCore = id('gsg-cr'), gSgFres = id('gsg-fr');
+      const fresDark = mix(effBot, '#241402', 0.44);
+      const hotLiquid = mix(effMid, '#ffffe6', 0.78);
+      defs.push(
+        '<radialGradient id="' + gSgCore + '" cx="48%" cy="44%" r="58%">' +
+          '<stop offset="0%" stop-color="' + hotLiquid + '" stop-opacity="' + f2(clamp(alphaGK * 0.85, 0.10, 0.98)) + '"/>' +
+          '<stop offset="56%" stop-color="' + effMid + '" stop-opacity="' + f2(clamp(alphaGK * 0.94, 0.16, 0.99)) + '"/>' +
+          '<stop offset="88%" stop-color="' + effBot + '" stop-opacity="' + f2(clamp(alphaGK, 0.22, 1)) + '"/>' +
+          '<stop offset="100%" stop-color="' + fresDark + '" stop-opacity="' + f2(clamp(alphaGK * 1.05, 0.28, 1)) + '"/></radialGradient>' +
+        '<linearGradient id="' + gSgFres + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + fresDark + '" stop-opacity="' + f2(clamp(0.68 * depthGK, 0, 0.95)) + '"/>' +
+          '<stop offset="50%" stop-color="' + effBot + '" stop-opacity="' + f2(clamp(0.45 * depthGK, 0, 0.88)) + '"/>' +
+          '<stop offset="86%" stop-color="' + hotLiquid + '" stop-opacity="' + f2(clamp(0.76 * caustK, 0, 1)) + '"/>' +
+          '<stop offset="100%" stop-color="' + fresDark + '" stop-opacity="' + f2(clamp(0.62 * depthGK, 0, 0.95)) + '"/></linearGradient>'
+      );
+      gLayers =
+        '<path fill="url(#' + gSgCore + ')" d="' + gPath + '"/>' +
+        '<g clip-path="url(#' + gClip + ')">' +
+          '<path fill="none" stroke="url(#' + gSgFres + ')" stroke-width="' + f2(clamp(minDim * 0.115 * rimThK, 8, 46)) + '" filter="url(#' + fWallBlur + ')" d="' + gPath + '"/>' +
+        '</g>';
+    } else {
+      const gLqWall = id('glq-wl');
+      defs.push(
+        '<linearGradient id="' + gBodyId + '" x1="24%" y1="0%" x2="78%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + effTop + '" stop-opacity="' + f2(clamp(alphaGK * 1.16, 0.04, 1)) + '"/>' +
+          '<stop offset="48%" stop-color="' + effMid + '" stop-opacity="' + f2(clamp(alphaGK * 0.76, 0.03, 0.98)) + '"/>' +
+          '<stop offset="100%" stop-color="' + effBot + '" stop-opacity="' + f2(clamp(alphaGK * 1.08, 0.05, 1)) + '"/></linearGradient>' +
+        '<linearGradient id="' + gLqWall + '" x1="15%" y1="10%" x2="86%" y2="92%">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.76 * glossGK, 0, 1)) + '"/>' +
+          '<stop offset="44%" stop-color="' + mix(effTop, '#ffffff', 0.56) + '" stop-opacity="' + f2(clamp(0.30 * depthGK, 0, 0.8)) + '"/>' +
+          '<stop offset="82%" stop-color="' + mix(effBot, '#261e3a', 0.24) + '" stop-opacity="' + f2(clamp(0.36 * depthGK, 0, 0.86)) + '"/>' +
+          '<stop offset="100%" stop-color="#fff4e0" stop-opacity="' + f2(clamp(0.65 * caustK, 0, 0.96)) + '"/></linearGradient>'
+      );
+      const insWall = clamp(minDim * 0.036 * rimThK, 5, 24);
+      const dWallIn = isFullGlass ? boxOutlinePath(W, H, R, insWall, isChamfer, SH) : gPath;
+      gLayers =
+        '<path fill="url(#' + gBodyId + ')"' + baseFillAlphaAttr + ' d="' + gPath + '"/>' +
+        '<g clip-path="url(#' + gClip + ')">' +
+          '<path fill="none" stroke="url(#' + gLqWall + ')" stroke-width="' + f2(clamp(minDim * 0.096 * rimThK, 8, 44)) + '" filter="url(#' + fWallBlur + ')" d="' + dWallIn + '"/>' +
+        '</g>';
+    }
+
+    // Wierzchnia soczewka szkła (nakładana NAD obiektem PNG / piktogramem w gnieździe)
+    const rCrn = clamp(isFullGlass ? R : Math.max(12, R - insPlate), 14, minDim * 0.48);
+    const insC = clamp(minDim * 0.042, 6, 18);
+    const rInC = Math.max(8, rCrn - insC);
+    const wTh = clamp(minDim * 0.045, 6, 20);
+    const xL = gx + insC, yT = gy + insC;
+    const winCresD =
+      'M ' + f2(xL) + ' ' + f2(yT + rInC + gh * 0.14) +
+      ' L ' + f2(xL) + ' ' + f2(yT + rInC) +
+      ' A ' + f2(rInC) + ' ' + f2(rInC) + ' 0 0 1 ' + f2(xL + rInC) + ' ' + f2(yT) +
+      ' L ' + f2(xL + rInC + gw * 0.15) + ' ' + f2(yT) +
+      ' Q ' + f2(xL + rInC * 0.55) + ' ' + f2(yT + wTh * 0.65) + ' ' + f2(xL + wTh * 0.88) + ' ' + f2(yT + wTh * 0.88) +
+      ' Q ' + f2(xL + wTh * 0.65) + ' ' + f2(yT + rInC * 0.55) + ' ' + f2(xL) + ' ' + f2(yT + rInC + gh * 0.14) + ' Z';
+    const xR = gx + gw - insC, yB = gy + gh - insC;
+    const brArcD =
+      'M ' + f2(xR - rInC - gw * 0.06) + ' ' + f2(yB) +
+      ' L ' + f2(xR - rInC) + ' ' + f2(yB) +
+      ' A ' + f2(rInC) + ' ' + f2(rInC) + ' 0 0 0 ' + f2(xR) + ' ' + f2(yB - rInC) +
+      ' L ' + f2(xR) + ' ' + f2(yB - rInC - gh * 0.05);
+
+    const gDomeSheen = id('glq-dms'), gRimDia = id('glq-rmd');
+    defs.push(
+      '<linearGradient id="' + gDomeSheen + '" x1="15%" y1="5%" x2="72%" y2="75%">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.32 * lensOvK * glossGK, 0, 0.75)) + '"/>' +
+        '<stop offset="46%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.07 * lensOvK * glossGK, 0, 0.26)) + '"/>' +
+        '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="' + gRimDia + '" x1="12%" y1="8%" x2="88%" y2="92%">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.92 * glossGK, 0, 1)) + '"/>' +
+        '<stop offset="45%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.30 * glossGK, 0, 0.75)) + '"/>' +
+        '<stop offset="82%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.24 * glossGK, 0, 0.7)) + '"/>' +
+        '<stop offset="100%" stop-color="#fff6e5" stop-opacity="' + f2(clamp(0.84 * caustK, 0, 1)) + '"/></linearGradient>'
+    );
+
+    let neonRimsXml = '';
+    const useNeonRims = Boolean(isNeonUi || GT.neonRimsOn);
+    if (useNeonRims && num(GT.neonRimPwr, 115) > 0) {
+      const nrK = clamp(num(GT.neonRimPwr, 115) / 100, 0, 2.0);
+      const nrCol = GT.neonRimSyncGlass !== false ? mix(gc1, '#ffffff', 0.28) : (GT.neonRimHex || '#e9d5ff');
+      const gNrH = id('gnr-h');
+      defs.push(
+        '<linearGradient id="' + gNrH + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="' + nrCol + '" stop-opacity="0"/>' +
+          '<stop offset="18%" stop-color="' + nrCol + '" stop-opacity="' + f2(clamp(0.88 * nrK, 0, 1)) + '"/>' +
+          '<stop offset="50%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.98 * nrK, 0, 1)) + '"/>' +
+          '<stop offset="82%" stop-color="' + nrCol + '" stop-opacity="' + f2(clamp(0.88 * nrK, 0, 1)) + '"/>' +
+          '<stop offset="100%" stop-color="' + nrCol + '" stop-opacity="0"/></linearGradient>'
+      );
+      const spanX1 = gx + rCrn * 0.55, spanW = Math.max(24, gw - rCrn * 1.1);
+      const drawTubeAt = yPos =>
+        '<rect x="' + f2(spanX1) + '" y="' + f2(yPos - 4.5) + '" width="' + f2(spanW) + '" height="9" rx="4.5" fill="url(#' + gNrH + ')" filter="url(#' + fSoftGlId + ')"/>' +
+        '<rect x="' + f2(spanX1 + spanW * 0.06) + '" y="' + f2(yPos - 1.3) + '" width="' + f2(spanW * 0.88) + '" height="2.6" rx="1.3" fill="url(#' + gNrH + ')"/>';
+      neonRimsXml = drawTubeAt(gy + 2.5) + ((GT.neonRimMode || 'topBot') !== 'topOnly' ? drawTubeAt(gy + gh - 2.5) : '');
+    }
+
+    let cornerSparkleBadgeXml = '';
+    if (GT.cornerBadgeOn) {
+      const cbSc = clamp(num(GT.cornerBadgeScale, 100) / 100, 0.5, 1.8);
+      const cbR = clamp(minDim * 0.145, 15, 36) * cbSc;
+      const cbCx = gx + gw - cbR * 1.05, cbCy = gy + cbR * 1.05;
+      const stCol = GT.cornerBadgeColor || '#fbbf24';
+      const stR = cbR * 0.58, stIn = stR * 0.27;
+      const stD = 'M ' + f2(cbCx) + ' ' + f2(cbCy - stR) +
+        ' Q ' + f2(cbCx + stIn) + ' ' + f2(cbCy - stIn) + ' ' + f2(cbCx + stR) + ' ' + f2(cbCy) +
+        ' Q ' + f2(cbCx + stIn) + ' ' + f2(cbCy + stIn) + ' ' + f2(cbCx) + ' ' + f2(cbCy + stR) +
+        ' Q ' + f2(cbCx - stIn) + ' ' + f2(cbCy + stIn) + ' ' + f2(cbCx - stR) + ' ' + f2(cbCy) +
+        ' Q ' + f2(cbCx - stIn) + ' ' + f2(cbCy - stIn) + ' ' + f2(cbCx) + ' ' + f2(cbCy - stR) + ' Z';
+      cornerSparkleBadgeXml =
+        '<g pointer-events="none">' +
+          '<circle cx="' + f2(cbCx) + '" cy="' + f2(cbCy + 2.5) + '" r="' + f2(cbR) + '" fill="#080b16" fill-opacity="0.28" filter="url(#' + fSoftGlId + ')"/>' +
+          '<circle cx="' + f2(cbCx) + '" cy="' + f2(cbCy) + '" r="' + f2(cbR) + '" fill="#eef3fc" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.84" stroke-width="1.6"/>' +
+          '<path d="' + stD + '" fill="' + stCol + '" stroke="#fffbeb" stroke-width="0.9"/>' +
+        '</g>';
+    }
+
+    const dInCrisp = isFullGlass ? boxOutlinePath(W, H, R, 3.2, isChamfer, SH) : gPath;
+    glassTopLensOverXml =
+      '<g id="' + id('szklo-soczewka-wierzch') + '" pointer-events="none">' +
+        '<g clip-path="url(#' + gClip + ')">' +
+          (lensOvK > 0.02 ? '<path fill="url(#' + gDomeSheen + ')" d="' + gPath + '"/>' : '') +
+          (isSoftgel
+            ? ('<ellipse cx="' + f2(gx + gw * 0.46) + '" cy="' + f2(gy + gh * 0.20) + '" rx="' + f2(gw * 0.31) + '" ry="' + f2(gh * 0.12) + '" fill="#ffffff" fill-opacity="' + f2(clamp(0.78 * glossGK, 0, 0.98)) + '" filter="url(#' + fSoftGlId + ')"/>' +
+               '<ellipse cx="' + f2(gx + gw * 0.52) + '" cy="' + f2(gy + gh * 0.85) + '" rx="' + f2(gw * 0.26) + '" ry="' + f2(gh * 0.065) + '" fill="#fffbeb" fill-opacity="' + f2(clamp(0.56 * caustK, 0, 0.95)) + '" filter="url(#' + fSoftGlId + ')"/>')
+            : ('<path fill="#ffffff" fill-opacity="' + f2(clamp(0.46 * glossGK, 0, 0.9)) + '" filter="url(#' + fSoftGlId + ')" d="' + winCresD + '"/>' +
+               '<path fill="#ffffff" fill-opacity="' + f2(clamp(0.92 * glossGK, 0, 1)) + '" d="' + winCresD + '"/>' +
+               '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.34 * glossGK, 0, 0.82)) + '" stroke-width="1.35" d="' + dInCrisp + '"/>' +
+               (caustK > 0.02 ? ('<path fill="none" stroke="#fff3db" stroke-opacity="' + f2(clamp(0.68 * caustK, 0, 1)) + '" stroke-width="' + f2(clamp(minDim * 0.024, 3.5, 11)) + '" stroke-linecap="round" filter="url(#' + fSoftGlId + ')" d="' + brArcD + '"/>' +
+                                 '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.84 * caustK, 0, 1)) + '" stroke-width="' + f2(clamp(minDim * 0.011, 1.8, 5)) + '" stroke-linecap="round" d="' + brArcD + '"/>') : ''))
+          ) +
+          neonRimsXml +
+        '</g>' +
+        '<path fill="none" stroke="url(#' + gRimDia + ')" stroke-width="1.65" d="' + gPath + '"/>' +
+        cornerSparkleBadgeXml +
+      '</g>';
+  } else if (gModel === 'v51UltraGlass' || gModel === 'v51MuseSilk' || gModel === 'v51Titanium') {
     const isU = gModel === 'v51UltraGlass';
     const isMS = gModel === 'v51MuseSilk';
     const isTiV = gModel === 'v51Titanium';
     const isV51Glass = isU || isMS;
     const isDkV = _lumG < 0.38;
-    let cTopV = (GT.colorMode === 'custom' && GT.topHex && Math.abs(mLum) <= 0.4)
-      ? GT.topHex
-      : mix(gc1, '#ffffff', isV51Glass ? 0.54 : (isDkV ? 0.16 : 0.36));
-    let cBotV = (GT.colorMode === 'custom' && GT.botHex && Math.abs(mLum) <= 0.4)
-      ? GT.botHex
-      : mix(gc2, '#070a12', isV51Glass ? 0.22 : (isDkV ? 0.32 : 0.14));
-    if (Math.abs(mLum) > 0.4) {
-      if (mLum > 0) {
-        cTopV = mix(cTopV, '#ffffff', clamp(mLum / 52, 0, 0.85));
-        cBotV = mix(cBotV, '#ffffff', clamp(mLum / 62, 0, 0.78));
-      } else {
-        cTopV = mix(cTopV, '#14161d', clamp(-mLum / 74, 0, 0.88));
-        cBotV = mix(cBotV, '#0a0c10', clamp(-mLum / 66, 0, 0.90));
-      }
-    }
-    const cBorderV = (GT.colorMode === 'custom' && GT.borderHex)
-      ? GT.borderHex
-      : (isDkV ? mix(gc1, '#ffffff', 0.24) : mix(cBotV, '#0f172a', 0.22));
-    const cRimV = (GT.colorMode === 'custom' && GT.rimHex) ? GT.rimHex : (isDkV ? mix(gc1, '#ffffff', 0.30) : '#ffffff');
+    const dynPalV = deriveGlass3dPalette(gModel, gc1, isDynGlassCol ? null : gc2);
+    const usePresetStops = Boolean(!isDynGlassCol && Math.abs(mLum) <= 0.4);
+    let cTopV = (usePresetStops && GT.topHex) ? GT.topHex : dynPalV.top;
+    let cBotV = (usePresetStops && GT.botHex) ? GT.botHex : dynPalV.bot;
+    const cBorderV = (usePresetStops && GT.borderHex) ? GT.borderHex : dynPalV.border;
+    const cRimV = (usePresetStops && GT.rimHex) ? GT.rimHex : dynPalV.rim;
     const gDomeV = id('gv51-dm'), pTiV = id('pv51-ti');
     defs.push(
       '<linearGradient id="' + gBodyId + '" x1="50%" y1="0%" x2="50%" y2="100%">' +
@@ -10386,7 +10949,7 @@ if (isGlassOn) {
       '<ellipse cx="' + f2(el2Cx) + '" cy="' + f2(el2Cy) + '" rx="' + f2(5.6 * kEl) + '" ry="' + f2(2.8 * kEl) + '" transform="rotate(25 ' + f2(el2Cx) + ' ' + f2(el2Cy) + ')" fill="#ffffff" fill-opacity="' + f2(clamp(0.86 * glossGK, 0, 1)) + '"/>'
     ) : '';
     gLayers =
-      '<path fill="url(#' + gBodyId + ')" d="' + gPath + '"/>' +
+      '<path fill="url(#' + gBodyId + ')"' + baseFillAlphaAttr + ' d="' + gPath + '"/>' +
       '<g clip-path="url(#' + gClip + ')">' +
         (isTiV ? '<rect x="' + f2(gx) + '" y="' + f2(gy) + '" width="' + f2(gw) + '" height="' + f2(gh) + '" fill="url(#' + pTiV + ')"/>' : '') +
         '<rect x="' + f2(gx + 10) + '" y="' + f2(gy + 5) + '" width="' + f2(Math.max(16, gw - 20)) + '" height="' + f2(domeH) + '" rx="' + f2(Math.max(10, R * 0.75)) + '" fill="url(#' + gDomeV + ')" filter="url(#' + fSoftGlId + ')"/>' +
@@ -10420,7 +10983,7 @@ if (isGlassOn) {
     const insCrn = clamp(minDim * (isDeepM ? 0.044 : 0.034), 6, 19);
     const dCrnIn = isFullGlass ? boxOutlinePath(W, H, R, insCrn, isChamfer, SH) : gPath;
     gLayers =
-      '<path fill="url(#' + gBodyId + ')" d="' + gPath + '"/>' +
+      '<path fill="url(#' + gBodyId + ')"' + baseFillAlphaAttr + ' d="' + gPath + '"/>' +
       '<g clip-path="url(#' + gClip + ')">' +
         '<path fill="none" stroke="' + cMatRim + '" stroke-opacity="' + f2(clamp((isDeepM ? 0.54 : 0.46) * depthGK, 0, 0.92)) + '" stroke-width="' + f2(minDim * (isDeepM ? 0.126 : 0.076)) + '" filter="url(#' + fMatWide + ')" transform="translate(0,' + f2(-minDim * 0.012) + ')" d="' + gPath + '"/>' +
         (isDeepM ? '<path fill="none" stroke="' + mix(cMatRim, '#1f1d26', 0.36) + '" stroke-opacity="' + f2(clamp(0.58 * depthGK, 0, 0.94)) + '" stroke-width="' + f2(minDim * 0.048) + '" filter="url(#' + fRimBlurId + ')" transform="translate(0,' + f2(-minDim * 0.010) + ')" d="' + gPath + '"/>' : '') +
@@ -10448,7 +11011,7 @@ if (isGlassOn) {
       ? boxOutlinePath(W, H, R, insArch, isChamfer, SH)
       : boxOutlinePath(gw, gh, Math.max(12, R - insPlate), insArch, isChamfer, null);
     gLayers =
-      '<path fill="url(#' + gBodyId + ')" d="' + gPath + '"/>' +
+      '<path fill="url(#' + gBodyId + ')"' + baseFillAlphaAttr + ' d="' + gPath + '"/>' +
       '<g clip-path="url(#' + gClip + ')">' +
         '<path fill="none" stroke="' + cArchDark + '" stroke-opacity="' + f2(clamp(0.55 * depthGK, 0, 0.92)) + '" stroke-width="' + f2(minDim * 0.085) + '" filter="url(#' + fRimBlurId + ')" transform="translate(0,' + f2(-minDim * 0.015) + ')" d="' + gPath + '"/>' +
         (isFullGlass ? '<path fill="none" stroke="url(#' + gArchHi + ')" stroke-width="' + f2(clamp(minDim * 0.042, 7, 19)) + '" stroke-linecap="round" filter="url(#' + fSoftGlId + ')" d="' + dArchIn + '"/>' : '<rect x="' + f2(gx + insArch) + '" y="' + f2(gy + insArch * 0.75) + '" width="' + f2(Math.max(20, gw - insArch * 2)) + '" height="' + f2(gh * 0.34) + '" rx="' + f2(Math.max(10, R - insArch)) + '" fill="none" stroke="url(#' + gArchHi + ')" stroke-width="' + f2(clamp(minDim * 0.04, 7, 18)) + '" filter="url(#' + fSoftGlId + ')"/>') +
@@ -10480,7 +11043,7 @@ if (isGlassOn) {
     const insB = clamp(minDim * 0.028, 5, 13);
     const dBounceIn = isFullGlass ? boxOutlinePath(W, H, R, insB, isChamfer, SH) : gPath;
     gLayers =
-      '<path fill="url(#' + gBodyId + ')" d="' + gPath + '"/>' +
+      '<path fill="url(#' + gBodyId + ')"' + baseFillAlphaAttr + ' d="' + gPath + '"/>' +
       '<g clip-path="url(#' + gClip + ')">' +
         '<path fill="none" stroke="' + cCandyRim + '" stroke-opacity="' + f2(clamp(0.56 * depthGK, 0, 0.92)) + '" stroke-width="' + f2(minDim * 0.075) + '" filter="url(#' + fRimBlurId + ')" d="' + gPath + '"/>' +
         '<rect x="' + f2(gx + gw * 0.10) + '" y="' + f2(gy + gh * 0.018) + '" width="' + f2(gw * 0.80) + '" height="' + f2(gh * 0.032) + '" rx="' + f2(gh * 0.016) + '" fill="#ffffff" opacity="' + f2(clamp(0.46 * glossGK, 0, 0.9)) + '" filter="url(#' + fSoftGlId + ')"/>' +
@@ -10525,7 +11088,7 @@ if (isGlassOn) {
     const botGlintD = 'M ' + f2(gx + gw * 0.855) + ' ' + f2(gy + gh * 0.946) +
       ' Q ' + f2(gx + gw * 0.912) + ' ' + f2(gy + gh * 0.932) + ' ' + f2(gx + gw * 0.942) + ' ' + f2(gy + gh * 0.872);
     gLayers =
-      '<path fill="url(#' + gBodyId + ')" d="' + gPath + '"/>' +
+      '<path fill="url(#' + gBodyId + ')"' + baseFillAlphaAttr + ' d="' + gPath + '"/>' +
       '<g clip-path="url(#' + gClip + ')">' +
         '<path fill="none" stroke="' + cEdgeRim + '" stroke-opacity="' + f2(clamp(0.58 * depthGK, 0, 0.95)) + '" stroke-width="' + f2(minDim * 0.072) + '" filter="url(#' + fRimBlurId + ')" d="' + gPath + '"/>' +
         (GT.waveOn !== false ? '<path fill="url(#' + gWaveId + ')" d="' + waveD + '"/>' : '') +
@@ -10621,7 +11184,8 @@ if (MA.on && MA.uri) {
     let fltArtAttr = '';
     if (MA.shadowOn && num(MA.shadowOp, 54) > 0 && fitM === 'contain' && !isFullOpaqueCover) {
       const fArtId = id('fart-shd');
-      const shColA = MA.glowSyncLed ? rawLed : '#070510';
+      const isV56GlSock = Boolean(isGlassOn && ['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model) && GT.socketShadowTint !== 'dark');
+      const shColA = MA.glowSyncLed ? rawLed : (isV56GlSock ? mix(GT.hex2 || GT.hex || '#475569', '#090d18', 0.54) : '#070510');
       const shRgb = hexToRgb(shColA);
       const shAlpha = f2(clamp(num(MA.shadowOp, 54) / 100, 0, 1));
       const shBlrA = f2(clamp(num(MA.shadowBlur, 11) * 0.55, 0.5, 24));
@@ -10670,11 +11234,15 @@ if (MA.on && MA.uri) {
       artNode = '<g' + frostSubBlurAttr + '>' + artNode + '</g>';
     }
     if (zOrd === 'underGlass') {
-      machineArtUnderGlassXml = artNode;
-      if (isFullGlass && glassFullXml) {
-        glassFullXml = glassFullXml.replace('<g clip-path="url(#' + id('cglass') + ')">', machineArtUnderGlassXml + '<g clip-path="url(#' + id('cglass') + ')">');
-      } else if (isGlassOn && glassInsidePlateXml) {
-        glassInsidePlateXml = glassInsidePlateXml.replace('<g clip-path="url(#' + id('cplate') + ')">', machineArtUnderGlassXml + '<g clip-path="url(#' + id('cplate') + ')">');
+      if (isGlassOn && ['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model)) {
+        machineArtUnderXml = artNode;
+      } else {
+        machineArtUnderGlassXml = artNode;
+        if (isFullGlass && glassFullXml) {
+          glassFullXml = glassFullXml.replace('<g clip-path="url(#' + id('cglass') + ')">', machineArtUnderGlassXml + '<g clip-path="url(#' + id('cglass') + ')">');
+        } else if (isGlassOn && glassInsidePlateXml) {
+          glassInsidePlateXml = glassInsidePlateXml.replace('<g clip-path="url(#' + id('cplate') + ')">', machineArtUnderGlassXml + '<g clip-path="url(#' + id('cplate') + ')">');
+        }
       }
     } else if (zOrd === 'overText') {
       machineArtOverXml = artNode;
@@ -11008,13 +11576,37 @@ let v51SweepUnderXml = '', v51SweepOverXml = '', v51StatusLineXml = '', v51Progr
     const grx = gh * 0.5, gcy = gy + grx;
     const dotR = gh * 0.543;
 
-    // Derive groove 3D shading from active tile base
-    let tMidHex = isGlassOn ? (GT.hex || '#d2aef6') : basePlateCol;
-    const rgbTm = hexToRgb(tMidHex);
-    const isDkTile = (0.299 * rgbTm.r + 0.587 * rgbTm.g + 0.114 * rgbTm.b) / 255 < 0.38;
-    const gShadHex = (isGlassOn && GT.gShadow) ? GT.gShadow : mix(tMidHex, '#06080e', isDkTile ? 0.58 : 0.32);
-    const gMidHex  = (isGlassOn && GT.gMid)    ? GT.gMid    : mix(tMidHex, '#0f172a', isDkTile ? 0.22 : 0.08);
-    const gLgtHex  = (isGlassOn && GT.gLight)  ? GT.gLight  : mix(tMidHex, '#ffffff', isDkTile ? 0.14 : 0.44);
+    // Derive groove 3D shading dynamically from active tile base (including HSL / Sync LED / Lum adjustments)
+    let gShadHex, gMidHex, gLgtHex, isDkTile;
+    if (isGlassOn) {
+      let effGMid = GT.hex || '#d2aef6';
+      let effGBot = GT.hex2 || null;
+      const isDynG = Boolean(GT.colorMode === 'syncLed' || GT.colorMode === 'hsl' || opts.hexOv);
+      if (GT.colorMode === 'syncLed' || opts.hexOv) {
+        effGMid = mix(rawLed, '#ffffff', clamp(num(GT.pastelMixPct, 55) / 100, 0, 0.88));
+        effGBot = null;
+      } else if (GT.colorMode === 'hsl') {
+        effGMid = hslToHex(num(GT.h, 268), num(GT.s, 82), num(GT.l, 82));
+        effGBot = null;
+      }
+      const mLumP = clamp(num(GT.matteLumAdj, 0), -65, 45);
+      if (Math.abs(mLumP) > 0.4) {
+        effGMid = mLumP > 0 ? mix(effGMid, '#ffffff', clamp(mLumP / 52, 0, 0.85)) : mix(effGMid, '#14161d', clamp(-mLumP / 74, 0, 0.88));
+        effGBot = null;
+      }
+      const gPal = deriveGlass3dPalette(GT.model || 'sparkleWave', effGMid, effGBot);
+      isDkTile = gPal.isDk;
+      const keepSavedGrv = Boolean(!isDynG && Math.abs(mLumP) <= 0.4);
+      gShadHex = (keepSavedGrv && GT.gShadow) ? GT.gShadow : gPal.gShadow;
+      gMidHex  = (keepSavedGrv && GT.gMid)    ? GT.gMid    : gPal.gMid;
+      gLgtHex  = (keepSavedGrv && GT.gLight)  ? GT.gLight  : gPal.gLight;
+    } else {
+      const rgbTm = hexToRgb(basePlateCol);
+      isDkTile = (0.299 * rgbTm.r + 0.587 * rgbTm.g + 0.114 * rgbTm.b) / 255 < 0.38;
+      gShadHex = mix(basePlateCol, '#06080e', isDkTile ? 0.58 : 0.32);
+      gMidHex  = mix(basePlateCol, '#0f172a', isDkTile ? 0.22 : 0.08);
+      gLgtHex  = mix(basePlateCol, '#ffffff', isDkTile ? 0.14 : 0.44);
+    }
 
     const padB = 1.5;
     const tubeX = gx + padB, tubeY = gy + padB;
@@ -11370,6 +11962,8 @@ defs.join('') +
 svgBackdropXml +
 ((((opts.readyPngOv || design.readyPng || {}).on && (opts.readyPngOv || design.readyPng || {}).uri) || ((opts.pictoOv || design.pictogram || {}).on && (opts.pictoOv || design.pictogram || {}).soloCleanBg)) ? '' : (
 dropShadowXml +
+glassAuraXml +
+'<g class="sw-press-body">' +
 outerHaloXml +
 ((!isFullGlass || GT.showLedOnGlass) ? haloXml : '') +
 (isFullGlass
@@ -11452,7 +12046,7 @@ outerHaloXml +
     }
     const rpGizmo = (trackBounds && typeof buildStageGizmoXml === 'function') ? buildStageGizmoXml(stageHits) : '';
     const rpOverlayTypo = RP.showTypoOverlay ? (typoUnderFrostXml + typoOverFrostXml) : '';
-    return '<g id="' + id('gotowiec-psd') + '">' +
+    return '<g id="' + id('gotowiec-psd') + '" class="sw-press-body">' +
       (rpShadAct
         ? '<defs><filter id="' + id('frp-shd') + '" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="' + f2(num(RP.shadowY, 6)) + '" stdDeviation="' + f2(clamp(num(RP.shadowBlur, 12) * 0.5, 0.5, 22)) + '" flood-color="#05070c" flood-opacity="' + f2(clamp(num(RP.shadowOp, 0) / 100, 0, 0.95)) + '"/></filter></defs>'
         : '') +
@@ -11504,10 +12098,17 @@ outerHaloXml +
     }
     if (pBody) {
       let pShadDef = '', pFltAttr = '';
-      if (PC.shadowOn === true && num(PC.shadowOp, 0) > 0) {
+      const autoSockPic = Boolean(!isSoloPic && isGlassOn && ['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model) && GT.socketShadowOn !== false && num(GT.socketShadowOp, 52) > 0);
+      if ((PC.shadowOn === true && num(PC.shadowOp, 0) > 0) || autoSockPic) {
         const fPid = id('fpic-shd');
-        const shC = PC.glowSyncLed ? rawLed : '#070810';
-        pShadDef = '<defs><filter id="' + fPid + '" x="-35%" y="-35%" width="170%" height="175%"><feDropShadow dx="0" dy="' + f2(num(PC.shadowY, 4)) + '" stdDeviation="' + f2(clamp(num(PC.shadowBlur, 8) * 0.5, 0.4, 20)) + '" flood-color="' + shC + '" flood-opacity="' + f2(clamp(num(PC.shadowOp, 0) / 100, 0, 0.95)) + '"/></filter></defs>';
+        const useManualP = Boolean(PC.shadowOn === true && num(PC.shadowOp, 0) > 0);
+        const shC = useManualP
+          ? (PC.glowSyncLed ? rawLed : '#070810')
+          : (GT.socketShadowTint === 'dark' ? '#090d16' : mix(GT.hex2 || GT.hex || '#64748b', '#0a0f1c', 0.56));
+        const shDyP = useManualP ? num(PC.shadowY, 4) : num(GT.socketShadowY, 8);
+        const shStdP = useManualP ? clamp(num(PC.shadowBlur, 8) * 0.5, 0.4, 20) : clamp(num(GT.socketShadowBlur, 12) * 0.55, 0.5, 24);
+        const shOpP = useManualP ? clamp(num(PC.shadowOp, 0) / 100, 0, 0.95) : clamp(num(GT.socketShadowOp, 52) / 100, 0, 0.95);
+        pShadDef = '<defs><filter id="' + fPid + '" x="-40%" y="-40%" width="180%" height="185%"><feDropShadow dx="0" dy="' + f2(shDyP) + '" stdDeviation="' + f2(shStdP) + '" flood-color="' + shC + '" flood-opacity="' + f2(shOpP) + '"/></filter></defs>';
         pFltAttr = ' filter="url(#' + fPid + ')"';
       }
       if (trackBounds) {
@@ -11554,6 +12155,7 @@ outerHaloXml +
     typoUnderFrostXml +
     frostedOverlayXml +
     pictoOverFrostXml +
+    glassTopLensOverXml +
     typoOverFrostXml +
     machineArtOverXml +
     v51StatusLineXml +
@@ -11564,6 +12166,7 @@ outerHaloXml +
     ledLayersOverFrameXml +
     v51ProgressBarXml +
     v51WtokuBadgeXml +
+    '</g>' +
     (() => {
       if (!trackBounds) return '';
       lastStageBounds = stageHits;
@@ -12422,6 +13025,7 @@ const GLOBAL_SEARCH_HINTS = [
   { tab: 4, sec: 't4_s1', lbl: '📐 Wymiary W×H×R i Narożniki', kw: 'ksztalt szerokosc wysokosc promien zaokraglenie kwadrat kapsula faza 45' },
   { tab: 4, sec: 't4_s4', lbl: '⚡ Kontur 360° i Szczelina', kw: 'kontur 360 szczelina obwodowy neon' },
   { tab: 4, sec: 't4_s5', lbl: '🌑 Tło Sceny i Cień pod Ikoną', kw: 'tlo cien drop shadow pod ikona grafit' },
+  { tab: 1, sec: 't1_sliq', lbl: '💎 Wzorce V56: Przezroczyste Szkło 3D, Kapsułka Softgel & Żyjący Klik', kw: 'v56 przezroczyste szklo liquid glass kapsulka softgel omega zebatka dzwonek claim neon klik cien kaustyczny' },
   { tab: 1, sec: 't1_sv51', lbl: '🌈 Wzorce V51: Smuga 45°, Pasek Postępu i LED', kw: 'v51 kino kolobrzeg smuga pasek postepu stanu w toku aktywne' },
   { tab: 2, sec: 't2_s5', lbl: '🌈 Smuga Aktywności (Kąt 360°, 90° Pion, Odbicie, Ciągle)', kw: 'smuga 45 90 pionowo gora dol kierunek odbicie ping pong sufit podloga ciagle predkosc czestotliwosc przerwa tecza candy pryzmat cien parkuj zatrzymaj' },
   { tab: 2, sec: 't2_s6', lbl: '💡 Poziomy Pasek Stanu LED (WŁ/WYŁ i Wysokość Y)', kw: 'poziomy pasek stanu led wysokosc y przelatujace diody kometa gradient mikro rurka' },
@@ -12677,11 +13281,14 @@ layerPad = Math.max(layerPad, Math.round(num(ly.blur, 12) * 1.25 + num(ly.thickn
 });
 }
 const F = design.frame || {};
+const GTb = design.glassTile || {};
+const isCausticB = (F.dropShadowColorMode === 'causticGlass') || (GTb.on && GTb.model === 'softgelCapsule');
 const dsOn = F.dropShadowOn !== false && num(F.dropShadowPwr, 55) > 0;
-const dsReachPad = dsOn ? Math.round(Math.max(0, clamp(num(F.dropShadowSpread, 1), -8, 28)) + clamp(num(F.dropShadowBlur, 14), 0, 48) * 1.35 + Math.max(Math.abs(num(F.dropShadowX, 0)), Math.abs(num(F.dropShadowY, 7))) + 8) : 0;
+const dsReachPad = dsOn ? Math.round(Math.max(0, clamp(num(F.dropShadowSpread, 1), -8, 28)) + clamp(num(F.dropShadowBlur, 14), 0, 48) * (isCausticB ? 1.85 : 1.35) + Math.max(Math.abs(num(F.dropShadowX, 0)), Math.abs(num(F.dropShadowY, 7))) + 10) : 0;
+const glassAuraPad = (GTb.on && GTb.frameMode !== 'insideCnc' && GTb.auraOn && num(GTb.auraPwr, 0) > 0) ? Math.round(clamp(num(GTb.auraSpread, 12), 1, 38) * 0.85 + clamp(num(GTb.auraBlur, 22), 3, 56) * 1.45 + 10) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (L.haloOn !== false && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const padH = Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad);
+const padH = Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad);
 return { W, H, padH, baseW: W + padH * 2, baseH: H + padH * 2 };
 }
 function getDominantDesignColor(design, hexOv) {
@@ -12746,6 +13353,19 @@ if (effMode === 'graphite') {
   cCenter = '#182234';
   cEdge = '#0e141f';
   label = '🏁 Szachownica PNG';
+} else if (effMode === 'honey') {
+  cCenter = '#fde068';
+  cEdge = '#e88e38';
+  isLight = true;
+  label = '🍯 Tapeta: Miód';
+} else if (effMode === 'cosmic') {
+  cCenter = '#26205c';
+  cEdge = '#0c1224';
+  label = '🌌 Tapeta: Kosmos';
+} else if (effMode === 'aurora') {
+  cCenter = '#113c4a';
+  cEdge = '#081824';
+  label = '🌿 Tapeta: Szmaragd';
 } else if (effMode === 'mesh') {
   cCenter = '#0d1729';
   cEdge = '#09101d';
@@ -12764,16 +13384,46 @@ if (effMode === 'graphite') {
   cEdge = '#05070a';
   label = 'Tło: Czarne';
 }
-if (effMode === 'mesh' || effMode === 'checker') {
+if (effMode === 'mesh' || effMode === 'checker' || effMode === 'honey' || effMode === 'cosmic' || effMode === 'aurora') {
   cssBg = '';
 } else {
   cssBg = 'radial-gradient(122% 96% at 50% 45%, ' + cCenter + ' 0%, ' + cEdge + ' 88%)';
 }
 let shadowHex = '#000000';
 const scm = F.dropShadowColorMode || 'black';
-if (scm === 'autoDark') shadowHex = mix('#000000', domLed, 0.24);
-else if (scm === 'ledTint') shadowHex = mix('#030508', domLed, 0.52);
-else if (scm === 'custom') shadowHex = F.dropShadowHex || '#000000';
+const GT_sh = (design && design.glassTile) || {};
+const isFullGlassSh = Boolean(GT_sh.on && GT_sh.frameMode !== 'insideCnc');
+if (scm === 'autoDark') {
+  shadowHex = mix('#000000', domLed, 0.24);
+} else if (scm === 'ledTint') {
+  shadowHex = mix('#030508', domLed, 0.52);
+} else if (scm === 'autoGlass' || (scm === 'custom' && isFullGlassSh && GT_sh.autoSyncShadow !== false && (GT_sh.colorMode === 'hsl' || GT_sh.colorMode === 'syncLed' || Boolean(hexOv) || Math.abs(num(GT_sh.matteLumAdj, 0)) > 0.4))) {
+  if (isFullGlassSh) {
+    let gMidC = GT_sh.hex || '#d2aef6';
+    let gBotC = GT_sh.hex2 || '';
+    if (GT_sh.colorMode === 'syncLed' || hexOv) {
+      gMidC = mix(domLed, '#ffffff', clamp(num(GT_sh.pastelMixPct, 55) / 100, 0, 0.88));
+      gBotC = '';
+    } else if (GT_sh.colorMode === 'hsl') {
+      gMidC = hslToHex(num(GT_sh.h, 268), num(GT_sh.s, 82), num(GT_sh.l, 82));
+      gBotC = '';
+    }
+    const mLumSh = clamp(num(GT_sh.matteLumAdj, 0), -65, 45);
+    if (Math.abs(mLumSh) > 0.4) {
+      gMidC = mLumSh > 0 ? mix(gMidC, '#ffffff', clamp(mLumSh / 52, 0, 0.85)) : mix(gMidC, '#14161d', clamp(-mLumSh / 74, 0, 0.88));
+      gBotC = '';
+    }
+    if (GT_sh.v51BaseId && GT_sh.colorMode === 'custom' && !hexOv && Math.abs(mLumSh) <= 0.4 && F.dropShadowHex) {
+      shadowHex = F.dropShadowHex;
+    } else {
+      shadowHex = deriveGlass3dPalette(GT_sh.model || 'sparkleWave', gMidC, gBotC || null).drop;
+    }
+  } else {
+    shadowHex = F.dropShadowHex || mix('#000000', domLed, 0.24);
+  }
+} else if (scm === 'custom') {
+  shadowHex = F.dropShadowHex || '#000000';
+}
 return { effMode, cCenter, cEdge, isLight, label, cssBg, shadowHex, domLed };
 }
 const BG_SHADOW_PRESETS_6 = [
@@ -12836,13 +13486,22 @@ function applyStageBackdropToDom() {
 const stg = document.getElementById('top-stage');
 if (!stg) return;
 const info = resolveBackdropAndShadow(st);
-stg.classList.remove('bg-stage-dark', 'bg-stage-graphite', 'bg-stage-mesh', 'bg-stage-checker', 'bg-stage-photo');
+stg.classList.remove('bg-stage-dark', 'bg-stage-graphite', 'bg-stage-mesh', 'bg-stage-checker', 'bg-stage-photo', 'bg-stage-honey', 'bg-stage-cosmic', 'bg-stage-aurora');
 if (info.effMode === 'mesh') {
   stg.style.background = '';
   stg.classList.add('bg-stage-mesh');
 } else if (info.effMode === 'checker') {
   stg.style.background = '';
   stg.classList.add('bg-stage-checker');
+} else if (info.effMode === 'honey') {
+  stg.style.background = '';
+  stg.classList.add('bg-stage-honey');
+} else if (info.effMode === 'cosmic') {
+  stg.style.background = '';
+  stg.classList.add('bg-stage-cosmic');
+} else if (info.effMode === 'aurora') {
+  stg.style.background = '';
+  stg.classList.add('bg-stage-aurora');
 } else {
   stg.style.background = info.cssBg;
 }
@@ -12870,7 +13529,62 @@ const vx = (CX + ui.panX) - vw * 0.5;
 const vy = (CY + ui.panY) - vh * 0.5;
 return { vbStr: f2(vx) + ' ' + f2(vy) + ' ' + f2(vw) + ' ' + f2(vh), vw, vh };
 }
+function syncStagePressVars() {
+  const box = document.getElementById('stage-svg-box');
+  const pBtn = document.getElementById('pill-press');
+  const GT = st.glassTile || {};
+  if (box) {
+    const pOn = Boolean(ui.pressTestMode);
+    box.classList.toggle('press-test-on', pOn);
+    box.style.setProperty('--sw-press-y', f2(GT.pressFxOn === false ? 0 : clamp(num(GT.pressDepthPx, 5), 0, 16)) + 'px');
+    box.style.setProperty('--sw-press-sc', f2(GT.pressFxOn === false ? 1 : clamp(num(GT.pressScalePct, 96.5) / 100, 0.86, 1)));
+    box.style.setProperty('--sw-press-br', f2(GT.pressFxOn === false ? 1 : (1 + clamp(num(GT.pressGlowBoost, 14), 0, 45) / 100)));
+  }
+  if (pBtn) {
+    pBtn.classList.toggle('press-pill-on', Boolean(ui.pressTestMode));
+    pBtn.textContent = ui.pressTestMode ? '👆 Klik 3D: WŁ' : '👆 Klik 3D';
+  }
+}
+function triggerPressDemoPulse() {
+  const box = document.getElementById('stage-svg-box');
+  if (!box) return;
+  if (st.glassTile) st.glassTile.pressFxOn = true;
+  syncStagePressVars();
+  box.classList.add('is-press-demo');
+  clearTimeout(box._pressDemoT);
+  box._pressDemoT = setTimeout(() => box.classList.remove('is-press-demo'), 340);
+}
+function makeWallpaperTestBar() {
+  const row = el('div', 'flex flex-wrap items-center gap-1 pt-0.5');
+  row.appendChild(el('span', 'text-[10.5px] font-extrabold text-sky-200 mr-1', '🖼 Testuj przezroczystość na tapecie:'));
+  [
+    { id: 'dark',    lbl: '⬛ Czerń' },
+    { id: 'honey',   lbl: '🍯 Miód-Pomarańcz' },
+    { id: 'cosmic',  lbl: '🌌 Kosmos UI' },
+    { id: 'aurora',  lbl: '🌿 Szmaragd' },
+    { id: 'checker', lbl: '🏁 Szachownica' },
+    { id: 'photo',   lbl: '⬜ Jasne Tło' }
+  ].forEach(wp => {
+    const b = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold border cursor-pointer transition-all', esc(wp.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      ui.bg = wp.id;
+      if (st.stageBg) { st.stageBg.mode = 'stage'; st.stageBg.presetId = 'custom'; }
+      syncUI(); renderStage();
+    });
+    onSync(() => {
+      const cur = (!st.stageBg || st.stageBg.mode === 'stage') ? ui.bg : st.stageBg.mode;
+      const act = cur === wp.id;
+      b.style.borderColor = act ? '#38bdf8' : '#1e293b';
+      b.style.background = act ? 'rgba(56,189,248,0.24)' : '#0d1420';
+      b.style.color = act ? '#f0f9ff' : '#cbd5e1';
+    });
+    row.appendChild(b);
+  });
+  return row;
+}
 function syncZoomHud() {
+syncStagePressVars();
 const bdInfo = applyStageBackdropToDom();
 const isZoomed = ui.cam !== '2col' && (ui.zoom > 1.02 || Math.hypot(ui.panX, ui.panY) > 1);
 const camLbl = ui.cam === '2col' ? '👁 2 Kol.' : (ui.zoom > 1.02 ? ('🔍 ' + ui.zoom.toFixed(1) + 'x') : '👁 1:1');
@@ -13018,7 +13732,8 @@ targets.forEach(k => { st.sides[k][prop] = val; });
 }
 const TAB_SECTIONS_META = {
 1: [
-{ id: 't1_sv51', short: '🌈 00. Wzorce V51' },
+{ id: 't1_sliq', short: '💎 00A. Szkło V56' },
+{ id: 't1_sv51', short: '🌈 00B. Wzorce V51' },
 { id: 't1_sg', short: '🫧 0A. Szkliste V41' },
 { id: 't1_s0', short: '📸 0B. Foto 1:1' },
 { id: 't1_s1', short: '🏭 1. Fabryczne' },
@@ -13063,6 +13778,7 @@ resetSyncHooks();
 host.appendChild(makeQuickNavBar(TAB_SECTIONS_META[ui.tab] || []));
 setTimeout(updateScrollRail, 50);
 if (ui.tab === 1) {
+host.appendChild(createV56LiquidTemplatesSection());
 host.appendChild(createV51TemplatesSection00());
 host.appendChild(createGlassTemplatesSectionV40());
 host.appendChild(createPhotoTemplatesSection0());
@@ -14485,6 +15201,7 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
       ensureGlass();
       GT.model = gm.id;
       if (gm.id === 'sparkleWave') { GT.sparkleOn = true; GT.waveOn = true; }
+      applyRecolorToGlassState(st, GT.hex || '#d2aef6', null, GT.colorMode === 'syncLed' ? 'syncLed' : 'custom');
       syncUI(); schedulePreview();
     });
     onSync(() => {
@@ -14534,6 +15251,33 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
   colHead.appendChild(bSyncLedGlass);
   colCard.appendChild(colHead);
 
+  colCard.appendChild(makeCandyQuickRecolorBar('🎨 Szybka Zmiana Barwy Kafelka Candy 3D (12 Kolorów — Zachowuje Połysk i Cień):'));
+
+  const recolorGuardsRow = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
+  recolorGuardsRow.append(
+    makeCheckTile(
+      '🔒 Zachowaj aktywny wzór połysku przy klikaniu próbek kolorów',
+      () => GT.lockModelOnSwatch !== false,
+      val => { GT.lockModelOnSwatch = Boolean(val); },
+      () => GT.lockModelOnSwatch !== false ? 'POŁYSK ZABLOK.' : 'WG PRÓBKI'
+    ),
+    makeCheckTile(
+      '🌑 Automatycznie dopasuj kolor cienia pod kafelkiem',
+      () => GT.autoSyncShadow !== false && st.frame.dropShadowColorMode !== 'black',
+      val => {
+        GT.autoSyncShadow = Boolean(val);
+        if (val) {
+          st.frame.dropShadowColorMode = 'autoGlass';
+          applyRecolorToGlassState(st, GT.hex || '#d2aef6', GT.hex2 || null, GT.colorMode || 'custom');
+        } else {
+          st.frame.dropShadowColorMode = 'black';
+        }
+      },
+      () => (GT.autoSyncShadow !== false && st.frame.dropShadowColorMode !== 'black') ? 'AUTO CIEŃ' : 'CZARNY CIEŃ'
+    )
+  );
+  colCard.appendChild(recolorGuardsRow);
+
   colCard.appendChild(el('div', 'text-[11px] font-bold text-emerald-300', '🧱 Dwie Bazy Matowe i Odcienie Soft-Matte (Jasny Perłowy #1, Głęboki Popiel #2 i Pastele Mat):'));
   const matSwGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-1.5');
   MATTE_SWATCHES_8.forEach(ms => {
@@ -14544,13 +15288,9 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     b.append(d, el('span', 'text-[10.5px] font-bold text-slate-100 truncate', esc(ms.name)));
     b.addEventListener('click', () => {
       ensureGlass();
-      GT.colorMode = 'custom';
-      GT.hex = ms.hex;
-      GT.hex2 = ms.hex2;
       GT.model = ms.model;
       GT.matteLumAdj = 0;
-      const hsl = hexToHsl(ms.hex);
-      GT.h = hsl.h; GT.s = hsl.s; GT.l = hsl.l;
+      applyRecolorToGlassState(st, ms.hex, ms.hex2, 'custom');
       syncUI(); schedulePreview();
     });
     onSync(() => {
@@ -14665,16 +15405,13 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     b.append(d, el('span', 'text-[10.5px] font-bold text-slate-100 truncate', esc(sw.name)));
     b.addEventListener('click', () => {
       ensureGlass();
-      GT.colorMode = 'custom';
-      GT.hex = sw.hex;
-      GT.hex2 = sw.hex2;
-      GT.model = sw.model;
-      const hsl = hexToHsl(sw.hex);
-      GT.h = hsl.h; GT.s = hsl.s; GT.l = hsl.l;
+      if (GT.lockModelOnSwatch === false) GT.model = sw.model;
+      GT.matteLumAdj = 0;
+      applyRecolorToGlassState(st, sw.hex, GT.lockModelOnSwatch === false ? sw.hex2 : null, 'custom');
       syncUI(); schedulePreview();
     });
     onSync(() => {
-      const act = GT.on && GT.colorMode !== 'syncLed' && (GT.hex || '').toLowerCase() === sw.hex.toLowerCase() && GT.model === sw.model;
+      const act = GT.on && GT.colorMode !== 'syncLed' && (GT.hex || '').toLowerCase() === sw.hex.toLowerCase();
       b.style.borderColor = act ? '#34d399' : '#1b2636';
       b.style.background = act ? '#132723' : '#0d131c';
     });
@@ -14685,12 +15422,13 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
   const pickRow = el('div', 'flex flex-wrap items-center gap-2');
   pickRow.append(
     makeColorChip('🎨 Kolor Główny Szkła', () => GT.hex || '#d2aef6', hx => {
-      ensureGlass(); GT.colorMode = 'custom'; GT.hex = hx;
-      const hsl = hexToHsl(hx); GT.h = hsl.h; GT.s = hsl.s; GT.l = hsl.l;
-      GT.hex2 = hslToHex((hsl.h + 10) % 360, clamp(hsl.s + 5, 10, 98), clamp(hsl.l - 8, 15, 88));
+      ensureGlass();
+      GT.matteLumAdj = 0;
+      applyRecolorToGlassState(st, hx, null, 'custom');
     }, () => GT.colorMode === 'custom'),
     makeColorChip('🎨 Dolny Odcień / Głębia', () => GT.hex2 || '#b98ef2', hx => {
-      ensureGlass(); GT.colorMode = 'custom'; GT.hex2 = hx;
+      ensureGlass();
+      applyRecolorToGlassState(st, GT.hex || '#d2aef6', hx, 'custom');
     }, () => GT.colorMode === 'custom'),
     (() => {
       const bRndG = el('button', 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-b from-[#f3e3c6] to-[#c7ad83] text-[#07090c] cursor-pointer', '🎲 Losuj Pastel Kafelka');
@@ -14698,9 +15436,8 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
       bRndG.addEventListener('click', () => {
         ensureGlass();
         const sl = generatePastelPaletteSlots('softPastel', 6)[0];
-        GT.colorMode = 'custom';
-        GT.hex = sl.c1; GT.hex2 = sl.c2;
-        const hsl = hexToHsl(sl.c1); GT.h = hsl.h; GT.s = hsl.s; GT.l = hsl.l;
+        GT.matteLumAdj = 0;
+        applyRecolorToGlassState(st, sl.c1, null, 'custom');
         syncUI(); schedulePreview();
       });
       return bRndG;
@@ -14711,9 +15448,8 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
   const hslSliders = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
   const updateGlassFromHsl = () => {
     ensureGlass();
-    GT.colorMode = 'hsl';
-    GT.hex = hslToHex(GT.h, GT.s, GT.l);
-    GT.hex2 = hslToHex((GT.h + 10) % 360, clamp(GT.s + 5, 10, 98), clamp(GT.l - 7, 15, 88));
+    const midC = hslToHex(GT.h, GT.s, GT.l);
+    applyRecolorToGlassState(st, midC, null, 'hsl');
   };
   hslSliders.append(
     makeSlider({ label: 'Płynna Barwa Kafelka (Hue)', min: 0, max: 360, step: 1, hi: true, get: () => num(GT.h, 268), set: v => { GT.h = v; updateGlassFromHsl(); }, unit: '°' }),
@@ -14736,6 +15472,159 @@ host.appendChild(makeAccordion('t3_s0', '0A. Matowe Poduszki & Szkliste Kafelki 
     makeCheckTile('〰 Ukośna Fala Szyby (Wzór #1)', () => GT.waveOn !== false, v => { ensureGlass(); GT.waveOn = Boolean(v); })
   );
   colCard.appendChild(detChecks);
+
+  // V56: PANEL PRZEZROCZYSTEGO SZKŁA LIQUID GLASS, KAPSUŁKI SOFTGEL, GNIAZDA PNG, POŚWIATY I ŻYJĄCEGO KLIKU 3D
+  const liqCard = el('div', 'subcard p-2.5 space-y-2.5 border border-sky-400/55 bg-[#091322]');
+  const liqHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+  liqHead.appendChild(el('span', 'text-xs font-extrabold text-sky-200', '💎 Przezroczyste Grube Szkło V56 (Liquid Glass / Softgel), Gniazdo PNG, Poświata i Żyjący Klik:'));
+  const liqQuickBtns = el('div', 'flex flex-wrap items-center gap-1');
+  [
+    { lbl: '🧊 Kryształ 22%', fn: () => { ensureGlass(); GT.model = 'liquidCrystal'; GT.alphaPct = 22; GT.tintPct = 25; GT.rimThickPct = 106; GT.lensOverPct = 44; st.frame.dropShadowColorMode = 'autoGlass'; } },
+    { lbl: '🍯 Miodowe Szkło', fn: () => { ensureGlass(); GT.model = 'liquidCrystal'; GT.hex = '#ebd09a'; GT.hex2 = '#c9a368'; GT.alphaPct = 52; GT.tintPct = 74; GT.causticCornerPct = 105; } },
+    { lbl: '💊 Kapsułka Softgel', fn: () => { ensureGlass(); GT.model = 'softgelCapsule'; GT.hex = '#facc15'; GT.hex2 = '#ca8a04'; GT.alphaPct = 78; GT.tintPct = 100; st.frame.dropShadowOn = true; st.frame.dropShadowColorMode = 'causticGlass'; if (num(st.frame.dropShadowPwr, 0) < 90) st.frame.dropShadowPwr = 115; } },
+    { lbl: '⚡ Neon Glass UI', fn: () => { ensureGlass(); GT.model = 'neonGlassUi'; GT.hex = '#8b5cf6'; GT.hex2 = '#4f46e5'; GT.alphaPct = 42; GT.tintPct = 85; GT.auraOn = true; GT.neonRimsOn = true; } }
+  ].forEach(qb => {
+    const b = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-extrabold bg-sky-500/20 border border-sky-400/45 text-sky-100 cursor-pointer', esc(qb.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => { qb.fn(); syncUI(); schedulePreview(); });
+    liqQuickBtns.appendChild(b);
+  });
+  liqHead.appendChild(liqQuickBtns);
+  liqCard.appendChild(liqHead);
+
+  liqCard.appendChild(makeWallpaperTestBar());
+
+  const liqSliders = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+  liqSliders.append(
+    makeSlider({ label: 'Przezroczystość Szkła (5% Kryształ ↔ 100% Pełne)', min: 5, max: 100, step: 1, hi: true, get: () => num(GT.alphaPct, 100), set: v => { ensureGlass(); GT.alphaPct = v; }, format: v => v >= 99 ? '100% (Kryjący)' : (v + '% (Prześwituje ' + (100 - v) + '%)') }),
+    makeSlider({ label: 'Delikatny Zafarb Kolorem (0% Czysty Lód ↔ 100% Barwa)', min: 0, max: 100, step: 2, hi: true, get: () => num(GT.tintPct, 100), set: v => { ensureGlass(); if (!['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model)) GT.model = 'liquidCrystal'; GT.tintPct = v; }, unit: '%' }),
+    makeSlider({ label: 'Grubość Szklanej Ścianki / Rantu 3D', min: 35, max: 190, step: 5, get: () => num(GT.rimThickPct, 100), set: v => { ensureGlass(); GT.rimThickPct = v; }, unit: '%' }),
+    makeSlider({ label: 'Przenikanie Wierzchniej Soczewki nad PNG', min: 0, max: 140, step: 4, get: () => num(GT.lensOverPct, 45), set: v => { ensureGlass(); GT.lensOverPct = v; }, unit: '%' }),
+    makeSlider({ label: 'Ciepły Odblask Refrakcji w Prawym Dolnym Rogu', min: 0, max: 170, step: 5, get: () => num(GT.causticCornerPct, 85), set: v => { ensureGlass(); GT.causticCornerPct = v; }, unit: '%' })
+  );
+  liqCard.appendChild(liqSliders);
+
+  // Gniazdo pod wyrenderowane elementy PNG użytkownika + 2 bryły testowe 3D
+  const sockBox = el('div', 'subcard p-2 space-y-2 border border-emerald-400/45 bg-[#0b1720]');
+  const sockTop = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+  sockTop.appendChild(el('span', 'text-[11px] font-extrabold text-emerald-300', '🧩 Gniazdo Wewnątrz Szkła pod Twoje Rendery PNG + Cień Osadzenia:'));
+  const sockBtns = el('div', 'flex flex-wrap items-center gap-1');
+  const bPutPng = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-gradient-to-r from-[#34d399] to-[#a7f3d0] text-[#04130e] cursor-pointer', '📂 Wgraj Render PNG pod Szkło');
+  bPutPng.type = 'button';
+  bPutPng.addEventListener('click', () => {
+    ensureGlass();
+    if (!['liquidCrystal', 'softgelCapsule', 'neonGlassUi'].includes(GT.model)) { GT.model = 'liquidCrystal'; GT.alphaPct = 24; GT.tintPct = 32; }
+    if (!st.machineArt) st.machineArt = createDefaultState().machineArt;
+    st.machineArt.zOrder = 'underGlass';
+    st.machineArt.shadowOn = true;
+    document.getElementById('art-file-in').click();
+  });
+  const bTestGear = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[#132235] border border-white/15 text-slate-100 cursor-pointer', '⚙️ Zębatka 3D');
+  bTestGear.type = 'button';
+  bTestGear.addEventListener('click', () => {
+    ensureGlass();
+    Object.assign(st.pictogram, { on: true, soloCleanBg: false, mode: 'preset', presetId: 'ceramicGear3d', layout: 'free', scalePct: 62, ox: 0, oy: 0 });
+    syncUI(); schedulePreview();
+  });
+  const bTestBell = el('button', 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[#132235] border border-white/15 text-slate-100 cursor-pointer', '🔔 Dzwonek 3D');
+  bTestBell.type = 'button';
+  bTestBell.addEventListener('click', () => {
+    ensureGlass();
+    Object.assign(st.pictogram, { on: true, soloCleanBg: false, mode: 'preset', presetId: 'ceramicBell3d', layout: 'free', scalePct: 64, ox: 0, oy: 0 });
+    syncUI(); schedulePreview();
+  });
+  sockBtns.append(bPutPng, bTestGear, bTestBell);
+  sockTop.appendChild(sockBtns);
+  sockBox.appendChild(sockTop);
+
+  const sockSl = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+  sockSl.append(
+    makeSlider({ label: 'Moc Cienia pod Obiektem w Szkle', min: 0, max: 95, step: 2, hi: true, get: () => GT.socketShadowOn === false ? 0 : num(GT.socketShadowOp, 52), set: v => { ensureGlass(); GT.socketShadowOp = v; GT.socketShadowOn = v > 0; if (st.machineArt && st.machineArt.on) { st.machineArt.shadowOp = v; st.machineArt.shadowOn = v > 0; } }, unit: '%' }),
+    makeSlider({ label: 'Miękkość Cienia Gniazda (Blur)', min: 2, max: 32, step: 1, get: () => num(GT.socketShadowBlur, 12), set: v => { ensureGlass(); GT.socketShadowOn = true; GT.socketShadowBlur = v; if (st.machineArt && st.machineArt.on) st.machineArt.shadowBlur = v; }, unit: ' px' }),
+    makeSlider({ label: 'Głębokość Osadzenia Obiektu (Y)', min: 0, max: 26, step: 1, get: () => num(GT.socketShadowY, 8), set: v => { ensureGlass(); GT.socketShadowOn = true; GT.socketShadowY = v; if (st.machineArt && st.machineArt.on) st.machineArt.shadowY = v; }, unit: ' px' })
+  );
+  sockBox.appendChild(sockSl);
+  liqCard.appendChild(sockBox);
+
+  // Poświata wokół szklanej kostki + Świetliste rurki LED (Claim +$50) + Narożna gwiazdka
+  const auraBox = el('div', 'subcard p-2 space-y-2 border border-purple-400/45 bg-[#120e24]');
+  const auraChecks = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-1.5');
+  auraChecks.append(
+    makeCheckTile('🌟 Zewnętrzna Poświata Szkła (Aura)', () => Boolean(GT.auraOn), v => { ensureGlass(); GT.auraOn = Boolean(v); }, () => GT.auraOn ? (Math.round(num(GT.auraPwr, 90)) + '%') : 'WYŁ'),
+    makeCheckTile('⚡ Świetliste Rurki LED Góra/Dół', () => Boolean(GT.neonRimsOn || GT.model === 'neonGlassUi'), v => { ensureGlass(); GT.neonRimsOn = Boolean(v); if (!v && GT.model === 'neonGlassUi') GT.model = 'liquidCrystal'; }, () => (GT.neonRimsOn || GT.model === 'neonGlassUi') ? 'NEON WŁ' : 'WYŁ'),
+    makeCheckTile('✦ Okrągły Znaczek z Gwiazdką w Rogu', () => Boolean(GT.cornerBadgeOn), v => { ensureGlass(); GT.cornerBadgeOn = Boolean(v); }, () => GT.cornerBadgeOn ? 'GWIAZDKA WŁ' : 'WYŁ')
+  );
+  auraBox.appendChild(auraChecks);
+
+  const auraColRow = el('div', 'flex flex-wrap items-center gap-1.5');
+  [
+    { id: 'autoGlass', lbl: '🔗 Aura: Pod Kolor Szkła' },
+    { id: 'led',       lbl: '💡 Sync z Diodą LED' },
+    { id: 'custom',    lbl: '🎨 Własna Barwa Aury' }
+  ].forEach(am => {
+    const b = el('button', 'pill-btn !py-1 !px-2.5 !text-[10.5px]', esc(am.lbl));
+    b.type = 'button';
+    b.addEventListener('click', () => { ensureGlass(); GT.auraOn = true; GT.auraMode = am.id; syncUI(); schedulePreview(); });
+    onSync(() => b.classList.toggle('on', GT.auraOn && (GT.auraMode || 'autoGlass') === am.id));
+    auraColRow.appendChild(b);
+  });
+  auraColRow.append(
+    makeColorChip('Kolor Poświaty', () => GT.auraHex || '#a855f7', hx => { ensureGlass(); GT.auraOn = true; GT.auraMode = 'custom'; GT.auraHex = hx; }, () => GT.auraOn && GT.auraMode === 'custom'),
+    makeCheckTile('🌊 Puls Aury', () => Boolean(GT.auraPulse), v => { ensureGlass(); GT.auraOn = true; GT.auraPulse = Boolean(v); })
+  );
+  auraBox.appendChild(auraColRow);
+
+  const auraSl = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+  auraSl.append(
+    makeSlider({ label: 'Moc Poświaty Szkła', min: 0, max: 180, step: 5, hi: true, get: () => GT.auraOn ? num(GT.auraPwr, 90) : 0, set: v => { ensureGlass(); GT.auraPwr = v; GT.auraOn = v > 0; }, unit: '%' }),
+    makeSlider({ label: 'Rozmycie Poświaty', min: 4, max: 52, step: 1, get: () => num(GT.auraBlur, 22), set: v => { ensureGlass(); GT.auraOn = true; GT.auraBlur = v; }, unit: ' px' }),
+    makeSlider({ label: 'Moc Neonowych Rurek LED', min: 0, max: 180, step: 5, get: () => num(GT.neonRimPwr, 115), set: v => { ensureGlass(); GT.neonRimsOn = v > 0; GT.neonRimPwr = v; }, unit: '%' })
+  );
+  auraBox.appendChild(auraSl);
+  liqCard.appendChild(auraBox);
+
+  // Żyjący Cień i Sprężysta Fizyka Klikania Guzika 3D
+  const pressBox = el('div', 'subcard p-2 space-y-2 border border-amber-400/55 bg-[#16120c]');
+  const pressHead = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+  pressHead.appendChild(el('span', 'text-[11px] font-extrabold text-amber-200', '👆 Żyjący Cień i Fizyka Wciskania Guzika 3D (Cień kompresuje się przy kliknięciu!):'));
+  const pressBtns = el('div', 'flex flex-wrap items-center gap-1');
+  const bDemoClick = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-gradient-to-r from-[#fde68a] to-[#f59e0b] text-[#0b0904] cursor-pointer', '👆 Wciśnij Teraz (Demo)');
+  bDemoClick.type = 'button';
+  bDemoClick.addEventListener('click', triggerPressDemoPulse);
+  const bLiveClick = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold border cursor-pointer');
+  bLiveClick.type = 'button';
+  bLiveClick.addEventListener('click', () => {
+    ui.pressTestMode = !ui.pressTestMode;
+    if (ui.pressTestMode) GT.pressFxOn = true;
+    syncStagePressVars(); syncUI();
+    if (ui.pressTestMode) triggerPressDemoPulse();
+  });
+  onSync(() => {
+    bLiveClick.textContent = ui.pressTestMode ? '👆 Klikanie na Podglądzie: WŁ ✓' : '👆 Włącz Klikanie na Podglądzie';
+    bLiveClick.style.borderColor = ui.pressTestMode ? '#38bdf8' : 'rgba(255,255,255,0.2)';
+    bLiveClick.style.background = ui.pressTestMode ? 'rgba(56,189,248,0.24)' : '#121824';
+    bLiveClick.style.color = ui.pressTestMode ? '#f0f9ff' : '#cbd5e1';
+  });
+  pressBtns.append(bDemoClick, bLiveClick);
+  pressHead.appendChild(pressBtns);
+  pressBox.appendChild(pressHead);
+
+  const pressSl = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-2');
+  pressSl.append(
+    makeSlider({ label: 'Głębokość Wciśnięcia Guzika (Y)', min: 1, max: 14, step: 0.5, hi: true, get: () => num(GT.pressDepthPx, 5), set: v => { GT.pressFxOn = true; GT.pressDepthPx = v; syncStagePressVars(); }, unit: ' px' }),
+    makeSlider({ label: 'Ugięcie Skali przy Kliku', min: 90, max: 99.5, step: 0.5, get: () => num(GT.pressScalePct, 96.5), set: v => { GT.pressFxOn = true; GT.pressScalePct = v; syncStagePressVars(); }, unit: '%' }),
+    makeSlider({ label: 'Rozbłysk Szkła przy Kliknięciu', min: 0, max: 40, step: 2, get: () => num(GT.pressGlowBoost, 14), set: v => { GT.pressFxOn = true; GT.pressGlowBoost = v; syncStagePressVars(); }, format: v => '+' + v + '%' })
+  );
+  pressBox.appendChild(pressSl);
+  pressBox.appendChild(makeCheckTile(
+    '📦 Zaszyj Fizykę Klikania (:active + żyjący cień) bezpośrednio w pobieranym pliku .SVG',
+    () => GT.exportPressCss !== false,
+    v => { GT.exportPressCss = Boolean(v); },
+    () => GT.exportPressCss !== false ? 'AKTYWNY .SVG' : 'STATYCZNY'
+  ));
+  liqCard.appendChild(pressBox);
+  colCard.appendChild(liqCard);
+
   body.appendChild(colCard);
 }));
 
@@ -16706,6 +17595,9 @@ host.appendChild(makeAccordion('t4_s5', '5. Tło Sceny i Cień Zewnętrznej Ramk
     { id: 'autoSteel', lbl: '🔩 Auto: Pod Stal' },
     { id: 'graphite', lbl: '🌑 Grafit Studyjny' },
     { id: 'dark', lbl: '⬛ Czarny OLED' },
+    { id: 'honey', lbl: '🍯 Tapeta Miód-Złoto' },
+    { id: 'cosmic', lbl: '🌌 Tapeta Kosmos UI' },
+    { id: 'aurora', lbl: '🌿 Tapeta Szmaragd' },
     { id: 'checker', lbl: '🏁 Szachownica PNG' },
     { id: 'light', lbl: '⬜ Jasny Foto' },
     { id: 'mesh', lbl: '🎛 Deseń iOS' },
@@ -16836,6 +17728,8 @@ host.appendChild(makeAccordion('t4_s5', '5. Tło Sceny i Cień Zewnętrznej Ramk
   const shColRow = el('div', 'flex flex-wrap items-center gap-1.5');
   [
     { id: 'black', lbl: '⬛ Czysta Czerń' },
+    { id: 'autoGlass', lbl: '🫧 Auto: Pod Kolor Kafelka' },
+    { id: 'causticGlass', lbl: '🍯 Cień Kaustyczny (Żel / Szkło)' },
     { id: 'autoDark', lbl: '🔗 Auto: Zabarwiony LED' },
     { id: 'ledTint', lbl: '✨ Poświata Cienia LED' }
   ].forEach(sc => {
@@ -16850,10 +17744,11 @@ host.appendChild(makeAccordion('t4_s5', '5. Tło Sceny i Cień Zewnętrznej Ramk
     onSync(() => b.classList.toggle('gold-on', (st.frame.dropShadowColorMode || 'black') === sc.id));
     shColRow.appendChild(b);
   });
-  shColRow.appendChild(makeColorChip('Kolor Cienia', () => st.frame.dropShadowHex || '#000000', hx => {
+  shColRow.appendChild(makeColorChip('Kolor Cienia', () => resolveBackdropAndShadow(st).shadowHex || '#000000', hx => {
     st.frame.dropShadowOn = true;
     st.frame.dropShadowColorMode = 'custom';
     st.frame.dropShadowHex = hx;
+    if (st.glassTile) st.glassTile.autoSyncShadow = false;
   }, () => st.frame.dropShadowColorMode === 'custom'));
   shCard.appendChild(shColRow);
 
@@ -17294,6 +18189,7 @@ i.addEventListener('input', () => {
   st.typo.on = true;
   if (layerEyeId === 'typo1') st.typo.l1On = true;
   if (layerEyeId === 'typo2') st.typo.l2On = true;
+  if (layerEyeId === 'typoBadge') st.typo.badgeOn = Boolean(String(i.value || '').trim());
   setV(i.value);
   syncUI(); schedulePreview();
 });
@@ -17304,7 +18200,7 @@ return w;
 inpRow.append(
 mkInp('1. Napis Główny (Tytuł 3D):', () => st.typo.l1, v => st.typo.l1 = v, 'typo1'),
 mkInp('2. Numer SN / Opis (Niezależny):', () => st.typo.l2, v => st.typo.l2 = v, 'typo2'),
-mkInp('Plakietka Badge (np. 100%):', () => st.typo.badge, v => st.typo.badge = v, '')
+mkInp('3. Plakietka Badge (opcjonalna):', () => (st.typo.badge === '●' || st.typo.badge === '•') ? '' : st.typo.badge, v => { st.typo.badge = v; st.typo.badgeOn = Boolean(String(v || '').trim()); }, 'typoBadge')
 );
 body.appendChild(inpRow);
 const cncBox = el('div', 'subcard p-2.5 space-y-2 border border-emerald-500/35');
@@ -19646,6 +20542,170 @@ function togglePbAutoTest() {
   syncUI();
 }
 
+const V56_LIQUID_TEMPLATES_8 = [
+  {
+    id: 'v56_gear_crystal', name: '1. Kryształowe Szkło 3D: Ceramiczna Zębatka (Przezroczyste)',
+    sub: '380×380 R92 • Przezroczystość 22% (przejmuje kolor każdej tapety!) + Zębatka 3D',
+    bgHint: 'dark',
+    apply: s => {
+      applyGlassPresetHelper(s, 'liquidCrystal', '#dce5f5', '#9aa8c2', 380, 380, 92, false);
+      Object.assign(s.glassTile, { alphaPct: 22, tintPct: 20, rimThickPct: 106, lensOverPct: 42, causticCornerPct: 88, socketShadowOn: true, socketShadowOp: 52, socketShadowBlur: 13, socketShadowY: 9, auraOn: false, neonRimsOn: false, cornerBadgeOn: false });
+      Object.assign(s.pictogram, { on: true, soloCleanBg: false, mode: 'preset', presetId: 'ceramicGear3d', color: '#ffffff', color2: '#b4bfd6', layout: 'free', scalePct: 62, ox: 0, oy: 0, shadowOn: false });
+      s.typo.on = false;
+    }
+  },
+  {
+    id: 'v56_gear_honey', name: '2. Miodowo-Kremowe Szkło 3D: Ciepła Zębatka (Delikatny Zafarb)',
+    sub: '380×380 R92 • Półprzezroczyste miodowe szkło + Zębatka 3D na ciepłym tle',
+    bgHint: 'honey',
+    apply: s => {
+      V56_LIQUID_TEMPLATES_8[0].apply(s);
+      Object.assign(s.glassTile, { hex: '#ebd09a', hex2: '#c9a368', alphaPct: 48, tintPct: 72, causticCornerPct: 108 });
+    }
+  },
+  {
+    id: 'v56_bell_smoked', name: '3. Dymiony Kryształ 3D: Ceramiczny Dzwonek',
+    sub: '380×380 R92 • Chłodne grube szkło + Rzeźbiony biały dzwonek 3D z cieniem gniazda',
+    bgHint: 'dark',
+    apply: s => {
+      applyGlassPresetHelper(s, 'liquidCrystal', '#cbd5e1', '#64748b', 380, 380, 92, false);
+      Object.assign(s.glassTile, { alphaPct: 26, tintPct: 30, rimThickPct: 108, lensOverPct: 45, socketShadowOn: true, socketShadowOp: 58, socketShadowBlur: 14, socketShadowY: 10 });
+      Object.assign(s.pictogram, { on: true, soloCleanBg: false, mode: 'preset', presetId: 'ceramicBell3d', color: '#ffffff', color2: '#95a0b8', layout: 'free', scalePct: 64, ox: 0, oy: 0, shadowOn: false });
+      s.typo.on = false;
+    }
+  },
+  {
+    id: 'v56_bell_ui_sparkle', name: '4. Kosmiczne Szkło UI: Dzwonek + Złota Iskierka ✦ w Rogu',
+    sub: '380×380 R88 • Przezroczysty slot UI + Poświata + Okrągły znaczek z gwiazdką',
+    bgHint: 'cosmic',
+    apply: s => {
+      V56_LIQUID_TEMPLATES_8[2].apply(s);
+      s.shape.r = 88;
+      Object.assign(s.glassTile, { hex: '#a5b4fc', hex2: '#6366f1', alphaPct: 28, tintPct: 46, auraOn: true, auraPwr: 78, auraBlur: 20, auraSpread: 10, auraMode: 'autoGlass', cornerBadgeOn: true, cornerBadgeColor: '#fbbf24', cornerBadgeScale: 100 });
+    }
+  },
+  {
+    id: 'v56_claim_neon_bar', name: '5. Neon Glass Bar: Styl „Claim +$50 / Rozlicz” (Rurki LED + Aura)',
+    sub: '580×206 R58 • Półprzezroczysty fiolet-szafir + Świecące rurki LED góra/dół',
+    bgHint: 'cosmic',
+    apply: s => {
+      applyGlassPresetHelper(s, 'neonGlassUi', '#8b5cf6', '#4f46e5', 580, 206, 58, false);
+      Object.assign(s.glassTile, { alphaPct: 42, tintPct: 86, rimThickPct: 96, lensOverPct: 36, auraOn: true, auraPwr: 112, auraBlur: 26, auraSpread: 14, auraMode: 'autoGlass', neonRimsOn: true, neonRimMode: 'topBot', neonRimPwr: 128, neonRimSyncGlass: true });
+      s.pictogram.on = false;
+      Object.assign(s.typo, { on: true, presetId: 'cleanAppUi', style: 'solid', fontId: 'baloo2', align: 'center', l1: 'Rozlicz +50 PLN', l2: '', badge: '', badgeOn: false, l1On: true, l2On: false, s1: 50, weight: 800, color: '#ffffff', ox: 0, oy: 4, fxGlowOn: false, fxShadowOn: true, fxShadowOp: 56, fxShadowBlur: 8, fxShadowX: 0, fxShadowY: 5, fxShadowHex: '#1b0d3d' });
+    }
+  },
+  {
+    id: 'v56_omega_softgel', name: '6. Złota Kapsułka Softgel 3D (Omega) + Cień Kaustyczny',
+    sub: '520×300 R150 • Fizyka żelu Fresnela + Rozświetlone jądro + Złota łuna na białym tle',
+    bgHint: 'photo',
+    apply: s => {
+      applyGlassPresetHelper(s, 'softgelCapsule', '#facc15', '#ca8a04', 520, 300, 150, false);
+      Object.assign(s.glassTile, { alphaPct: 78, tintPct: 100, rimThickPct: 112, lensOverPct: 65, causticCornerPct: 112 });
+      Object.assign(s.frame, { dropShadowOn: true, dropShadowPwr: 118, dropShadowBlur: 22, dropShadowY: 16, dropShadowColorMode: 'causticGlass' });
+      s.pictogram.on = false;
+      s.typo.on = false;
+    }
+  },
+  {
+    id: 'v56_emerald_softgel', name: '7. Szmaragdowa Kapsułka Softgel 3D (Status Gotowe / Online)',
+    sub: '520×256 R128 • Prześwietlony szmaragdowy żel + Zielony cień kaustyczny',
+    bgHint: 'photo',
+    apply: s => {
+      V56_LIQUID_TEMPLATES_8[5].apply(s);
+      s.shape.h = 256; s.shape.r = 128;
+      Object.assign(s.glassTile, { hex: '#34d399', hex2: '#059669', alphaPct: 74 });
+    }
+  },
+  {
+    id: 'v56_png_socket_empty', name: '8. Czysta Gablota Liquid Glass 3D (Gniazdo pod Twój Render PNG)',
+    sub: '400×400 R96 • Pusta przezroczysta kostka z poświatą — wklej Ctrl+V swój obiekt!',
+    bgHint: 'aurora',
+    apply: s => {
+      applyGlassPresetHelper(s, 'liquidCrystal', '#7dd3fc', '#38bdf8', 400, 400, 96, false);
+      Object.assign(s.glassTile, { alphaPct: 24, tintPct: 36, rimThickPct: 108, lensOverPct: 50, causticCornerPct: 92, socketShadowOn: true, socketShadowOp: 56, auraOn: true, auraPwr: 72, auraBlur: 22 });
+      s.pictogram.on = false;
+      s.typo.on = false;
+      if (s.machineArt) { s.machineArt.zOrder = 'underGlass'; s.machineArt.shadowOn = true; }
+    }
+  }
+];
+
+function createV56LiquidTemplatesSection() {
+  return makeAccordion('t1_sliq', '💎 00A. Nowość V56: Przezroczyste Grube Szkło 3D, Żelowa Kapsułka Softgel & Neon UI (8 Wzorców)', () => {
+    const f = V56_LIQUID_TEMPLATES_8.find(x => x.id === st.factoryId);
+    return f ? 'Liquid V56' : '8 Wzorców V56';
+  }, body => {
+    const topInfo = el('div', 'flex flex-wrap items-center justify-between gap-1.5');
+    topInfo.appendChild(el('span', 'text-[11px] text-sky-200 font-semibold', 'Przezroczyste szkliste kostki (łapiące kolor tapety pod spodem), żelowe kapsułki z cieniem kaustycznym, gniazdo pod Twoje rendery PNG i żyjący klik 3D:'));
+    const topActs = el('div', 'flex flex-wrap items-center gap-1');
+    const bPutMyPng = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-emerald-500/25 border border-emerald-400/60 text-emerald-100 cursor-pointer', '📂 Włóż Swój Render PNG');
+    bPutMyPng.type = 'button';
+    bPutMyPng.addEventListener('click', () => {
+      if (!st.glassTile || !st.glassTile.on) V56_LIQUID_TEMPLATES_8[7].apply(st);
+      if (!st.machineArt) st.machineArt = createDefaultState().machineArt;
+      st.machineArt.zOrder = 'underGlass';
+      st.machineArt.shadowOn = true;
+      document.getElementById('art-file-in').click();
+    });
+    const bEditLiq = el('button', 'px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-sky-500/25 border border-sky-400/60 text-sky-100 cursor-pointer', '✎ Suwaki Przezroczystości & Aury');
+    bEditLiq.type = 'button';
+    bEditLiq.addEventListener('click', () => {
+      ui.tab = 3;
+      ui.openSec[3] = ui.focusMode ? ['t3_s0'] : Array.from(new Set([...(ui.openSec[3] || []), 't3_s0']));
+      document.querySelectorAll('#tab-bar .tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === 3));
+      buildActiveTab();
+    });
+    topActs.append(bPutMyPng, bEditLiq);
+    topInfo.appendChild(topActs);
+    body.appendChild(topInfo);
+
+    body.appendChild(makeWallpaperTestBar());
+    body.appendChild(makeCandyQuickRecolorBar('🎨 Delikatnie zabarw wybrane przezroczyste szkło lub kapsułkę (połysk, soczewka i przezroczystość zostają):'));
+
+    const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+    V56_LIQUID_TEMPLATES_8.forEach(lt => {
+      const card = el('button', 'p-2 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer transition-all');
+      card.type = 'button';
+      const prevState = createDefaultState();
+      lt.apply(prevState);
+      const thumbCls = lt.bgHint === 'honey' ? 'bg-stage-honey' : (lt.bgHint === 'cosmic' ? 'bg-stage-cosmic' : (lt.bgHint === 'aurora' ? 'bg-stage-aurora' : (lt.bgHint === 'photo' ? 'bg-[#f4f6f9]' : 'bg-[#080c14]')));
+      const thumb = el('div', 'w-24 h-14 rounded-lg border border-white/15 flex items-center justify-center p-1 shrink-0 overflow-hidden ' + thumbCls);
+      thumb.innerHTML = compileSvg(prevState, { uid: 'thv56_' + lt.id, noAnim: true });
+      const info = el('div', 'min-w-0 flex-1');
+      info.innerHTML = '<div class="text-xs font-bold text-white truncate">' + esc(lt.name) + '</div><div class="text-[10.5px] text-slate-400 truncate">' + esc(lt.sub) + '</div>';
+      card.append(thumb, info);
+      card.addEventListener('click', () => {
+        const keepArt = (ui.keepMachineArt && st.machineArt && st.machineArt.on && st.machineArt.uri) ? clone(st.machineArt) : null;
+        const prevSnap = captureLedSnapObj(st);
+        st = createDefaultState();
+        st.factoryId = lt.id;
+        lt.apply(st);
+        if (keepArt) {
+          st.machineArt = keepArt;
+          st.machineArt.zOrder = 'underGlass';
+          if (lt.id === 'v56_png_socket_empty') st.pictogram.on = false;
+        }
+        if (lt.bgHint) {
+          ui.bg = lt.bgHint;
+          if (st.stageBg) st.stageBg.mode = 'stage';
+        }
+        pushExplicitHistoryStep(prevSnap);
+        syncUI(); schedulePreview();
+        triggerPressDemoPulse();
+        toast('💎 Załadowano wzorzec V56: ' + lt.name);
+      });
+      onSync(() => {
+        const act = st.factoryId === lt.id;
+        card.style.borderColor = act ? '#38bdf8' : '#1b2636';
+        card.style.background = act ? '#0e2034' : '#0b1018';
+      });
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  });
+}
+
 function createV51TemplatesSection00() {
   return makeAccordion('t1_sv51', '🌈 00. Wzorce V51: Karta Punktu z Paskiem Postępu, Smuga 45° i Pasek Stanu LED (8 Wzorców)', () => {
     const f = V51_TEMPLATES_8.find(x => x.id === st.factoryId);
@@ -19667,6 +20727,7 @@ function createV51TemplatesSection00() {
     rightTools.append(bKeepV51, bJumpSw);
     topBar.appendChild(rightTools);
     body.appendChild(topBar);
+    body.appendChild(makeCandyQuickRecolorBar('🎨 Wybrałeś szablon? Zmień od razu kolor szkła 3D (np. z różowego na niebieski — połysk zostaje):'));
 
     const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
     V51_TEMPLATES_8.forEach(vt => {
@@ -20578,6 +21639,7 @@ return makeAccordion('t1_sg', '0A. Matowe Poduszki Soft-Matte, Frosted Glass & S
   rollGrp.append(bRollFullT1, bRollQuick);
   topBar.appendChild(rollGrp);
   body.appendChild(topBar);
+  body.appendChild(makeCandyQuickRecolorBar('🎨 Szybka zmiana koloru wybranego szklistego szablonu (zachowuje 100% blików i napisu 3D):'));
 
   const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
   GLASS_TEMPLATES_12.forEach(gt => {
@@ -21114,6 +22176,10 @@ function isLayerPresentOnTile(layerId) {
   if (layerId === 'art') return Boolean(st.machineArt && st.machineArt.on && st.machineArt.uri);
   if (layerId === 'typo1') return isTypoLine1Visible(st);
   if (layerId === 'typo2') return isTypoLine2Visible(st);
+  if (layerId === 'typoBadge') {
+    const b = String((st.typo && st.typo.badge) || '').trim();
+    return Boolean(st.typo && st.typo.on && st.typo.badgeOn !== false && b && b !== '●' && b !== '•');
+  }
   if (layerId === 'snDot') return Boolean(st.typo && st.typo.snDotOn && (st.typo.on || st.typo.snDotAlways !== false));
   if (layerId === 'picto') return Boolean(st.pictogram && st.pictogram.on);
   if (layerId === 'ledLayer') return Boolean(st.ledLayers && st.ledLayers.masterOn !== false && Array.isArray(st.ledLayers.items) && st.ledLayers.items.some(x => x && x.on));
@@ -21168,6 +22234,18 @@ function toggleStageLayerVisibility(layerId) {
       if (st.readyPng && st.readyPng.on) st.readyPng.showTypoOverlay = true;
       ui.stageLayer = 'typo2';
       toast('👁 Pokazano Numer SN' + (!st.typo.l1On ? ' (bez głównego napisu)' : ''));
+    }
+  } else if (layerId === 'typoBadge') {
+    const hasB = Boolean(st.typo.on && st.typo.badgeOn !== false && String(st.typo.badge || '').trim());
+    if (hasB) {
+      st.typo.badgeOn = false;
+      st.typo.badge = '';
+      toast('🙈 Wyłączono i wyczyszczono czarną plakietkę Badge');
+    } else {
+      st.typo.on = true;
+      st.typo.badgeOn = true;
+      if (!String(st.typo.badge || '').trim() || st.typo.badge === '●' || st.typo.badge === '•') st.typo.badge = '100%';
+      toast('👁 Włączono plakietkę Badge');
     }
   } else if (layerId === 'snDot') {
     st.typo.snDotOn = !st.typo.snDotOn;
@@ -21674,6 +22752,18 @@ function nudgeSelectedStageLayer(dx, dy) {
     if (pinch) return;
     if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
     if (e.target && e.target.closest('button')) return;
+    if (ui.pressTestMode && !spaceHeld && !(e.target && e.target.closest && e.target.closest('[data-gizmo-handle],[data-pb-knob]'))) {
+      syncStagePressVars();
+      stageBox.classList.add('is-pressing');
+      const endPress = () => {
+        stageBox.classList.remove('is-pressing');
+        window.removeEventListener('pointerup', endPress);
+        window.removeEventListener('pointercancel', endPress);
+      };
+      window.addEventListener('pointerup', endPress);
+      window.addEventListener('pointercancel', endPress);
+      return;
+    }
 
     const forceCam = spaceHeld || (e.pointerType === 'mouse' && e.button === 1);
     const svgPt = clientToSvgPt(e.clientX, e.clientY);
@@ -22282,7 +23372,7 @@ window.addEventListener('keydown', e => {
   }
 });
 document.getElementById('pill-bg').addEventListener('click', () => {
-const order = ['dark', 'checker', 'graphite', 'autoDark', 'autoLight', 'mesh', 'photo'];
+const order = ['dark', 'honey', 'cosmic', 'aurora', 'checker', 'graphite', 'autoDark', 'autoLight', 'mesh', 'photo'];
 const curBg = (!st.stageBg || st.stageBg.mode === 'stage') ? ui.bg : st.stageBg.mode;
 const nextBg = order[(order.indexOf(curBg) + 1) % order.length];
 ui.bg = nextBg;
@@ -22310,6 +23400,18 @@ if (ui.stageH === 'large') stg.classList.add('h-large');
 if (ui.stageH === 'xl') stg.classList.add('h-xl');
 renderStage();
 setTimeout(updateScrollRail, 200);
+});
+document.getElementById('pill-press').addEventListener('click', () => {
+  ui.pressTestMode = !ui.pressTestMode;
+  if (ui.pressTestMode && st.glassTile) st.glassTile.pressFxOn = true;
+  syncStagePressVars();
+  syncUI();
+  if (ui.pressTestMode) {
+    triggerPressDemoPulse();
+    toast('👆 Tryb Klikania Guzika 3D: WŁ — klikaj i przytrzymuj kafelek na podglądzie!');
+  } else {
+    toast('✋ Wrócono do trybu przesuwania warstw i kamery');
+  }
 });
 document.getElementById('pill-save').addEventListener('click', saveUserTemplate);
 document.getElementById('pill-dl').addEventListener('click', () => downloadSvgVariant());
@@ -22676,6 +23778,15 @@ function syncPcQuickDock() {
   }
   if (st.machineArt && st.machineArt.on && st.machineArt.uri) matTxt += ' + PNG';
   chMt.textContent = matTxt;
+  const gWrapDock = document.getElementById('pcd-glass-col-wrap');
+  const gInpDock = document.getElementById('pcd-inp-glass-col');
+  if (gWrapDock && gInpDock) {
+    gWrapDock.classList.toggle('hidden', !gt.on);
+    gWrapDock.classList.toggle('inline-flex', Boolean(gt.on));
+    if (gt.on && document.activeElement !== gInpDock) {
+      gInpDock.value = (gt.hex || '#ff92c7').slice(0, 7);
+    }
+  }
 
   const fgOn = Boolean(st.frostedGlass && st.frostedGlass.on);
   bFr.textContent = fgOn ? ('🌫 Matowa Szybka: WŁ (' + f2(st.frostedGlass.blurPx) + 'px)') : '🌫 Matowa Szybka: WYŁ';
@@ -22779,6 +23890,16 @@ function syncPcQuickDock() {
   };
   document.getElementById('pcd-chip-shape').addEventListener('click', () => jumpTabSec(4, 't4_s1'));
   document.getElementById('pcd-chip-mat').addEventListener('click', () => jumpTabSec(3, (st.glassTile && st.glassTile.on) ? 't3_s0' : 't3_s1'));
+  const pcdGlassIn = document.getElementById('pcd-inp-glass-col');
+  if (pcdGlassIn) {
+    pcdGlassIn.addEventListener('input', e => {
+      st.factoryId = 'custom';
+      if (!st.glassTile) st.glassTile = createDefaultState().glassTile;
+      st.glassTile.matteLumAdj = 0;
+      applyRecolorToGlassState(st, e.target.value, null, 'custom');
+      syncUI(); schedulePreview();
+    });
+  }
   document.getElementById('pcd-btn-frost').addEventListener('click', () => {
     if (!st.frostedGlass) st.frostedGlass = createDefaultState().frostedGlass;
     st.frostedGlass.on = !st.frostedGlass.on;
@@ -22895,6 +24016,18 @@ function formatShapeTag(s) {
 
 function buildStarterCatalog12() {
   return [
+    {
+      id: 'cat_v56_crystal_gear', name: 'V56 Kryształ 3D: Zębatka', cat: 'icon', kind: 'studio', psd: '380×380 • R92', isUser: true,
+      state: (() => { const s = createDefaultState(); V56_LIQUID_TEMPLATES_8[0].apply(s); return s; })()
+    },
+    {
+      id: 'cat_v56_cosmic_bell', name: 'V56 Szkło UI: Dzwonek ✦', cat: 'icon', kind: 'studio', psd: '380×380 • R88', isUser: true,
+      state: (() => { const s = createDefaultState(); V56_LIQUID_TEMPLATES_8[3].apply(s); return s; })()
+    },
+    {
+      id: 'cat_v56_neon_claim', name: 'V56 Neon Glass Bar + LED', cat: 'btn', kind: 'studio', psd: '580×206 • R58', isUser: true,
+      state: (() => { const s = createDefaultState(); V56_LIQUID_TEMPLATES_8[4].apply(s); return s; })()
+    },
     {
       id: 'cat_v51_venue_kino', name: 'V51 Karta Punktu + Pasek 68%', cat: 'card', kind: 'studio', psd: '560×198 • R36', isUser: true,
       state: (() => { const s = createDefaultState(); V51_TEMPLATES_8[0].apply(s); return s; })()
@@ -23328,7 +24461,9 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
       sCopy.typo.l2 = String(sl.l2 ?? '');
       sCopy.typo.l1On = showL1;
       sCopy.typo.l2On = showL2;
-      sCopy.typo.badge = sl.badgeOn ? String(sl.badge ?? '') : '';
+      const slBdgTrim = String(sl.badge ?? '').trim();
+      sCopy.typo.badge = (sl.badgeOn && slBdgTrim !== '●' && slBdgTrim !== '•') ? String(sl.badge ?? '') : '';
+      sCopy.typo.badgeOn = Boolean(sCopy.typo.badge);
     } else {
       sCopy.typo.on = false;
     }
@@ -23396,7 +24531,7 @@ function compileSlotStudioSvg(slotId, sl, catItem, boxW, boxH, isFullWorkshop1to
   }
   const sig = [
     uidSafe, catItem.id, catItem.ver || 0, liveAnim ? 'A1' : 'A0', sweepPhaseOv || 0,
-    Math.round(sCopy.shape.w), Math.round(sCopy.shape.h), f2(sCopy.shape.r),
+    Math.round(sCopy.shape.w), Math.round(sCopy.shape.h), f2(sCopy.shape.r), (sCopy.glassTile && sCopy.glassTile.on ? [sCopy.glassTile.model, sCopy.glassTile.hex, sCopy.glassTile.alphaPct, sCopy.glassTile.tintPct, sCopy.glassTile.auraOn ? 1 : 0, sCopy.glassTile.neonRimsOn ? 1 : 0, sCopy.glassTile.cornerBadgeOn ? 1 : 0].join(':') : 'g0'),
     isFullWorkshop1to1 ? 1 : 0,
     sCopy.typo.on ? 1 : 0, sCopy.typo.l1On ? 1 : 0, sCopy.typo.l2On ? 1 : 0,
     sCopy.typo.l1, sCopy.typo.l2, sCopy.typo.badge,
@@ -23473,13 +24608,17 @@ function syncSlotFlagsFromWorkshopItem(sl, ci, overwriteText) {
   sl.mode = 'studio';
   const T = (ci.state && ci.state.typo) || {};
   const tyActive = Boolean(T.on);
+  const rawTBdg = (T.badgeOn !== false) ? String(T.badge || '').trim() : '';
+  const validTBdg = (rawTBdg && rawTBdg !== '●' && rawTBdg !== '•') ? rawTBdg : '';
   sl.l1On = Boolean(tyActive && T.l1On !== false && String(T.l1 || '').trim());
   sl.l2On = Boolean(tyActive && T.l2On !== false && String(T.l2 || '').trim());
-  sl.badgeOn = Boolean(tyActive && String(T.badge || '').trim());
+  sl.badgeOn = Boolean(tyActive && validTBdg);
   if (overwriteText) {
     if (String(T.l1 || '').trim()) sl.l1 = T.l1;
     if (String(T.l2 || '').trim()) sl.l2 = T.l2;
-    if (String(T.badge || '').trim()) sl.badge = T.badge;
+    sl.badge = validTBdg;
+  } else if (!sl.badgeOn && (String(sl.badge || '').trim() === '●' || String(sl.badge || '').trim() === '•')) {
+    sl.badge = '';
   }
 }
 
@@ -23492,6 +24631,11 @@ function loadPersistedMockupState() {
       for (let i = parsed.userCat.length - 1; i >= 0; i--) {
         const uc = parsed.userCat[i];
         if (uc && uc.id && !mkCatalog.some(x => x.id === uc.id)) {
+          if (uc.state && uc.state.typo) {
+            const ub = String(uc.state.typo.badge || '').trim();
+            if (ub === '●' || ub === '•') { uc.state.typo.badge = ''; uc.state.typo.badgeOn = false; }
+          }
+          if (uc.badge === '●' || uc.badge === '•') uc.badge = '';
           if (uc.state && uc.state.shape) uc.psd = formatShapeTag(uc.state);
           if (uc.state && uc.state.machineArt && uc.state.machineArt.uri) preloadCustomImage(uc.state.machineArt.uri);
           if (uc.pngUri) preloadCustomImage(uc.pngUri);
@@ -23507,7 +24651,13 @@ function loadPersistedMockupState() {
       if (mkProj.layers.logoUri) preloadCustomImage(mkProj.layers.logoUri);
       if (mkProj.layers.venueHeadPicUri) preloadCustomImage(mkProj.layers.venueHeadPicUri);
       Object.keys(def.slots).forEach(sid => {
-        mkProj.slots[sid] = Object.assign(clone(def.slots[sid]), (parsed.proj.slots && parsed.proj.slots[sid]) || {});
+        const mergedSl = Object.assign(clone(def.slots[sid]), (parsed.proj.slots && parsed.proj.slots[sid]) || {});
+        const ciRef = mkCatalog.find(x => x.id === mergedSl.catId);
+        if ((mergedSl.renderMode === 'workshop1to1' || (ciRef && ciRef.isUser)) && (String(mergedSl.badge || '').trim() === '●' || String(mergedSl.badge || '').trim() === '•')) {
+          mergedSl.badge = '';
+          mergedSl.badgeOn = false;
+        }
+        mkProj.slots[sid] = mergedSl;
       });
       if (!Array.isArray(mkProj.machineOrder) || !mkProj.machineOrder.length) {
         mkProj.machineOrder = DEFAULT_MACHINE_ORDER.slice();
@@ -23695,7 +24845,10 @@ function openSlotInWorkshop(slotId) {
   if (!sl || !meta) return;
   const ci = getCatalogItemById(sl.catId);
   const prevSnap = captureLedSnapObj(st);
-  if (sl.mode === 'readyPng' && sl.readyPngUri) {
+  const isReadyPng = Boolean(sl.mode === 'readyPng' && sl.readyPngUri);
+  const isWs1to1 = !isReadyPng && (sl.renderMode === 'workshop1to1' || Boolean(ci && ci.isUser && sl.renderMode !== 'baseOverlay'));
+
+  if (isReadyPng) {
     st = createDefaultState();
     st.readyPng.on = true;
     st.readyPng.uri = sl.readyPngUri;
@@ -23712,21 +24865,43 @@ function openSlotInWorkshop(slotId) {
       st.machineArt.on = false;
     }
   }
+  if (sl.killSlotDiodes) {
+    if (st.typo) st.typo.snDotOn = false;
+    if (st.wtokuBadge) st.wtokuBadge.on = false;
+  }
+
   st.typo.l1 = sl.l1 || '';
   st.typo.l2 = sl.l2 || '';
-  st.typo.badge = sl.badge || '';
-  if (sl.renderMode === 'workshop1to1') {
-    st.typo.l1On = sl.l1On !== false;
-    st.typo.l2On = Boolean(sl.l2On);
-    st.typo.on = Boolean(st.typo.l1On || st.typo.l2On || st.typo.snDotOn);
+
+  if (isWs1to1) {
+    // Zachowaj 1:1 stan z Warsztatu — NIGDY nie wstrzykuj wyłączonej plakietki ani narożnej kropki ● z makiety!
+    const ciOrigBdg = String((ci && ci.state && ci.state.typo && ci.state.typo.badgeOn !== false && ci.state.typo.badge) || '').trim();
+    const slBdgClean = String(sl.badge || '').trim();
+    const allowSvgBadge = Boolean(sl.badgeOn && ciOrigBdg && slBdgClean && slBdgClean !== '●' && slBdgClean !== '•');
+    st.typo.badge = allowSvgBadge ? slBdgClean : '';
+    st.typo.badgeOn = allowSvgBadge;
+    st.typo.l1On = sl.l1On !== false && Boolean(String(sl.l1 || '').trim());
+    st.typo.l2On = Boolean(sl.l2On) && Boolean(String(sl.l2 || '').trim());
+    st.typo.on = Boolean(st.typo.l1On || st.typo.l2On || st.typo.snDotOn || allowSvgBadge);
     if (sl.picOvOn) {
+      if (!st.pictogram) st.pictogram = createDefaultState().pictogram;
       if (sl.picMode === 'none') st.pictogram.on = false;
-      else if (sl.picMode === 'png' && sl.picUri) { st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = sl.picUri; }
+      else if (sl.picMode === 'png' && sl.picUri) { st.pictogram.on = true; st.pictogram.mode = 'png'; st.pictogram.uri = sl.picUri; st.pictogram.name = sl.picName || 'Piktogram'; }
       else if (sl.picMode === 'preset') { st.pictogram.on = true; st.pictogram.mode = 'preset'; st.pictogram.presetId = sl.picPreset || 'clock'; }
+      if (sl.picScalePct !== undefined) st.pictogram.scalePct = clamp(num(sl.picScalePct, 58), 10, 200);
+      if (sl.picLayout) st.pictogram.layout = sl.picLayout;
+      if (sl.picOx !== undefined) st.pictogram.ox = num(sl.picOx, 0);
+      if (sl.picOy !== undefined) st.pictogram.oy = num(sl.picOy, 0);
+      st.pictogram.autoTrimAlpha = sl.picTrimAlpha !== false;
+      st.pictogram.shadowOn = Boolean(sl.picShadowOn);
+      st.pictogram.shadowOp = sl.picShadowOn ? 45 : 0;
     }
   } else {
-    st.typo.l1On = Boolean(String(sl.l1 || '').trim());
-    st.typo.l2On = Boolean(String(sl.l2 || '').trim());
+    // Otwieramy bazowy kafelek makiety: narożny znaczek HTML (●, ✓, 12) nie jest czarną plakietką CNC wewnątrz SVG
+    st.typo.badge = '';
+    st.typo.badgeOn = false;
+    st.typo.l1On = sl.l1On !== false && Boolean(String(sl.l1 || '').trim());
+    st.typo.l2On = Boolean(sl.l2On) && Boolean(String(sl.l2 || '').trim());
     st.typo.on = Boolean(st.typo.l1On || st.typo.l2On);
     if (st.typo.on && st.typo.presetId === 'none') st.typo.presetId = 'ios';
     if (sl.picMode === 'png' && sl.picUri) {
@@ -23743,27 +24918,60 @@ function openSlotInWorkshop(slotId) {
   setMainView('workshop');
   buildActiveTab();
   renderStage();
-  toast('🔧 Edytujesz „' + meta.name + '” (' + formatShapeTag(st) + ') — po skończeniu kliknij u góry „✅ Zapisz w Slocie na Makiecie”');
+  toast('🔧 Edytujesz 1:1 „' + meta.name + '” (' + formatShapeTag(st) + ') — po poprawkach kliknij „✅ Zapisz w Slocie na Makiecie”');
 }
 
 function commitWorkshopBackToSlot() {
   const slotId = ui.editingMockupSlotId;
   if (!slotId || !mkProj.slots[slotId]) { setMainView('mockup'); return; }
   const meta = LUCKY_SLOTS_SCHEMA[slotId];
-  const added = addCurrentWorkshopToCatalog(false);
-  added.name = (isTypoLine1Visible(st) ? st.typo.l1 : meta.name);
   const sl = mkProj.slots[slotId];
-  sl.catId = added.id;
+
+  // Upewnij się, że żadna przypadkowa kropka ● nie zostanie zapisana w plakietce SVG
+  if (st.typo && (String(st.typo.badge || '').trim() === '●' || String(st.typo.badge || '').trim() === '•' || st.typo.badgeOn === false)) {
+    st.typo.badge = '';
+  }
+
+  const existingCi = mkCatalog.find(x => x.id === sl.catId);
+  const sharedWithOtherSlot = Object.keys(mkProj.slots).some(k => k !== slotId && mkProj.slots[k] && mkProj.slots[k].catId === sl.catId);
+  let targetItem = null;
+
+  if (existingCi && existingCi.isUser && !sharedWithOtherSlot && !existingCi.id.startsWith('cat_v51_')) {
+    // Aktualizacja w miejscu (bez mnożenia duplikatów w Katalogu i zapychania pamięci!)
+    const isReady = Boolean(st.readyPng && st.readyPng.on && st.readyPng.uri);
+    const isSoloPicto = Boolean(!isReady && st.pictogram && st.pictogram.on && st.pictogram.soloCleanBg);
+    const stSaved = clone(st);
+    if (isSoloPicto) { stSaved.shape.w = 360; stSaved.shape.h = 360; stSaved.shape.r = 48; }
+    existingCi.name = isTypoLine1Visible(st) ? st.typo.l1 : (existingCi.name || meta.name);
+    existingCi.kind = isReady ? 'readyPng' : 'studio';
+    existingCi.isSoloPicto = isSoloPicto;
+    existingCi.pngUri = isReady ? st.readyPng.uri : '';
+    existingCi.psd = isReady ? 'Gotowiec PNG 1:1' : (isSoloPicto ? 'Czysty Piktogram 1:1' : formatShapeTag(stSaved));
+    existingCi.ver = (existingCi.ver || 1) + 1;
+    existingCi.carryText = Boolean(!isSoloPicto && st.typo && st.typo.on);
+    existingCi.l1 = st.typo ? st.typo.l1 : '';
+    existingCi.l2 = st.typo ? st.typo.l2 : '';
+    existingCi.badge = st.typo ? st.typo.badge : '';
+    existingCi.picto = st.pictogram ? clone(st.pictogram) : null;
+    existingCi.state = stSaved;
+    targetItem = existingCi;
+    updateCatalogCountBadge();
+  } else {
+    targetItem = addCurrentWorkshopToCatalog(false);
+    targetItem.name = (isTypoLine1Visible(st) ? st.typo.l1 : meta.name);
+  }
+
+  sl.catId = targetItem.id;
   sl.slotArtUri = '';
   sl.slotArtName = '';
-  syncSlotFlagsFromWorkshopItem(sl, added, true);
+  syncSlotFlagsFromWorkshopItem(sl, targetItem, true);
   if (meta.grp === 'machines') mkProj.machineGridMode = 'native';
   ui.editingMockupSlotId = '';
   document.getElementById('btn-apply-back-mockup').classList.add('hidden');
   mkThumbSvgCache.clear();
   persistMockupState();
   setMainView('mockup');
-  toast('✅ Zapisano 1:1 (' + added.psd + ') w slocie „' + meta.name + '”!');
+  toast('✅ Zapisano czysto 1:1 (' + targetItem.psd + ') w slocie „' + meta.name + '”!');
 }
 
 function bindInteractiveSlotEvents(domNode, slotId) {
@@ -25275,7 +26483,7 @@ function exportLuckyCashThemePackage() {
   });
 
   const pkg = {
-    format: 'LUCKY_CASH_UI_THEME_V53',
+    format: 'LUCKY_CASH_UI_THEME_V56',
     exportedAt: new Date().toISOString(),
     themeName: mkProj.themeName,
     layoutConfig: {
@@ -25310,7 +26518,7 @@ function exportLuckyCashThemePackage() {
   const jsonStr = JSON.stringify(pkg, null, 2);
   const bytes = new Blob([jsonStr]).size;
   const slug = (mkProj.themeName || 'lucky-cash-styl').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lucky-cash-styl';
-  downloadFile(slug + '-v50.json', jsonStr, 'application/json;charset=utf-8');
+  downloadFile(slug + '-v56.json', jsonStr, 'application/json;charset=utf-8');
   toast('📦 Pobrano kompletny styl Lucky Cash V50 (' + formatBytesKb(bytes) + ') — z zachowaniem proporcji 1:1!');
 }
 
