@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#070c18" />
-<title>Lucky Cash & Spin Win — Studio SVG V60 (Cień Renderowy 3D + Nakładka Podłogi SAT + Zapis .JSON/.SVG + IndexedDB 1:1 + Warstwy [✓] fx)</title>
+<title>Lucky Cash & Spin Win — Studio SVG V61 (Fixed PC UI + Warstwa fx 3D + Cień Renderowy SAT + Zapis .JSON/.SVG + IndexedDB 1:1)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4138,12 +4138,18 @@ function buildOpentypeGlyphItems(otFont, rawStr, fSizeN, trkPx, ancLine) {
   try {
     const chars = Array.from(rawStr);
     const scale = fSizeN / (otFont.unitsPerEm || 1000);
-    const glyphs = chars.map(ch => otFont.charToGlyph(ch));
+    const fromBase = chars.map(ch => otFont.charToGlyphIndex(ch) > 0);
+    const glyphs = chars.map((ch, idx) => {
+      if (fromBase[idx]) return otFont.charToGlyph(ch);
+      if (otFont._extFont && otFont._extFont.charToGlyphIndex(ch) > 0) return otFont._extFont.charToGlyph(ch);
+      return otFont.charToGlyph(ch);
+    });
     const rawW = glyphs.map(g => ((g && g.advanceWidth) ? g.advanceWidth : (otFont.unitsPerEm * 0.5)) * scale);
     const advs = glyphs.map((g, idx) => {
       let w = rawW[idx];
       if (idx < glyphs.length - 1) {
-        w += otFont.getKerningValue(g, glyphs[idx + 1]) * scale + trkPx;
+        const kern = (fromBase[idx] && fromBase[idx + 1]) ? otFont.getKerningValue(g, glyphs[idx + 1]) : 0;
+        w += kern * scale + trkPx;
       }
       return w;
     });
@@ -4228,7 +4234,29 @@ async function loadOpentypeForFontObj(foObj, weightVal, sampleStr) {
   }
   const cand = otUrlFontCache.get(cKey);
   if (cand) {
-    const hasAll = Array.from(sampleStr || '').every(ch => !ch.trim() || cand.charToGlyphIndex(ch) > 0);
+    const needsExt = Array.from(sampleStr || '').some(ch => ch.trim() && ch.charCodeAt(0) > 127 && cand.charToGlyphIndex(ch) === 0);
+    if (needsExt && !cand._extLoaded) {
+      cand._extLoaded = true;
+      const extUrls = [
+        'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-ext-' + wTarget + '-normal.woff',
+        'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-ext-700-normal.woff',
+        'https://cdn.jsdelivr.net/npm/@fontsource/' + slug + '/files/' + slug + '-latin-ext-400-normal.woff'
+      ];
+      for (const eu of extUrls) {
+        try {
+          const er = await fetch(eu);
+          if (er.ok) {
+            const eab = await er.arrayBuffer();
+            const eparsed = window.opentype.parse(eab);
+            if (eparsed && eparsed.unitsPerEm) {
+              cand._extFont = eparsed;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+    }
+    const hasAll = Array.from(sampleStr || '').every(ch => !ch.trim() || cand.charToGlyphIndex(ch) > 0 || (cand._extFont && cand._extFont.charToGlyphIndex(ch) > 0));
     if (hasAll) return cand;
   }
   return null;
@@ -10888,7 +10916,8 @@ const dsReachPad = dsOn ? Math.round(Math.max(0, dsSpread) + dsBlur * (isCaustic
 const glassAuraPad = hasGlassAura ? Math.round(clamp(num(GT.auraSpread, 12), 1, 38) * 0.85 + clamp(num(GT.auraBlur, 22), 3, 56) * 1.45 + 10) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (haloEnabled && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad);
+const rshReachPad = calcRenderShadowPad(design, W, H);
+const padH = tight ? 0 : Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad, rshReachPad);
 if (opts.isExport && GT.pressFxOn !== false && GT.exportPressCss !== false) {
   const pyE = f2(clamp(num(GT.pressDepthPx, 5), 0, 16));
   const pscE = f2(clamp(num(GT.pressScalePct, 96.5) / 100, 0.88, 1));
@@ -11461,11 +11490,18 @@ if (isGlassOn) {
           '<stop offset="82%" stop-color="' + nrCol + '" stop-opacity="' + f2(clamp(0.88 * nrK, 0, 1)) + '"/>' +
           '<stop offset="100%" stop-color="' + nrCol + '" stop-opacity="0"/></linearGradient>'
       );
-      const spanX1 = gx + rCrn * 0.55, spanW = Math.max(24, gw - rCrn * 1.1);
-      const drawTubeAt = yPos =>
-        '<rect x="' + f2(spanX1) + '" y="' + f2(yPos - 4.5) + '" width="' + f2(spanW) + '" height="9" rx="4.5" fill="url(#' + gNrH + ')" filter="url(#' + fSoftGlId + ')"/>' +
-        '<rect x="' + f2(spanX1 + spanW * 0.06) + '" y="' + f2(yPos - 1.3) + '" width="' + f2(spanW * 0.88) + '" height="2.6" rx="1.3" fill="url(#' + gNrH + ')"/>';
-      neonRimsXml = drawTubeAt(gy + 2.5) + ((GT.neonRimMode || 'topBot') !== 'topOnly' ? drawTubeAt(gy + gh - 2.5) : '');
+      if (GT.neonRimMode === 'all360') {
+        const dNr360 = isFullGlass ? boxOutlinePath(W, H, R, 2.8, isChamfer, SH) : gPath;
+        neonRimsXml =
+          '<path fill="none" stroke="' + nrCol + '" stroke-opacity="' + f2(clamp(0.72 * nrK, 0, 1)) + '" stroke-width="7.5" filter="url(#' + fSoftGlId + ')" d="' + dNr360 + '"/>' +
+          '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.92 * nrK, 0, 1)) + '" stroke-width="2.1" d="' + dNr360 + '"/>';
+      } else {
+        const spanX1 = gx + rCrn * 0.55, spanW = Math.max(24, gw - rCrn * 1.1);
+        const drawTubeAt = yPos =>
+          '<rect x="' + f2(spanX1) + '" y="' + f2(yPos - 4.5) + '" width="' + f2(spanW) + '" height="9" rx="4.5" fill="url(#' + gNrH + ')" filter="url(#' + fSoftGlId + ')"/>' +
+          '<rect x="' + f2(spanX1 + spanW * 0.06) + '" y="' + f2(yPos - 1.3) + '" width="' + f2(spanW * 0.88) + '" height="2.6" rx="1.3" fill="url(#' + gNrH + ')"/>';
+        neonRimsXml = drawTubeAt(gy + 2.5) + ((GT.neonRimMode || 'topBot') !== 'topOnly' ? drawTubeAt(gy + gh - 2.5) : '');
+      }
     }
 
     let cornerSparkleBadgeXml = '';
@@ -11705,6 +11741,25 @@ if (isGlassOn) {
         '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.82 * glossGK, 0, 1)) + '" stroke-width="' + f2(clamp(minDim * 0.008, 1.5, 3.8)) + '" stroke-linecap="round" d="' + botGlintD + '"/>' +
         '<path fill="none" stroke="' + cEdgeRim + '" stroke-opacity="' + f2(clamp(0.55 * depthGK, 0, 0.92)) + '" stroke-width="2.1" d="' + gPath + '"/>' +
       '</g>';
+  }
+  if (!_isV56Model && GT.neonRimsOn && num(GT.neonRimPwr, 115) > 0) {
+    const nrK2 = clamp(num(GT.neonRimPwr, 115) / 100, 0, 2.0);
+    const nrCol2 = GT.neonRimSyncGlass !== false ? mix(gc1, '#ffffff', 0.30) : (GT.neonRimHex || '#e9d5ff');
+    let extraNr = '';
+    if (GT.neonRimMode === 'all360') {
+      const dNrAll = isFullGlass ? boxOutlinePath(W, H, R, 2.8, isChamfer, SH) : gPath;
+      extraNr = '<g clip-path="url(#' + gClip + ')" pointer-events="none">' +
+        '<path fill="none" stroke="' + nrCol2 + '" stroke-opacity="' + f2(clamp(0.72 * nrK2, 0, 1)) + '" stroke-width="7.5" filter="url(#' + fSoftGlId + ')" d="' + dNrAll + '"/>' +
+        '<path fill="none" stroke="#ffffff" stroke-opacity="' + f2(clamp(0.92 * nrK2, 0, 1)) + '" stroke-width="2.1" d="' + dNrAll + '"/></g>';
+    } else {
+      const rCrn2 = clamp(isFullGlass ? R : Math.max(12, R - insPlate), 14, minDim * 0.48);
+      const sX1 = gx + rCrn2 * 0.55, sW = Math.max(24, gw - rCrn2 * 1.1);
+      const gNrH2 = id('gnr-h2');
+      defs.push('<linearGradient id="' + gNrH2 + '" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="' + nrCol2 + '" stop-opacity="0"/><stop offset="18%" stop-color="' + nrCol2 + '" stop-opacity="' + f2(clamp(0.88 * nrK2, 0, 1)) + '"/><stop offset="50%" stop-color="#ffffff" stop-opacity="' + f2(clamp(0.98 * nrK2, 0, 1)) + '"/><stop offset="82%" stop-color="' + nrCol2 + '" stop-opacity="' + f2(clamp(0.88 * nrK2, 0, 1)) + '"/><stop offset="100%" stop-color="' + nrCol2 + '" stop-opacity="0"/></linearGradient>');
+      const tubeFn = yP => '<rect x="' + f2(sX1) + '" y="' + f2(yP - 4.5) + '" width="' + f2(sW) + '" height="9" rx="4.5" fill="url(#' + gNrH2 + ')" filter="url(#' + fSoftGlId + ')"/><rect x="' + f2(sX1 + sW * 0.06) + '" y="' + f2(yP - 1.3) + '" width="' + f2(sW * 0.88) + '" height="2.6" rx="1.3" fill="url(#' + gNrH2 + ')"/>';
+      extraNr = '<g clip-path="url(#' + gClip + ')" pointer-events="none">' + tubeFn(gy + 2.5) + ((GT.neonRimMode || 'topBot') !== 'topOnly' ? tubeFn(gy + gh - 2.5) : '') + '</g>';
+    }
+    gLayers += extraNr;
   }
   if (isFullGlass) glassFullXml = '<g id="' + id('szklisty-kafelek') + '">' + gLayers + '</g>';
   else glassInsidePlateXml = '<g id="' + id('szklista-tafla') + '">' + gLayers + '</g>';
@@ -13943,8 +13998,29 @@ const dsReachPad = dsOn ? Math.round(Math.max(0, clamp(num(F.dropShadowSpread, 1
 const glassAuraPad = (GTb.on && GTb.frameMode !== 'insideCnc' && GTb.auraOn && num(GTb.auraPwr, 0) > 0) ? Math.round(clamp(num(GTb.auraSpread, 12), 1, 38) * 0.85 + clamp(num(GTb.auraBlur, 22), 3, 56) * 1.45 + 10) : 0;
 const outReachPad = (L.outerGlowOn !== false && num(L.outerGlow, 0) > 0 && pwrK > 0.01) ? Math.round(clamp(num(L.outerSpread, 16), 2, 46) * 0.72 + clamp(num(L.outerBlur, 24), 4, 58) * 1.45 + 8) : 0;
 const haloReachPad = (L.haloOn !== false && num(L.halo, 0) > 0 && pwrK > 0.01) ? (haloBlurR + 12) : 20;
-const padH = Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad);
+const rshReachPad = calcRenderShadowPad(design, W, H);
+const padH = Math.max(20, haloReachPad, outReachPad, layerPad, dsReachPad, glassAuraPad, rshReachPad);
 return { W, H, padH, baseW: W + padH * 2, baseH: H + padH * 2 };
+}
+function calcRenderShadowPad(design, W, H) {
+  if (!design) return 0;
+  let p = 0;
+  const noBase = Boolean((design.shape && design.shape.tileBaseOn === false) || (design.pictogram && design.pictogram.on && design.pictogram.soloCleanBg));
+  const checkL = (obj, defSc, clipped) => {
+    if (!obj || !obj.on || !obj.renderShadow || !obj.renderShadow.on || (clipped && !noBase)) return;
+    const rs = obj.renderShadow;
+    const sc = clamp(num(obj.scalePct, defSc), 10, 250) / 100;
+    const maxSide = Math.max(W, H) * sc;
+    const lenPx = maxSide * (clamp(num(rs.lengthPct, 36), 5, 145) / 100) * 0.92;
+    const blurPx = clamp(num(rs.blurEnd, 34), 2, 110) * 1.5;
+    const offPx = Math.max(Math.abs(num(obj.ox, 0)), Math.abs(num(obj.oy, 0)));
+    const over = Math.round(lenPx + blurPx + offPx - (noBase ? 0 : Math.min(W, H) * 0.08) + 22);
+    if (over > p) p = over;
+  };
+  if (design.machineArt && design.machineArt.uri) checkL(design.machineArt, 84, Boolean(design.machineArt.clipToTile));
+  if (design.pictogram) checkL(design.pictogram, design.pictogram.soloCleanBg ? 82 : 58, Boolean(design.pictogram.clipToTile));
+  if (design.readyPng && design.readyPng.uri) checkL(design.readyPng, 100, false);
+  return clamp(p, 0, 280);
 }
 function getDominantDesignColor(design, hexOv) {
 if (hexOv) return hexOv;
@@ -24556,7 +24632,7 @@ function applyLayoutAndScaleClasses() {
   if (bIos) bIos.classList.toggle('is-on', !pc);
   if (bXl) {
     bXl.classList.toggle('is-gold', ui.uiScale === 'xl');
-    bXl.textContent = ui.uiScale === 'xl' ? '🔍 Aa+ Duże UI: WŁ' : '🔍 Aa+ Duże UI';
+    bXl.textContent = ui.uiScale === 'xl' ? '🔍 Aa+: WŁ' : '🔍 Aa+';
   }
   syncZoomHud();
   setTimeout(updateScrollRail, 80);
@@ -27481,7 +27557,7 @@ function exportLuckyCashThemePackage() {
   const curWsCopy = clone(st);
   if (curWsCopy.stageBg) curWsCopy.stageBg.uiBgHint = ui.bg || 'dark';
   const pkg = {
-    format: 'LUCKY_CASH_UI_THEME_V60',
+    format: 'LUCKY_CASH_UI_THEME_V61',
     exportedAt: new Date().toISOString(),
     themeName: mkProj.themeName,
     currentUiBg: ui.bg || 'dark',
@@ -27520,8 +27596,8 @@ function exportLuckyCashThemePackage() {
   const jsonStr = JSON.stringify(pkg, null, 2);
   const bytes = new Blob([jsonStr]).size;
   const slug = (mkProj.themeName || 'lucky-cash-styl').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lucky-cash-styl';
-  downloadFile(slug + '-v57.json', jsonStr, 'application/json;charset=utf-8');
-  toast('📦 Pobrano kompletny styl Lucky Cash V50 (' + formatBytesKb(bytes) + ') — z zachowaniem proporcji 1:1!');
+  downloadFile(slug + '-v61.json', jsonStr, 'application/json;charset=utf-8');
+  toast('📦 Pobrano kompletny styl Lucky Cash V61 (' + formatBytesKb(bytes) + ') — z zachowaniem proporcji 1:1!');
 }
 
 (function initV50WorkshopAndMockupBindings() {
@@ -29455,15 +29531,17 @@ if (document.fonts && document.fonts.ready) {
       left.appendChild(curBtn);
       activeHud.appendChild(left);
 
-      const right = el('div', 'flex items-center gap-1 flex-wrap');
-      activeIds.forEach(lid => {
-        const lbl = lid === 'tileBase' ? getTileLayerDynamicTitle(s) : ((LAYER_META[lid].ico + ' ' + LAYER_META[lid].name));
-        const p = el('button', 'v59-hud-pill' + (activeV59Layer === lid ? ' is-active' : ''), esc(lbl));
-        p.type = 'button';
-        p.addEventListener('click', () => activateV59Layer(lid, true));
-        right.appendChild(p);
-      });
-      activeHud.appendChild(right);
+      if (activeIds.length > 1) {
+        const right = el('div', 'flex items-center gap-1 flex-wrap');
+        activeIds.forEach(lid => {
+          const lbl = lid === 'tileBase' ? getTileLayerDynamicTitle(s) : ((LAYER_META[lid].ico + ' ' + LAYER_META[lid].name));
+          const p = el('button', 'v59-hud-pill' + (activeV59Layer === lid ? ' is-active' : ''), esc(lbl));
+          p.type = 'button';
+          p.addEventListener('click', () => activateV59Layer(lid, true));
+          right.appendChild(p);
+        });
+        activeHud.appendChild(right);
+      }
     }
   }
 
@@ -29681,7 +29759,12 @@ if (document.fonts && document.fonts.ready) {
         }));
     } else if (lid === 'typo1' || lid === 'typo2') {
       const T = s.typo;
-      grid.appendChild(makeCheckTile('🎨 Styl Balon / 3D', () => T.style !== 'solid', v => { T.style = v ? 'balloon3d' : 'solid'; },
+      grid.appendChild(makeCheckTile('🎨 Styl Balon / 3D', () => T.style !== 'solid', v => {
+        T.on = true;
+        T.style = v ? 'latexBalloon' : 'solid';
+        T.presetId = v ? 'latexBalloon' : 'ios';
+        if (v) { T.pastelRandOn = true; if (num(T.balloonPuff, 0) < 30) T.balloonPuff = 68; }
+      },
         () => T.style === 'solid' ? 'Płaski' : T.style,
         { gridCard: true, editLabel: '✎ Suwaki', onEdit: () => jumpToFxSection('v59_fx_color') }));
 
@@ -29722,9 +29805,9 @@ if (document.fonts && document.fonts.ready) {
           { id: 'liquidCrystal',   lbl: '💎 Przezroczyste Szkło 3D' },
           { id: 'softgelCapsule',  lbl: '🍬 Kapsułka Żelowa Softgel' },
           { id: 'v51UltraGlass',   lbl: '🫧 Kryjące Szkło Candy' },
-          { id: 'cleanMatteLight', lbl: '🛋 Gładki Mat' },
+          { id: 'softMatteLight',  lbl: '🛋 Gładki Mat' },
           { id: 'cncSteel',        lbl: '🔩 Metal / Stal CNC' }
-        ], () => !GT.on ? 'cncSteel' : (GT.model || 'liquidCrystal'), m => {
+        ], () => !GT.on ? 'cncSteel' : (GT.model === 'softMatteDeep' ? 'softMatteLight' : (GT.model || 'liquidCrystal')), m => {
           s.factoryId = 'custom';
           s.shape.tileBaseOn = true;
           if (m === 'cncSteel') { GT.on = false; }
@@ -29788,8 +29871,8 @@ if (document.fonts && document.fonts.ready) {
           body.appendChild(makeModePillsRow([
             { id: 'neutralGrey', lbl: '⚪ Refleks Rogu: Neutralny' },
             { id: 'autoGlass',   lbl: '🫧 Refleks: Pod Kolor Szkła' },
-            { id: 'warmGold',    lbl: '🍯 Refleks: Ciepły Złoty' }
-          ], () => GT.causticTintMode || 'neutralGrey', m => { GT.causticTintMode = m; }));
+            { id: 'warmAmber',   lbl: '🍯 Refleks: Ciepły Złoty' }
+          ], () => (GT.causticTintMode === 'warmGold' ? 'warmAmber' : (GT.causticTintMode || 'neutralGrey')), m => { GT.causticTintMode = m; }));
           body.appendChild(makeWallpaperTestBar());
         } else {
           body.appendChild(makeColorChip('🎨 Kolor Zabarwienia PVD Stali', () => s.steel.pvdHex || '#1cb892', hx => { s.steel.pvdAuto = false; s.steel.pvdHex = hx; if (num(s.steel.pvdOp, 0) < 15) s.steel.pvdOp = 55; }, () => num(s.steel.pvdOp, 0) > 0));
@@ -30108,11 +30191,28 @@ if (document.fonts && document.fonts.ready) {
         body.appendChild(inp);
 
         body.appendChild(makeModePillsRow([
-          { id: 'solid',     lbl: '🔤 Płaski Czysty' },
-          { id: 'balloon3d', lbl: '🎈 Balon 3D Wielokolorowy' },
-          { id: 'candy3d',   lbl: '🍬 Candy 3D' },
-          { id: 'metal3d',   lbl: '🔩 Metal 3D' }
-        ], () => T.style || 'solid', stMode => { T.on = true; T.style = stMode; }));
+          { id: 'solid',        lbl: '🔤 Płaski Czysty' },
+          { id: 'latexBalloon', lbl: '🎈 Balon 3D Wielokolorowy' },
+          { id: 'comicCandy',   lbl: '🍬 Candy 3D' },
+          { id: 'candySticker', lbl: '🏷️ Naklejka 3D' },
+          { id: 'cnc3d',        lbl: '🔩 Metal 3D CNC' }
+        ], () => {
+          const cur = T.style || 'solid';
+          if (cur === 'balloon3d' || cur === 'glassyBalloon' || cur === 'plushStitch') return 'latexBalloon';
+          if (cur === 'candy3d' || cur === 'gummyJelly' || cur === 'jellyArcade') return 'comicCandy';
+          if (cur === 'metal3d') return 'cnc3d';
+          return cur;
+        }, stMode => {
+          T.on = true;
+          T.style = stMode;
+          T.presetId = stMode === 'solid' ? 'ios' : stMode;
+          if (stMode === 'latexBalloon') {
+            T.pastelRandOn = true;
+            if (num(T.balloonPuff, 0) < 30) T.balloonPuff = 68;
+          } else if (stMode === 'comicCandy') {
+            T.pastelRandOn = true;
+          }
+        }));
 
         const cRow = el('div', 'flex flex-wrap items-center gap-1.5');
         if (isSn) {
@@ -30532,28 +30632,44 @@ if (document.fonts && document.fonts.ready) {
     dbPill.classList.toggle('is-saving', Boolean(saving));
   }
 
+  function estimateHeavyBytes(s) {
+    if (!s) return 0;
+    return ((s.steel && s.steel.customUri && s.steel.customUri.length) || 0) +
+      ((s.frame && s.frame.outerTexCustomUri && s.frame.outerTexCustomUri.length) || 0) +
+      ((s.machineArt && s.machineArt.uri && s.machineArt.uri.length) || 0) +
+      ((s.pictogram && s.pictogram.uri && s.pictogram.uri.length) || 0) +
+      ((s.readyPng && s.readyPng.uri && s.readyPng.uri.length) || 0) +
+      ((s.typo && s.typo.customFontUri && s.typo.customFontUri.length) || 0);
+  }
+
   function flushLiveSessionNow() {
     if (isHydrating) return;
+    if (API.isLedScrubbing && API.isLedScrubbing()) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(flushLiveSessionNow, 650);
+      return;
+    }
     try {
-      const snap = API.clone(API.getSt());
-      if (!snap.stageBg) snap.stageBg = API.createDefaultState().stageBg;
-      snap.stageBg.uiBgHint = API.ui.bg || 'dark';
+      const liveSt = API.getSt();
+      if (liveSt && liveSt.stageBg) liveSt.stageBg.uiBgHint = API.ui.bg || 'dark';
       const rec = {
-        v: 60,
+        v: 61,
         savedAt: Date.now(),
         uiBg: API.ui.bg || 'dark',
         saveName: API.ui.saveName || '',
         mainView: API.ui.mainView || 'workshop',
-        state: snap
+        state: liveSt
       };
       idbSet('live_session_v60', rec).then(ok => {
         const now = new Date();
         const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
         setDbBadge(ok ? ('🗄 Auto-Zapis ' + hm + ' ✓') : '🗄 Pamięć Lokalna', false);
       });
-      const rawStr = JSON.stringify(rec);
-      if (rawStr.length < 1600000 && window.localStorage) {
-        try { window.localStorage.setItem(LS_LIVE_KEY, rawStr); } catch (e) {}
+      if (window.localStorage && estimateHeavyBytes(liveSt) < 900000) {
+        const rawStr = JSON.stringify(rec);
+        if (rawStr.length < 1500000) {
+          try { window.localStorage.setItem(LS_LIVE_KEY, rawStr); } catch (e) {}
+        }
       }
     } catch (err) {}
   }
@@ -30562,7 +30678,7 @@ if (document.fonts && document.fonts.ready) {
     if (isHydrating) return;
     setDbBadge('🗄 Zapisywanie...', true);
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(flushLiveSessionNow, 380);
+    saveTimer = setTimeout(flushLiveSessionNow, 750);
   }
 
   window.addEventListener('pagehide', flushLiveSessionNow);
@@ -30628,7 +30744,7 @@ if (document.fonts && document.fonts.ready) {
     const slug = String(rawTitle).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'projekt-studio';
 
     const pkg = {
-      format: 'STUDIO_FULL_PROJECT_V60',
+      format: 'STUDIO_FULL_PROJECT_V61',
       exportedAt: new Date().toISOString(),
       projectName: rawTitle,
       currentMainView: API.ui.mainView || 'workshop',
@@ -30652,8 +30768,8 @@ if (document.fonts && document.fonts.ready) {
 
     const jsonStr = JSON.stringify(pkg, null, 2);
     const bytes = new Blob([jsonStr]).size;
-    API.downloadFile(slug + '-projekt-v60.json', jsonStr, 'application/json;charset=utf-8');
-    API.toast('💾 Pobrano pełny projekt 1:1: ' + slug + '-projekt-v60.json (' + formatFileSize(bytes) + ')');
+    API.downloadFile(slug + '-projekt-v61.json', jsonStr, 'application/json;charset=utf-8');
+    API.toast('💾 Pobrano pełny projekt 1:1: ' + slug + '-projekt-v61.json (' + formatFileSize(bytes) + ')');
   }
 
   /* -----------------------------------------------------------------------
@@ -30691,7 +30807,7 @@ if (document.fonts && document.fonts.ready) {
         }
 
         /* A. Kompletny projekt V60 (lub V60 pakiet Makiety zawierający currentWorkshopState) */
-        if (pkg.format === 'STUDIO_FULL_PROJECT_V60' || pkg.currentWorkshopState) {
+        if (pkg.format === 'STUDIO_FULL_PROJECT_V61' || pkg.format === 'STUDIO_FULL_PROJECT_V60' || pkg.currentWorkshopState) {
           if (Array.isArray(pkg.workshopUserTemplates) && pkg.workshopUserTemplates.length) {
             API.setUserTemplates(pkg.workshopUserTemplates);
             API.persistTemplates();
@@ -30705,7 +30821,7 @@ if (document.fonts && document.fonts.ready) {
             uiBg: pkg.currentUiBg,
             saveName: pkg.currentSaveName || pkg.projectName || fname.replace(/\.json$/i, '')
           });
-          if (pkg.format === 'LUCKY_CASH_UI_THEME_V60' && API.ui.mainView === 'mockup') {
+          if ((pkg.format === 'LUCKY_CASH_UI_THEME_V61' || pkg.format === 'LUCKY_CASH_UI_THEME_V60') && API.ui.mainView === 'mockup') {
             API.renderMockupAll();
           } else if (pkg.currentMainView === 'mockup') {
             API.setMainView('mockup');
@@ -31310,6 +31426,13 @@ if (document.fonts && document.fonts.ready) {
   const workCtx = workCv.getContext('2d', { willReadFrequently: true });
   const outCv = document.createElement('canvas');
   const outCtx = outCv.getContext('2d');
+  const _rshPool = { obj: null, sat: null, cA: null, cB: null, aA: null, aB: null, aH: null };
+  function getF32Buf(key, len, zeroOut) {
+    if (!_rshPool[key] || _rshPool[key].length < len) _rshPool[key] = new Float32Array(Math.max(len, 131072));
+    const sub = _rshPool[key].subarray(0, len);
+    if (zeroOut) sub.fill(0);
+    return sub;
+  }
   const rshCache = new Map();
   const localImgCache = new Map();
   let asyncRedrawTimer = null;
@@ -31469,7 +31592,9 @@ if (document.fonts && document.fonts.ready) {
     workCtx.restore();
 
     const srcPx = workCtx.getImageData(0, 0, bw, bh).data;
-    const objAlpha = new Float32Array(bw * bh);
+    const objLen = bw * bh;
+    if (!_rshPool.obj || _rshPool.obj.length < objLen) _rshPool.obj = new Float32Array(Math.max(objLen, 65536));
+    const objAlpha = _rshPool.obj.subarray(0, objLen);
     let aMinX = bw, aMaxX = -1, aMinY = bh, aMaxY = -1;
     for (let y = 0; y < bh; y++) {
       const rOff = y * bw;
@@ -31533,12 +31658,15 @@ if (document.fonts && document.fonts.ready) {
     const sh = bh + padY * 2;
     const offX = padX, offY = padY;
 
-    const sat = new Float64Array((sw + 1) * (sh + 1));
-    const castBufA = new Float32Array(sw * sh);
-    const castBufB = new Float32Array(sw * sh);
-    const aoBufA = new Float32Array(sw * sh);
-    const aoBufB = new Float32Array(sw * sh);
-    const aoHalo = new Float32Array(sw * sh);
+    const satLen = (sw + 1) * (sh + 1);
+    if (!_rshPool.sat || _rshPool.sat.length < satLen) _rshPool.sat = new Float64Array(Math.max(satLen, 135000));
+    const sat = _rshPool.sat.subarray(0, satLen);
+    const bufLen = sw * sh;
+    const castBufA = getF32Buf('cA', bufLen, true);
+    const castBufB = getF32Buf('cB', bufLen, true);
+    const aoBufA = getF32Buf('aA', bufLen, true);
+    const aoBufB = getF32Buf('aB', bufLen, true);
+    const aoHalo = getF32Buf('aH', bufLen, true);
 
     const sampleObjBilinear = (fx, fy) => {
       if (fx < 0 || fy < 0 || fx >= bw - 1 || fy >= bh - 1) {
@@ -32459,6 +32587,157 @@ if (document.fonts && document.fonts.ready) {
   syncTopbarRshBtn();
 })();
 </script>
+
+
+<!-- =========================================================================
+     V61: NORMALIZACJA UKŁADU PC (PEŁNY PASEK ZADAŃ + PRZEŁĄCZNIK MAKIETY LUCKY,
+          BRAK NACHODZENIA KART INSPEKTORA WYMIAR/RURKI, CZYTELNE 6 ZAKŁADEK)
+     ========================================================================= -->
+<style id="v61-pc-and-grid-fix">
+  /* 1. Górny pasek #studio-topbar na PC: elastyczna wysokość, zero uciekania Makiety poza górę ekranu */
+  body.mode-pc #studio-topbar {
+    height: auto !important;
+    min-height: 46px !important;
+    padding: 6px 12px !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px 10px !important;
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 35 !important;
+  }
+  body.mode-pc #studio-topbar > div {
+    flex-wrap: wrap !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    gap: 5px !important;
+  }
+  body.mode-pc #studio-topbar .top-view-seg {
+    flex-shrink: 0 !important;
+  }
+  body.mode-pc #studio-topbar .top-sw-btn,
+  body.mode-pc #studio-topbar .top-view-tab,
+  body.mode-pc #v60-db-pill {
+    padding: 5px 9px !important;
+    font-size: 11.8px !important;
+  }
+  body.ui-xl.mode-pc #studio-topbar .top-sw-btn,
+  body.ui-xl.mode-pc #studio-topbar .top-view-tab,
+  body.ui-xl.mode-pc #v60-db-pill {
+    padding: 5.5px 10px !important;
+    font-size: 12.4px !important;
+  }
+  /* Usunięcie zdublowanego przycisku .SVG na pasku górnym (📂 Wczytaj obsługuje .JSON i .SVG) */
+  #top-btn-loadsvg {
+    display: none !important;
+  }
+
+  /* 2. Scena podglądu #top-stage: czysta góra bez duplikatu Pełnego Ekranu oraz rozdzielenie dołu */
+  body.mode-pc #top-stage {
+    padding: 42px 18px 46px !important;
+  }
+  body.mode-pc #top-stage #pill-fs {
+    display: none !important;
+  }
+  body.mode-pc #top-stage .v58-corner-scroll {
+    max-width: calc(100% - 165px) !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+  body.mode-pc #top-stage .v58-corner-scroll::-webkit-scrollbar {
+    display: none !important;
+  }
+  @media (min-width: 561px) {
+    #v59-stage-target-pill {
+      left: 10px !important;
+      bottom: 7px !important;
+      max-width: calc(100% - 288px) !important;
+    }
+    #zoom-hud {
+      left: auto !important;
+      right: 10px !important;
+      bottom: 6px !important;
+      transform: none !important;
+    }
+  }
+
+  /* 3. Karty efektów fx w prawym panelu: blokada wylewania tekstu (Wymiar W×H×R na Rurki/Obrys) */
+  .chk-tile,
+  .chk-tile.chk-grid-card,
+  .pill-btn,
+  .slider-card,
+  .subcard,
+  .font-opt-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .chk-tile,
+  .chk-tile.chk-grid-card {
+    overflow: hidden !important;
+  }
+  .chk-tile.chk-grid-card > span:first-child,
+  .chk-tile.chk-grid-card > div:last-child {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .chk-tile.chk-grid-card .chk-meta {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  /* Kontenerowe dopasowanie liczby kolumn kart fx do faktycznej szerokości prawego panelu */
+  #inspector-pane .grid:has(> .chk-grid-card) {
+    grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)) !important;
+  }
+  body.ui-xl #inspector-pane .grid:has(> .chk-grid-card) {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  }
+  @media (max-width: 480px) {
+    #inspector-pane .grid:has(> .chk-grid-card) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  body.mode-pc #inspector-pane .sm\:grid-cols-6 {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important;
+  }
+  body.mode-pc #inspector-pane .sm\:grid-cols-5 {
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)) !important;
+  }
+
+  /* 4. Dwurzędowe, pełne nazwy wszystkich 6 zakładek na PC (koniec z Wars..., Sza..., Ra...) */
+  body.mode-pc #tab-bar {
+    flex: 0 0 54px !important;
+    height: 54px !important;
+    padding: 4px 8px !important;
+    gap: 5px !important;
+  }
+  body.mode-pc #tab-bar .tab-btn {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 2px !important;
+    padding: 3px 3px !important;
+    font-size: 11.2px !important;
+    line-height: 1.12 !important;
+    min-width: 0 !important;
+  }
+  body.ui-xl.mode-pc #tab-bar {
+    flex: 0 0 58px !important;
+    height: 58px !important;
+  }
+  body.ui-xl.mode-pc #tab-bar .tab-btn {
+    font-size: 11.8px !important;
+  }
+  body.mode-pc #tab-bar .tab-btn .tb-ico {
+    font-size: 14.5px !important;
+    line-height: 1 !important;
+  }
+</style>
 
 </body>
 </html>
